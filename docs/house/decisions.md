@@ -2,6 +2,37 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-23 — [ground] Door and window schedule accepted as drawn; the garden-side glass wall is 4.40 m — me
+- 2026-11-23 — [ground] Front entry: 5 sideways steps with handrails to a 1.50 × 1.50 landing; 1.00 m wood-look door; one shared pedestrian gate — me
+- 2026-11-23 — [ground] Guest WC moved beside the main bath, off the hall — me
+- 2026-11-23 — [ground] Front foyer is a 1.30 m hallway from the front door to the hall; bath 2 is 2.14 × 2.20, laundry 2.14 × 1.48 — me
+- 2026-11-23 — [site] Front strip 1.50 m; the freed 0.50 m goes to the garden (now 4.50 m) — me
+- 2026-11-23 — [access] The parents' apartment gets two entries: its own front door from the front strip + the stairwell door (from the garage). Replaces "only ramp + stairwell". The front strip is to be reduced a bit — me
+- 2026-11-23 — [ground] Cooling: ceiling fans (living, bedrooms) + split AC (both bedrooms, office), outdoor units on the roof — me
+- 2026-11-23 — [ground] Finishes: sand-stone large-format porcelain in living areas/baths/deck, wood-look porcelain in bedrooms/office/hobby; warm-white plaster; basalt feature wall; recessed warm LEDs — me
+- 2026-11-23 — [ground] Glazing: floor-to-ceiling sliders on the garden side, slat-screened floor-to-ceiling glass on the street side; laminated solar-control glass — me
+- 2026-11-23 — [ground] Doors: 2.40 m flush hidden-frame doors, pockets for baths/closets, 1.00 m wood-look apartment door — me
+- 2026-11-23 — [ground] Kitchen moved to the back beside the office (direct rear hood vent, sink window); dining in the right-middle; laundry takes the hall storage closet — me
+- 2026-11-23 — [ground] Rear deck 2.00 m deep across the living room; fruit trees behind the hobby room and along the back — me
+- 2026-11-23 — [ground] Revised layout with a hall from the stair door; main bedroom 4.00 × 3.80, main bath 3.20 × 2.56; all room coordinates agreed — me
+- 2026-11-23 — [site] Rear garden reduced to 4.00 m; house 11.32 m deep (+13.4 m² per floor) — me
+- 2026-11-23 — [ground] Bedroom 2 is 3.00 × 3.60-ish with a built-in wardrobe; hobby room 2.70 × 2.70 — me
+- 2026-11-23 — [ground] Outdoor relaxing spot = a raised step-free deck at +0.90 off the living room (pergola, pots) joining the covered ramp bottom; a planter-topped wall along the open ramp — me — (a ramp cover beside the house lacks car headroom)
+- 2026-11-22 — [ground] Kitchen hood duct in a ~0.25 m lowered ceiling strip over the kitchen — me
+- 2026-11-22 — [ground] Bedroom 2 and the hobby room may be smaller; bedroom 2 gets a built-in wardrobe instead of a walk-in closet — me
+- 2026-11-22 — [ground] Layout: hobby rear left, office rear right, both opening onto the living space; suites and entry at the front — me
+- 2026-11-22 — [site] Rear garden and front strip may shrink if needed; there is a wall at the back boundary too — me — (owner judges window privacy is handled by the walls)
+- 2026-11-22 — [ground] L-shaped kitchen + island, table for 8, hood vented through the rear wall — me
+- 2026-11-22 — [ground] Small laundry/back room for the washer and cleaning supplies; no cooking there — me
+- 2026-11-22 — [ground] Office and hobby room are separate rooms — me
+- 2026-11-22 — [ground] Main bath: one room, 2 sinks, large curbless shower, separate WC compartment — me
+- 2026-11-22 — [ground] Garden side: office, hobby room, living/dining/kitchen; street side: both bedroom suites + entry — me
+- 2026-11-22 — [ground] Accessibility designed in from the start, enhanceable later (step-free, 0.90 m doors, curbless showers, grab-bar blocking, levers) — me
+- 2026-11-22 — [ground] Fully open kitchen with a strong hood; no back kitchen — me
+- 2026-11-22 — [ground] Bathrooms: main en-suite (his & hers), second-bedroom en-suite, guest half bath — me
+- 2026-11-22 — [ground] Dad's office and a hobby room, both facing the garden — me
+- 2026-11-22 — [ground] 2 bedrooms: main suite (walk-in closet, his & hers bath) + a smaller second bedroom (own bath, small walk-in closet) — me
+- 2026-11-22 — [stairs] Shared stair is U-shaped — me
 - 2026-11-22 — [style] Palette: warm off-white, charcoal basalt, teak-tone composite, dark bronze, planter green — me
 - 2026-11-22 — [program] No other shared spaces for now — me
 - 2026-11-22 — [garden] Rear garden is the parents' private garden, reached through their apartment — me

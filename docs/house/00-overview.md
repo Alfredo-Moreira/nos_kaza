@@ -16,7 +16,7 @@ A **modern, open-concept house with modern touches**: open living, kitchen and d
 - **Rear garden** is the **parents' private garden**, reached only through their apartment. Others (e.g. the brother, if he wants to garden) come in via the stairwell as their guests.
 - **No lift and no lift shaft.**
 - **Shared stairwell** at the **front right**, beside the ramp, serving **every level from the basement up**, with a door into each apartment, the parents' included. The parents can park in the basement and walk up into their home without going outside.
-- **Only two ways into the building: the car ramp and the shared stairwell.** There is no separate front door for the parents and no rear stair. The parents' rear glass opens to their garden from inside their apartment only. The parents can manage stairs today. If that becomes a problem, they park at street level.
+- **Ways into the building**: the car ramp, the shared stairwell, and a **parents' front door straight from the front strip**. The parents' apartment has **two entries**: the front door, and a door from the stairwell (used when they park in the garage). There is no rear stair. The parents can manage stairs today. If that becomes a problem, they park at street level.
 - **Basement** (dug out, reached by a car ramp): a garage for at least 3 cars and the main water reserve. There may be a second sub-level for the cistern.
 
 ## Water
@@ -41,14 +41,14 @@ The parents want greenery and **small fruit trees (bananas, mango, etc.) around 
 - **The house uses both side boundaries and leaves a rear garden.** Over part of the car ramp, where it goes under the house, there may be a planted garden. Daylight and views therefore come mainly from the front, from above, and from any courtyard or light well we design in.
 - **Terrain**: flat, level with the street.
 - **Street**: not a busy road, so the front doesn't need extra noise or privacy screening.
-- **Front strip**: about 2.00 m between the street wall and the house (proposed until the Câmara confirms the setback). The street wall has a **garage gate** at the ramp and a separate **pedestrian gate**. From the pedestrian gate, a **walkway alongside the top of the ramp** leads to the shared stairwell, so the brother, me and visitors never pass through the parents' apartment.
+- **Front strip**: **1.50 m** between the street wall and the house (to be confirmed against the Câmara's setback). The parents' **front steps** are here. The street wall has a **garage gate** at the ramp and a separate **pedestrian gate**. From the pedestrian gate, a **walkway alongside the top of the ramp** leads to the shared stairwell, so the brother, me and visitors never pass through the parents' apartment.
 - **True north**: unknown. The plan is drawn with the street at the bottom (plan "south") until the real orientation is confirmed.
 
 ## Massing & style
 
 - **Floor heights**: 3.20 m floor to floor above ground (2.70 m clear ceilings), **2.60 m in the basement** (about 2.30 m clear, enough for large SUVs with roof rails; it is a garage and storage only).
 - **Ground floor raised 0.90 m above the street** (5 steps of about 0.18 m). This is the smallest raise that lets a code-compliant ramp fit.
-- **Car ramp** on the **right side** (facing the house from the street), 3.50 m wide, about 16.90 m long. It starts at the street line with a 5.00 m waiting area at 4%, uses 3.50 m transitions at 9% and an 18% main slope, and ends just under the rear-garden strip. A shallow planter for shrubs and herbs sits over its deepest part.
+- **Car ramp** on the **right side** (facing the house from the street), 3.50 m wide, about 16.90 m long. It starts at the street line with a 5.00 m waiting area at 4%, uses 3.50 m transitions at 9% and an 18% main slope, and ends in the rear garden. Only its **last ~1.70 m** is deep enough to cover at the ground-floor level. That piece is covered and joins the parents' rear deck. The open part of the ramp gets a **planter-topped wall** along its edge.
 - **Basement**: under the building footprint only, plus the ramp. Besides 3 cars, it holds a **shared utility room** where every system is easy to reach: the cistern hatch and pump, the greywater tank and filter, the electrical panel, the solar inverter, and a **battery bank that can power all apartments for up to 24 h** in an outage. It also holds **shared storage**.
 - **Roof access**: the shared stairwell continues to the roof through a small enclosed **stair-top room with a lockable door**. The gardens and tree strips stay on natural ground.
 - **Glazing**: floor-to-ceiling sliding glass on the front and back façades of every floor. The side walls are solid (neighbour boundaries).
@@ -61,8 +61,8 @@ Four levels: **basement** (garage + water tank), **ground** (parents), **first**
 site:
   location: { value: "Cidadela, Praia, Santiago, Cape Verde", status: settled }
   lot_size: { value: [17.32, 17.32], status: settled }   # [x, y] meters, ~300 m²
-  lot_origin: { value: [0.00, -2.00], status: proposed } # lot SW corner (street line) relative to house origin
-  front_strip: { value: 2.00, status: proposed }         # street wall -> house front; confirm with Câmara
+  lot_origin: { value: [0.00, -1.50], status: proposed } # lot SW corner (street line) relative to house origin
+  front_strip: { value: 1.50, status: settled }          # street wall -> house front; confirm with Câmara
   front_wall_gates: { value: [garage, pedestrian], status: settled }
   north_angle: { value: 0, status: proposed }            # unknown; 0 = plan north treated as true north
   slope: { value: flat, status: settled }
@@ -71,9 +71,9 @@ site:
   street_traffic: { value: quiet, status: settled }
 footprint:
   rule: { value: "uses side boundaries; rear garden; privacy wall on all 3 neighbour boundaries", status: settled }
-  rear_garden_depth: { value: 5.00, status: proposed }
-  building_depth: { value: 10.32, status: proposed }   # 17.32 - 5.00 rear - 2.00 front
-  polygon: { value: [[0.00, 0.00], [17.32, 0.00], [17.32, 10.32], [0.00, 10.32]], status: proposed }  # 17.32 wide x 10.32 deep
+  rear_garden_depth: { value: 4.50, status: settled }
+  building_depth: { value: 11.32, status: settled }    # 17.32 - 4.50 rear - 1.50 front
+  polygon: { value: [[0.00, 0.00], [17.32, 0.00], [17.32, 11.32], [0.00, 11.32]], status: proposed }  # 17.32 wide x 11.32 deep
 structure:
   system: { value: "reinforced concrete frame, block infill", status: settled }
   exterior_wall: { value: 0.20, status: proposed }
@@ -101,8 +101,8 @@ program:
   lift_shaft: { value: false, status: settled }
   stairwell: { value: "shared, front right beside the ramp; basement to top floor; door into every apartment incl. parents", status: settled }
   pedestrian_walkway: { value: "pedestrian gate -> along the ramp top -> stairwell, bypassing the parents", status: settled }
-  entrances: { value: [car_ramp, shared_stairwell], status: settled }   # the only ways into the building
-  parents_front_door: { value: false, status: settled }
+  entrances: { value: [car_ramp, shared_stairwell, parents_front_door], status: settled }
+  parents_front_door: { value: true, status: settled }   # from the front strip; plus the stairwell door
   rear_stair: { value: false, status: settled }
 ramp:
   side: { value: right, status: settled }               # facing the house from the street (plan east)
@@ -110,7 +110,7 @@ ramp:
   length: { value: 16.90, status: proposed }
   profile: { value: "5.00 m @4% waiting, 3.50 m @9%, main @18%, 3.50 m @9%", status: settled }
   x_range: { value: [13.82, 17.32], status: proposed }
-  y_range: { value: [-2.00, 14.90], status: proposed }
+  y_range: { value: [-1.50, 15.33], status: proposed }
   units: { value: "one apartment per floor, lockable doors, shared stairwell", status: settled }
   shared_spaces: { value: [stairwell, garage, "utility room", "shared storage"], status: settled }
   rear_garden_access: { value: "parents' private; only through their apartment", status: settled }
