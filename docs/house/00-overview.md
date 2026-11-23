@@ -92,6 +92,7 @@ floors:                                                  # floor_to_floor height
   - { level: 0, name: ground, occupant: parents, file: floors/00-ground.md, status: settled }
   - { level: 1, name: first, occupant: brother, file: floors/01-first.md, status: settled }
   - { level: 2, name: second, occupant: me, file: floors/02-second.md, status: settled }
+  - { level: 3, name: roof, occupant: shared, file: floors/03-roof.md, status: settled }
 program:
   garage_cars: { value: 3, status: settled }             # minimum
   garage_level: { value: basement, status: settled }
@@ -128,11 +129,12 @@ water:
   cistern: { value: "alone on level -2 below the garage; sized for 5-6 people x 30 days", status: settled }
   cistern_volume_m3: { value: 20, status: proposed }
   rooftop_tanks: { value: "one per apartment, separate, gravity-fed", status: settled }
-  rooftop_tank_volumes_l: { value: { parents: 1000, brother: 2000, me: 1000 }, status: proposed }
+  rooftop_tank_volumes_l: { value: { parents: 2000, brother: 2000, me: 2000 }, status: settled }
   booster_pump: { value: "small booster for any of the 3 floors as needed", status: settled }
   greywater: { value: "sinks/showers -> small tank -> daily drip irrigation; overflow to sewage", status: settled }
+  rainwater: { value: "roof rain -> first-flush filter -> greywater tank + direct to planters", status: settled }
   greywater_sources: { value: "showers, bathroom sinks, washing machine; NOT kitchen sinks", status: proposed }
-  greywater_tank_l: { value: null, status: open }        # size once the green area is known
+  greywater_tank_l: { value: 1500, status: settled }     # greywater + roof rain; in the basement pump room
 glazing:
   front_back: { value: "floor-to-ceiling sliding glass, every floor", status: settled }
   sides: { value: solid, status: settled }

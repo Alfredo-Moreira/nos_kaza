@@ -2,6 +2,14 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-23 — [roof] Heavy kit front right around the stair-top room; panels on the rear wing + front left — me
+- 2026-11-23 — [water] Greywater + rain tank 1,500 L in the pump room; rain feeds the planters first; overflow to the sewer — me
+- 2026-11-23 — [roof] Parapet 1.30 m; all three rooftop tanks 2,000 L (~6 t on the stair core) — me
+- 2026-11-23 — [roof] Rainwater -> first-flush -> greywater tank + direct to the planters (not the cistern) — me
+- 2026-11-23 — [roof] Cool roof (insulation + white membrane); 3 multi-split AC units behind the louvre screen; stair-top room with pump, Starlink cabinet, roof tap; dish on a mast — me
+- 2026-11-23 — [roof] Rooftop tanks are 2,000 L each (parents, brother, me), over the stair core in a louvre enclosure — me
+- 2026-11-23 — [roof] 27 solar panels (~12 kWp) — me
+- 2026-11-23 — [roof] Parapet higher than 1.10 m (proposed 1.30 m) — me
 - 2026-11-23 — [garden] Tree planters 1.20 m wide × 1.20 m soil along the back wall + a block behind the hobby room, raised 0.60 m as seating edges — me
 - 2026-11-23 — [cistern] Buried 20 m³ concrete tank (~4.00 × 2.50 × 2.00) under the pump room, hatch + fixed ladder — me
 - 2026-11-23 — [basement] Garage layout rev. 5 accepted — me
