@@ -2,6 +2,25 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-23 — [first] BBQ support: guest WC, outer storage, inner BBQ pantry (fridge, prep counter) — me
+- 2026-11-23 — [first] Brother's kitchen = the parents' design, stacked; dining for 6 — me
+- 2026-11-23 — [first] Door/window schedule mirrors the ground floor; bedroom sliders open to the front balcony; 1.20 m gated opening from the landing to the BBQ area — me
+- 2026-11-23 — [first] Front balcony: 1.30 m vertical bronze guard, planters inside (off the guard) — me
+- 2026-11-23 — [first] Rear floor-to-ceiling sliders get 1.30 m French-balcony guards (no rear balcony) — me
+- 2026-11-23 — [first] Linen column becomes a passage: hall -> shared bath door -> glass door to the front balcony — me
+- 2026-11-23 — [first] Brother's finishes/doors/glass/cooling = the parents', minus grab-bar blocking — me
+- 2026-11-23 — [first] Lockable glass door from the brother's dining area to the BBQ area — me
+- 2026-11-23 — [first] BBQ neighbour screen + garden guard integrated with the pergola (vertical bronze louvres); guard 1.30 m — me
+- 2026-11-23 — [first] Brother layout: bedrooms front, office rear left, LDK rear right, wet rooms stacked over the ground floor — me
+- 2026-11-23 — [first] BBQ guard: not glass, taller (~1.30 m), vertical-only and child-safe; 1.80 m neighbour wall — me — (kids)
+- 2026-11-23 — [first] BBQ fittings: portable grill spot, gas cage, sink + drain, table for 10–12, planters, lights, outlets — me
+- 2026-11-23 — [first] BBQ area covered by a bioclimatic louvred pergola — me
+- 2026-11-23 — [first] BBQ area = behind the stair + over the ramp (~35 m²); the piece beside the stair holds a BBQ guest WC + storage; the brother keeps ~118 m² left of the stair — me
+- 2026-11-23 — [first] Front balcony is the brother's only (not connected to the BBQ area); no rear balcony on the first floor — me
+- 2026-11-23 — [first] The BBQ area is not covered by the second floor; it gets its own outdoor covering — me
+- 2026-11-23 — [first] Stair landing: walk straight on into the shared BBQ area; the brother's door is to the left — me
+- 2026-11-23 — [first] Brother: 2 bedrooms + office; main en-suite, shared bath, guest WC; same zoning as the ground floor; wet rooms stacked over the parents' — me
+- 2026-11-23 — [first] Shared BBQ area on the first floor, reached from the stairwell; the brother's door is off the same landing; grill optional and portable — me — (replaces "grill on each balcony" and "no other shared spaces")
 - 2026-11-23 — [ground] Door and window schedule accepted as drawn; the garden-side glass wall is 4.40 m — me
 - 2026-11-23 — [ground] Front entry: 5 sideways steps with handrails to a 1.50 × 1.50 landing; 1.00 m wood-look door; one shared pedestrian gate — me
 - 2026-11-23 — [ground] Guest WC moved beside the main bath, off the hall — me

@@ -12,7 +12,7 @@ A **modern, open-concept house with modern touches**: open living, kitchen and d
 - **Brother** lives full-time on the **first floor**. He is single now, so the floor should be able to grow into a family unit later.
 - **Me** on the **second floor**, part-time (I live in the US and visit on vacations). The floor stands empty for most of the year.
 - **Each floor is its own apartment** with a lockable front door, off a shared stairwell. There are some shared areas; their purpose and look are still to be discussed.
-- **Shared spaces** are only the stairwell (basement → roof), the basement garage, and a **shared utility room with storage**. Grilling happens on each apartment's balcony.
+- **Shared spaces**: the stairwell (basement → roof), the basement garage, a **shared utility room with storage**, and a **shared BBQ area on the first floor**, reached from the stairwell.
 - **Rear garden** is the **parents' private garden**, reached only through their apartment. Others (e.g. the brother, if he wants to garden) come in via the stairwell as their guests.
 - **No lift and no lift shaft.**
 - **Shared stairwell** at the **front right**, beside the ramp, serving **every level from the basement up**, with a door into each apartment, the parents' included. The parents can park in the basement and walk up into their home without going outside.
@@ -52,7 +52,7 @@ The parents want greenery and **small fruit trees (bananas, mango, etc.) around 
 - **Basement**: under the building footprint only, plus the ramp. Besides 3 cars, it holds a **shared utility room** where every system is easy to reach: the cistern hatch and pump, the greywater tank and filter, the electrical panel, the solar inverter, and a **battery bank that can power all apartments for up to 24 h** in an outage. It also holds **shared storage**.
 - **Roof access**: the shared stairwell continues to the roof through a small enclosed **stair-top room with a lockable door**. The gardens and tree strips stay on natural ground.
 - **Glazing**: floor-to-ceiling sliding glass on the front and back façades of every floor. The side walls are solid (neighbour boundaries).
-- **Balconies**: about 1.50 m deep on the first and second floors, front and back. They shade the glass and serve as each apartment's grill terrace. The parents' rear glass opens to the garden under a pergola.
+- **Balconies**: about 1.50 m deep. First floor: front only (the brother's own). Second floor: to be decided. They shade the glass below. The main grilling spot is the shared first-floor BBQ area. The parents' rear glass opens to the garden under a pergola.
 - **Look (warm modern)**: off-white render, a dark basalt stone base, marine-grade wood-look composite slats (screens, pergola), dark bronze aluminium frames, and planters along the balcony edges on greywater drip.
 
 Four levels: **basement** (garage + water tank), **ground** (parents), **first** (brother), **second** (me).
@@ -112,7 +112,7 @@ ramp:
   x_range: { value: [13.82, 17.32], status: proposed }
   y_range: { value: [-1.50, 15.33], status: proposed }
   units: { value: "one apartment per floor, lockable doors, shared stairwell", status: settled }
-  shared_spaces: { value: [stairwell, garage, "utility room", "shared storage"], status: settled }
+  shared_spaces: { value: [stairwell, garage, "utility room", "shared storage", "first-floor BBQ area"], status: settled }
   rear_garden_access: { value: "parents' private; only through their apartment", status: settled }
   roof_access: { value: "stairwell continues to a lockable stair-top room", status: settled }
 utility_room:
@@ -120,7 +120,7 @@ utility_room:
   contains: { value: ["cistern hatch + pump", "greywater tank + filter", "electrical panel", "solar inverter", "battery bank", "shared storage"], status: settled }
   battery_backup_hours: { value: 24, status: settled }    # all apartments
   battery_capacity_kwh: { value: 30, status: proposed }   # ~3 apartments + pumps for 24 h; size with an electrician
-  grilling_area: { value: "each apartment's balcony (first and second floor)", status: settled }
+  grilling_area: { value: "shared first-floor BBQ area (portable grill, optional)", status: settled }
   green_space: { value: "fruit-tree strips 2-3 m around the house edge + rear garden + garden over the ramp cover", status: settled }
   fruit_trees: { value: [banana, mango, "other small fruit"], status: settled }
 water:
@@ -137,8 +137,8 @@ glazing:
   sides: { value: solid, status: settled }
 balconies:
   depth: { value: 1.50, status: settled }
-  levels: { value: [1, 2], status: settled }
-  faces: { value: [front, back], status: settled }
+  level_1: { value: [front], status: settled }          # brother: front only, no rear balcony
+  level_2: { value: null, status: open }                # decide in the second-floor session
   pergola_ground_rear: { value: true, status: settled }
 style:
   concept: { value: "warm modern, open concept", status: settled }
