@@ -13,7 +13,8 @@ A flat **service roof** at **+10.50 m**, following the second floor's L-shape (�
 - **Cool roof**: rigid insulation under a **white reflective waterproof membrane**. The panels add shade.
 - **Rainwater**: collected through a first-flush filter. During rain the downpipe **tees into the planter drip lines first**. The rest goes to a **1,500 L greywater + rain tank** in the pump room (filtered), with **overflow to the sewer**. Not to the cistern.
 - **Layout**: the heavy kit (tanks, AC units, louvre enclosure) sits at the **front right around the stair-top room**, over the stair-core walls. The **27 panels** are on the **rear wing + front left**, in rows with 0.60 m service paths.
-- **Stair-top room**: the stair box continues up as a 2.50 × 5.00 m room, ~2.40 m tall, with a **lockable door** onto the roof. It houses the **booster pump**, the **Starlink router / network cabinet** (cable risers to every apartment) and a **roof tap** for cleaning panels. The **Starlink dish** is on a short mast on its roof.
+- **Stair-top room**: the stair box continues up as a 2.50 × 5.00 m room, ~2.40 m tall, with **two lockable doors** off the top landing: one on the **west side** toward the solar panels, one on the **east side** toward the tanks and AC units. It houses the **booster pump** and a **roof tap** for cleaning panels.
+- **Starlink: one dedicated setup per apartment, not shared.** Three dishes (parents, brother, me), each on its own short mast on the stair-top room roof, the highest point with a clear sky view. Each is cabled down the stair-core riser to **its own router inside its apartment**.
 
 ```yaml
 level: roof
@@ -42,7 +43,16 @@ rainwater: { value: "first-flush filter -> planter drip lines first -> 1,500 L g
 stair_top_room:
   size: { value: [2.50, 5.00], status: settled }
   height: { value: 2.40, status: proposed }
-  door: { value: lockable, status: settled }
-  houses: { value: ["booster pump", "Starlink router + network cabinet", "roof tap"], status: settled }
-  starlink_dish: { value: "short mast on the stair-top room roof", status: settled }
+  door: { value: "lockable, one each side", status: settled }
+  houses: { value: ["booster pump", "roof tap"], status: settled }
+starlink:
+  setup: { value: "dedicated per apartment (one dish + one router each); not shared", status: settled }
+  dishes: { value: 3, for: [parents, brother, me], status: settled }
+  dish_position: { value: "short mast each, on the stair-top room roof", status: proposed }
+  routers: { value: "inside each apartment, cabled from its own dish via the stair-core riser", status: proposed }
+doors:   # wall = side of the stair-top room; offset from its south end (README); both open off the top landing
+  defaults: { height: 2.10, width: 0.90, status: proposed }
+  list:
+    - { room: stair_top_room, wall: west, offset: 3.80, type: service_door, lock: true, to: solar_side, status: settled }
+    - { room: stair_top_room, wall: east, offset: 3.80, type: service_door, lock: true, to: tank_side, status: settled }
 ```

@@ -17,7 +17,7 @@ The brother's apartment takes everything left of the stair: about 10.80 × 10.92
 - **Main bedroom** (4.00 × 3.80, street side, onto the front balcony), with a **walk-in closet** and **en-suite** above the parents' main suite.
 - **Second bedroom** (3.00 × 3.80, street side, onto the front balcony).
 - **Office** at the **rear left** (3.20 × 2.70), with a garden view, away from the living noise.
-- **Shared bathroom** (2.14 × 2.20) above the parents' bath 2, and **laundry** (2.14 × 1.48) above theirs.
+- **Shared bathroom** (2.14 × 2.20) above the parents' bath 2, with **two doors**: a pocket door straight from **bedroom 2**, and one from the linen passage for everyone else. **Laundry** (2.14 × 1.48) is above the parents'.
 - **Linen passage** (1.30 × 3.80) above the parents' foyer. It runs from the hall to the front, holds a built-in linen cupboard, has the **shared bathroom door** off it, and ends in a **glass door onto the front balcony**.
 - **Guest WC** above the parents' guest WC.
 - **Open living / dining / kitchen** (≈ 42 m²) on the garden side. The **kitchen is the same as the parents'**: an L against the rear and office-side walls, a sink window, a hood vented straight out the back, and an island seating 3. It sits directly above theirs. **Dining for 6**. A **lockable glass door** leads from the dining area to the BBQ area.
@@ -103,6 +103,7 @@ doors:   # wall = side of the named room; offset from that wall's west/south end
     - { room: main_bedroom, wall: north, offset: 1.00, type: pocket, to: main_closet, status: settled }
     - { room: main_closet, wall: north, offset: 0.90, type: pocket, to: main_bath, status: settled }
     - { room: bedroom_2, wall: north, offset: 1.90, type: hinged, swing: in, to: hall, status: settled }
+    - { room: bedroom_2, wall: east, offset: 0.50, type: pocket, to: shared_bath, note: "same position as the parents' bedroom 2 -> bath 2 below", status: settled }
     - { room: linen, wall: north, offset: 0.00, width: 1.30, type: opening, to: hall, status: settled }
     - { room: linen, wall: west, offset: 0.60, type: pocket, to: shared_bath, status: settled }
     - { room: linen, wall: south, offset: 0.20, type: glass_door, to: front_balcony, status: settled }

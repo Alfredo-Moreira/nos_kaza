@@ -2,6 +2,10 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-23 — [roof] Starlink is dedicated per apartment: three dishes and three routers, not shared; replaces the shared router cabinet in the stair-top room — me
+- 2026-11-23 — [roof] Stair-top room gets two lockable doors off the top landing: west to the solar panels, east to the tanks and AC units — me
+- 2026-11-23 — [second] My bedroom 2 also gets a pocket door into the shared bathroom, same as the brother's floor — me
+- 2026-11-23 — [first] Brother's bedroom 2 gets its own pocket door into the shared bathroom (the passage door stays for everyone else) — me
 - 2026-11-23 — [roof] Heavy kit front right around the stair-top room; panels on the rear wing + front left — me
 - 2026-11-23 — [water] Greywater + rain tank 1,500 L in the pump room; rain feeds the planters first; overflow to the sewer — me
 - 2026-11-23 — [roof] Parapet 1.30 m; all three rooftop tanks 2,000 L (~6 t on the stair core) — me

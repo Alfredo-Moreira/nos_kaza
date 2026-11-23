@@ -15,7 +15,7 @@ Available area: interior 13.42 × 10.92 m (x 0.20 → 13.62, y 0.20 → 11.12) �
 - **Dad's office**: a dedicated small room. It faces the garden.
 - **Hobby room**: a separate dedicated small room for the parents' hobbies. It faces the garden.
 - **Guest half bath**: toilet and sink for visitors. It sits next to the main bath (shared plumbing), just off the hall where the living space begins.
-- **Front foyer**: a **1.30 m wide hallway** from the front door back to the hall. It is narrow but not cramped: light walls, a frosted glass insert in the front door, and a ceiling light along its length.
+- **Front foyer**: a **1.30 m wide hallway** from the front door back to the hall. It **opens straight into the hall** through a full-width passage with no door (proposed 2026-11-23, added when the site showed the foyer sealed off). It is narrow but not cramped: light walls, a frosted glass insert in the front door, and a ceiling light along its length.
 - **Open living, dining and kitchen**: faces the garden.
   - **Kitchen**: an **L-shaped kitchen** against the office wall and the rear wall, with a **window over the sink onto the garden**, an **island** (seats 3–4), and a strong hood **vented straight out the rear wall**.
   - **Dining for 8** is in the right-middle zone, between the kitchen and the stairwell.
@@ -104,6 +104,7 @@ doors:   # wall = side of the named room; offset from that wall's west/south end
   list:
     - { room: hall, wall: east, offset: 0.05, width: 1.00, type: apartment_entry, to: shared_stair, status: settled }
     - { room: foyer, wall: south, offset: 0.15, width: 1.00, type: front_entry, to: front_steps, note: "wood-look, frosted glass insert", status: settled }
+    - { room: foyer, wall: north, offset: 0.00, width: 1.30, type: opening, to: hall, note: "foyer opens straight into the hall (no door)", status: proposed }
     - { room: main_bedroom, wall: north, offset: 2.90, type: hinged, swing: in, to: hall, status: settled }
     - { room: main_bedroom, wall: north, offset: 1.00, type: pocket, to: main_closet, status: settled }
     - { room: main_closet, wall: north, offset: 0.90, type: pocket, to: main_bath, status: settled }

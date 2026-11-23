@@ -17,7 +17,7 @@ The main apartment **copies the brother's floor room for room** (x 0.20 → 11.0
 - **Main bedroom** (4.00 × 3.80, front, onto the balcony) with a walk-in closet and en-suite.
 - **Bedroom 2** (3.00 × 3.80, front, onto the balcony).
 - **Office** at the rear left (3.20 × 2.70), with a garden view.
-- **Shared bathroom**, **laundry**, and **linen passage** to the front balcony, as on the brother's floor. **No guest WC**: the shared bathroom serves guests. Its space goes to the living area.
+- **Shared bathroom** with **two doors** (a pocket door straight from **bedroom 2**, and one from the linen passage), **laundry**, and **linen passage** to the front balcony, as on the brother's floor. **No guest WC**: the shared bathroom serves guests. Its space goes to the living area.
 - **Open living / dining / kitchen** at the back. The **kitchen is the same design**, stacked. **Dining for 6.** A **side window over the BBQ area** (1.30 m French guard).
 - **Main door** from the stair landing into the hall.
 - **Guest suite** across the landing, over the BBQ support rooms (3.38 × 5.00 ≈ 17 m²), with its **own keypad door off the landing**. Family or friends can stay there while my apartment stays locked.
@@ -85,6 +85,7 @@ doors:
     - { room: main_bedroom, wall: north, offset: 1.00, type: pocket, to: main_closet, status: settled }
     - { room: main_closet, wall: north, offset: 0.90, type: pocket, to: main_bath, status: settled }
     - { room: bedroom_2, wall: north, offset: 1.90, type: hinged, swing: in, to: hall, status: settled }
+    - { room: bedroom_2, wall: east, offset: 0.50, type: pocket, to: shared_bath, note: "same as the brother's floor below", status: settled }
     - { room: linen, wall: north, offset: 0.00, width: 1.30, type: opening, to: hall, status: settled }
     - { room: linen, wall: west, offset: 0.60, type: pocket, to: shared_bath, status: settled }
     - { room: linen, wall: south, offset: 0.20, type: glass_door, to: front_balcony, status: settled }
