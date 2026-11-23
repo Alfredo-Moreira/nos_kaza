@@ -52,7 +52,7 @@ The parents want greenery and **small fruit trees (bananas, mango, etc.) around 
 - **Basement**: under the building footprint only, plus the ramp. Besides 3 cars, it holds a **shared utility room** where every system is easy to reach: the cistern hatch and pump, the greywater tank and filter, the electrical panel, the solar inverter, and a **battery bank that can power all apartments for up to 24 h** in an outage. It also holds **shared storage**.
 - **Roof access**: the shared stairwell continues to the roof through a small enclosed **stair-top room with a lockable door**. The gardens and tree strips stay on natural ground.
 - **Glazing**: floor-to-ceiling sliding glass on the front and back façades of every floor. The side walls are solid (neighbour boundaries).
-- **Balconies**: about 1.50 m deep. First floor: front only (the brother's own). Second floor: to be decided. They shade the glass below. The main grilling spot is the shared first-floor BBQ area. The parents' rear glass opens to the garden under a pergola.
+- **Balconies**: about 1.50 m deep. First floor: front only (the brother's own). Second floor: front only. They shade the glass below. The main grilling spot is the shared first-floor BBQ area. The parents' rear glass opens to the garden under a pergola.
 - **Look (warm modern)**: off-white render, a dark basalt stone base, marine-grade wood-look composite slats (screens, pergola), dark bronze aluminium frames, and planters along the balcony edges on greywater drip.
 
 Four levels: **basement** (garage + water tank), **ground** (parents), **first** (brother), **second** (me).
@@ -138,7 +138,7 @@ glazing:
 balconies:
   depth: { value: 1.50, status: settled }
   level_1: { value: [front], status: settled }          # brother: front only, no rear balcony
-  level_2: { value: null, status: open }                # decide in the second-floor session
+  level_2: { value: [front], status: settled }          # me: front only, no rear balcony
   pergola_ground_rear: { value: true, status: settled }
 style:
   concept: { value: "warm modern, open concept", status: settled }

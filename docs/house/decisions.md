@@ -2,6 +2,17 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-23 — [second] No guest WC in my apartment (the shared bathroom serves guests); 2 bedrooms + office kept — me
+- 2026-11-23 — [second] Landing room = guest suite: queen-size bedroom 3.38 × 3.08 with a built-in wardrobe, small entry with a kitchenette niche, 1.76 × 1.80 bathroom — me
+- 2026-11-23 — [second] Finishes, kitchen, glass, guards = the brother's floor — me
+- 2026-11-23 — [second] Away mode: keypad locks (codes for family and a cleaning service), remote water shut-off, remote dehumidify schedule, lockable street screens — me
+- 2026-11-23 — [second] Main apartment copies the brother's layout (2 bedrooms front, office rear left) — me
+- 2026-11-23 — [second] The space over the BBQ support rooms is a full room with a bathroom, own door off the landing (replaces the lock-up storage idea) — me
+- 2026-11-23 — [second] Sea view not planned for; living stays at the back — me
+- 2026-11-23 — [second] Front balcony only — me
+- 2026-11-23 — [second] Same zoning/stacking as the first floor, plus side windows over the BBQ area — me
+- 2026-11-23 — [second] Locked and empty while away; family guest apartment if necessary — me
+- 2026-11-23 — [second] 2 bedrooms + office; L-shaped floor (full width at the front, not over the BBQ area) — me
 - 2026-11-23 — [first] BBQ support: guest WC, outer storage, inner BBQ pantry (fridge, prep counter) — me
 - 2026-11-23 — [first] Brother's kitchen = the parents' design, stacked; dining for 6 — me
 - 2026-11-23 — [first] Door/window schedule mirrors the ground floor; bedroom sliders open to the front balcony; 1.20 m gated opening from the landing to the BBQ area — me
