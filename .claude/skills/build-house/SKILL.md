@@ -23,7 +23,7 @@ The family decides the house in `docs/house/` (through `/grill-house`). This ski
 2. **Export.** Run `python3 .claude/skills/build-house/scripts/export_spec.py .` to regenerate `src/data/house.json`. Check `git diff --stat src/data/house.json` to see what the spec change actually touched, and scope your code work to that.
 3. **Scaffold (first run only).** If there is no `package.json`, create the site exactly as laid out in `references/architecture.md` (stack, folders, scripts). Read that file before writing any site code on every run. It holds the coordinate mapping, the wall-merging approach, unwalled zones, and the animation and Review-mode design.
 4. **Build or update.** Implement what the changed data needs, following the architecture reference. For three.js, React Three Fiber, materials, lighting, post-processing, interaction and performance questions, consult the installed `threejs-*` skills. For timelines, consult `gsap-scrolltrigger`. Prefer extending a generic element (walls from any room list) over special-casing one room. The next spec change should "just work".
-5. **Verify.** Run `npm run typecheck` and `npm run build`. Both must pass. Then start the dev server and look at it, using the `run` skill or Chrome:
+5. **Verify.** Run `npm test`, `npm run typecheck` and `npm run build`. All must pass. Then look at it, using the `run` skill or Chrome. If the Chrome extension isn't connected, use `scripts/screenshot.sh` against `npx vite preview` (the production build) with URL options such as `?floor=1&review=1`:
    - Check the console for errors.
    - Screenshot the full house, one isolated floor, and the 2D plan of a changed floor.
    - Compare against the spec numbers for anything that changed. For example, measure a changed room in the 2D plan.
@@ -46,5 +46,6 @@ If the new concept's meaning is unclear from the spec text, ask. Don't interpret
 - `scripts/validate_spec.py`: overlaps, lot bounds, openings vs wall length, yaml parse errors, wet-room stacking warnings, status counts. Exit 1 on errors.
 - `scripts/export_spec.py`: spec to `src/data/house.json` (deterministic, levels ordered bottom to top, `{value, status}` kept).
 - `scripts/spec_lib.py`: shared loading helpers.
+- `scripts/screenshot.sh`: headless Chrome screenshot + console errors (fallback for verification).
 - `references/architecture.md`: site layout and rendering rules. **Read before writing site code.**
-- `tests/test_scripts.py`: `python3 -m unittest discover -s .claude/skills/build-house/tests`. Run it after changing the scripts.
+- `tests/test_scripts.py`: tests for the two scripts. `npm test` runs them together with the site's own tests (`tests/*.test.ts`, e.g. the spec text parsers). Run it after changing the scripts or `src/spec/`.

@@ -3,11 +3,13 @@
 
 Errors (exit 1): yaml that does not parse, rooms outside the lot, overlapping rooms,
 openings on unknown rooms or running past the end of their wall.
-Warnings: wet rooms that do not stack over a wet room on the level below.
+Warnings: wet rooms that do not stack over a wet room on the level below; enclosed rooms
+with no door into the rest of the building.
 Always prints how many fields are settled / proposed / open.
 
 Usage: validate_spec.py [repo_root]
 """
+import re
 import sys
 from collections import Counter
 
@@ -16,6 +18,8 @@ from spec_lib import load_block, level_key, room_box, spec_files, statuses, valu
 LOT = (0.0, -1.50, 17.32, 15.82)  # house coordinates, see docs/house/README.md
 SHARED_STAIR = (11.12, 0.20, 13.62, 5.20)
 WET = ("bath", "wc", "kitchen", "laundry")
+# Open-plan zones inside larger spaces (mirrors UNWALLED in src/geometry/levelModel.ts).
+UNWALLED = re.compile(r"^(hall|aisle.*|walkway|bikes|ramp_link|turning_area|parking_.*|bbq_area)$")
 EPS = 0.005
 
 
@@ -25,6 +29,21 @@ def overlaps(a, b):
 
 def wall_length(box, wall):
     return box[2] - box[0] if wall in ("north", "south") else box[3] - box[1]
+
+
+def check_access(name, data, warnings):
+    """Every enclosed room needs a door or opening to another indoor space, not only to outside."""
+    rooms = data.get("rooms") or []
+    # rooms, the shared stair, and named zones inside open-plan rooms (living, kitchen, dining)
+    indoor = {r["id"] for r in rooms} | {"shared_stair", "living", "kitchen", "dining"} | set(data.get("zones") or {})
+    doors = (data.get("doors") or {}).get("list", [])
+    for room in rooms:
+        rid = room["id"]
+        if UNWALLED.match(rid) or room.get("polygon") or room_box(room) is None:
+            continue
+        inside = [d for d in doors if (d.get("room") == rid and d.get("to") in indoor) or d.get("to") == rid]
+        if not inside:
+            warnings.append(f"{name}: room '{rid}' has no door into the rest of the building")
 
 
 def check_floor(name, data, errors):
@@ -75,6 +94,7 @@ def main(root="."):
                 open_items.append(f"{path.name}: {field}")
         if path.name != "00-overview.md" and isinstance(data.get("level"), int):
             floors.append((level_key(data), path.name, check_floor(path.name, data, errors)))
+            check_access(path.name, data, warnings)
 
     floors.sort()
     for (_, below_name, below), (_, name, above) in zip(floors, floors[1:]):

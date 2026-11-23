@@ -50,12 +50,15 @@ Most fields are `{ value, status }`. `val(field)` returns the value (plain value
 
 ## 5. Walls and openings
 
-Rooms are interior rectangles (`origin` + `size`). Walls live in the gaps between rooms:
-- **Interior walls** are 0.12 m (`structure.interior_wall`), **exterior walls** 0.20 m (`structure.exterior_wall`), taken from the overview.
-- Build a wall segment along each edge of each walled room, offset outward by half its thickness. Then **merge collinear, overlapping segments** (same axis, same line within 0.02 m) into one segment, so two neighbouring rooms share a single wall.
-- **Unwalled zones** are open-plan areas inside other spaces. They get no walls of their own: ids `hall`, `aisle*`, `walkway`, `bikes`, `ramp_link`, `parking_*`, `bbq_area`, and any `polygon` zone such as `living_kitchen`. If a new zone is ambiguous, ask whether it is enclosed and record the answer in the spec rather than guessing in code.
-- **Openings**: a door or window sits on a named wall of its room, `offset` from that wall's west/south end, with `width`, `height` (doors default 2.40) and `sill` (doors 0). Some openings use `at_x` (a north/south wall) or `at_y` (an east/west wall) instead. Cut each opening out of whichever merged segment it falls on: split the segment and add a lintel above, plus a sill piece below windows.
-- Glass is a thin transmissive pane in the opening, with a dark-bronze frame. Doors are flush slabs (hidden frame). Pocket doors render open. Guards (`guard: french_1.30`, balcony guards) are vertical bronze bars 1.30 m tall with gaps of 0.09 m or less.
+Implemented in `src/geometry/raster.ts` and `src/geometry/levelModel.ts` as a **2 cm occupancy grid**. Every spec coordinate is a multiple of 0.02 m, so it is exact.
+1. **Space**: paint walled rooms. Paint open zones (unwalled boxes, plus "remainder of x…, y…" regions minus the walled rooms grown by an interior wall), and close thin gaps between open zones **of the same unit** (`shared` vs private). So a hall flows into the living room, but the brother's living room and the shared BBQ area stay separated by a wall.
+2. **Shell**: indoor space grown by `structure.exterior_wall`. Open-air zones (`OUTDOOR`, currently `bbq_area`) are floor only, with no ring of walls. Below street level, the ramp channel is cut out of the shell.
+3. **Walls** = shell minus space. Interior walls come out at 0.12 m and exterior walls at 0.20 m without special cases.
+4. **Openings**: each door or window cuts a profile into the wall cells along its wall (`offset` from the room's west/south end, or `at_x` / `at_y`). It measures the wall thickness there and records sill and head heights. Greedy meshing turns the profile grid into wall pieces: full height, sill pieces and lintels.
+5. The **2D plan** uses the same grid: full-height cells only, so openings show as gaps.
+
+- **Unwalled zones** (`UNWALLED` in levelModel.ts): `hall`, `aisle*`, `walkway`, `bikes`, `ramp_link`, `turning_area`, `parking_*`, `bbq_area`, plus any `polygon` zone. When a new zone appears, ask whether it is enclosed, and add it to the list or spec it as a room.
+- **Rendering**: glass is a thin transparent pane with dark-bronze frames. Entry doors are teak slabs. Interior hinged and pocket doors render as open gaps. `guard: french_1.30` and balcony guards are vertical bronze bars with gaps of 0.09 m or less and a top rail.
 
 ## 6. Other elements
 
@@ -69,6 +72,14 @@ Rooms are interior rectangles (`origin` + `size`). Walls live in the gaps betwee
 ## 7. 2D plan
 
 `PlanView` draws one level as SVG from the same data: the lot dashed, walls dark, rooms labelled with their translated names and `w × d` in metres, doors and windows as coloured gaps, the street at the bottom and the garden at the top. It is the fallback view for weak devices and the printable view. A prototype generator exists in this session's history, and its drawing rules (colours, line styles, label sizes) are the reference.
+
+## 7b. Indicative placements
+
+Some items have counts, sizes and zones in the spec but no exact position: the roof kit layout, the tree-planter block behind the hobby room, the ramp planter wall, and the trees. The site lays these out inside their zones and **tints them in Review mode**, and the Review panel says so. Never present them as decided positions.
+
+## 7c. Shareable URLs
+
+`?floor=<level>&view=2d&review=1&light=noon` opens the site in that state, for sharing a floor with the family, and for headless screenshots during verification.
 
 ## 8. Build-up animation, floor isolation, Review mode
 

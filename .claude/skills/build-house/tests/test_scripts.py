@@ -80,6 +80,14 @@ class ValidateTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("WARNING 01-first.md: wet room 'bath_up'", out)
 
+    def test_room_with_only_outside_door_warns(self):
+        doors = "doors:\n  list:\n    - { room: foyer, wall: south, offset: 0.1, width: 1.0, to: front_steps, status: settled }\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            make_spec(tmp, {"00-ground.md": floor(0, [("foyer", 0.2, 0.2, 1.3, 3.8, "settled")], doors)})
+            code, out = run_validate(tmp)
+            self.assertEqual(code, 0)
+            self.assertIn("'foyer' has no door into the rest of the building", out)
+
     def test_broken_yaml_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             make_spec(tmp, {"00-ground.md": "```yaml\nlevel: 0\n  bad: [\n```\n"})
