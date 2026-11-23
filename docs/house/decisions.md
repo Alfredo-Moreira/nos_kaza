@@ -1,0 +1,45 @@
+# Decision Log
+
+Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
+
+- 2026-11-22 — [style] Palette: warm off-white, charcoal basalt, teak-tone composite, dark bronze, planter green — me
+- 2026-11-22 — [program] No other shared spaces for now — me
+- 2026-11-22 — [garden] Rear garden is the parents' private garden, reached through their apartment — me
+- 2026-11-22 — [basement] Shared utility room (cistern pump, greywater, electrical, inverter, 24 h battery bank for all apartments) + shared storage — me
+- 2026-11-22 — [access] Stairwell continues to the roof through a lockable stair-top room — me
+- 2026-11-22 — [access] Shared stairwell at the front right beside the ramp, serving the basement up to every apartment, parents included — me
+- 2026-11-22 — [access] Front wall has a garage gate + pedestrian gate; a walkway along the ramp leads to the stairwell, bypassing the parents — me
+- 2026-11-22 — [access] The only entrances are the car ramp and the shared stairwell; no separate parents' front door, no rear stair — me
+- 2026-11-22 — [site] Front strip ~2.00 m (proposed until the Câmara confirms) — me
+- 2026-11-22 — [garage] Ramp on the right side facing from the street — me
+- 2026-11-22 — [garden] Trees in the rear garden + front strip, passion fruit on the side walls, shallow planter over the ramp — me
+- 2026-11-22 — [structure] Ground floor raised 0.90 m (5 steps) so a code-compliant ramp fits — me
+- 2026-11-22 — [structure] Basement floor to floor cut to 2.60 m (~2.30 m clear, large SUVs comfortable); replaces 3.00 m — me — (shorter car ramp)
+- 2026-11-22 — [style] Warm modern: off-white render, basalt base, composite wood slats, bronze frames, balcony planters — me
+- 2026-11-22 — [façade] Floor-to-ceiling glass front and back; 1.50 m balconies on floors 1–2 give shade and serve as grill terraces; pergola over the parents' rear garden — me
+- 2026-11-22 — [structure] 3.20 m floor to floor above ground (2.70 m ceilings) — me
+- 2026-11-22 — [access] No lift shaft; the shared stairwell connects all apartments but is not the only way into each — me
+- 2026-11-22 — [basement] The basement is under the building footprint only (plus the ramp); gardens stay on natural ground — me
+- 2026-11-22 — [garden] Small fruit trees (banana, mango, …) along the house edges in 2–3 m strips; possible garden over the ramp cover — parents / me
+- 2026-11-22 — [site] Privacy walls on all 3 neighbour boundaries; a rear garden replaces building to the rear boundary — me
+- 2026-11-22 — [garage] The basement holds 3 cars plus storage; it can be dug under the full lot if needed — me
+- 2026-11-22 — [water] Greywater feeds daily drip irrigation; tank size waits for the green-area size — me
+- 2026-11-22 — [water] A small booster pump for any floor that needs it, instead of raising the roof tanks — me
+- 2026-11-22 — [water] Cistern sized for 5–6 people for one month; it may go below the basement level — me
+- 2026-11-22 — [access] The parents can use stairs; if that becomes a problem, they park at street level — me
+- 2026-11-22 — [water] Greywater (non-toilet) goes to a small tank for the garden; overflow joins the sewage — me — (save water)
+- 2026-11-22 — [program] Parents want greenery on the outer walls and a small garden — parents
+- 2026-11-22 — [water] Cistern holds ~1 month of reserve; it is pumped to separate per-apartment rooftop tanks that feed by gravity — me — (Praia supply interruptions)
+- 2026-11-22 — [roof] Flat service roof for solar, Starlink and water tanks; not a social terrace — me
+- 2026-11-22 — [program] Each floor is a separate apartment with a lockable door off a shared stairwell; shared areas to be defined — me
+- 2026-11-22 — [program] No lift — me
+- 2026-11-22 — [site] Built up to both side and rear boundaries (Cape Verdean practice) — me
+- 2026-11-22 — [program] Garage in a dug-out basement, reached by a car ramp — me
+- 2026-11-22 — [style] Modern, open-concept house with modern touches — me
+- 2026-11-22 — [site] Lot is flat; the street is not busy — me
+- 2026-11-22 — [site] Neighbours on east, west and north; street on the front only — me
+- 2026-11-22 — [site] Plan is drawn with the street at the bottom (plan "south"); true north unknown — me
+- 2026-11-22 — [site] Lot is 17.32 × 17.32 m (~300 m²) in Cidadela, Praia, Cape Verde; local building practice — me
+- 2026-11-22 — [program] Basement garage for at least 3 cars, plus an underground water reserve tank — me
+- 2026-11-22 — [program] Four levels: basement (shared), ground (parents, accessible), first (brother, full-time, may become a family unit), second (me, vacations) — me
+- 2026-11-22 — [project] The spec in `docs/house/` is written before any house code — me — (agree with the family first, then render)

@@ -1,0 +1,147 @@
+# Overview
+
+_Overview grilled 2026-11-22. Items waiting on outside facts are listed in `open-questions.md`._
+
+## Vision
+
+A **modern, open-concept house with modern touches**: open living, kitchen and dining spaces on each floor, clean lines, and contemporary finishes.
+
+## Who lives here
+
+- **Parents (65–70)** live full-time on the **ground floor**. That floor must be fully accessible: step-free, with an accessible bathroom.
+- **Brother** lives full-time on the **first floor**. He is single now, so the floor should be able to grow into a family unit later.
+- **Me** on the **second floor**, part-time (I live in the US and visit on vacations). The floor stands empty for most of the year.
+- **Each floor is its own apartment** with a lockable front door, off a shared stairwell. There are some shared areas; their purpose and look are still to be discussed.
+- **Shared spaces** are only the stairwell (basement → roof), the basement garage, and a **shared utility room with storage**. Grilling happens on each apartment's balcony.
+- **Rear garden** is the **parents' private garden**, reached only through their apartment. Others (e.g. the brother, if he wants to garden) come in via the stairwell as their guests.
+- **No lift and no lift shaft.**
+- **Shared stairwell** at the **front right**, beside the ramp, serving **every level from the basement up**, with a door into each apartment, the parents' included. The parents can park in the basement and walk up into their home without going outside.
+- **Only two ways into the building: the car ramp and the shared stairwell.** There is no separate front door for the parents and no rear stair. The parents' rear glass opens to their garden from inside their apartment only. The parents can manage stairs today. If that becomes a problem, they park at street level.
+- **Basement** (dug out, reached by a car ramp): a garage for at least 3 cars and the main water reserve. There may be a second sub-level for the cistern.
+
+## Water
+
+Water supply in Praia is sometimes interrupted, so the house must not depend on mains pressure.
+
+1. **Main reserve (cistern)** is sized for **5–6 people for one month** (proposed: 20 m³). When I'm away, the parents and brother simply get a longer reserve. It may sit below the basement level if necessary.
+2. Water is pumped from the cistern up to **separate rooftop tanks, one per apartment**, each holding a few days to a week of water.
+3. Apartments draw water primarily from their rooftop tank by **gravity**. A **small booster pump** supplements pressure on any of the 3 floors where needed. (The second floor especially sits too close below the tanks for good gravity pressure.)
+4. **Greywater reuse**: water from sinks, showers, etc. (not toilets) collects in a small tank and feeds **drip irrigation**, used **daily** for the plants. A valve or overflow sends excess water into the sewage line once the tank is full. Tank size waits until the green area is sized.
+
+## Green space
+
+The parents want greenery and **small fruit trees (bananas, mango, etc.) around the edge of the house** in strips about 2–3 m wide, plus a **rear garden**. There may also be a garden on top of the covered part of the car ramp. Everything is watered by greywater drip irrigation.
+
+## Site
+
+- **Location**: Cidadela, Praia, Santiago island, Cape Verde. Local building practice applies (reinforced-concrete frame with block infill).
+- **Lot**: a square of 17.32 × 17.32 m, about 300 m².
+- **Street**: on the front side only. **Neighbours on all three other sides** (both sides and the back).
+- **A privacy wall runs along all three neighbour boundaries.** The house may touch the boundary or sit just inside the wall. Each neighbour has their own wall at their limit.
+- **The house uses both side boundaries and leaves a rear garden.** Over part of the car ramp, where it goes under the house, there may be a planted garden. Daylight and views therefore come mainly from the front, from above, and from any courtyard or light well we design in.
+- **Terrain**: flat, level with the street.
+- **Street**: not a busy road, so the front doesn't need extra noise or privacy screening.
+- **Front strip**: about 2.00 m between the street wall and the house (proposed until the Câmara confirms the setback). The street wall has a **garage gate** at the ramp and a separate **pedestrian gate**. From the pedestrian gate, a **walkway alongside the top of the ramp** leads to the shared stairwell, so the brother, me and visitors never pass through the parents' apartment.
+- **True north**: unknown. The plan is drawn with the street at the bottom (plan "south") until the real orientation is confirmed.
+
+## Massing & style
+
+- **Floor heights**: 3.20 m floor to floor above ground (2.70 m clear ceilings), **2.60 m in the basement** (about 2.30 m clear, enough for large SUVs with roof rails; it is a garage and storage only).
+- **Ground floor raised 0.90 m above the street** (5 steps of about 0.18 m). This is the smallest raise that lets a code-compliant ramp fit.
+- **Car ramp** on the **right side** (facing the house from the street), 3.50 m wide, about 16.90 m long. It starts at the street line with a 5.00 m waiting area at 4%, uses 3.50 m transitions at 9% and an 18% main slope, and ends just under the rear-garden strip. A shallow planter for shrubs and herbs sits over its deepest part.
+- **Basement**: under the building footprint only, plus the ramp. Besides 3 cars, it holds a **shared utility room** where every system is easy to reach: the cistern hatch and pump, the greywater tank and filter, the electrical panel, the solar inverter, and a **battery bank that can power all apartments for up to 24 h** in an outage. It also holds **shared storage**.
+- **Roof access**: the shared stairwell continues to the roof through a small enclosed **stair-top room with a lockable door**. The gardens and tree strips stay on natural ground.
+- **Glazing**: floor-to-ceiling sliding glass on the front and back façades of every floor. The side walls are solid (neighbour boundaries).
+- **Balconies**: about 1.50 m deep on the first and second floors, front and back. They shade the glass and serve as each apartment's grill terrace. The parents' rear glass opens to the garden under a pergola.
+- **Look (warm modern)**: off-white render, a dark basalt stone base, marine-grade wood-look composite slats (screens, pergola), dark bronze aluminium frames, and planters along the balcony edges on greywater drip.
+
+Four levels: **basement** (garage + water tank), **ground** (parents), **first** (brother), **second** (me).
+
+```yaml
+site:
+  location: { value: "Cidadela, Praia, Santiago, Cape Verde", status: settled }
+  lot_size: { value: [17.32, 17.32], status: settled }   # [x, y] meters, ~300 m²
+  lot_origin: { value: [0.00, -2.00], status: proposed } # lot SW corner (street line) relative to house origin
+  front_strip: { value: 2.00, status: proposed }         # street wall -> house front; confirm with Câmara
+  front_wall_gates: { value: [garage, pedestrian], status: settled }
+  north_angle: { value: 0, status: proposed }            # unknown; 0 = plan north treated as true north
+  slope: { value: flat, status: settled }
+  street_side: { value: south, status: settled }         # plan convention: street at the bottom
+  neighbours: { value: [east, west, north], status: settled }
+  street_traffic: { value: quiet, status: settled }
+footprint:
+  rule: { value: "uses side boundaries; rear garden; privacy wall on all 3 neighbour boundaries", status: settled }
+  rear_garden_depth: { value: 5.00, status: proposed }
+  building_depth: { value: 10.32, status: proposed }   # 17.32 - 5.00 rear - 2.00 front
+  polygon: { value: [[0.00, 0.00], [17.32, 0.00], [17.32, 10.32], [0.00, 10.32]], status: proposed }  # 17.32 wide x 10.32 deep
+structure:
+  system: { value: "reinforced concrete frame, block infill", status: settled }
+  exterior_wall: { value: 0.20, status: proposed }
+  interior_wall: { value: 0.12, status: proposed }
+  slab: { value: 0.20, status: proposed }
+  floor_to_floor: { value: 3.20, status: settled }       # ground, first, second
+  ceiling_clear: { value: 2.70, status: settled }
+  basement_floor_to_floor: { value: 2.60, status: settled }   # ~2.30 m clear, large SUVs
+  ground_floor_raise: { value: 0.90, status: settled }       # ground FFL above street; 5 steps
+roof:
+  type: { value: flat, status: settled }
+  use: { value: "service only: solar panels, Starlink, per-apartment water tanks", status: settled }
+floors:                                                  # floor_to_floor heights decided later
+  - { level: -1, name: basement, occupant: shared, file: floors/-1-basement.md, status: settled }
+  - { level: 0, name: ground, occupant: parents, file: floors/00-ground.md, status: settled }
+  - { level: 1, name: first, occupant: brother, file: floors/01-first.md, status: settled }
+  - { level: 2, name: second, occupant: me, file: floors/02-second.md, status: settled }
+program:
+  garage_cars: { value: 3, status: settled }             # minimum
+  garage_level: { value: basement, status: settled }
+  garage_access: { value: ramp, status: settled }
+  basement_extent: { value: "under the building footprint (+ ramp) only", status: settled }
+  basement_storage: { value: true, status: settled }
+  lift: { value: false, status: settled }
+  lift_shaft: { value: false, status: settled }
+  stairwell: { value: "shared, front right beside the ramp; basement to top floor; door into every apartment incl. parents", status: settled }
+  pedestrian_walkway: { value: "pedestrian gate -> along the ramp top -> stairwell, bypassing the parents", status: settled }
+  entrances: { value: [car_ramp, shared_stairwell], status: settled }   # the only ways into the building
+  parents_front_door: { value: false, status: settled }
+  rear_stair: { value: false, status: settled }
+ramp:
+  side: { value: right, status: settled }               # facing the house from the street (plan east)
+  width: { value: 3.50, status: settled }
+  length: { value: 16.90, status: proposed }
+  profile: { value: "5.00 m @4% waiting, 3.50 m @9%, main @18%, 3.50 m @9%", status: settled }
+  x_range: { value: [13.82, 17.32], status: proposed }
+  y_range: { value: [-2.00, 14.90], status: proposed }
+  units: { value: "one apartment per floor, lockable doors, shared stairwell", status: settled }
+  shared_spaces: { value: [stairwell, garage, "utility room", "shared storage"], status: settled }
+  rear_garden_access: { value: "parents' private; only through their apartment", status: settled }
+  roof_access: { value: "stairwell continues to a lockable stair-top room", status: settled }
+utility_room:
+  location: { value: basement, status: settled }
+  contains: { value: ["cistern hatch + pump", "greywater tank + filter", "electrical panel", "solar inverter", "battery bank", "shared storage"], status: settled }
+  battery_backup_hours: { value: 24, status: settled }    # all apartments
+  battery_capacity_kwh: { value: 30, status: proposed }   # ~3 apartments + pumps for 24 h; size with an electrician
+  grilling_area: { value: "each apartment's balcony (first and second floor)", status: settled }
+  green_space: { value: "fruit-tree strips 2-3 m around the house edge + rear garden + garden over the ramp cover", status: settled }
+  fruit_trees: { value: [banana, mango, "other small fruit"], status: settled }
+water:
+  cistern: { value: "below basement level if needed; sized for 5-6 people x 30 days", status: settled }
+  cistern_volume_m3: { value: 20, status: proposed }
+  rooftop_tanks: { value: "one per apartment, separate, gravity-fed", status: settled }
+  rooftop_tank_volumes_l: { value: { parents: 1000, brother: 2000, me: 1000 }, status: proposed }
+  booster_pump: { value: "small booster for any of the 3 floors as needed", status: settled }
+  greywater: { value: "sinks/showers -> small tank -> daily drip irrigation; overflow to sewage", status: settled }
+  greywater_sources: { value: "showers, bathroom sinks, washing machine; NOT kitchen sinks", status: proposed }
+  greywater_tank_l: { value: null, status: open }        # size once the green area is known
+glazing:
+  front_back: { value: "floor-to-ceiling sliding glass, every floor", status: settled }
+  sides: { value: solid, status: settled }
+balconies:
+  depth: { value: 1.50, status: settled }
+  levels: { value: [1, 2], status: settled }
+  faces: { value: [front, back], status: settled }
+  pergola_ground_rear: { value: true, status: settled }
+style:
+  concept: { value: "warm modern, open concept", status: settled }
+  exterior_materials: { value: ["off-white render", "dark basalt stone base", "marine-grade wood-look composite slats", "dark bronze aluminium frames", "balcony planters"], status: settled }
+  palette: { value: ["warm off-white render", "dark charcoal basalt", "teak-tone composite", "dark bronze frames", "planter green"], status: settled }
+```
