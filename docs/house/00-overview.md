@@ -30,7 +30,7 @@ Water supply in Praia is sometimes interrupted, so the house must not depend on 
 
 ## Green space
 
-The parents want greenery and **small fruit trees (bananas, mango, etc.) around the edge of the house** in strips about 2–3 m wide, plus a **rear garden**. There may also be a garden on top of the covered part of the car ramp. Everything is watered by greywater drip irrigation.
+The parents want greenery and **small fruit trees (bananas, mango, etc.) around the edge of the house** in strips about 2–3 m wide, plus a **rear garden**. There is also a green space over the roofed part of the car ramp, from about 6.30 m back. Everything is watered by greywater drip irrigation.
 
 ## Site
 
@@ -47,8 +47,8 @@ The parents want greenery and **small fruit trees (bananas, mango, etc.) around 
 ## Massing & style
 
 - **Floor heights**: 3.20 m floor to floor above ground (2.70 m clear ceilings), **2.60 m in the basement** (about 2.30 m clear, enough for large SUVs with roof rails; it is a garage and storage only).
-- **Ground floor raised 0.90 m above the street** (5 steps of about 0.18 m). This is the smallest raise that lets a code-compliant ramp fit.
-- **Car ramp** on the **right side** (facing the house from the street), 3.50 m wide, about 16.90 m long. It starts at the street line with a 5.00 m waiting area at 4%, uses 3.50 m transitions at 9% and an 18% main slope, and ends in the rear garden. Only its **last ~1.70 m** is deep enough to cover at the ground-floor level. That piece is covered and joins the parents' rear deck. The open part of the ramp gets a **planter-topped wall** along its edge.
+- **Ground floor raised 0.90 m above the street** (5 steps of about 0.18 m). (The ramp was later made steeper than the code allows; see the car ramp.)
+- **Car ramp** on the **right side** (facing the house from the street), 3.50 m wide, **9.73 m long** (revised 2026-11-23 so cars can turn safely). It starts at the street line with a **2.00 m transition at 11%**, a **5.73 m main slope at 22%**, and a **2.00 m transition at 11%**, reaching the garage floor at **8.23 m**. From there to the back wall is a **flat landing about 7.4 m deep** that opens straight into the garage aisle, for a comfortable 90° turn. There is **no street waiting area**: a convex mirror and a motion-sensor light at the gate, and exiting cars wait on the flat landing. From about **6.30 m** back, the ramp is deep enough to roof over, and that strip becomes a **green space at the parents' level** joined to the garden.
 - **Basement**: under the building, plus the ramp, **plus the whole rear garden** (the turning aisle). The fruit trees grow in **long deep planters** on the main (garden) floor above. Besides 3 cars, it holds a **shared utility room** where every system is easy to reach: the cistern hatch and pump, the greywater tank and filter, the electrical panel, the solar inverter, and a **battery bank that can power all apartments for up to 24 h** in an outage. It also holds **shared storage**.
 - **Roof access**: the shared stairwell continues to the roof through a small enclosed **stair-top room with a lockable door**. The gardens and tree strips stay on natural ground.
 - **Glazing**: floor-to-ceiling sliding glass on the front and back façades of every floor. The side walls are solid (neighbour boundaries).
@@ -109,10 +109,14 @@ program:
 ramp:
   side: { value: right, status: settled }               # facing the house from the street (plan east)
   width: { value: 3.50, status: settled }
-  length: { value: 16.90, status: proposed }
-  profile: { value: "5.00 m @4% waiting, 3.50 m @9%, main @18%, 3.50 m @9%", status: settled }
-  x_range: { value: [13.82, 17.32], status: proposed }
-  y_range: { value: [-1.50, 15.33], status: proposed }
+  length: { value: 9.73, status: settled }
+  profile: { value: "2.00 m @11%, main @22%, 2.00 m @11%", status: settled }   # revised 2026-11-23 for a safe turn
+  x_range: { value: [13.82, 17.32], status: settled }
+  y_range: { value: [-1.50, 8.23], status: settled }
+  flat_landing: { value: "y 8.23 to the back wall (~7.4 m), open to the garage aisle; the side wall ends at 8.23 (1-2 columns carry the beam)", status: settled }
+  street_waiting_area: { value: false, status: settled }
+  exit_safety: { value: "convex mirror + motion-sensor light at the gate; exiting cars wait on the flat landing", status: settled }
+  green_over_ramp: { value: "from y 6.30 to the back wall, at the parents' level, joined to the garden", status: settled }
   units: { value: "one apartment per floor, lockable doors, shared stairwell", status: settled }
   shared_spaces: { value: [stairwell, garage, "utility room", "shared storage", "first-floor BBQ area"], status: settled }
   rear_garden_access: { value: "parents' private; only through their apartment", status: settled }

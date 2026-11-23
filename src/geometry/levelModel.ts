@@ -18,7 +18,7 @@ import type { Level, Opening, Room } from "../spec/types";
 import { at, cells, dilate, erode, fill, greedy, type Mask, minus, newMask, NX, RES, union } from "./raster";
 
 // Zones that are areas inside a larger space rather than enclosed rooms (architecture.md §5).
-const UNWALLED = /^(hall|aisle.*|walkway|bikes|ramp_link|turning_area|parking_.*|bbq_area)$/;
+const UNWALLED = /^(hall|aisle.*|walkway|bikes|ramp_link|ramp_landing|turning_area|parking_.*|bbq_area)$/;
 // Zones that are open-air: they get a floor but no enclosing walls.
 const OUTDOOR = new Set(["bbq_area"]);
 const GLASS_TYPES = /slider|window|frosted|fixed|glass_door/;

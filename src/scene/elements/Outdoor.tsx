@@ -6,7 +6,7 @@
 import { useMemo } from "react";
 import type { LevelModel } from "../../geometry/levelModel";
 import { rampChannel } from "../../geometry/levelModel";
-import { type Box, findLevel, house, roomBox, structure, val, yRangeFromText } from "../../spec/read";
+import { type Box, findLevel, house, roomBox, structure, val } from "../../spec/read";
 import type { Outdoor as OutdoorItem } from "../../spec/types";
 import { guardBars, mergeSolids, type Solid } from "../boxes";
 import { type Materials, visual } from "../style";
@@ -66,8 +66,6 @@ function build(model: LevelModel): Built {
       b.teak.push({ box, z0: -0.08, z1: 0 });
       // garden surface: the garage roof between the house and the back wall
       b.floor.push({ box: [wall, depth, (rampChannel?.[0] ?? 13.82), lotBack - wall], z0: -structure.slab, z1: -0.08 });
-      const joined = yRangeFromText(String(deck.joins ?? ""));
-      if (joined && rampChannel) b.floor.push({ box: [rampChannel[0], joined[0], rampChannel[2] - wall, joined[1]], z0: -structure.slab, z1: 0 });
       if (deck.pergola) {
         for (const [px, py] of [[box[0], box[3]], [box[2], box[3]]] as Array<[number, number]>) {
           b.bronze.push({ box: [px - 0.06, py - 0.12, px + 0.06, py], z0: 0, z1: ceiling });
@@ -93,12 +91,28 @@ function build(model: LevelModel): Built {
     if (block) b.trees.push([(block[0] + block[2]) / 2, (block[1] + block[3]) / 2, raised]);
     if (block) b.indicative.push({ box: block, z0: 0, z1: raised + 0.05 });
   }
-  if (items.get("ramp_planter_wall") && rampChannel && deck) {
-    const joined = yRangeFromText(String(deck.joins ?? ""));
-    const box: Box = [rampChannel[0] - wall, depth, rampChannel[0], joined?.[0] ?? depth + 2];
-    b.soil.push({ box, z0: 0, z1: 0.5 });
-    b.leaf.push({ box, z0: 0.5, z1: 0.62 });
-    b.indicative.push({ box, z0: 0, z1: 0.65 });
+  // Green space over the roofed part of the ramp, at the parents' level.
+  const rampGarden = items.get("ramp_garden");
+  if (rampGarden?.from && rampGarden.to) {
+    const [x0, y0] = rampGarden.from, [x1, y1] = rampGarden.to;
+    const top = rel(Number(rampGarden.level ?? model.elev));
+    b.floor.push({ box: [x0, y0, x1, y1], z0: top - structure.slab, z1: top });
+    if (rampGarden.planters) {
+      const bed: Box = [x1 - 0.7, y0 + 1.0, x1 - 0.1, y1 - 0.3]; // long planter along the boundary side
+      b.planters.push({ box: bed, z0: top, z1: top + 0.5 });
+      b.leaf.push({ box: [bed[0] + 0.08, bed[1] + 0.08, bed[2] - 0.08, bed[3] - 0.08], z0: top + 0.48, z1: top + 0.56 });
+      for (let y = bed[1] + 1.2; y < bed[3] - 0.8; y += 3.0) b.trees.push([(bed[0] + bed[2]) / 2, y, top + 0.5]);
+      b.indicative.push({ box: bed, z0: top, z1: top + 0.55 });
+    }
+  }
+  // Its front edge over the open ramp: a planter-topped wall with a 1.30 m guard above it.
+  const edge = items.get("ramp_planter_wall");
+  if (edge?.from && edge.to) {
+    const [x0, y0] = edge.from, [x1, y1] = edge.to;
+    const h = num(edge.guard) ?? 1.3;
+    b.planters.push({ box: [x0, y0, x1, y1], z0: 0, z1: 0.5 });
+    b.leaf.push({ box: [x0 + 0.06, y0 + 0.06, x1 - 0.06, y1 - 0.06], z0: 0.48, z1: 0.58 });
+    b.bronze.push(...guardBars("x", y0 + 0.03, x0, x1, 0.5, h, bar, gap));
   }
 
   // Balconies with the 1.30 m child-safe guard.

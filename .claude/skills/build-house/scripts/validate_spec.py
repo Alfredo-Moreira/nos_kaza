@@ -19,7 +19,7 @@ LOT = (0.0, -1.50, 17.32, 15.82)  # house coordinates, see docs/house/README.md
 SHARED_STAIR = (11.12, 0.20, 13.62, 5.20)
 WET = ("bath", "wc", "kitchen", "laundry")
 # Open-plan zones inside larger spaces (mirrors UNWALLED in src/geometry/levelModel.ts).
-UNWALLED = re.compile(r"^(hall|aisle.*|walkway|bikes|ramp_link|turning_area|parking_.*|bbq_area)$")
+UNWALLED = re.compile(r"^(hall|aisle.*|walkway|bikes|ramp_link|ramp_landing|turning_area|parking_.*|bbq_area)$")
 EPS = 0.005
 
 

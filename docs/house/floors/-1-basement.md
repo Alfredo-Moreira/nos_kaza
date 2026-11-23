@@ -1,11 +1,12 @@
 # Floor −1 — Basement (shared)
 
-_Grilled 2026-11-23 via `/grill-house basement`. Settled; an architect still verifies the ramp-bottom turn and blend._
+_Grilled 2026-11-23 via `/grill-house basement`; ramp revised 2026-11-23 for a safe turn. An architect still confirms the ramp and the turn._
 
 ## Description
 
 The shared basement. Its floor is at **−1.70 m below the street** (2.60 m below the parents' floor at +0.90), with about **2.30 m clear** so large SUVs fit comfortably. It holds the **garage**, the **shared stair door**, and the services: **pump room** (cistern pump, booster, greywater tank and filter, electrical panel, solar inverter), **battery room**, and **storage**. The **cistern is the only thing on level −2** below; see `floors/-2-services.md`. The shared stair arrives here (10 steps down from the street-level stair entry). The car ramp (right side, 3.50 m wide, 18% main slope) reaches basement level at the back of the lot. There, cars **turn left into a ~6 m aisle along the back** (under most of the rear garden) and **park nose-in under the house**. The rear-left corner stays natural ground for the trees. A local architect must still check the turning circles.
 
+- **Ramp bottom (revised)**: the steeper ramp (2.00 m @11%, 5.73 m @22%, 2.00 m @11%) reaches the garage floor at **8.23 m**. A **flat landing** runs from there to the back wall (≈ 7.4 m), and the wall between ramp and garage **ends at 8.23 m**, with one or two columns under the beam. An SUV (≈ 11.8 m turning circle, ≈ 6.5 m outer swing) turns 90° into the aisle with ≈ 0.9 m to spare.
 - **Layout (rev. 5, the "first plan")**: cars come down the ramp, make **one left turn** into a **6.62 m aisle along the back** (under the whole garden), and park **nose-in toward the street** in three very spacious spaces (3.50 / 3.40 / 3.40 × 5.60 m). **Behind the spaces** (at the street end) are the storage, the pump room and the battery room. A walkway beside P3 leads to the stair door, and there is a bike area behind the stair. Possible because the trees now go in **long deep planters on the main floor** instead of natural ground.
 - **Pump room**: cistern pump to the rooftop tanks, pressure booster, greywater tank and filter, electrical panel, solar inverter. The **hatch to the cistern (level −2)** is in its floor.
 - **Battery room**: separate and **fire-rated** (concrete walls, fire door, ventilation to outside, smoke detector), next to the pump room, **not under a bedroom** (under the parents' bath 2 / foyer).
@@ -27,7 +28,7 @@ program:
   parking_standard: { value: "beyond spacious; no door dings; priority over storage", status: settled }
   car_wash_point: { value: "tap + floor drain in the aisle", status: settled }
 extent: { value: "under the building + ramp + the whole rear garden (turning aisle); trees in long deep planters above", status: settled }
-parking: { value: "one left turn at the ramp bottom into a 6.62 m rear aisle; nose-in spaces toward the street; services behind the spaces", status: settled, check: "architect to verify the ramp-bottom turn and blend into the aisle" }
+parking: { value: "one left turn from the flat ramp landing into a 6.62 m rear aisle; nose-in spaces toward the street; services behind the spaces", status: settled, check: "architect to confirm the 22% ramp and the turn" }
 layout_priority: { value: "spacious parking > storage; garden and natural tree corner unchanged", status: settled }
 ventilation: { value: "mechanical extract + CO sensor, vented at ramp top; motion LEDs; floor drain + sump pump", status: settled }
 ev_ready: { value: "empty conduits + spare circuit to every space", status: settled }
@@ -42,6 +43,7 @@ rooms:   # rev. 5; checked for overlap 2026-11-23
   - { id: walkway, name: Walkway to the stair door, origin: { value: [10.50, 3.40], status: settled }, size: { value: [0.50, 5.60], status: settled } }
   - { id: bikes, name: Bike / motorbike area behind the stair, origin: { value: [11.12, 5.40], status: settled }, size: { value: [2.50, 3.60], status: settled } }
   - { id: aisle, name: Aisle (house part), origin: { value: [0.20, 9.00], status: settled }, size: { value: [13.42, 2.32], status: settled } }
+  - { id: ramp_landing, name: Flat ramp landing (open to the aisle), origin: { value: [13.82, 8.23], status: settled }, size: { value: [3.30, 3.29], status: settled } }
   - { id: aisle_garden, name: Aisle + ramp landing (under the garden), origin: { value: [0.20, 11.52], status: settled }, size: { value: [16.92, 4.10], status: settled } }
 stairs:
   - { id: shared_stair, ref: "floors/00-ground.md#shared_stair", landing_level: -1.70, status: settled }

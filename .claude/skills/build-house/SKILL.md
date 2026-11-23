@@ -36,7 +36,7 @@ The family decides the house in `docs/house/` (through `/grill-house`). This ski
 New concepts appear as the family keeps grilling (a new fixture type, a new outdoor element, a new field). Handle them in this order:
 1. Add the type to `src/spec/types.ts`.
 2. Render it generically from its data.
-3. Add its translation keys.
+3. Add its translation keys. `npm test` fails if any room or level has no English name.
 4. Show it in the 2D plan if it has a footprint.
 
 If the new concept's meaning is unclear from the spec text, ask. Don't interpret creatively.

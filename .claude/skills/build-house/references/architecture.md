@@ -57,7 +57,7 @@ Implemented in `src/geometry/raster.ts` and `src/geometry/levelModel.ts` as a **
 4. **Openings**: each door or window cuts a profile into the wall cells along its wall (`offset` from the room's west/south end, or `at_x` / `at_y`). It measures the wall thickness there and records sill and head heights. Greedy meshing turns the profile grid into wall pieces: full height, sill pieces and lintels.
 5. The **2D plan** uses the same grid: full-height cells only, so openings show as gaps.
 
-- **Unwalled zones** (`UNWALLED` in levelModel.ts): `hall`, `aisle*`, `walkway`, `bikes`, `ramp_link`, `turning_area`, `parking_*`, `bbq_area`, plus any `polygon` zone. When a new zone appears, ask whether it is enclosed, and add it to the list or spec it as a room.
+- **Unwalled zones** (`UNWALLED` in levelModel.ts): `hall`, `aisle*`, `walkway`, `bikes`, `ramp_link`, `ramp_landing`, `turning_area`, `parking_*`, `bbq_area`, plus any `polygon` zone. When a new zone appears, ask whether it is enclosed, and add it to the list or spec it as a room.
 - **Rendering**: glass is a thin transparent pane with dark-bronze frames. Entry doors are teak slabs. Interior hinged and pocket doors render as open gaps. `guard: french_1.30` and balcony guards are vertical bronze bars with gaps of 0.09 m or less and a top rail.
 
 ## 6. Other elements

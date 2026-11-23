@@ -26,9 +26,9 @@ Available area: interior 13.42 × 10.92 m (x 0.20 → 13.62, y 0.20 → 11.12) �
 
 **Bedroom 2** can be smaller. It gets a **built-in wall wardrobe** instead of a walk-in closet. The **hobby room** can be small too.
 
-**Ramp side**: the ramp stays inside the lot, outside the house wall. Beside the house it is too shallow to cover at floor level (only 0.75–1.95 m of clearance for cars), so it stays open, edged by a **planter-topped wall**.
+**Ramp side**: the ramp stays inside the lot, outside the house wall. Its first ~7.8 m (street to y 6.30) is too shallow to cover and stays open. From **y 6.30 to the back wall** it is deep enough (≥ 2.20 m clear for cars, 2.30 m from about y 7.30), so that strip (3.30 × ≈ 9.3 m) becomes **solid ground at the parents' level (+0.90): a green space with planters**, joined to the garden. Its front edge over the open ramp gets a **planter-topped wall with a 1.30 m child-safe guard**.
 
-**Outdoor relaxing space**: a **raised deck at floor level (+0.90)** off the living room. It is step-free, under the pergola, with **potted plants** and outdoor seating. It joins the covered bottom piece of the ramp (about 3.50 × 1.70 m). The deck is **2.00 m deep** across the living-room width. Behind it is a 2.50 m soil strip, and the **full 4.00 m depth behind the hobby room** holds the fruit trees (dwarf mango, bananas). Passion fruit grows on the walls.
+**Outdoor relaxing space**: a **raised deck at floor level (+0.90)** off the living room. It is step-free, under the pergola, with **potted plants** and outdoor seating. The deck is **2.00 m deep** across the living-room width. The garden around it sits over the garage, with the fruit trees in long raised deep planters (see below) and the **green space over the ramp** to the right. Passion fruit grows on the walls.
 
 **Layout principle**: garden side = office + hobby room + living/dining/kitchen. Street side = both bedroom suites + entry. Middle (no daylight) = bathrooms, closets, laundry, circulation.
 
@@ -147,8 +147,9 @@ outdoor:
   - { id: rear_garden, private: true, depth: { value: 4.50, status: settled } }
   - { id: front_steps, risers: 5, riser: 0.18, tread: 0.28, width: 1.10, direction: "sideways along façade", from: [8.38, -1.40], to: [9.50, -0.30], handrails: both, status: proposed }
   - { id: front_landing, from: [9.50, -1.50], to: [11.00, 0.00], level: 0.90, status: proposed }
-  - { id: rear_deck, level: 0.90, step_free: true, pergola: true, potted_plants: true, joins: "covered ramp bottom ~3.50 x 1.70 (y 13.66-15.33)", depth: { value: 2.00, status: settled }, width: { value: "living-room width (~7.50)", status: settled } }
+  - { id: rear_deck, level: 0.90, step_free: true, pergola: true, potted_plants: true, depth: { value: 2.00, status: settled }, width: { value: "living-room width (~7.50)", status: settled } }
   - { id: tree_planters, size: "1.20 wide x 1.20 soil, ~13 m along the back wall + block behind the hobby room", raised_above_deck: 0.60, irrigation: greywater_drip, status: settled }
   - { id: fruit_trees, where: "long deep planters (~1.20 m soil) along the back wall and behind the hobby room, over the garage; shrub planters behind the deck; passion fruit on walls", status: settled }
-  - { id: ramp_planter_wall, along: "open part of the ramp", status: settled }
+  - { id: ramp_garden, from: [13.82, 6.30], to: [17.12, 15.62], level: 0.90, planters: true, note: "green space over the roofed part of the ramp; min. 2.20 m car clearance below at its front edge", status: settled }
+  - { id: ramp_planter_wall, from: [13.82, 6.30], to: [17.12, 6.70], guard: "1.30 m vertical bronze", note: "front edge of the ramp garden, over the open ramp", status: proposed }
 ```

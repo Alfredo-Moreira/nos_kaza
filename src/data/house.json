@@ -244,11 +244,11 @@
         "status": "settled"
       },
       "length": {
-        "value": 16.9,
-        "status": "proposed"
+        "value": 9.73,
+        "status": "settled"
       },
       "profile": {
-        "value": "5.00 m @4% waiting, 3.50 m @9%, main @18%, 3.50 m @9%",
+        "value": "2.00 m @11%, main @22%, 2.00 m @11%",
         "status": "settled"
       },
       "x_range": {
@@ -256,14 +256,30 @@
           13.82,
           17.32
         ],
-        "status": "proposed"
+        "status": "settled"
       },
       "y_range": {
         "value": [
           -1.5,
-          15.33
+          8.23
         ],
-        "status": "proposed"
+        "status": "settled"
+      },
+      "flat_landing": {
+        "value": "y 8.23 to the back wall (~7.4 m), open to the garage aisle; the side wall ends at 8.23 (1-2 columns carry the beam)",
+        "status": "settled"
+      },
+      "street_waiting_area": {
+        "value": false,
+        "status": "settled"
+      },
+      "exit_safety": {
+        "value": "convex mirror + motion-sensor light at the gate; exiting cars wait on the flat landing",
+        "status": "settled"
+      },
+      "green_over_ramp": {
+        "value": "from y 6.30 to the back wall, at the parents' level, joined to the garden",
+        "status": "settled"
       },
       "units": {
         "value": "one apartment per floor, lockable doors, shared stairwell",
@@ -500,9 +516,9 @@
         "status": "settled"
       },
       "parking": {
-        "value": "one left turn at the ramp bottom into a 6.62 m rear aisle; nose-in spaces toward the street; services behind the spaces",
+        "value": "one left turn from the flat ramp landing into a 6.62 m rear aisle; nose-in spaces toward the street; services behind the spaces",
         "status": "settled",
-        "check": "architect to verify the ramp-bottom turn and blend into the aisle"
+        "check": "architect to confirm the 22% ramp and the turn"
       },
       "layout_priority": {
         "value": "spacious parking > storage; garden and natural tree corner unchanged",
@@ -680,6 +696,24 @@
             "value": [
               13.42,
               2.32
+            ],
+            "status": "settled"
+          }
+        },
+        {
+          "id": "ramp_landing",
+          "name": "Flat ramp landing (open to the aisle)",
+          "origin": {
+            "value": [
+              13.82,
+              8.23
+            ],
+            "status": "settled"
+          },
+          "size": {
+            "value": [
+              3.3,
+              3.29
             ],
             "status": "settled"
           }
@@ -1521,7 +1555,6 @@
           "step_free": true,
           "pergola": true,
           "potted_plants": true,
-          "joins": "covered ramp bottom ~3.50 x 1.70 (y 13.66-15.33)",
           "depth": {
             "value": 2.0,
             "status": "settled"
@@ -1544,9 +1577,33 @@
           "status": "settled"
         },
         {
-          "id": "ramp_planter_wall",
-          "along": "open part of the ramp",
+          "id": "ramp_garden",
+          "from": [
+            13.82,
+            6.3
+          ],
+          "to": [
+            17.12,
+            15.62
+          ],
+          "level": 0.9,
+          "planters": true,
+          "note": "green space over the roofed part of the ramp; min. 2.20 m car clearance below at its front edge",
           "status": "settled"
+        },
+        {
+          "id": "ramp_planter_wall",
+          "from": [
+            13.82,
+            6.3
+          ],
+          "to": [
+            17.12,
+            6.7
+          ],
+          "guard": "1.30 m vertical bronze",
+          "note": "front edge of the ramp garden, over the open ramp",
+          "status": "proposed"
         }
       ],
       "source": "docs/house/floors/00-ground.md"

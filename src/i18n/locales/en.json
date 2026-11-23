@@ -89,6 +89,7 @@
     "suite_bedroom": "Guest suite",
     "suite_entry": "Suite entry",
     "suite_bath": "Suite bath",
-    "shared_stair": "Shared stair"
+    "shared_stair": "Shared stair",
+    "ramp_landing": "Ramp landing (flat)"
   }
 }
