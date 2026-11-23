@@ -1,0 +1,47 @@
+// Furniture for one level: the spec's own fixtures (decided, always shown) plus the
+// illustrative staging from docs/house/staging.md (shown when "Furniture" is on).
+import type { StagingItem } from "../scene/furniture";
+import { type Box, findLevel, house, status, val } from "./read";
+import type { Level } from "./types";
+
+const staging = ((house as unknown as { staging?: Record<string, StagingItem[]> }).staging ?? {});
+
+export function stagingItems(level: Level): StagingItem[] {
+  const key = String(level.level);
+  return [...(staging[key] ?? []), ...(staging[`${key}_outdoor`] ?? [])];
+}
+
+/** The spec's kitchen and dining fixtures, turned into the same furniture models. */
+export function specFixtureItems(level: Level): StagingItem[] {
+  const out: StagingItem[] = [];
+  const kitchen = val(level.zones?.kitchen);
+  const living = val(level.zones?.living);
+  for (const f of level.fixtures ?? []) {
+    if (status(f) === "open") continue;
+    if ((f.type === "kitchen_counter" || f.type === "kitchen_island") && f.from && f.to) {
+      const box: Box = [f.from[0], f.from[1], f.to[0], f.to[1]];
+      const alongY = box[3] - box[1] > box[2] - box[0];
+      let facing: StagingItem["facing"];
+      if (f.type === "kitchen_island") {
+        facing = living && (living.x[0] + living.x[1]) / 2 < (box[0] + box[2]) / 2 ? "west" : "east";
+      } else if (alongY) {
+        facing = kitchen && box[2] >= kitchen.x[1] - 0.05 ? "west" : "east";
+      } else {
+        facing = kitchen && box[3] >= kitchen.y[1] - 0.05 ? "south" : "north";
+      }
+      out.push({ room: "living_kitchen", type: f.type === "kitchen_island" ? "island" : "kitchen_base", box, facing });
+    }
+    if (f.type === "dining_table" && f.center && f.size) {
+      const [cx, cy] = f.center, [w, d] = f.size;
+      out.push({ room: "living_kitchen", type: "dining_table", box: [cx - w / 2, cy - d / 2, cx + w / 2, cy + d / 2], facing: "south", seats: Number(f.seats ?? 4) });
+    }
+  }
+  return out;
+}
+
+/** Rooms with wood-look floors. The parents' finishes list them; the upper floors are "same as". */
+export function woodFloorRooms(): string[] {
+  const ground = findLevel(0);
+  const list = (ground?.finishes as { floor_private?: { rooms?: string[] } } | undefined)?.floor_private?.rooms;
+  return list ?? [];
+}

@@ -3,7 +3,9 @@
 import { useTranslation } from "react-i18next";
 import { houseModel, type LevelModel, type Opening3D, rampChannel } from "../geometry/levelModel";
 import { roofLayout } from "../geometry/roofLayout";
+import type { StagingItem } from "../scene/furniture";
 import { type Box, house, val } from "../spec/read";
+import { specFixtureItems, stagingItems } from "../spec/staging";
 
 const S = 40; // px per metre
 const M = 36;
@@ -85,7 +87,48 @@ function RoofPlan({ review }: { review: boolean }) {
   );
 }
 
-export function PlanView({ levelKey, review }: { levelKey: string; review: boolean }) {
+/** Furniture as plan symbols: an outline plus a mark that says what it is. */
+function FurnitureSymbol({ item }: { item: StagingItem }) {
+  const [x0, y0, x1, y1] = item.box;
+  const X0 = px(x0), X1 = px(x1), Y0 = py(y1), Y1 = py(y0); // SVG top-left / bottom-right
+  const w = X1 - X0, h = Y1 - Y0, cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2;
+  // the back edge is opposite the facing side
+  const backAt = { south: "top", north: "bottom", east: "left", west: "right" }[item.facing];
+  const strip = (depth: number, cls: string) => {
+    const d = Math.min(depth, backAt === "top" || backAt === "bottom" ? h : w);
+    if (backAt === "top") return <rect className={cls} x={X0} y={Y0} width={w} height={d} />;
+    if (backAt === "bottom") return <rect className={cls} x={X0} y={Y1 - d} width={w} height={d} />;
+    if (backAt === "left") return <rect className={cls} x={X0} y={Y0} width={d} height={h} />;
+    return <rect className={cls} x={X1 - d} y={Y0} width={d} height={h} />;
+  };
+  const r = Math.min(w, h);
+  const cls = item.type === "rug" ? "f-rug" : "f-item";
+  let mark: React.ReactNode = null;
+  switch (item.type) {
+    case "bed": mark = strip(0.45 * S, "f-pillow"); break;
+    case "sofa": case "armchair": case "outdoor_sofa": mark = strip(0.22 * S, "f-back"); break;
+    case "tv_unit": mark = strip(0.08 * S, "f-dark"); break;
+    case "toilet": mark = <ellipse className="f-porc" cx={cx} cy={cy} rx={r * 0.35} ry={r * 0.45} />; break;
+    case "basin": case "sink": case "vanity": {
+      const n = Number(item.basins ?? 1);
+      mark = <>{Array.from({ length: n }, (_, i) => {
+        const along = w >= h;
+        return <circle key={i} className="f-porc" cx={along ? X0 + (w / n) * (i + 0.5) : cx} cy={along ? cy : Y0 + (h / n) * (i + 0.5)} r={Math.min(w, h) * 0.28} />;
+      })}</>;
+      break;
+    }
+    case "shower": mark = <><line className="f-line" x1={X0} y1={Y0} x2={X1} y2={Y1} /><line className="f-line" x1={X1} y1={Y0} x2={X0} y2={Y1} /></>; break;
+    case "bathtub": mark = <rect className="f-porc" x={X0 + 5} y={Y0 + 5} width={w - 10} height={h - 10} rx={10} />; break;
+    case "cooktop": mark = <>{[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <circle key={i} className="f-line" cx={cx + a * w * 0.22} cy={cy + b * h * 0.22} r={r * 0.15} />)}</>; break;
+    case "fridge": mark = <line className="f-line" x1={X0} y1={Y1} x2={X1} y2={Y0} />; break;
+    case "plant": mark = <circle className="f-leaf" cx={cx} cy={cy} r={r * 0.45} />; break;
+    case "car": mark = <rect className="f-line" x={X0 + w * 0.12} y={Y0 + h * 0.25} width={w * 0.76} height={h * 0.4} rx={4} />; break;
+    case "stool": mark = <circle className="f-line" cx={cx} cy={cy} r={r * 0.4} />; break;
+  }
+  return <g><rect className={cls} x={X0} y={Y0} width={w} height={h} rx={item.type === "stool" || item.type === "plant" ? r / 2 : 2} />{mark}</g>;
+}
+
+export function PlanView({ levelKey, review, furniture }: { levelKey: string; review: boolean; furniture: boolean }) {
   const { t } = useTranslation();
   const model = houseModel();
   if (levelKey === "roof") return <RoofPlan review={review} />;
@@ -102,6 +145,9 @@ export function PlanView({ levelKey, review }: { levelKey: string; review: boole
           <R key={o.id} b={[o.from![0], o.from![1], o.to![0], o.to![1]]} className="p-outdoor" />
         ))}
         {labelled.map((r) => r.box && <R key={r.id} b={r.box} className={r.outdoor ? "p-outdoor" : "p-room"} />)}
+        {[...specFixtureItems(level.level), ...(furniture ? stagingItems(level.level) : [])]
+          .sort((a, b) => (a.type === "rug" ? -1 : 0) - (b.type === "rug" ? -1 : 0))
+          .map((item, i) => <FurnitureSymbol key={`f${i}`} item={item} />)}
         {level.plan.map((b, i) => <R key={`w${i}`} b={b} className="p-wall" />)}
         {level.openings.map((o, i) => <g key={`o${i}`}>{openingLine(o)}</g>)}
         {review && labelled.filter((r) => r.proposed && r.box).map((r) => <R key={`rv${r.id}`} b={r.box!} className="p-review" />)}

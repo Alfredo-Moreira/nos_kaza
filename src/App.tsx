@@ -24,6 +24,7 @@ export default function App() {
   });
   const [review, setReview] = useState(params.get("review") === "1");
   const [light, setLight] = useState<LightPreset>(params.get("light") === "noon" ? "noon" : "sunset");
+  const [furniture, setFurniture] = useState(params.get("furniture") !== "0");
 
   useEffect(() => {
     const next = new URLSearchParams();
@@ -31,9 +32,10 @@ export default function App() {
     if (view === "2d") next.set("view", "2d");
     if (review) next.set("review", "1");
     if (light === "noon") next.set("light", "noon");
+    if (!furniture) next.set("furniture", "0");
     const query = next.toString();
     window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
-  }, [selected, view, review, light]);
+  }, [selected, view, review, light, furniture]);
   const [buildKey, setBuildKey] = useState(0);
 
   const planKey = selected === "all" ? "0" : selected;
@@ -71,6 +73,10 @@ export default function App() {
             </>
           )}
           <label className="toggle">
+            <input id="furniture" type="checkbox" checked={furniture} onChange={(e) => setFurniture(e.target.checked)} />
+            <span>{t("ui.furniture")}</span>
+          </label>
+          <label className="toggle">
             <input id="review" type="checkbox" checked={review} onChange={(e) => setReview(e.target.checked)} />
             <span>{t("ui.review")}</span>
           </label>
@@ -86,13 +92,13 @@ export default function App() {
       <main className="stage">
         {view === "3d" ? (
           <Suspense fallback={<div className="loading">{t("app.loading")}</div>}>
-            <HouseScene selected={selected} review={review} light={light} buildKey={buildKey} />
+            <HouseScene selected={selected} review={review} light={light} buildKey={buildKey} furniture={furniture} />
             <p className="hint">{t("ui.hint")}</p>
           </Suspense>
         ) : (
           <div className="plan-stage">
             <h1 className="plan-title">{t(`levels.${planKey}`)}</h1>
-            <PlanView levelKey={planKey} review={review} />
+            <PlanView levelKey={planKey} review={review} furniture={furniture} />
           </div>
         )}
         {review && (

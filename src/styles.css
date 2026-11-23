@@ -95,6 +95,13 @@ button, select, input { font: inherit; color: inherit; }
 .p-louvre { fill: none; stroke: var(--bronze); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .p-mast { fill: var(--ink); }
 .sw-solar { background: #2b3a4d; } .sw-tank { background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 50%; width: 10px; height: 10px; }
+.f-item { fill: color-mix(in srgb, var(--teak) 14%, var(--sheet)); stroke: var(--muted); stroke-width: 0.8; }
+.f-rug { fill: color-mix(in srgb, var(--teak) 8%, transparent); stroke: var(--line); stroke-width: 0.8; stroke-dasharray: 3 2; }
+.f-pillow, .f-back { fill: color-mix(in srgb, var(--muted) 30%, var(--sheet)); }
+.f-dark { fill: var(--ink); }
+.f-porc { fill: var(--sheet); stroke: var(--muted); stroke-width: 0.8; }
+.f-line { fill: none; stroke: var(--muted); stroke-width: 0.8; }
+.f-leaf { fill: color-mix(in srgb, var(--leaf) 55%, transparent); }
 .p-review { fill: color-mix(in srgb, var(--amber) 35%, transparent); stroke: var(--amber); stroke-width: 1.5; }
 .p-review-line line { stroke: var(--amber); stroke-width: 8; opacity: 0.6; }
 .p-label text { font: 600 12px var(--f-body); fill: var(--ink); }

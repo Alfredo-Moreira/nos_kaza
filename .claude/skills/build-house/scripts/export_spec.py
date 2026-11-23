@@ -24,11 +24,14 @@ def export(root=".", out=None):
         data["source"] = f"docs/house/floors/{path.name}"
         levels.append(data)
     levels.sort(key=level_key)
+    staging_path = Path(root) / "docs" / "house" / "staging.md"
+    staging = (load_block(staging_path) or {}).get("staging", {}) if staging_path.exists() else {}
     payload = {
         "generated_from": "docs/house (run .claude/skills/build-house/scripts/export_spec.py)",
         "conventions": "docs/house/README.md",
         "overview": overview,
         "levels": levels,
+        "staging": staging,  # illustrative furniture, not decisions (docs/house/staging.md)
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")

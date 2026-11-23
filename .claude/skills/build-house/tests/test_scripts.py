@@ -88,6 +88,19 @@ class ValidateTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("'foyer' has no door into the rest of the building", out)
 
+    def test_staging_item_blocking_a_door_warns(self):
+        doors = "doors:\n  list:\n    - { room: bed, wall: north, offset: 1.0, width: 0.90, type: hinged, swing: in, to: hall, status: settled }\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            make_spec(tmp, {"00-ground.md": floor(0, [("bed", 0.2, 0.2, 4, 3.8, "settled"), ("hall", 0.2, 4.12, 4, 1, "settled")], doors)})
+            (Path(tmp) / "docs" / "house" / "staging.md").write_text(
+                "```yaml\nstaging:\n  \"0\":\n"
+                "    - { room: bed, type: wardrobe, box: [1.0, 3.40, 2.0, 4.00], facing: south }\n"
+                "    - { room: bed, type: rug, box: [1.0, 3.40, 2.0, 4.00], facing: south }\n```\n")
+            code, out = run_validate(tmp)
+            self.assertEqual(code, 0)
+            self.assertIn("staging 0 bed/wardrobe: blocks door bed->hall", out)
+            self.assertNotIn("bed/rug: blocks door", out)
+
     def test_broken_yaml_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             make_spec(tmp, {"00-ground.md": "```yaml\nlevel: 0\n  bad: [\n```\n"})

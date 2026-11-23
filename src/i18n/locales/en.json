@@ -21,7 +21,8 @@
     "reviewIntro": "These items are recommendations that nobody has confirmed yet. They are tinted amber on the model.",
     "reviewNone": "Everything on this floor is settled.",
     "indicative": "Placed by the site from the spec's description (exact positions not decided): roof kit layout, tree planter block, ramp planter wall.",
-    "close": "Close"
+    "close": "Close",
+    "furniture": "Furniture"
   },
   "levels": {
     "-1": "Garage",
@@ -34,7 +35,7 @@
     "aria": "Floor plan of {{level}}",
     "street": "STREET",
     "garden": "GARDEN SIDE",
-    "note": "Sizes are inside the walls, in metres. The street is at the bottom.",
+    "note": "Sizes are inside the walls, in metres. The street is at the bottom. Furniture is illustrative (staging), not part of the agreed plan.",
     "roofNote": "The roof is a service roof. Panel, tank and AC positions are laid out by the site inside the zones the spec names; exact positions are not decided yet.",
     "legend": {
       "wall": "Wall",

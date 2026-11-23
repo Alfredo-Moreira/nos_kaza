@@ -3114,5 +3114,1804 @@
       },
       "source": "docs/house/floors/03-roof.md"
     }
-  ]
+  ],
+  "staging": {
+    "-1": [
+      {
+        "room": "parking_1",
+        "type": "car",
+        "box": [
+          0.96,
+          3.65,
+          2.94,
+          8.6
+        ],
+        "facing": "south",
+        "note": "large SUV, nose-in"
+      },
+      {
+        "room": "parking_2",
+        "type": "car",
+        "box": [
+          4.41,
+          3.65,
+          6.39,
+          8.6
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "parking_3",
+        "type": "car",
+        "box": [
+          7.81,
+          3.65,
+          9.79,
+          8.6
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "bikes",
+        "type": "bikes",
+        "box": [
+          11.4,
+          7.4,
+          13.4,
+          8.8
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "storage",
+        "type": "shelving",
+        "box": [
+          0.2,
+          2.6,
+          5.92,
+          3.2
+        ],
+        "facing": "south",
+        "note": "3 lockable cages"
+      },
+      {
+        "room": "storage",
+        "type": "workbench",
+        "box": [
+          0.2,
+          0.2,
+          2.2,
+          0.8
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "storage",
+        "type": "shelving",
+        "box": [
+          2.4,
+          0.2,
+          5.92,
+          0.7
+        ],
+        "facing": "north",
+        "note": "tools bay"
+      },
+      {
+        "room": "pump_room",
+        "type": "tank",
+        "box": [
+          7.0,
+          1.2,
+          8.2,
+          2.4
+        ],
+        "facing": "south",
+        "note": "1,500 L greywater + rain"
+      },
+      {
+        "room": "pump_room",
+        "type": "pump",
+        "box": [
+          6.2,
+          0.4,
+          6.9,
+          0.9
+        ],
+        "facing": "north",
+        "note": "cistern pump + booster"
+      },
+      {
+        "room": "pump_room",
+        "type": "panel",
+        "box": [
+          8.4,
+          0.2,
+          9.08,
+          0.45
+        ],
+        "facing": "north",
+        "note": "electrical panel + inverter"
+      },
+      {
+        "room": "battery_room",
+        "type": "battery_rack",
+        "box": [
+          9.4,
+          0.4,
+          10.8,
+          1.0
+        ],
+        "facing": "north",
+        "note": "~30 kWh"
+      }
+    ],
+    "0": [
+      {
+        "room": "main_bedroom",
+        "type": "bed",
+        "box": [
+          0.2,
+          1.2,
+          2.2,
+          3.0
+        ],
+        "facing": "east",
+        "size": "king 1.80 x 2.00"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "nightstand",
+        "box": [
+          0.2,
+          0.7,
+          0.6,
+          1.15
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "nightstand",
+        "box": [
+          0.2,
+          3.05,
+          0.6,
+          3.5
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "rug",
+        "box": [
+          1.4,
+          0.9,
+          3.2,
+          3.3
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "tv_unit",
+        "box": [
+          3.75,
+          1.3,
+          4.2,
+          2.9
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "plant",
+        "box": [
+          3.7,
+          0.3,
+          4.1,
+          0.7
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          0.2,
+          4.12,
+          1.02,
+          5.62
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          2.18,
+          4.12,
+          2.9,
+          5.62
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_bath",
+        "type": "shower",
+        "box": [
+          0.2,
+          6.9,
+          1.6,
+          8.3
+        ],
+        "facing": "south",
+        "glass": "south,east"
+      },
+      {
+        "room": "main_bath",
+        "type": "toilet",
+        "box": [
+          2.7,
+          7.6,
+          3.1,
+          8.3
+        ],
+        "facing": "south",
+        "note": "separate WC compartment"
+      },
+      {
+        "room": "main_bath",
+        "type": "partition",
+        "box": [
+          2.3,
+          7.1,
+          2.38,
+          8.3
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bath",
+        "type": "vanity",
+        "box": [
+          2.85,
+          5.84,
+          3.4,
+          7.04
+        ],
+        "facing": "west",
+        "basins": 2
+      },
+      {
+        "room": "bedroom_2",
+        "type": "wardrobe",
+        "box": [
+          4.32,
+          0.2,
+          4.92,
+          2.6
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "bedroom_2",
+        "type": "bed",
+        "box": [
+          4.32,
+          2.6,
+          6.22,
+          4.0
+        ],
+        "facing": "east",
+        "size": "double 1.40 x 1.90"
+      },
+      {
+        "room": "bedroom_2",
+        "type": "rug",
+        "box": [
+          5.1,
+          1.6,
+          6.6,
+          2.55
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "laundry",
+        "type": "washer_dryer",
+        "box": [
+          7.44,
+          2.52,
+          8.04,
+          3.08
+        ],
+        "facing": "north",
+        "note": "stacked; water to greywater; room is shallow, so keep units 0.56 m deep"
+      },
+      {
+        "room": "laundry",
+        "type": "utility_counter",
+        "box": [
+          8.04,
+          2.52,
+          9.58,
+          3.08
+        ],
+        "facing": "north",
+        "sink": true
+      },
+      {
+        "room": "laundry",
+        "type": "cupboard",
+        "box": [
+          9.0,
+          3.2,
+          9.58,
+          4.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "guest_wc",
+        "type": "toilet",
+        "box": [
+          4.04,
+          6.64,
+          4.44,
+          7.34
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "guest_wc",
+        "type": "basin",
+        "box": [
+          3.52,
+          6.3,
+          3.97,
+          6.8
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "bedroom_2_bath",
+        "type": "shower",
+        "box": [
+          8.38,
+          1.2,
+          9.58,
+          2.4
+        ],
+        "facing": "south",
+        "glass": "west"
+      },
+      {
+        "room": "bedroom_2_bath",
+        "type": "toilet",
+        "box": [
+          8.88,
+          0.78,
+          9.58,
+          1.18
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "bedroom_2_bath",
+        "type": "vanity",
+        "box": [
+          8.1,
+          0.2,
+          8.8,
+          0.7
+        ],
+        "facing": "north",
+        "basins": 1
+      },
+      {
+        "room": "foyer",
+        "type": "console",
+        "box": [
+          9.7,
+          1.3,
+          10.05,
+          2.8
+        ],
+        "facing": "east",
+        "note": "shoe bench"
+      },
+      {
+        "room": "hobby",
+        "type": "desk",
+        "box": [
+          0.2,
+          9.0,
+          0.85,
+          10.6
+        ],
+        "facing": "east",
+        "note": "craft / sewing table"
+      },
+      {
+        "room": "hobby",
+        "type": "chair",
+        "box": [
+          0.95,
+          9.55,
+          1.45,
+          10.05
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "hobby",
+        "type": "bookshelf",
+        "box": [
+          0.2,
+          8.42,
+          1.9,
+          8.77
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "hobby",
+        "type": "armchair",
+        "box": [
+          1.5,
+          10.1,
+          2.3,
+          10.9
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "office",
+        "type": "desk",
+        "box": [
+          12.92,
+          9.4,
+          13.62,
+          11.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "office",
+        "type": "chair",
+        "box": [
+          12.3,
+          9.95,
+          12.8,
+          10.45
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office",
+        "type": "bookshelf",
+        "box": [
+          12.0,
+          8.42,
+          13.62,
+          8.77
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "office",
+        "type": "armchair",
+        "box": [
+          10.75,
+          10.15,
+          11.55,
+          10.95
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "fridge",
+        "box": [
+          9.85,
+          8.42,
+          10.5,
+          9.12
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "cooktop",
+        "box": [
+          9.9,
+          9.7,
+          10.5,
+          10.3
+        ],
+        "facing": "west",
+        "hood": true,
+        "note": "window fills most of the rear leg, so the hob sits on the side leg near the corner; short duct to the rear wall"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "sink",
+        "box": [
+          8.8,
+          10.52,
+          9.6,
+          11.12
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "stool",
+        "box": [
+          7.35,
+          7.7,
+          7.75,
+          8.1
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "stool",
+        "box": [
+          7.35,
+          8.25,
+          7.75,
+          8.65
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "stool",
+        "box": [
+          7.35,
+          8.8,
+          7.75,
+          9.2
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "rug",
+        "box": [
+          3.7,
+          9.1,
+          6.9,
+          11.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "tv_unit",
+        "box": [
+          3.02,
+          9.8,
+          3.47,
+          11.0
+        ],
+        "facing": "east",
+        "note": "on the basalt feature wall"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "sofa",
+        "box": [
+          5.8,
+          9.2,
+          6.7,
+          11.05
+        ],
+        "facing": "west",
+        "size": "3-seat"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "coffee_table",
+        "box": [
+          4.4,
+          9.7,
+          5.2,
+          10.6
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "armchair",
+        "box": [
+          4.1,
+          7.7,
+          4.9,
+          8.5
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "plant",
+        "box": [
+          7.2,
+          10.6,
+          7.6,
+          11.0
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "plant",
+        "box": [
+          13.1,
+          5.4,
+          13.5,
+          5.8
+        ],
+        "facing": "south"
+      }
+    ],
+    "0_outdoor": [
+      {
+        "room": "rear_deck",
+        "type": "outdoor_sofa",
+        "box": [
+          4.2,
+          12.4,
+          6.6,
+          13.2
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "rear_deck",
+        "type": "outdoor_table",
+        "box": [
+          7.2,
+          12.3,
+          8.4,
+          13.0
+        ],
+        "facing": "south",
+        "seats": 4
+      }
+    ],
+    "1": [
+      {
+        "room": "main_bedroom",
+        "type": "bed",
+        "box": [
+          0.2,
+          1.2,
+          2.2,
+          3.0
+        ],
+        "facing": "east",
+        "size": "king 1.80 x 2.00"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "nightstand",
+        "box": [
+          0.2,
+          0.7,
+          0.6,
+          1.15
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "nightstand",
+        "box": [
+          0.2,
+          3.05,
+          0.6,
+          3.5
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "rug",
+        "box": [
+          1.4,
+          0.9,
+          3.2,
+          3.3
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "tv_unit",
+        "box": [
+          3.75,
+          1.3,
+          4.2,
+          2.9
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "plant",
+        "box": [
+          3.7,
+          0.3,
+          4.1,
+          0.7
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          0.2,
+          4.12,
+          1.02,
+          5.62
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          2.18,
+          4.12,
+          2.9,
+          5.62
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_bath",
+        "type": "shower",
+        "box": [
+          0.2,
+          6.9,
+          1.6,
+          8.3
+        ],
+        "facing": "south",
+        "glass": "south,east"
+      },
+      {
+        "room": "main_bath",
+        "type": "toilet",
+        "box": [
+          2.7,
+          7.6,
+          3.1,
+          8.3
+        ],
+        "facing": "south",
+        "note": "separate WC compartment"
+      },
+      {
+        "room": "main_bath",
+        "type": "partition",
+        "box": [
+          2.3,
+          7.1,
+          2.38,
+          8.3
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bath",
+        "type": "vanity",
+        "box": [
+          2.85,
+          5.84,
+          3.4,
+          7.04
+        ],
+        "facing": "west",
+        "basins": 2
+      },
+      {
+        "room": "bedroom_2",
+        "type": "wardrobe",
+        "box": [
+          4.32,
+          0.2,
+          4.92,
+          2.2
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "bedroom_2",
+        "type": "bed",
+        "box": [
+          4.32,
+          2.6,
+          6.22,
+          4.0
+        ],
+        "facing": "east",
+        "size": "double 1.40 x 1.90"
+      },
+      {
+        "room": "bedroom_2",
+        "type": "rug",
+        "box": [
+          5.1,
+          1.6,
+          6.6,
+          2.55
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "shared_bath",
+        "type": "bathtub",
+        "box": [
+          7.44,
+          1.72,
+          9.12,
+          2.4
+        ],
+        "facing": "south",
+        "note": "family bath (kids)"
+      },
+      {
+        "room": "shared_bath",
+        "type": "toilet",
+        "box": [
+          9.16,
+          1.72,
+          9.56,
+          2.4
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "shared_bath",
+        "type": "vanity",
+        "box": [
+          8.05,
+          0.2,
+          9.05,
+          0.65
+        ],
+        "facing": "north",
+        "basins": 1
+      },
+      {
+        "room": "laundry",
+        "type": "washer_dryer",
+        "box": [
+          7.44,
+          2.52,
+          8.04,
+          3.08
+        ],
+        "facing": "north",
+        "note": "stacked; water to greywater; room is shallow, so keep units 0.56 m deep"
+      },
+      {
+        "room": "laundry",
+        "type": "utility_counter",
+        "box": [
+          8.04,
+          2.52,
+          9.58,
+          3.08
+        ],
+        "facing": "north",
+        "sink": true
+      },
+      {
+        "room": "laundry",
+        "type": "cupboard",
+        "box": [
+          9.0,
+          3.2,
+          9.58,
+          4.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "linen",
+        "type": "cupboard",
+        "box": [
+          10.6,
+          0.9,
+          11.0,
+          3.45
+        ],
+        "facing": "west",
+        "note": "built-in linen cupboard"
+      },
+      {
+        "room": "guest_wc",
+        "type": "toilet",
+        "box": [
+          4.04,
+          6.64,
+          4.44,
+          7.34
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "guest_wc",
+        "type": "basin",
+        "box": [
+          3.52,
+          6.3,
+          3.97,
+          6.8
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office",
+        "type": "desk",
+        "box": [
+          0.2,
+          9.1,
+          0.9,
+          10.7
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office",
+        "type": "chair",
+        "box": [
+          1.0,
+          9.65,
+          1.5,
+          10.15
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "office",
+        "type": "bookshelf",
+        "box": [
+          0.2,
+          8.42,
+          2.4,
+          8.77
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "office",
+        "type": "armchair",
+        "box": [
+          2.3,
+          10.2,
+          3.1,
+          11.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "kitchen_base",
+        "box": [
+          10.4,
+          8.42,
+          11.0,
+          10.52
+        ],
+        "facing": "west",
+        "note": "L leg along the east wall"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "kitchen_base",
+        "box": [
+          8.0,
+          10.52,
+          11.0,
+          11.12
+        ],
+        "facing": "south",
+        "note": "L leg along the rear wall, sink under the window"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "fridge",
+        "box": [
+          10.35,
+          8.42,
+          11.0,
+          9.12
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "cooktop",
+        "box": [
+          10.4,
+          9.7,
+          11.0,
+          10.3
+        ],
+        "facing": "west",
+        "hood": true
+      },
+      {
+        "room": "living_kitchen",
+        "type": "sink",
+        "box": [
+          8.8,
+          10.52,
+          9.6,
+          11.12
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "island",
+        "box": [
+          7.8,
+          7.42,
+          8.8,
+          9.42
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "stool",
+        "box": [
+          7.35,
+          7.7,
+          7.75,
+          8.1
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "stool",
+        "box": [
+          7.35,
+          8.25,
+          7.75,
+          8.65
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "stool",
+        "box": [
+          7.35,
+          8.8,
+          7.75,
+          9.2
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "dining_table",
+        "box": [
+          5.0,
+          7.55,
+          6.8,
+          8.45
+        ],
+        "facing": "south",
+        "seats": 6
+      },
+      {
+        "room": "living_kitchen",
+        "type": "rug",
+        "box": [
+          4.0,
+          9.1,
+          6.9,
+          11.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "tv_unit",
+        "box": [
+          3.4,
+          9.8,
+          3.85,
+          11.0
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "sofa",
+        "box": [
+          5.8,
+          9.2,
+          6.7,
+          11.05
+        ],
+        "facing": "west",
+        "size": "3-seat"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "coffee_table",
+        "box": [
+          4.5,
+          9.7,
+          5.3,
+          10.6
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "plant",
+        "box": [
+          7.2,
+          10.6,
+          7.6,
+          11.0
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "bbq_area",
+        "type": "grill",
+        "box": [
+          15.6,
+          10.4,
+          16.5,
+          11.0
+        ],
+        "facing": "south",
+        "note": "portable"
+      },
+      {
+        "room": "bbq_area",
+        "type": "outdoor_sink",
+        "box": [
+          11.3,
+          10.55,
+          12.5,
+          11.1
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "bbq_wc",
+        "type": "toilet",
+        "box": [
+          14.5,
+          3.52,
+          14.9,
+          4.22
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "bbq_wc",
+        "type": "basin",
+        "box": [
+          13.74,
+          3.7,
+          14.19,
+          4.2
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "bbq_storage_a",
+        "type": "shelving",
+        "box": [
+          16.7,
+          0.4,
+          17.12,
+          4.6
+        ],
+        "facing": "west",
+        "note": "chairs, cushions, gas"
+      },
+      {
+        "room": "bbq_storage_b",
+        "type": "fridge",
+        "box": [
+          13.74,
+          0.4,
+          14.4,
+          1.1
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "bbq_storage_b",
+        "type": "kitchen_base",
+        "box": [
+          13.74,
+          1.3,
+          14.34,
+          3.2
+        ],
+        "facing": "east",
+        "note": "prep counter"
+      }
+    ],
+    "2": [
+      {
+        "room": "main_bedroom",
+        "type": "bed",
+        "box": [
+          0.2,
+          1.2,
+          2.2,
+          3.0
+        ],
+        "facing": "east",
+        "size": "king 1.80 x 2.00"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "nightstand",
+        "box": [
+          0.2,
+          0.7,
+          0.6,
+          1.15
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "nightstand",
+        "box": [
+          0.2,
+          3.05,
+          0.6,
+          3.5
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "rug",
+        "box": [
+          1.4,
+          0.9,
+          3.2,
+          3.3
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "tv_unit",
+        "box": [
+          3.75,
+          1.3,
+          4.2,
+          2.9
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "plant",
+        "box": [
+          3.7,
+          0.3,
+          4.1,
+          0.7
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          0.2,
+          4.12,
+          1.02,
+          5.62
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          2.18,
+          4.12,
+          2.9,
+          5.62
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_bath",
+        "type": "shower",
+        "box": [
+          0.2,
+          6.9,
+          1.6,
+          8.3
+        ],
+        "facing": "south",
+        "glass": "south,east"
+      },
+      {
+        "room": "main_bath",
+        "type": "toilet",
+        "box": [
+          2.7,
+          7.6,
+          3.1,
+          8.3
+        ],
+        "facing": "south",
+        "note": "separate WC compartment"
+      },
+      {
+        "room": "main_bath",
+        "type": "partition",
+        "box": [
+          2.3,
+          7.1,
+          2.38,
+          8.3
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bath",
+        "type": "vanity",
+        "box": [
+          2.85,
+          5.84,
+          3.4,
+          7.04
+        ],
+        "facing": "west",
+        "basins": 2
+      },
+      {
+        "room": "bedroom_2",
+        "type": "wardrobe",
+        "box": [
+          4.32,
+          0.2,
+          4.92,
+          2.2
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "bedroom_2",
+        "type": "bed",
+        "box": [
+          4.32,
+          2.6,
+          6.22,
+          4.0
+        ],
+        "facing": "east",
+        "size": "double 1.40 x 1.90"
+      },
+      {
+        "room": "bedroom_2",
+        "type": "rug",
+        "box": [
+          5.1,
+          1.6,
+          6.6,
+          2.55
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "shared_bath",
+        "type": "bathtub",
+        "box": [
+          7.44,
+          1.72,
+          9.12,
+          2.4
+        ],
+        "facing": "south",
+        "note": "family bath (kids)"
+      },
+      {
+        "room": "shared_bath",
+        "type": "toilet",
+        "box": [
+          9.16,
+          1.72,
+          9.56,
+          2.4
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "shared_bath",
+        "type": "vanity",
+        "box": [
+          8.05,
+          0.2,
+          9.05,
+          0.65
+        ],
+        "facing": "north",
+        "basins": 1
+      },
+      {
+        "room": "laundry",
+        "type": "washer_dryer",
+        "box": [
+          7.44,
+          2.52,
+          8.04,
+          3.08
+        ],
+        "facing": "north",
+        "note": "stacked; water to greywater; room is shallow, so keep units 0.56 m deep"
+      },
+      {
+        "room": "laundry",
+        "type": "utility_counter",
+        "box": [
+          8.04,
+          2.52,
+          9.58,
+          3.08
+        ],
+        "facing": "north",
+        "sink": true
+      },
+      {
+        "room": "laundry",
+        "type": "cupboard",
+        "box": [
+          9.0,
+          3.2,
+          9.58,
+          4.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "linen",
+        "type": "cupboard",
+        "box": [
+          10.6,
+          0.9,
+          11.0,
+          3.45
+        ],
+        "facing": "west",
+        "note": "built-in linen cupboard"
+      },
+      {
+        "room": "office",
+        "type": "desk",
+        "box": [
+          0.2,
+          9.1,
+          0.9,
+          10.7
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office",
+        "type": "chair",
+        "box": [
+          1.0,
+          9.65,
+          1.5,
+          10.15
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "office",
+        "type": "bookshelf",
+        "box": [
+          0.2,
+          8.42,
+          2.4,
+          8.77
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "office",
+        "type": "armchair",
+        "box": [
+          2.3,
+          10.2,
+          3.1,
+          11.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "kitchen_base",
+        "box": [
+          10.4,
+          8.42,
+          11.0,
+          10.52
+        ],
+        "facing": "west",
+        "note": "L leg along the east wall"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "kitchen_base",
+        "box": [
+          8.0,
+          10.52,
+          11.0,
+          11.12
+        ],
+        "facing": "south",
+        "note": "L leg along the rear wall, sink under the window"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "fridge",
+        "box": [
+          10.35,
+          8.42,
+          11.0,
+          9.12
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "cooktop",
+        "box": [
+          10.4,
+          9.7,
+          11.0,
+          10.3
+        ],
+        "facing": "west",
+        "hood": true
+      },
+      {
+        "room": "living_kitchen",
+        "type": "sink",
+        "box": [
+          8.8,
+          10.52,
+          9.6,
+          11.12
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "island",
+        "box": [
+          7.8,
+          7.42,
+          8.8,
+          9.42
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "stool",
+        "box": [
+          7.35,
+          7.7,
+          7.75,
+          8.1
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "stool",
+        "box": [
+          7.35,
+          8.25,
+          7.75,
+          8.65
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "stool",
+        "box": [
+          7.35,
+          8.8,
+          7.75,
+          9.2
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "dining_table",
+        "box": [
+          5.0,
+          7.55,
+          6.8,
+          8.45
+        ],
+        "facing": "south",
+        "seats": 6
+      },
+      {
+        "room": "living_kitchen",
+        "type": "rug",
+        "box": [
+          4.0,
+          9.1,
+          6.9,
+          11.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "tv_unit",
+        "box": [
+          3.4,
+          9.8,
+          3.85,
+          11.0
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "sofa",
+        "box": [
+          5.8,
+          9.2,
+          6.7,
+          11.05
+        ],
+        "facing": "west",
+        "size": "3-seat"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "coffee_table",
+        "box": [
+          4.5,
+          9.7,
+          5.3,
+          10.6
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "plant",
+        "box": [
+          7.2,
+          10.6,
+          7.6,
+          11.0
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "living_kitchen",
+        "type": "armchair",
+        "box": [
+          3.7,
+          6.1,
+          4.5,
+          6.9
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "suite_bedroom",
+        "type": "wardrobe",
+        "box": [
+          16.52,
+          0.2,
+          17.12,
+          3.28
+        ],
+        "facing": "west",
+        "note": "built-in, east wall"
+      },
+      {
+        "room": "suite_bedroom",
+        "type": "bed",
+        "box": [
+          13.74,
+          0.94,
+          15.74,
+          2.54
+        ],
+        "facing": "east",
+        "size": "queen 1.60 x 2.00"
+      },
+      {
+        "room": "suite_bedroom",
+        "type": "nightstand",
+        "box": [
+          13.74,
+          0.4,
+          14.14,
+          0.86
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "suite_entry",
+        "type": "kitchenette",
+        "box": [
+          14.04,
+          4.8,
+          14.94,
+          5.2
+        ],
+        "facing": "south",
+        "note": "shallow niche clear of the entry door swing: mini fridge, coffee machine, small sink"
+      },
+      {
+        "room": "suite_bath",
+        "type": "shower",
+        "box": [
+          16.22,
+          4.3,
+          17.12,
+          5.2
+        ],
+        "facing": "south",
+        "glass": "south,west"
+      },
+      {
+        "room": "suite_bath",
+        "type": "toilet",
+        "box": [
+          16.42,
+          3.45,
+          17.12,
+          3.85
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "suite_bath",
+        "type": "basin",
+        "box": [
+          15.4,
+          4.75,
+          15.95,
+          5.2
+        ],
+        "facing": "south"
+      }
+    ]
+  }
 }

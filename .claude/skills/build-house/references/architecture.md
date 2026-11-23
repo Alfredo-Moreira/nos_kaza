@@ -81,10 +81,14 @@ Some items have counts, sizes and zones in the spec but no exact position: the r
 
 `?floor=<level>&view=2d&review=1&light=noon` opens the site in that state, for sharing a floor with the family, and for headless screenshots during verification.
 
+## 7d. Furniture (staging)
+
+`docs/house/staging.md` holds **illustrative** furniture per level (and `<level>_outdoor`): `{room, type, box, facing}`. It is exported as `house.staging`, drawn by `scene/elements/Furniture.tsx` (models in `scene/furniture.ts`, built facing +z then rotated to `facing`, merged per material) and as symbols on the 2D plan. The **spec's own fixtures** (e.g. the parents' kitchen counters, island and dining table) are drawn with the same models and are always shown. Staging is shown when the **Furniture** toggle is on (`?furniture=0` hides it). It is never a decision, so add or move items freely. `validate_spec.py` warns if an item leaves its room, overlaps another item or blocks a door swing or opening. Wood-look floors come from the spec finishes (`floor_private.rooms`).
+
 ## 8. Build-up animation, floor isolation, Review mode
 
 - **Build-up**: a GSAP timeline that raises the site, the cistern, the basement slab and walls, then each level's slab, walls, openings and fixtures in order, and finally the roof kit. A "Build it" button replays it. Respect `prefers-reduced-motion` by jumping to the end state.
-- **Isolate a floor**: picking a level lifts every level above it up and fades it out (GSAP), so the chosen floor is visible from above. The 2D view shows the same level.
+- **Isolate a floor**: picking a level lifts every level above it out of the way, cuts that floor's walls down to a **1.20 m section** (`CUT_HEIGHT`) so the furniture shows (the reference look the owner chose), and moves the camera closer. Under reduced motion everything jumps to its end state. The 2D view shows the same level.
 - **Review mode**: a toggle that tints every `userData.proposed` mesh (and 2D shape) amber and lists the proposed items in a side panel, grouped by level.
 
 ## 9. Look and post-processing

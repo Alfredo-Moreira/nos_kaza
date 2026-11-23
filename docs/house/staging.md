@@ -1,0 +1,173 @@
+# Staging (illustrative furniture)
+
+**Not decisions.** This file shows where furniture and fixtures *could* go so the family can picture each room. Nothing here is part of the agreed house: changing it never changes walls, doors or measurements. Where the spec already says something, the staging follows it: the parents' kitchen L, island and table for 8 (spec fixtures), walk-in showers and double sinks, and the guest suite's queen bed position.
+
+- `box` is `[x0, y0, x1, y1]` in house coordinates (docs/house/README.md). `facing` is the side the front of the item faces.
+- `build-house` renders these in 3D and on the 2D plans. `validate_spec.py` warns if an item leaves its room or blocks a door.
+- Generated once by Claude on 2026-11-23, then edit freely.
+
+```yaml
+staging:
+  "-1":
+    - { room: parking_1, type: car, box: [0.96, 3.65, 2.94, 8.60], facing: south, note: "large SUV, nose-in" }
+    - { room: parking_2, type: car, box: [4.41, 3.65, 6.39, 8.60], facing: south }
+    - { room: parking_3, type: car, box: [7.81, 3.65, 9.79, 8.60], facing: south }
+    - { room: bikes, type: bikes, box: [11.40, 7.40, 13.40, 8.80], facing: south }
+    - { room: storage, type: shelving, box: [0.20, 2.60, 5.92, 3.20], facing: south, note: "3 lockable cages" }
+    - { room: storage, type: workbench, box: [0.20, 0.20, 2.20, 0.80], facing: north }
+    - { room: storage, type: shelving, box: [2.40, 0.20, 5.92, 0.70], facing: north, note: tools bay }
+    - { room: pump_room, type: tank, box: [7.00, 1.20, 8.20, 2.40], facing: south, note: "1,500 L greywater + rain" }
+    - { room: pump_room, type: pump, box: [6.20, 0.40, 6.90, 0.90], facing: north, note: cistern pump + booster }
+    - { room: pump_room, type: panel, box: [8.40, 0.20, 9.08, 0.45], facing: north, note: electrical panel + inverter }
+    - { room: battery_room, type: battery_rack, box: [9.40, 0.40, 10.80, 1.00], facing: north, note: ~30 kWh }
+  "0":
+    - { room: main_bedroom, type: bed, box: [0.20, 1.20, 2.20, 3.00], facing: east, size: king 1.80 x 2.00 }
+    - { room: main_bedroom, type: nightstand, box: [0.20, 0.70, 0.60, 1.15], facing: east }
+    - { room: main_bedroom, type: nightstand, box: [0.20, 3.05, 0.60, 3.50], facing: east }
+    - { room: main_bedroom, type: rug, box: [1.40, 0.90, 3.20, 3.30], facing: east }
+    - { room: main_bedroom, type: tv_unit, box: [3.75, 1.30, 4.20, 2.90], facing: west }
+    - { room: main_bedroom, type: plant, box: [3.70, 0.30, 4.10, 0.70], facing: west }
+    - { room: main_closet, type: wardrobe, box: [0.20, 4.12, 1.02, 5.62], facing: east }
+    - { room: main_closet, type: wardrobe, box: [2.18, 4.12, 2.90, 5.62], facing: west }
+    - { room: main_bath, type: shower, box: [0.20, 6.90, 1.60, 8.30], facing: south, glass: "south,east" }
+    - { room: main_bath, type: toilet, box: [2.70, 7.60, 3.10, 8.30], facing: south, note: separate WC compartment }
+    - { room: main_bath, type: partition, box: [2.30, 7.10, 2.38, 8.30], facing: east }
+    - { room: main_bath, type: vanity, box: [2.85, 5.84, 3.40, 7.04], facing: west, basins: 2 }
+    - { room: bedroom_2, type: wardrobe, box: [4.32, 0.20, 4.92, 2.60], facing: east }
+    - { room: bedroom_2, type: bed, box: [4.32, 2.60, 6.22, 4.00], facing: east, size: double 1.40 x 1.90 }
+    - { room: bedroom_2, type: rug, box: [5.10, 1.60, 6.60, 2.55], facing: east }
+    - { room: laundry, type: washer_dryer, box: [7.44, 2.52, 8.04, 3.08], facing: north, note: "stacked; water to greywater; room is shallow, so keep units 0.56 m deep" }
+    - { room: laundry, type: utility_counter, box: [8.04, 2.52, 9.58, 3.08], facing: north, sink: true }
+    - { room: laundry, type: cupboard, box: [9.00, 3.20, 9.58, 4.00], facing: west }
+    - { room: guest_wc, type: toilet, box: [4.04, 6.64, 4.44, 7.34], facing: south }
+    - { room: guest_wc, type: basin, box: [3.52, 6.30, 3.97, 6.80], facing: east }
+    - { room: bedroom_2_bath, type: shower, box: [8.38, 1.20, 9.58, 2.40], facing: south, glass: west }
+    - { room: bedroom_2_bath, type: toilet, box: [8.88, 0.78, 9.58, 1.18], facing: west }
+    - { room: bedroom_2_bath, type: vanity, box: [8.10, 0.20, 8.80, 0.70], facing: north, basins: 1 }
+    - { room: foyer, type: console, box: [9.70, 1.30, 10.05, 2.80], facing: east, note: shoe bench }
+    - { room: hobby, type: desk, box: [0.20, 9.00, 0.85, 10.60], facing: east, note: craft / sewing table }
+    - { room: hobby, type: chair, box: [0.95, 9.55, 1.45, 10.05], facing: west }
+    - { room: hobby, type: bookshelf, box: [0.20, 8.42, 1.90, 8.77], facing: north }
+    - { room: hobby, type: armchair, box: [1.50, 10.10, 2.30, 10.90], facing: south }
+    - { room: office, type: desk, box: [12.92, 9.40, 13.62, 11.00], facing: west }
+    - { room: office, type: chair, box: [12.30, 9.95, 12.80, 10.45], facing: east }
+    - { room: office, type: bookshelf, box: [12.00, 8.42, 13.62, 8.77], facing: north }
+    - { room: office, type: armchair, box: [10.75, 10.15, 11.55, 10.95], facing: east }
+    - { room: living_kitchen, type: fridge, box: [9.85, 8.42, 10.50, 9.12], facing: west }
+    - { room: living_kitchen, type: cooktop, box: [9.90, 9.70, 10.50, 10.30], facing: west, hood: true, note: "window fills most of the rear leg, so the hob sits on the side leg near the corner; short duct to the rear wall" }
+    - { room: living_kitchen, type: sink, box: [8.80, 10.52, 9.60, 11.12], facing: south }
+    - { room: living_kitchen, type: stool, box: [7.35, 7.70, 7.75, 8.10], facing: east }
+    - { room: living_kitchen, type: stool, box: [7.35, 8.25, 7.75, 8.65], facing: east }
+    - { room: living_kitchen, type: stool, box: [7.35, 8.80, 7.75, 9.20], facing: east }
+    - { room: living_kitchen, type: rug, box: [3.70, 9.10, 6.90, 11.00], facing: west }
+    - { room: living_kitchen, type: tv_unit, box: [3.02, 9.80, 3.47, 11.00], facing: east, note: on the basalt feature wall }
+    - { room: living_kitchen, type: sofa, box: [5.80, 9.20, 6.70, 11.05], facing: west, size: "3-seat" }
+    - { room: living_kitchen, type: coffee_table, box: [4.40, 9.70, 5.20, 10.60], facing: west }
+    - { room: living_kitchen, type: armchair, box: [4.10, 7.70, 4.90, 8.50], facing: north }
+    - { room: living_kitchen, type: plant, box: [7.20, 10.60, 7.60, 11.00], facing: south }
+    - { room: living_kitchen, type: plant, box: [13.10, 5.40, 13.50, 5.80], facing: south }
+  "0_outdoor":
+    - { room: rear_deck, type: outdoor_sofa, box: [4.20, 12.40, 6.60, 13.20], facing: south }
+    - { room: rear_deck, type: outdoor_table, box: [7.20, 12.30, 8.40, 13.00], facing: south, seats: 4 }
+  "1":
+    - { room: main_bedroom, type: bed, box: [0.20, 1.20, 2.20, 3.00], facing: east, size: king 1.80 x 2.00 }
+    - { room: main_bedroom, type: nightstand, box: [0.20, 0.70, 0.60, 1.15], facing: east }
+    - { room: main_bedroom, type: nightstand, box: [0.20, 3.05, 0.60, 3.50], facing: east }
+    - { room: main_bedroom, type: rug, box: [1.40, 0.90, 3.20, 3.30], facing: east }
+    - { room: main_bedroom, type: tv_unit, box: [3.75, 1.30, 4.20, 2.90], facing: west }
+    - { room: main_bedroom, type: plant, box: [3.70, 0.30, 4.10, 0.70], facing: west }
+    - { room: main_closet, type: wardrobe, box: [0.20, 4.12, 1.02, 5.62], facing: east }
+    - { room: main_closet, type: wardrobe, box: [2.18, 4.12, 2.90, 5.62], facing: west }
+    - { room: main_bath, type: shower, box: [0.20, 6.90, 1.60, 8.30], facing: south, glass: "south,east" }
+    - { room: main_bath, type: toilet, box: [2.70, 7.60, 3.10, 8.30], facing: south, note: separate WC compartment }
+    - { room: main_bath, type: partition, box: [2.30, 7.10, 2.38, 8.30], facing: east }
+    - { room: main_bath, type: vanity, box: [2.85, 5.84, 3.40, 7.04], facing: west, basins: 2 }
+    - { room: bedroom_2, type: wardrobe, box: [4.32, 0.20, 4.92, 2.20], facing: east }
+    - { room: bedroom_2, type: bed, box: [4.32, 2.60, 6.22, 4.00], facing: east, size: double 1.40 x 1.90 }
+    - { room: bedroom_2, type: rug, box: [5.10, 1.60, 6.60, 2.55], facing: east }
+    - { room: shared_bath, type: bathtub, box: [7.44, 1.72, 9.12, 2.40], facing: south, note: family bath (kids) }
+    - { room: shared_bath, type: toilet, box: [9.16, 1.72, 9.56, 2.40], facing: south }
+    - { room: shared_bath, type: vanity, box: [8.05, 0.20, 9.05, 0.65], facing: north, basins: 1 }
+    - { room: laundry, type: washer_dryer, box: [7.44, 2.52, 8.04, 3.08], facing: north, note: "stacked; water to greywater; room is shallow, so keep units 0.56 m deep" }
+    - { room: laundry, type: utility_counter, box: [8.04, 2.52, 9.58, 3.08], facing: north, sink: true }
+    - { room: laundry, type: cupboard, box: [9.00, 3.20, 9.58, 4.00], facing: west }
+    - { room: linen, type: cupboard, box: [10.60, 0.90, 11.00, 3.45], facing: west, note: built-in linen cupboard }
+    - { room: guest_wc, type: toilet, box: [4.04, 6.64, 4.44, 7.34], facing: south }
+    - { room: guest_wc, type: basin, box: [3.52, 6.30, 3.97, 6.80], facing: east }
+    - { room: office, type: desk, box: [0.20, 9.10, 0.90, 10.70], facing: east }
+    - { room: office, type: chair, box: [1.00, 9.65, 1.50, 10.15], facing: west }
+    - { room: office, type: bookshelf, box: [0.20, 8.42, 2.40, 8.77], facing: north }
+    - { room: office, type: armchair, box: [2.30, 10.20, 3.10, 11.00], facing: west }
+    - { room: living_kitchen, type: kitchen_base, box: [10.40, 8.42, 11.00, 10.52], facing: west, note: L leg along the east wall }
+    - { room: living_kitchen, type: kitchen_base, box: [8.00, 10.52, 11.00, 11.12], facing: south, note: "L leg along the rear wall, sink under the window" }
+    - { room: living_kitchen, type: fridge, box: [10.35, 8.42, 11.00, 9.12], facing: west }
+    - { room: living_kitchen, type: cooktop, box: [10.40, 9.70, 11.00, 10.30], facing: west, hood: true }
+    - { room: living_kitchen, type: sink, box: [8.80, 10.52, 9.60, 11.12], facing: south }
+    - { room: living_kitchen, type: island, box: [7.80, 7.42, 8.80, 9.42], facing: west }
+    - { room: living_kitchen, type: stool, box: [7.35, 7.70, 7.75, 8.10], facing: east }
+    - { room: living_kitchen, type: stool, box: [7.35, 8.25, 7.75, 8.65], facing: east }
+    - { room: living_kitchen, type: stool, box: [7.35, 8.80, 7.75, 9.20], facing: east }
+    - { room: living_kitchen, type: dining_table, box: [5.00, 7.55, 6.80, 8.45], facing: south, seats: 6 }
+    - { room: living_kitchen, type: rug, box: [4.00, 9.10, 6.90, 11.00], facing: west }
+    - { room: living_kitchen, type: tv_unit, box: [3.40, 9.80, 3.85, 11.00], facing: east }
+    - { room: living_kitchen, type: sofa, box: [5.80, 9.20, 6.70, 11.05], facing: west, size: "3-seat" }
+    - { room: living_kitchen, type: coffee_table, box: [4.50, 9.70, 5.30, 10.60], facing: west }
+    - { room: living_kitchen, type: plant, box: [7.20, 10.60, 7.60, 11.00], facing: south }
+    - { room: bbq_area, type: grill, box: [15.60, 10.40, 16.50, 11.00], facing: south, note: portable }
+    - { room: bbq_area, type: outdoor_sink, box: [11.30, 10.55, 12.50, 11.10], facing: south }
+    - { room: bbq_wc, type: toilet, box: [14.50, 3.52, 14.90, 4.22], facing: north }
+    - { room: bbq_wc, type: basin, box: [13.74, 3.70, 14.19, 4.20], facing: east }
+    - { room: bbq_storage_a, type: shelving, box: [16.70, 0.40, 17.12, 4.60], facing: west, note: "chairs, cushions, gas" }
+    - { room: bbq_storage_b, type: fridge, box: [13.74, 0.40, 14.40, 1.10], facing: east }
+    - { room: bbq_storage_b, type: kitchen_base, box: [13.74, 1.30, 14.34, 3.20], facing: east, note: prep counter }
+  "2":
+    - { room: main_bedroom, type: bed, box: [0.20, 1.20, 2.20, 3.00], facing: east, size: king 1.80 x 2.00 }
+    - { room: main_bedroom, type: nightstand, box: [0.20, 0.70, 0.60, 1.15], facing: east }
+    - { room: main_bedroom, type: nightstand, box: [0.20, 3.05, 0.60, 3.50], facing: east }
+    - { room: main_bedroom, type: rug, box: [1.40, 0.90, 3.20, 3.30], facing: east }
+    - { room: main_bedroom, type: tv_unit, box: [3.75, 1.30, 4.20, 2.90], facing: west }
+    - { room: main_bedroom, type: plant, box: [3.70, 0.30, 4.10, 0.70], facing: west }
+    - { room: main_closet, type: wardrobe, box: [0.20, 4.12, 1.02, 5.62], facing: east }
+    - { room: main_closet, type: wardrobe, box: [2.18, 4.12, 2.90, 5.62], facing: west }
+    - { room: main_bath, type: shower, box: [0.20, 6.90, 1.60, 8.30], facing: south, glass: "south,east" }
+    - { room: main_bath, type: toilet, box: [2.70, 7.60, 3.10, 8.30], facing: south, note: separate WC compartment }
+    - { room: main_bath, type: partition, box: [2.30, 7.10, 2.38, 8.30], facing: east }
+    - { room: main_bath, type: vanity, box: [2.85, 5.84, 3.40, 7.04], facing: west, basins: 2 }
+    - { room: bedroom_2, type: wardrobe, box: [4.32, 0.20, 4.92, 2.20], facing: east }
+    - { room: bedroom_2, type: bed, box: [4.32, 2.60, 6.22, 4.00], facing: east, size: double 1.40 x 1.90 }
+    - { room: bedroom_2, type: rug, box: [5.10, 1.60, 6.60, 2.55], facing: east }
+    - { room: shared_bath, type: bathtub, box: [7.44, 1.72, 9.12, 2.40], facing: south, note: family bath (kids) }
+    - { room: shared_bath, type: toilet, box: [9.16, 1.72, 9.56, 2.40], facing: south }
+    - { room: shared_bath, type: vanity, box: [8.05, 0.20, 9.05, 0.65], facing: north, basins: 1 }
+    - { room: laundry, type: washer_dryer, box: [7.44, 2.52, 8.04, 3.08], facing: north, note: "stacked; water to greywater; room is shallow, so keep units 0.56 m deep" }
+    - { room: laundry, type: utility_counter, box: [8.04, 2.52, 9.58, 3.08], facing: north, sink: true }
+    - { room: laundry, type: cupboard, box: [9.00, 3.20, 9.58, 4.00], facing: west }
+    - { room: linen, type: cupboard, box: [10.60, 0.90, 11.00, 3.45], facing: west, note: built-in linen cupboard }
+    - { room: office, type: desk, box: [0.20, 9.10, 0.90, 10.70], facing: east }
+    - { room: office, type: chair, box: [1.00, 9.65, 1.50, 10.15], facing: west }
+    - { room: office, type: bookshelf, box: [0.20, 8.42, 2.40, 8.77], facing: north }
+    - { room: office, type: armchair, box: [2.30, 10.20, 3.10, 11.00], facing: west }
+    - { room: living_kitchen, type: kitchen_base, box: [10.40, 8.42, 11.00, 10.52], facing: west, note: L leg along the east wall }
+    - { room: living_kitchen, type: kitchen_base, box: [8.00, 10.52, 11.00, 11.12], facing: south, note: "L leg along the rear wall, sink under the window" }
+    - { room: living_kitchen, type: fridge, box: [10.35, 8.42, 11.00, 9.12], facing: west }
+    - { room: living_kitchen, type: cooktop, box: [10.40, 9.70, 11.00, 10.30], facing: west, hood: true }
+    - { room: living_kitchen, type: sink, box: [8.80, 10.52, 9.60, 11.12], facing: south }
+    - { room: living_kitchen, type: island, box: [7.80, 7.42, 8.80, 9.42], facing: west }
+    - { room: living_kitchen, type: stool, box: [7.35, 7.70, 7.75, 8.10], facing: east }
+    - { room: living_kitchen, type: stool, box: [7.35, 8.25, 7.75, 8.65], facing: east }
+    - { room: living_kitchen, type: stool, box: [7.35, 8.80, 7.75, 9.20], facing: east }
+    - { room: living_kitchen, type: dining_table, box: [5.00, 7.55, 6.80, 8.45], facing: south, seats: 6 }
+    - { room: living_kitchen, type: rug, box: [4.00, 9.10, 6.90, 11.00], facing: west }
+    - { room: living_kitchen, type: tv_unit, box: [3.40, 9.80, 3.85, 11.00], facing: east }
+    - { room: living_kitchen, type: sofa, box: [5.80, 9.20, 6.70, 11.05], facing: west, size: "3-seat" }
+    - { room: living_kitchen, type: coffee_table, box: [4.50, 9.70, 5.30, 10.60], facing: west }
+    - { room: living_kitchen, type: plant, box: [7.20, 10.60, 7.60, 11.00], facing: south }
+    - { room: living_kitchen, type: armchair, box: [3.70, 6.10, 4.50, 6.90], facing: east }
+    - { room: suite_bedroom, type: wardrobe, box: [16.52, 0.20, 17.12, 3.28], facing: west, note: "built-in, east wall" }
+    - { room: suite_bedroom, type: bed, box: [13.74, 0.94, 15.74, 2.54], facing: east, size: queen 1.60 x 2.00 }
+    - { room: suite_bedroom, type: nightstand, box: [13.74, 0.40, 14.14, 0.86], facing: east }
+    - { room: suite_entry, type: kitchenette, box: [14.04, 4.80, 14.94, 5.20], facing: south, note: "shallow niche clear of the entry door swing: mini fridge, coffee machine, small sink" }
+    - { room: suite_bath, type: shower, box: [16.22, 4.30, 17.12, 5.20], facing: south, glass: "south,west" }
+    - { room: suite_bath, type: toilet, box: [16.42, 3.45, 17.12, 3.85], facing: west }
+    - { room: suite_bath, type: basin, box: [15.40, 4.75, 15.95, 5.20], facing: south }
+```

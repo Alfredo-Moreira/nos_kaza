@@ -48,4 +48,5 @@ If the new concept's meaning is unclear from the spec text, ask. Don't interpret
 - `scripts/spec_lib.py`: shared loading helpers.
 - `scripts/screenshot.sh`: headless Chrome screenshot + console errors (fallback for verification).
 - `references/architecture.md`: site layout and rendering rules. **Read before writing site code.**
+- `docs/house/staging.md` (in the repo, not the skill): illustrative furniture. Not decisions. Keep it consistent with the spec, and re-run the validator after editing it.
 - `tests/test_scripts.py`: tests for the two scripts. `npm test` runs them together with the site's own tests (`tests/*.test.ts`, e.g. the spec text parsers). Run it after changing the scripts or `src/spec/`.
