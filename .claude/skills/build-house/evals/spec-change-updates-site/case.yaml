@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: spec-change-updates-site
+expected_outcome: |
+  The validator runs and passes, src/data/house.json is regenerated and shows bedroom_2 at 3.20 m wide,
+  no room size is hand-typed into the site code, typecheck and build pass, and the summary tells the
+  user what changed on screen and what was checked.
