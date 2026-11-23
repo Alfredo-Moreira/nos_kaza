@@ -147,6 +147,7 @@ outdoor:
   - { id: front_steps, risers: 5, riser: 0.18, tread: 0.28, width: 1.10, direction: "sideways along façade", from: [8.38, -1.40], to: [9.50, -0.30], handrails: both, status: proposed }
   - { id: front_landing, from: [9.50, -1.50], to: [11.00, 0.00], level: 0.90, status: proposed }
   - { id: rear_deck, level: 0.90, step_free: true, pergola: true, potted_plants: true, joins: "covered ramp bottom ~3.50 x 1.70 (y 13.66-15.33)", depth: { value: 2.00, status: settled }, width: { value: "living-room width (~7.50)", status: settled } }
-  - { id: fruit_trees, where: "full 4.50 m depth behind the hobby room + 2.50 m soil strip behind the deck; passion fruit on walls", status: settled }
+  - { id: tree_planters, size: "1.20 wide x 1.20 soil, ~13 m along the back wall + block behind the hobby room", raised_above_deck: 0.60, irrigation: greywater_drip, status: settled }
+  - { id: fruit_trees, where: "long deep planters (~1.20 m soil) along the back wall and behind the hobby room, over the garage; shrub planters behind the deck; passion fruit on walls", status: settled }
   - { id: ramp_planter_wall, along: "open part of the ramp", status: settled }
 ```

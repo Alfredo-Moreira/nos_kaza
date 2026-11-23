@@ -2,6 +2,19 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-23 — [garden] Tree planters 1.20 m wide × 1.20 m soil along the back wall + a block behind the hobby room, raised 0.60 m as seating edges — me
+- 2026-11-23 — [cistern] Buried 20 m³ concrete tank (~4.00 × 2.50 × 2.00) under the pump room, hatch + fixed ladder — me
+- 2026-11-23 — [basement] Garage layout rev. 5 accepted — me
+- 2026-11-23 — [basement] Garage = the "first plan": one left turn into a wide rear aisle, nose-in spacious spaces, storage/pump/battery behind the spaces — me
+- 2026-11-23 — [garden] Fruit trees go in long deep planters on the main floor; no natural-ground tree corner; the garage extends under the whole garden — me
+- 2026-11-23 — [basement] The cistern alone goes on a new level −2; the garage, stair door, pump room, battery room and storage stay on level −1 — me
+- 2026-11-23 — [basement] Garden must not be affected further; the tree corner stays natural ground; storage may shrink as needed to keep parking spacious — me
+- 2026-11-23 — [basement] Parking must be very spacious (priority over storage); storage = per-apartment cages + a shared tools bay with workbench; a car-wash tap + drain — me
+- 2026-11-23 — [basement] EV conduits to every space; polished concrete floor; painted block walls — me
+- 2026-11-23 — [basement] Mechanical ventilation with a CO sensor, motion LEDs, floor drain + sump pump — me
+- 2026-11-23 — [basement] Separate fire-rated battery room next to the utility room, not under a bedroom — me
+- 2026-11-23 — [basement] Utility room at the front beside the stair, cistern hatch in its floor — me
+- 2026-11-23 — [basement] Basement extends under most of the rear garden as a turning aisle; rear-left tree corner stays natural ground; deep planters behind the deck — me — (replaces "under the building only"; cars could not turn at the ramp bottom)
 - 2026-11-23 — [second] No guest WC in my apartment (the shared bathroom serves guests); 2 bedrooms + office kept — me
 - 2026-11-23 — [second] Landing room = guest suite: queen-size bedroom 3.38 × 3.08 with a built-in wardrobe, small entry with a kitchenette niche, 1.76 × 1.80 bathroom — me
 - 2026-11-23 — [second] Finishes, kitchen, glass, guards = the brother's floor — me

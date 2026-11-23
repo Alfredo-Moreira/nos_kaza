@@ -49,13 +49,13 @@ The parents want greenery and **small fruit trees (bananas, mango, etc.) around 
 - **Floor heights**: 3.20 m floor to floor above ground (2.70 m clear ceilings), **2.60 m in the basement** (about 2.30 m clear, enough for large SUVs with roof rails; it is a garage and storage only).
 - **Ground floor raised 0.90 m above the street** (5 steps of about 0.18 m). This is the smallest raise that lets a code-compliant ramp fit.
 - **Car ramp** on the **right side** (facing the house from the street), 3.50 m wide, about 16.90 m long. It starts at the street line with a 5.00 m waiting area at 4%, uses 3.50 m transitions at 9% and an 18% main slope, and ends in the rear garden. Only its **last ~1.70 m** is deep enough to cover at the ground-floor level. That piece is covered and joins the parents' rear deck. The open part of the ramp gets a **planter-topped wall** along its edge.
-- **Basement**: under the building footprint only, plus the ramp. Besides 3 cars, it holds a **shared utility room** where every system is easy to reach: the cistern hatch and pump, the greywater tank and filter, the electrical panel, the solar inverter, and a **battery bank that can power all apartments for up to 24 h** in an outage. It also holds **shared storage**.
+- **Basement**: under the building, plus the ramp, **plus the whole rear garden** (the turning aisle). The fruit trees grow in **long deep planters** on the main (garden) floor above. Besides 3 cars, it holds a **shared utility room** where every system is easy to reach: the cistern hatch and pump, the greywater tank and filter, the electrical panel, the solar inverter, and a **battery bank that can power all apartments for up to 24 h** in an outage. It also holds **shared storage**.
 - **Roof access**: the shared stairwell continues to the roof through a small enclosed **stair-top room with a lockable door**. The gardens and tree strips stay on natural ground.
 - **Glazing**: floor-to-ceiling sliding glass on the front and back façades of every floor. The side walls are solid (neighbour boundaries).
 - **Balconies**: about 1.50 m deep. First floor: front only (the brother's own). Second floor: front only. They shade the glass below. The main grilling spot is the shared first-floor BBQ area. The parents' rear glass opens to the garden under a pergola.
 - **Look (warm modern)**: off-white render, a dark basalt stone base, marine-grade wood-look composite slats (screens, pergola), dark bronze aluminium frames, and planters along the balcony edges on greywater drip.
 
-Four levels: **basement** (garage + water tank), **ground** (parents), **first** (brother), **second** (me).
+Five levels: **cistern −2** (water reserve only), **basement −1** (garage, pump room, batteries, storage), **ground** (parents), **first** (brother), **second** (me).
 
 ```yaml
 site:
@@ -87,6 +87,7 @@ roof:
   type: { value: flat, status: settled }
   use: { value: "service only: solar panels, Starlink, per-apartment water tanks", status: settled }
 floors:                                                  # floor_to_floor heights decided later
+  - { level: -2, name: cistern, occupant: shared, file: floors/-2-services.md, status: settled }
   - { level: -1, name: basement, occupant: shared, file: floors/-1-basement.md, status: settled }
   - { level: 0, name: ground, occupant: parents, file: floors/00-ground.md, status: settled }
   - { level: 1, name: first, occupant: brother, file: floors/01-first.md, status: settled }
@@ -95,7 +96,7 @@ program:
   garage_cars: { value: 3, status: settled }             # minimum
   garage_level: { value: basement, status: settled }
   garage_access: { value: ramp, status: settled }
-  basement_extent: { value: "under the building footprint (+ ramp) only", status: settled }
+  basement_extent: { value: "under the building + ramp + the whole rear garden (turning aisle); trees in long deep planters above", status: settled }
   basement_storage: { value: true, status: settled }
   lift: { value: false, status: settled }
   lift_shaft: { value: false, status: settled }
@@ -116,7 +117,7 @@ ramp:
   rear_garden_access: { value: "parents' private; only through their apartment", status: settled }
   roof_access: { value: "stairwell continues to a lockable stair-top room", status: settled }
 utility_room:
-  location: { value: basement, status: settled }
+  location: { value: "basement -1, back, under the parents' deck (pump room + battery room)", status: proposed }
   contains: { value: ["cistern hatch + pump", "greywater tank + filter", "electrical panel", "solar inverter", "battery bank", "shared storage"], status: settled }
   battery_backup_hours: { value: 24, status: settled }    # all apartments
   battery_capacity_kwh: { value: 30, status: proposed }   # ~3 apartments + pumps for 24 h; size with an electrician
@@ -124,7 +125,7 @@ utility_room:
   green_space: { value: "fruit-tree strips 2-3 m around the house edge + rear garden + garden over the ramp cover", status: settled }
   fruit_trees: { value: [banana, mango, "other small fruit"], status: settled }
 water:
-  cistern: { value: "below basement level if needed; sized for 5-6 people x 30 days", status: settled }
+  cistern: { value: "alone on level -2 below the garage; sized for 5-6 people x 30 days", status: settled }
   cistern_volume_m3: { value: 20, status: proposed }
   rooftop_tanks: { value: "one per apartment, separate, gravity-fed", status: settled }
   rooftop_tank_volumes_l: { value: { parents: 1000, brother: 2000, me: 1000 }, status: proposed }
