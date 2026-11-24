@@ -2,6 +2,9 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-24 — [roof] Roof tap fed from the tanks with a hose point, and 0.60 m paths to every panel row, for cleaning off Saharan dust — me
+- 2026-11-24 — [roof] Solar water heating: 2 collectors + 300 L tank at the right end of the front roof, electric backup, gravity-fed — me
+- 2026-11-24 — [roof] The BBQ lounge's pergola becomes a solar pergola (12 panels); the front roof keeps 16; 28 in total, meeting the 27 target regardless of orientation — me
 - 2026-11-24 — [second] Weatherproof cupboard at the end of the BBQ lounge counter for cushions and grill tools — me
 - 2026-11-24 — [second] Planter boxes on the front balcony, house side, between the sliders, on greywater drip — me
 - 2026-11-24 — [second] 1.30 m linen cupboard opening onto the hall, built into bedroom 3's back corner; bedroom 3's door shifts right — me

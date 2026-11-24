@@ -80,7 +80,7 @@ rooms:   # origin = interior SW corner, size = [width_x, depth_y]
   - { id: bbq_lounge, name: BBQ lounge (outdoor, on top of the double parking bay), origin: { value: [11.32, 5.32], status: settled }, size: { value: [6.00, 6.00], status: settled } }
 bbq_lounge:
   over: { value: "parking bay for cars 2 and 3", status: settled }
-  cover: { value: pergola, status: settled }
+  cover: { value: "solar pergola: 12 panels form its roof (revised 2026-11-24); the strip over the roof stair stays open", status: settled }
   guard: { value: "solid, not glass, tall (kid-safe), as Design 1's BBQ terrace", status: settled }
   guard_height: { value: 1.30, status: proposed }   # as Design 1's kid-safe guards
   columns: { value: [[17.02, 5.32, 17.32, 5.62], [17.02, 11.02, 17.32, 11.32]], status: proposed }   # 0.30 m square at the two outer corners, down to the ground; the house wall carries the other side

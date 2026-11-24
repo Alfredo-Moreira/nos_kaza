@@ -126,7 +126,8 @@ water:
   greywater: { value: "as Design 1: sinks/showers -> tank -> daily drip irrigation", status: proposed }
   rainwater: { value: "as Design 1: roof rain -> first-flush filter -> greywater tank + planters", status: proposed }
 energy:
-  solar_panels: { value: "as many as fit; check whether 27 fit the smaller roof", status: settled }
+  solar_panels: { value: "28: 16 on the front roof + 12 on the BBQ lounge's solar pergola; up to 8 more on the sloped roof once north is known", status: settled }   # revised 2026-11-24
+  hot_water: { value: "solar water heating on the roof (2 collectors + 300 L), electric backup", status: settled }
   starlink: { value: "one dish for now; may need more than one", status: proposed }
   battery_backup_hours: { value: 24, status: proposed }   # as Design 1
 style:

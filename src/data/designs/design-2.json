@@ -365,7 +365,11 @@
     },
     "energy": {
       "solar_panels": {
-        "value": "as many as fit; check whether 27 fit the smaller roof",
+        "value": "28: 16 on the front roof + 12 on the BBQ lounge's solar pergola; up to 8 more on the sloped roof once north is known",
+        "status": "settled"
+      },
+      "hot_water": {
+        "value": "solar water heating on the roof (2 collectors + 300 L), electric backup",
         "status": "settled"
       },
       "starlink": {
@@ -1880,7 +1884,7 @@
           "status": "settled"
         },
         "cover": {
-          "value": "pergola",
+          "value": "solar pergola: 12 panels form its roof (revised 2026-11-24); the strip over the roof stair stays open",
           "status": "settled"
         },
         "guard": {
@@ -2364,11 +2368,11 @@
       },
       "solar": {
         "panels": {
-          "value": "target 27; settle once true north is known (needs the sloped roof too)",
+          "value": "28 now: 16 on the front flat roof + 12 on the BBQ lounge's solar pergola; up to 8 more on the sloped roof once north is known",
           "status": "settled"
         },
         "flat_roof": {
-          "value": "~18-20 panels in rows over the street-side rooms, clear of the shared-bath skylight",
+          "value": "16 panels in rows over the street-side rooms, clear of the shared-bath skylight; solar water heating at the right end",
           "status": "settled"
         },
         "sloped_roof": {
@@ -2394,7 +2398,7 @@
             {
               "x": [
                 6.3,
-                13.3
+                11.0
               ],
               "y": [
                 0.5,
@@ -2405,7 +2409,28 @@
           "status": "proposed"
         },
         "flat_count": {
-          "value": 20,
+          "value": 16,
+          "status": "proposed"
+        },
+        "pergola": {
+          "value": "solar pergola over the BBQ lounge: panels form its roof",
+          "status": "settled"
+        },
+        "pergola_zone": {
+          "value": {
+            "x": [
+              12.45,
+              17.15
+            ],
+            "y": [
+              5.45,
+              11.15
+            ]
+          },
+          "status": "proposed"
+        },
+        "pergola_count": {
+          "value": 12,
           "status": "proposed"
         },
         "orientation": {
@@ -2441,6 +2466,51 @@
             ]
           ],
           "status": "proposed"
+        }
+      },
+      "hot_water": {
+        "system": {
+          "value": "solar water heating: 2 collectors + 300 L tank, electric backup; gravity-fed",
+          "status": "settled"
+        },
+        "collectors": {
+          "value": [
+            [
+              11.25,
+              0.7,
+              12.25,
+              2.7
+            ],
+            [
+              12.3,
+              0.7,
+              13.3,
+              2.7
+            ]
+          ],
+          "status": "proposed"
+        },
+        "tank": {
+          "value": {
+            "box": [
+              11.3,
+              2.95,
+              13.25,
+              3.55
+            ],
+            "litres": 300
+          },
+          "status": "proposed"
+        }
+      },
+      "maintenance": {
+        "roof_tap": {
+          "value": "fed from the tanks, with a hose point, for cleaning dust off the panels",
+          "status": "settled"
+        },
+        "cleaning_paths": {
+          "value": "0.60 m between panel rows",
+          "status": "settled"
         }
       },
       "ac_outdoor_units": {

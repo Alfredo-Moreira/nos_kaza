@@ -48,6 +48,8 @@ export function SlopedRoof({ roof, mats, review }: { roof: RoofModel; mats: Mate
     const solids: Solid[] = [];
     const glass: Solid[] = [];
     const frames: Solid[] = [];
+    const collectors: THREE.BufferGeometry[] = [];
+    const tanks: THREE.BufferGeometry[] = [];
     if (s) {
       const [x0, y0, x1, y1] = s.box;
       const slab = structure.slab, ext = structure.exterior, int = structure.interior;
@@ -72,6 +74,29 @@ export function SlopedRoof({ roof, mats, review }: { roof: RoofModel; mats: Mate
         solids.push({ box: [xx[0], y0, xx[1], y1 + int], z0: 0, z1: s.rise });
       }
     }
+    // solar water heating: tilted collectors, with the hot-water tank on a frame behind them
+    const hw = (roof.level as Record<string, any>).hot_water ?? {};
+    for (const c of val<Box[]>(hw.collectors) ?? []) {
+      // a box with 0..1 UVs tilted up toward the back, so the cell texture maps once per collector
+      const w = c[2] - c[0], d = c[3] - c[1];
+      const g = new THREE.BoxGeometry(w, 0.08, d);
+      g.rotateX(Math.atan2(0.6, d));
+      g.translate((c[0] + c[2]) / 2, 0.65, -(c[1] + c[3]) / 2);
+      collectors.push(g);
+      for (const [lx, ly] of [[c[0] + 0.05, c[1] + 0.05], [c[2] - 0.1, c[1] + 0.05], [c[0] + 0.05, c[3] - 0.1], [c[2] - 0.1, c[3] - 0.1]]) {
+        frames.push({ box: [lx, ly, lx + 0.05, ly + 0.05], z0: 0, z1: ly > c[1] + 0.5 ? 0.9 : 0.3 });
+      }
+    }
+    const tank = val<{ box?: Box }>(hw.tank)?.box;
+    if (tank) {
+      const r = (tank[3] - tank[1]) / 2, len = tank[2] - tank[0];
+      const g = new THREE.CylinderGeometry(r, r, len, 20);
+      g.rotateZ(Math.PI / 2);
+      g.translate((tank[0] + tank[2]) / 2, 1.05 + r, -(tank[1] + tank[3]) / 2);
+      tanks.push(metreUVs(g));
+      for (const lx of [tank[0] + 0.1, tank[2] - 0.15]) frames.push({ box: [lx, tank[1] + 0.1, lx + 0.05, tank[3] - 0.1], z0: 0, z1: 1.05 });
+    }
+
     // skylights over the top floor's rooms that the spec lists
     const top = design.house.levels.filter((l) => typeof l.level === "number").sort((a, b) => (b.level as number) - (a.level as number))[0];
     const sky = val<{ rooms?: string[]; size?: [number, number] }>((top as Record<string, any> | undefined)?.skylights);
@@ -85,15 +110,20 @@ export function SlopedRoof({ roof, mats, review }: { roof: RoofModel; mats: Mate
       glass.push({ box: [cx - w / 2, cy - d / 2, cx + w / 2, cy + d / 2], z0: 0.12, z1: 0.16 });
     }
     const merged = parts.length ? parts : null;
-    return { parts: merged, solids: mergeSolids(solids), frames: mergeSolids(frames), glass: mergeSolids(glass) };
+    return { parts: merged, solids: mergeSolids(solids), frames: mergeSolids(frames), glass: mergeSolids(glass), collectors, tanks };
   }, [design, roof]);
-  useEffect(() => () => { geo.parts?.forEach((p) => p.dispose()); geo.solids?.dispose(); geo.frames?.dispose(); geo.glass?.dispose(); }, [geo]);
+  useEffect(() => () => {
+    geo.parts?.forEach((p) => p.dispose()); geo.solids?.dispose(); geo.frames?.dispose(); geo.glass?.dispose();
+    geo.collectors.forEach((g) => g.dispose()); geo.tanks.forEach((g) => g.dispose());
+  }, [geo]);
   return (
     <group>
       {geo.parts?.map((p, i) => <mesh key={i} geometry={p} material={mats.render} castShadow receiveShadow />)}
       {geo.solids && <mesh geometry={geo.solids} material={mats.render} castShadow receiveShadow />}
       {geo.frames && <mesh geometry={geo.frames} material={mats.bronze} castShadow receiveShadow />}
       {geo.glass && <mesh geometry={geo.glass} material={mats.glass} />}
+      {geo.collectors.map((g, i) => <mesh key={`c${i}`} geometry={g} material={mats.solar} castShadow receiveShadow />)}
+      {geo.tanks.map((g, i) => <mesh key={`t${i}`} geometry={g} material={mats.tank} castShadow receiveShadow />)}
       {review && roof.sloped?.proposed && geo.parts?.map((p, i) => <mesh key={`r${i}`} geometry={p} material={mats.review} renderOrder={10} />)}
     </group>
   );
