@@ -1,0 +1,33 @@
+{
+  "generated_from": "docs/designs (run .claude/skills/build-house/scripts/export_spec.py)",
+  "designs": [
+    {
+      "id": "design-1",
+      "name": "Design 1",
+      "summary": "Warm modern house with one apartment per floor off a shared stair, a garage underneath and a garden at the back",
+      "stage": "ready",
+      "exported": true,
+      "errors": 0,
+      "counts": {
+        "levels": 5,
+        "bedrooms": 7,
+        "bathrooms": 7,
+        "toilets": 3
+      }
+    },
+    {
+      "id": "design-2",
+      "name": "Design 2",
+      "summary": "One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge",
+      "stage": "ready",
+      "exported": true,
+      "errors": 0,
+      "counts": {
+        "levels": 3,
+        "bedrooms": 5,
+        "bathrooms": 4,
+        "toilets": 2
+      }
+    }
+  ]
+}

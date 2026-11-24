@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 763.4 545" role="img" aria-labelledby="t">
+  <title id="t">Nôs Kaza</title>
+  <path fill="#24262A" fill-rule="evenodd" d="M274.2 0H489.2A42.5 42.5 0 0 1 531.7 42.5V257.5A42.5 42.5 0 0 1 489.2 300H274.2A42.5 42.5 0 0 1 231.7 257.5V42.5A42.5 42.5 0 0 1 274.2 0Z"/>
+  <path fill="#F3F2ED" fill-rule="evenodd" d="M306.7 199.1A75 75 0 1 0 456.7 199.1A75 75 0 1 0 306.7 199.1ZM339.2 199.1A42.5 42.5 0 1 0 424.2 199.1A42.5 42.5 0 1 0 339.2 199.1Z"/>
+  <path fill="#F2AE2F" fill-rule="evenodd" d="M298 68.9L381.7 26.2L465.5 68.9L465.5 105.4L381.7 62.8L298 105.4Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M0 442H22V542H0Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M0 484A45 45 0 0 1 90 484H68A23 23 0 0 0 22 484Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M68 483H90V542H68Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M105 492A53 53 0 1 0 211 492A53 53 0 1 0 105 492ZM127 492A31 31 0 1 0 189 492A31 31 0 1 0 127 492Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M101 402.9L158 370L215 402.9L215 428.3L158 395.4L101 428.3Z"/>
+  <path fill="none" stroke="#24262A" stroke-width="22" d="M289.4 463.2A26.5 20 0 1 0 264.5 490A28.5 22 0 1 1 237.7 519.5"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M350 392H372V542H350Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M401.5 442L430.5 442L361 522.6L361 489Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M380.8 482.9L396.2 464.9L436.4 542L411.6 542Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M442.4 492A53 53 0 1 0 548.4 492A53 53 0 1 0 442.4 492ZM464.4 492A31 31 0 1 0 526.4 492A31 31 0 1 0 464.4 492Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M526.4 442H548.4V542H526.4Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M563.4 442L643.4 442L643.4 464L592.1 520L643.4 520L643.4 542L563.4 542L563.4 520L614.7 464L563.4 464Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M657.4 492A53 53 0 1 0 763.4 492A53 53 0 1 0 657.4 492ZM679.4 492A31 31 0 1 0 741.4 492A31 31 0 1 0 679.4 492Z"/>
+  <path fill="#24262A" fill-rule="evenodd" d="M741.4 442H763.4V542H741.4Z"/>
+</svg>

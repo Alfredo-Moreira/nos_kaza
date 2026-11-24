@@ -3,7 +3,8 @@
 // one Starlink dish per apartment on the stair-top room roof.
 // The spec fixes counts, sizes and zones, not exact positions, so everything here is
 // "indicative". Shared by the 3D roof and the 2D roof plan so they always match.
-import { type Box, house, stairBox, structure, val } from "../spec/read";
+import { type Design, xyBox } from "../spec/design";
+import { type Box, val } from "../spec/read";
 import type { RoofModel } from "./levelModel";
 
 /** Portrait solar panel (about 450 W): width along x, depth before tilt, tilt, raise. */
@@ -20,23 +21,11 @@ export interface RoofLayout {
   masts: Array<{ x: number; y: number }>; // one Starlink dish per apartment
 }
 
-export function roofLayout(roof: RoofModel): RoofLayout {
-  const spec = roof.level as Record<string, any>;
-  const stair = stairBox();
-  const out: RoofLayout = { solarZones: [], panels: [], tanks: [], ac: [], masts: [] };
-  if (!stair) return out;
-  const wall = structure.exterior;
-  const back = val<number>(house.overview.footprint?.building_depth) ?? 11.32;
-  const lotWidth = val<[number, number]>(house.overview.site?.lot_size)?.[0] ?? 17.32;
-
-  const count = val<number>(spec.solar?.panels) ?? 0;
+/** Rows of panels filling the zones in order, up to `count`. */
+function fillPanels(zones: Box[], count: number, out: RoofLayout) {
   const run = PANEL.d * Math.cos(PANEL.tilt);
-  out.solarZones = [
-    [wall + 0.3, stair[3] + 0.4, stair[0] - 0.3, back - wall - 0.3], // rear wing
-    [wall + 0.3, wall + 0.4, stair[0] - 0.3, stair[3] - 0.2], // front left
-  ];
   let placed = 0;
-  for (const z of out.solarZones) {
+  for (const z of zones) {
     for (let y = z[1]; y + run <= z[3] && placed < count; y += run + PANEL.path) {
       for (let x = z[0]; x + PANEL.w <= z[2] && placed < count; x += PANEL.w + 0.02) {
         out.panels.push({ box: [x, y, x + PANEL.w, y + run], cx: x + PANEL.w / 2, cy: y + run / 2 });
@@ -44,6 +33,54 @@ export function roofLayout(roof: RoofModel): RoofLayout {
       }
     }
   }
+}
+
+/** A roof whose spec places the kit itself: solar zones and count, tank centres, AC boxes,
+ * the louvre enclosure and Starlink masts (design-2 onward). */
+/** A spec value that should be a list; descriptive text (design-1's zones) counts as none. */
+const list = <T,>(field: unknown): T[] => {
+  const v = val<unknown>(field as any);
+  return Array.isArray(v) ? (v as T[]) : [];
+};
+
+function explicitLayout(spec: Record<string, any>): RoofLayout | undefined {
+  const zones = list<unknown>(spec.solar?.zones).map(xyBox).filter((b): b is Box => !!b);
+  if (!zones.length) return undefined;
+  const out: RoofLayout = { solarZones: zones, panels: [], tanks: [], ac: [], masts: [] };
+  const count = val<number>(spec.solar?.flat_count) ?? val<number>(spec.solar?.panels) ?? 0;
+  fillPanels(zones, typeof count === "number" ? count : 0, out);
+  const raw = val<unknown>(spec.water_tanks?.volumes_l);
+  const volumes = Array.isArray(raw) ? (raw as number[]) : Object.values((raw ?? {}) as Record<string, number>);
+  const centres = list<[number, number]>(spec.water_tanks?.centers);
+  volumes.forEach((litres, i) => {
+    const c = centres[i];
+    if (c) out.tanks.push({ x: c[0], y: c[1], r: Math.sqrt(litres / 1000 / (Math.PI * TANK_HEIGHT)), h: TANK_HEIGHT });
+  });
+  out.ac = list<Box>(spec.ac_boxes);
+  const enclosure = val<unknown>(spec.kit_enclosure);
+  out.enclosure = Array.isArray(enclosure) ? (enclosure as Box) : undefined;
+  out.kitZone = out.enclosure;
+  out.masts = list<[number, number]>(spec.starlink?.masts).map(([x, y]) => ({ x, y }));
+  return out;
+}
+
+export function roofLayout(design: Design, roof: RoofModel): RoofLayout {
+  const spec = roof.level as Record<string, any>;
+  const explicit = explicitLayout(spec);
+  if (explicit) return explicit;
+  const stair = design.stair;
+  const out: RoofLayout = { solarZones: [], panels: [], tanks: [], ac: [], masts: [] };
+  const back = design.buildingDepth;
+  if (!stair || back === undefined) return out;
+  const wall = design.structure.exterior;
+  const lotWidth = design.lot.size[0];
+
+  const count = val<number>(spec.solar?.panels) ?? 0;
+  out.solarZones = [
+    [wall + 0.3, stair[3] + 0.4, stair[0] - 0.3, back - wall - 0.3], // rear wing
+    [wall + 0.3, wall + 0.4, stair[0] - 0.3, stair[3] - 0.2], // front left
+  ];
+  fillPanels(out.solarZones, count, out);
 
   const zone: Box = [stair[2] + wall + 0.3, wall + 0.3, lotWidth - wall - 0.3, stair[3]];
   out.kitZone = zone;

@@ -1,35 +1,78 @@
-"""Shared loading helpers for the Nôs Kaza house spec (docs/house/)."""
+"""Shared loading helpers for the Nôs Kaza house designs (docs/designs/<id>/)."""
 import re
 from pathlib import Path
 
 import yaml
 
 YAML_BLOCK = re.compile(r"```yaml\n(.*?)```", re.S)
+DESIGNS_DIR = Path("docs") / "designs"
+DESIGN_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+# draft: index only, no geometry. plan: geometry exported, the site shows 2D plans only.
+# ready: everything (3D and 2D).
+STAGES = ("draft", "plan", "ready")
+EXPORTED_STAGES = ("plan", "ready")
 # Render order of levels; "roof" sorts last.
 LEVEL_ORDER = {"roof": 99}
+# Room ids the landing page counts (docs/designs/README.md, "Room ids").
+BEDROOM = re.compile(r"^(.*_)?bedroom(_\d+)?$")
+BATHROOM = re.compile(r"(^|_)bath($|_)")
+TOILET = re.compile(r"(^|_)wc($|_)")
 
 
-def spec_files(root):
-    """Return the overview plus every floor file, skipping the template."""
-    house = Path(root) / "docs" / "house"
-    floors = sorted(p for p in (house / "floors").glob("*.md") if not p.name.startswith("_"))
-    return [house / "00-overview.md", *floors]
+def _natural(text):
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", text)]
+
+
+def designs_root(root):
+    return Path(root) / DESIGNS_DIR
+
+
+def design_ids(root):
+    """Every design folder under docs/designs/, in natural order (design-2 before design-10).
+    Folders starting with "_" or "." are not designs."""
+    base = designs_root(root)
+    if not base.is_dir():
+        return []
+    ids = [p.name for p in base.iterdir() if p.is_dir() and not p.name.startswith(("_", "."))]
+    return sorted(ids, key=_natural)
+
+
+def design_dir(root, design_id):
+    return designs_root(root) / design_id
+
+
+def spec_files(design_path):
+    """Return the overview plus every floor file of one design, skipping templates."""
+    design_path = Path(design_path)
+    floors_dir = design_path / "floors"
+    floors = sorted(p for p in floors_dir.glob("*.md") if not p.name.startswith("_")) if floors_dir.is_dir() else []
+    return [design_path / "00-overview.md", *floors]
 
 
 def load_block(path):
     """Parse the first yaml block in a spec markdown file."""
-    match = YAML_BLOCK.search(Path(path).read_text())
+    path = Path(path)
+    if not path.exists():
+        raise ValueError(f"{path.name}: file is missing")
+    match = YAML_BLOCK.search(path.read_text())
     if not match:
-        raise ValueError(f"{path}: no ```yaml block found")
+        raise ValueError(f"{path.name}: no ```yaml block found")
     try:
-        return yaml.safe_load(match.group(1))
+        data = yaml.safe_load(match.group(1))
     except yaml.YAMLError as exc:
-        raise ValueError(f"{path}: yaml does not parse: {exc}") from exc
+        raise ValueError(f"{path.name}: yaml does not parse: {exc}") from exc
+    if data is None:
+        return {}
+    if not isinstance(data, dict):
+        raise ValueError(f"{path.name}: yaml block is not a mapping")
+    return data
 
 
 def level_key(data):
     level = data.get("level")
-    return LEVEL_ORDER.get(level, level) if level is not None else -99
+    if isinstance(level, int) and not isinstance(level, bool):
+        return level
+    return LEVEL_ORDER.get(level, -99) if isinstance(level, str) else -99
 
 
 def value(field):
@@ -37,14 +80,85 @@ def value(field):
     return field.get("value") if isinstance(field, dict) and "value" in field else field
 
 
+def design_meta(design_id, overview):
+    """The overview's `design` block as plain values. A design without one is a draft."""
+    block = (overview or {}).get("design")
+    block = block if isinstance(block, dict) else {}
+    stage = value(block.get("stage"))
+    name, summary = value(block.get("name")), value(block.get("summary"))
+    return {
+        "id": design_id,
+        "name": name if isinstance(name, str) and name.strip() else None,
+        "summary": summary if isinstance(summary, str) and summary.strip() else None,
+        "stage": stage if stage in STAGES else "draft",
+    }
+
+
+def _pair(field):
+    v = value(field)
+    if isinstance(v, (list, tuple)) and len(v) == 2 and all(isinstance(n, (int, float)) for n in v):
+        return float(v[0]), float(v[1])
+    return None
+
+
+def lot_box(overview):
+    """The lot as (x0, y0, x1, y1) in house coordinates, from site.lot_size and site.lot_origin.
+    Without a lot_origin, the lot starts at the street line, front_strip in front of the house."""
+    site = (overview or {}).get("site") or {}
+    size = _pair(site.get("lot_size"))
+    if not size:
+        return None
+    origin = _pair(site.get("lot_origin"))
+    if origin is None:
+        strip = value(site.get("front_strip"))
+        origin = (0.0, -float(strip) if isinstance(strip, (int, float)) else 0.0)
+    return (round(origin[0], 3), round(origin[1], 3), round(origin[0] + size[0], 3), round(origin[1] + size[1], 3))
+
+
+def stair_box(levels):
+    """The shared stair's interior box, from whichever level defines `box_interior`."""
+    for data in levels:
+        for stair in data.get("stairs") or []:
+            box = value(stair.get("box_interior")) if isinstance(stair, dict) else None
+            if isinstance(box, dict) and _pair(box.get("x")) and _pair(box.get("y")):
+                (x0, x1), (y0, y1) = _pair(box["x"]), _pair(box["y"])
+                return (x0, y0, x1, y1)
+    return None
+
+
 def room_box(room):
     """Axis-aligned interior box (x0, y0, x1, y1) of a room, or None for zones without one."""
-    origin, size = value(room.get("origin")), value(room.get("size"))
+    origin, size = _pair(room.get("origin")), _pair(room.get("size"))
     if not origin or not size:
         return None
     x, y = origin
     w, h = size
     return (round(x, 3), round(y, 3), round(x + w, 3), round(y + h, 3))
+
+
+def floor_names(overview):
+    """Level -> name from the overview's `floors` list (e.g. {0: "ground", 2: "roof"})."""
+    names = {}
+    for entry in (overview or {}).get("floors") or []:
+        if isinstance(entry, dict) and "level" in entry and isinstance(entry.get("name"), str):
+            names[entry["level"]] = entry["name"]
+    return names
+
+
+def room_counts(levels, overview=None):
+    """Counts for the landing page, from room ids (see docs/designs/README.md).
+    Levels are the numbered floor files, not counting a roof (by `level: roof` or by its
+    name in the overview's floors list)."""
+    ids = [r.get("id") for data in levels for r in (data.get("rooms") or []) if isinstance(r, dict)]
+    ids = [i for i in ids if isinstance(i, str)]
+    names = floor_names(overview)
+    numbered = [d.get("level") for d in levels if isinstance(d.get("level"), int) and not isinstance(d.get("level"), bool)]
+    return {
+        "levels": sum(1 for level in numbered if names.get(level) != "roof"),
+        "bedrooms": sum(1 for i in ids if BEDROOM.match(i)),
+        "bathrooms": sum(1 for i in ids if BATHROOM.search(i)),
+        "toilets": sum(1 for i in ids if TOILET.search(i) and not BATHROOM.search(i)),
+    }
 
 
 def statuses(node, path=""):

@@ -1,28 +1,36 @@
 // The 2D floor plan of one level, drawn as SVG from the same level model as the 3D
 // view, so walls, rooms and openings always match. Street at the bottom.
+// LevelDrawing is the bare drawing; the landing page's design cards reuse it.
 import { useTranslation } from "react-i18next";
-import { houseModel, type LevelModel, type Opening3D, rampChannel } from "../geometry/levelModel";
+import { houseModel, type LevelModel, type Opening3D } from "../geometry/levelModel";
 import { roofLayout } from "../geometry/roofLayout";
 import type { StagingItem } from "../scene/furniture";
-import { type Box, house, val } from "../spec/read";
+import { openingInfo } from "../scene/openingInfo";
+import { type Design, type StairSpec, xyBox } from "../spec/design";
+import { useDesign } from "../spec/DesignContext";
+import { type Box, val } from "../spec/read";
 import { specFixtureItems, stagingItems } from "../spec/staging";
+import "./plan2d.css";
 
 const S = 40; // px per metre
 const M = 36;
-const lotOrigin = val<[number, number]>(house.overview.site?.lot_origin) ?? [0, -1.5];
-const lotSize = val<[number, number]>(house.overview.site?.lot_size) ?? [17.32, 17.32];
-const [LX, LY] = lotOrigin;
-const [LW, LD] = lotSize;
-const W = LW * S + 2 * M;
-const H = LD * S + 2 * M;
-const px = (x: number) => M + (x - LX) * S;
-const py = (y: number) => M + (LY + LD - y) * S;
 
-function R({ b, className }: { b: Box; className: string }) {
-  return <rect className={className} x={px(b[0])} y={py(b[3])} width={(b[2] - b[0]) * S} height={(b[3] - b[1]) * S} />;
+/** Plan coordinates for one design's lot: metres -> SVG units, north (garden) up. */
+function frame(design: Design) {
+  const [LX, LY] = design.lot.origin;
+  const [LW, LD] = design.lot.size;
+  const px = (x: number) => M + (x - LX) * S;
+  const py = (y: number) => M + (LY + LD - y) * S;
+  return { LX, LY, LW, LD, W: LW * S + 2 * M, H: LD * S + 2 * M, px, py };
+}
+type Frame = ReturnType<typeof frame>;
+
+function R({ f, b, className }: { f: Frame; b: Box; className: string }) {
+  return <rect className={className} x={f.px(b[0])} y={f.py(b[3])} width={(b[2] - b[0]) * S} height={(b[3] - b[1]) * S} />;
 }
 
-function openingLine(o: Opening3D) {
+function openingLine(f: Frame, o: Opening3D) {
+  const { px, py } = f;
   const c = o.line + (o.outward * o.thick) / 2;
   const cls = o.kind === "glass" ? "p-glass" : o.kind === "entry" ? "p-entry" : "p-door";
   return o.axis === "x"
@@ -30,29 +38,32 @@ function openingLine(o: Opening3D) {
     : <line className={cls} x1={px(c)} x2={px(c)} y1={py(o.a0)} y2={py(o.a1)} />;
 }
 
-function RoofPlan({ review }: { review: boolean }) {
+function RoofPlan({ review, levelName }: { review: boolean; levelName: string }) {
   const { t } = useTranslation();
-  const roof = houseModel().roof;
+  const design = useDesign();
+  const f = frame(design);
+  const { px, py, LX, LY, LW, LD, W, H } = f;
+  const roof = houseModel(design).roof;
   if (!roof) return null;
-  const layout = roofLayout(roof);
+  const layout = roofLayout(design, roof);
   const volumes = Object.values(val<Record<string, number>>((roof.level as any).water_tanks?.volumes_l) ?? {});
   const label = (b: [number, number, number, number], text: string, dy = 0) => (
     <text x={px((b[0] + b[2]) / 2)} y={py((b[1] + b[3]) / 2) + dy} textAnchor="middle">{text}</text>
   );
   return (
     <div className="plan-wrap">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("plan.aria", { level: t("levels.roof") })}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("plan.aria", { level: levelName })}>
         <rect className="p-lot" x={px(LX)} y={py(LY + LD)} width={LW * S} height={LD * S} />
-        {roof.slab.map((b, i) => <R key={`s${i}`} b={b} className="p-slab" />)}
-        {layout.panels.map((p, i) => <R key={`p${i}`} b={p.box} className="p-solar" />)}
-        {layout.enclosure && <R b={layout.enclosure} className="p-louvre" />}
-        {layout.ac.map((b, i) => <R key={`a${i}`} b={b} className="p-kit" />)}
+        {roof.slab.map((b, i) => <R f={f} key={`s${i}`} b={b} className="p-slab" />)}
+        {layout.panels.map((p, i) => <R f={f} key={`p${i}`} b={p.box} className="p-solar" />)}
+        {layout.enclosure && <R f={f} b={layout.enclosure} className="p-louvre" />}
+        {layout.ac.map((b, i) => <R f={f} key={`a${i}`} b={b} className="p-kit" />)}
         {layout.tanks.map((tk, i) => <circle key={`t${i}`} className="p-tank" cx={px(tk.x)} cy={py(tk.y)} r={tk.r * S} />)}
-        {roof.parapet.map((b, i) => <R key={`w${i}`} b={b} className="p-wall" />)}
-        {roof.stairWalls.filter((w) => w.z0 === 0).map((w, i) => <R key={`sw${i}`} b={w.box} className="p-wall" />)}
-        {roof.doors.map((o, i) => <g key={`d${i}`}>{openingLine({ ...o, kind: "door" })}</g>)}
+        {roof.parapet.map((b, i) => <R f={f} key={`w${i}`} b={b} className="p-wall" />)}
+        {roof.stairWalls.filter((w) => w.z0 === 0).map((w, i) => <R f={f} key={`sw${i}`} b={w.box} className="p-wall" />)}
+        {roof.doors.map((o, i) => <g key={`d${i}`}>{openingLine(f, { ...o, kind: "door" })}</g>)}
         {layout.masts.map((m, i) => <circle key={`m${i}`} className="p-mast" cx={px(m.x)} cy={py(m.y)} r={5} />)}
-        {review && [...layout.solarZones, ...(layout.kitZone ? [layout.kitZone] : [])].map((b, i) => <R key={`rv${i}`} b={b} className="p-review" />)}
+        {review && [...layout.solarZones, ...(layout.kitZone ? [layout.kitZone] : [])].map((b, i) => <R f={f} key={`rv${i}`} b={b} className="p-review" />)}
         <g className="p-label">
           {layout.solarZones[0] && label(layout.solarZones[0], t("plan.roof.solar", { count: layout.panels.length }))}
           {roof.stair && <text x={px((roof.stair[0] + roof.stair[2]) / 2)} y={py(roof.stair[3]) + 18} textAnchor="middle">{t("plan.roof.stairRoom")}</text>}
@@ -87,89 +98,260 @@ function RoofPlan({ review }: { review: boolean }) {
   );
 }
 
-/** Furniture as plan symbols: an outline plus a mark that says what it is. */
-function FurnitureSymbol({ item }: { item: StagingItem }) {
+/** An open straight stair: a line per tread and an arrow from the foot toward the top
+ * (reversed on the top floor, where you go down). */
+function StairTreads({ f, box, spec, down, label }: { f: Frame; box: Box; spec: StairSpec; down: boolean; label: string }) {
+  if (!spec.rises) return null;
+  const { px, py } = f;
+  const alongY = spec.rises === "north" || spec.rises === "south";
+  const [a0, a1] = alongY ? [box[1], box[3]] : [box[0], box[2]];
+  const mid = alongY ? (box[0] + box[2]) / 2 : (box[1] + box[3]) / 2;
+  const half = (alongY ? box[2] - box[0] : box[3] - box[1]) / 2;
+  const P = (a: number, m: number): [number, number] => (alongY ? [px(m), py(a)] : [px(a), py(m)]);
+  const treads: number[] = [];
+  for (let a = a0 + spec.tread; a < a1 - 0.01; a += spec.tread) treads.push(a);
+  const up = spec.rises === "north" || spec.rises === "east" ? 1 : -1;
+  const dir = down ? -up : up;
+  const from = dir > 0 ? a0 + 0.35 : a1 - 0.35;
+  const to = dir > 0 ? a1 - 0.25 : a0 + 0.25;
+  const [fx, fy] = P(from, mid), [tx, ty] = P(to, mid);
+  const [h1x, h1y] = P(to - dir * 0.3, mid - 0.22), [h2x, h2y] = P(to - dir * 0.3, mid + 0.22);
+  const [lx, ly] = P(from - dir * 0.2, mid);
+  return (
+    <g>
+      {treads.map((a, i) => {
+        const [x1, y1] = P(a, mid - half), [x2, y2] = P(a, mid + half);
+        return <line key={i} className="p-tread" x1={x1} y1={y1} x2={x2} y2={y2} />;
+      })}
+      <polyline className="p-arrow" points={`${fx},${fy} ${tx},${ty}`} />
+      <polyline className="p-arrow" points={`${h1x},${h1y} ${tx},${ty} ${h2x},${h2y}`} />
+      <text className="p-stair-label" x={lx} y={ly + (alongY ? (dir > 0 ? 12 : -4) : 4)} textAnchor="middle">{label}</text>
+    </g>
+  );
+}
+
+const FACING_ANGLE = { south: 0, north: Math.PI, east: Math.PI / 2, west: -Math.PI / 2 };
+
+/** Furniture as plan symbols: an outline plus marks drawn in the item's own frame (width
+ * along its front, depth toward its back), matching the 3D models in scene/furniture.ts. */
+function FurnitureSymbol({ f, item }: { f: Frame; item: StagingItem }) {
+  const { px, py } = f;
   const [x0, y0, x1, y1] = item.box;
   const X0 = px(x0), X1 = px(x1), Y0 = py(y1), Y1 = py(y0); // SVG top-left / bottom-right
   const w = X1 - X0, h = Y1 - Y0, cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2;
-  // the back edge is opposite the facing side
-  const backAt = { south: "top", north: "bottom", east: "left", west: "right" }[item.facing];
-  const strip = (depth: number, cls: string) => {
-    const d = Math.min(depth, backAt === "top" || backAt === "bottom" ? h : w);
-    if (backAt === "top") return <rect className={cls} x={X0} y={Y0} width={w} height={d} />;
-    if (backAt === "bottom") return <rect className={cls} x={X0} y={Y1 - d} width={w} height={d} />;
-    if (backAt === "left") return <rect className={cls} x={X0} y={Y0} width={d} height={h} />;
-    return <rect className={cls} x={X1 - d} y={Y0} width={d} height={h} />;
+  const sideways = item.facing === "east" || item.facing === "west";
+  const W = sideways ? y1 - y0 : x1 - x0, D = sideways ? x1 - x0 : y1 - y0;
+  const a = FACING_ANGLE[item.facing] ?? 0, cos = Math.cos(a), sin = Math.sin(a);
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  // item frame (lx across the front, lz toward the front) -> SVG
+  const P = (lx: number, lz: number): [number, number] => [px(mx + lx * cos + lz * sin), py(my - (-lx * sin + lz * cos))];
+  const pts = (list: Array<[number, number]>) => list.map(([lx, lz]) => P(lx, lz).join(",")).join(" ");
+  const rect = (lx0: number, lz0: number, lx1: number, lz1: number, cls: string, key?: string | number) =>
+    <polygon key={key} className={cls} points={pts([[lx0, lz0], [lx1, lz0], [lx1, lz1], [lx0, lz1]])} />;
+  const line = (lx0: number, lz0: number, lx1: number, lz1: number, key?: string | number) => {
+    const [ax, ay] = P(lx0, lz0), [bx, by] = P(lx1, lz1);
+    return <line key={key} className="f-line" x1={ax} y1={ay} x2={bx} y2={by} />;
   };
+  const ellipse = (lx: number, lz: number, rx: number, rz: number, cls: string, key?: string | number) =>
+    <polygon key={key} className={cls} points={pts(Array.from({ length: 20 }, (_, k) => [lx + rx * Math.cos((k / 20) * Math.PI * 2), lz + rz * Math.sin((k / 20) * Math.PI * 2)] as [number, number]))} />;
+  const back = -D / 2, front = D / 2;
   const r = Math.min(w, h);
   const cls = item.type === "rug" ? "f-rug" : "f-item";
   let mark: React.ReactNode = null;
   switch (item.type) {
-    case "bed": mark = strip(0.45 * S, "f-pillow"); break;
-    case "sofa": case "armchair": case "outdoor_sofa": mark = strip(0.22 * S, "f-back"); break;
-    case "tv_unit": mark = strip(0.08 * S, "f-dark"); break;
-    case "toilet": mark = <ellipse className="f-porc" cx={cx} cy={cy} rx={r * 0.35} ry={r * 0.45} />; break;
-    case "basin": case "sink": case "vanity": {
-      const n = Number(item.basins ?? 1);
-      mark = <>{Array.from({ length: n }, (_, i) => {
-        const along = w >= h;
-        return <circle key={i} className="f-porc" cx={along ? X0 + (w / n) * (i + 0.5) : cx} cy={along ? cy : Y0 + (h / n) * (i + 0.5)} r={Math.min(w, h) * 0.28} />;
-      })}</>;
+    case "bed": {
+      const np = W > 1.2 ? 2 : 1, dl = D * 0.64;
+      mark = <>
+        {rect(-W / 2, back, W / 2, back + 0.08, "f-back")}
+        {Array.from({ length: np }, (_, i) => rect(-W / 2 + (W / np) * i + 0.07, back + 0.12, -W / 2 + (W / np) * (i + 1) - 0.07, back + 0.56, "f-pillow", i))}
+        {line(-W / 2, front - 0.02 - dl, W / 2, front - 0.02 - dl)}
+        {rect(-W / 2, front - 0.53, W / 2, front - 0.11, "f-back")}
+      </>;
       break;
     }
+    case "sofa": case "outdoor_sofa": case "armchair": {
+      const arm = item.type === "armchair" ? 0.07 : item.type === "outdoor_sofa" ? 0.1 : Math.min(0.18, W * 0.12);
+      const inner = W - 2 * arm, n = item.type === "armchair" ? 1 : inner > 1.5 ? 3 : inner > 0.9 ? 2 : 1;
+      mark = <>
+        {rect(-W / 2, back, W / 2, back + 0.2, "f-back")}
+        {rect(-W / 2, back, -W / 2 + arm, front, "f-back")}
+        {rect(W / 2 - arm, back, W / 2, front, "f-back")}
+        {Array.from({ length: n - 1 }, (_, i) => line(-inner / 2 + (inner / n) * (i + 1), back + 0.2, -inner / 2 + (inner / n) * (i + 1), front - 0.04, i))}
+      </>;
+      break;
+    }
+    case "tv_unit": mark = rect(-Math.min(W - 0.12, 1.45) / 2, back + 0.1, Math.min(W - 0.12, 1.45) / 2, back + 0.14, "f-dark"); break;
+    case "toilet": {
+      const rr = Math.min(0.19, W / 2 - 0.01);
+      mark = <>{rect(-Math.min(W, 0.42) / 2, back, Math.min(W, 0.42) / 2, back + 0.12, "f-porc")}{ellipse(0, back + 0.12 + rr * 1.42, rr, rr * 1.42, "f-porc")}</>;
+      break;
+    }
+    case "vanity": {
+      const n = Number(item.basins ?? 1);
+      mark = <>{Array.from({ length: n }, (_, i) => ellipse(-W / 2 + (W / n) * (i + 0.5), 0.03, Math.min(0.19, W / n / 2 - 0.05), Math.min(0.19, W / n / 2 - 0.05), "f-porc", i))}</>;
+      break;
+    }
+    case "basin": mark = ellipse(0, 0.02, W * 0.45, D * 0.42, "f-porc"); break;
+    case "sink": case "kitchen_base": case "utility_counter": case "outdoor_sink": case "kitchenette": {
+      const sink = item.type === "sink" || item.sink || item.type === "outdoor_sink" || item.type === "kitchenette";
+      const sw = item.type === "kitchenette" ? 0.3 : Math.min(item.type === "sink" ? 0.6 : 0.5, W * (item.type === "sink" ? 0.7 : 0.6));
+      const sx = item.type === "kitchenette" ? -W / 4 : 0, sd = Math.min(0.42, D * 0.66);
+      mark = <>
+        {item.type !== "sink" && line(-W / 2, front - 0.03, W / 2, front - 0.03)}
+        {sink && rect(sx - sw / 2, 0.02 - sd / 2, sx + sw / 2, 0.02 + sd / 2, "f-porc")}
+      </>;
+      break;
+    }
+    case "island": mark = line(-W / 2, -0.13 + (D - 0.32) / 2, W / 2, -0.13 + (D - 0.32) / 2); break;
     case "shower": mark = <><line className="f-line" x1={X0} y1={Y0} x2={X1} y2={Y1} /><line className="f-line" x1={X1} y1={Y0} x2={X0} y2={Y1} /></>; break;
-    case "bathtub": mark = <rect className="f-porc" x={X0 + 5} y={Y0 + 5} width={w - 10} height={h - 10} rx={10} />; break;
-    case "cooktop": mark = <>{[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <circle key={i} className="f-line" cx={cx + a * w * 0.22} cy={cy + b * h * 0.22} r={r * 0.15} />)}</>; break;
+    case "bathtub": mark = <rect className="f-porc" x={X0 + 4} y={Y0 + 4} width={w - 8} height={h - 8} rx={10} />; break;
+    case "cooktop": mark = <>{[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([u, v], i) => <circle key={i} className="f-line" cx={cx + u * w * 0.22} cy={cy + v * h * 0.22} r={r * 0.15} />)}</>; break;
     case "fridge": mark = <line className="f-line" x1={X0} y1={Y1} x2={X1} y2={Y0} />; break;
     case "plant": mark = <circle className="f-leaf" cx={cx} cy={cy} r={r * 0.45} />; break;
-    case "car": mark = <rect className="f-line" x={X0 + w * 0.12} y={Y0 + h * 0.25} width={w * 0.76} height={h * 0.4} rx={4} />; break;
+    case "car": {
+      const L = D * 0.97;
+      mark = <>
+        {rect(-W / 2 + 0.12, -L / 2 + 0.15, W / 2 - 0.12, L / 2 - 1.0, "f-pillow")}
+        {line(-W / 2 + 0.12, L / 2 - 1.0, W / 2 - 0.12, L / 2 - 1.0)}
+        {[L / 2 - 0.92, -L / 2 + 0.95].flatMap((z, i) => [rect(-W / 2, z - 0.36, -W / 2 + 0.24, z + 0.36, "f-dark", `l${i}`), rect(W / 2 - 0.24, z - 0.36, W / 2, z + 0.36, "f-dark", `r${i}`)])}
+      </>;
+      break;
+    }
+    case "bikes": mark = <>{[-W / 4, W / 4].map((x, i) => <g key={i}>{line(x, -0.86, x, 0.86)}{ellipse(x, -0.52, 0.03, 0.34, "f-dark")}{ellipse(x, 0.52, 0.03, 0.34, "f-dark")}{line(x - 0.27, 0.32, x + 0.27, 0.32)}</g>)}</>; break;
     case "stool": mark = <circle className="f-line" cx={cx} cy={cy} r={r * 0.4} />; break;
+    case "wardrobe": case "cupboard": {
+      const n = Math.max(1, Math.round(W / 0.55));
+      mark = <>{line(-W / 2, front - 0.02, W / 2, front - 0.02)}{Array.from({ length: n - 1 }, (_, i) => line(-W / 2 + (W / n) * (i + 1), back + 0.05, -W / 2 + (W / n) * (i + 1), front - 0.02, i))}</>;
+      break;
+    }
+    case "washer_dryer": case "tank": case "grill": mark = <circle className="f-line" cx={cx} cy={cy} r={r * 0.36} />; break;
+    case "nightstand": mark = <circle className="f-line" cx={cx} cy={cy} r={r * 0.3} />; break;
+    case "desk": mark = rect(-Math.min(W - 0.3, 0.62) / 2, back + 0.13, Math.min(W - 0.3, 0.62) / 2, back + 0.17, "f-dark"); break;
+    case "chair": mark = <>{ellipse(0, 0.02, 0.22, 0.21, "f-line")}{rect(-0.23, back + 0.02, 0.23, back + 0.08, "f-back")}</>; break;
+    case "bookshelf": mark = line(-W / 2, front - 0.03, W / 2, front - 0.03); break;
   }
-  return <g><rect className={cls} x={X0} y={Y0} width={w} height={h} rx={item.type === "stool" || item.type === "plant" ? r / 2 : 2} />{mark}</g>;
+  // dining and outdoor tables: their chairs, as in 3D
+  let chairs: React.ReactNode = null;
+  if (item.type === "dining_table" || item.type === "outdoor_table") {
+    const outdoor = item.type === "outdoor_table", off = outdoor ? 0.36 : 0.3, c = outdoor ? 0.26 : 0.22;
+    const seats = Number(item.seats ?? 4), ends = seats >= 8 ? 2 : seats % 2 === 1 ? 1 : 0, perSide = Math.max(1, Math.floor((seats - ends) / 2));
+    const at: Array<[number, number, number]> = [];
+    for (let i = 0; i < perSide; i++) { const x = -W / 2 + (W / perSide) * (i + 0.5); at.push([x, D / 2 + off, 1], [x, -D / 2 - off, -1]); }
+    if (ends >= 1) at.push([W / 2 + off, 0, 0]);
+    if (ends >= 2) at.push([-W / 2 - off, 0, 0]);
+    chairs = at.map(([x, z, side], i) => (
+      <g key={i}>
+        {rect(x - c, z - c, x + c, z + c, "f-item")}
+        {side ? rect(x - c, z + side * (c - 0.05), x + c, z + side * c, "f-back") : rect(x + Math.sign(x) * (c - 0.05), z - c, x + Math.sign(x) * c, z + c, "f-back")}
+      </g>
+    ));
+  }
+  return <g>{chairs}<rect className={cls} x={X0} y={Y0} width={w} height={h} rx={item.type === "stool" || item.type === "plant" ? r / 2 : 2} />{mark}</g>;
 }
 
-export function PlanView({ levelKey, review, furniture }: { levelKey: string; review: boolean; furniture: boolean }) {
+/** A hinged door: its leaf drawn open on the side the spec swings it, with the swing arc
+ * (hinge side as in 3D, scene/openingInfo.ts). */
+function doorSwing(f: Frame, level: LevelModel, o: Opening3D) {
+  const info = openingInfo(level, o);
+  const out = info.swing === "out";
+  const face = out ? o.line + o.outward * o.thick : o.line;
+  const dir = out ? o.outward : -o.outward;
+  const hingeA = info.hinge === "a0" ? o.a0 : o.a1, freeA = info.hinge === "a0" ? o.a1 : o.a0;
+  const W = o.a1 - o.a0;
+  const P = (a: number, c: number): [number, number] => (o.axis === "x" ? [f.px(a), f.py(c)] : [f.px(c), f.py(a)]);
+  const [hx, hy] = P(hingeA, face), [ex, ey] = P(hingeA, face + dir * W), [cx2, cy2] = P(freeA, face);
+  const cross = (ex - hx) * (cy2 - hy) - (ey - hy) * (cx2 - hx);
+  const rad = W * S;
+  return (
+    <>
+      <line className="f-line" x1={hx} y1={hy} x2={ex} y2={ey} style={{ strokeWidth: 1.6 }} />
+      <path className="f-line" d={`M ${ex} ${ey} A ${rad} ${rad} 0 0 ${cross > 0 ? 1 : 0} ${cx2} ${cy2}`} style={{ strokeDasharray: "3 2" }} />
+    </>
+  );
+}
+
+interface DrawingProps {
+  design: Design;
+  level: LevelModel;
+  review: boolean;
+  furniture: boolean;
+  /** Room names, sizes and the street / garden captions; off for small previews. */
+  labels?: boolean;
+  label: string; // accessible name of the drawing
+  className?: string;
+  /** Crop to the lot (no margin for captions), for small previews. */
+  crop?: boolean;
+}
+
+/** One level's plan as SVG: lot, slab, rooms, furniture, walls and openings. */
+export function LevelDrawing({ design, level, review, furniture, labels = true, label, className, crop = false }: DrawingProps) {
   const { t } = useTranslation();
-  const model = houseModel();
-  if (levelKey === "roof") return <RoofPlan review={review} />;
-  const level: LevelModel = model.levels.find((l) => l.key === levelKey) ?? model.levels.find((l) => l.key === "0")!;
+  const f = frame(design);
+  const { px, py, LX, LY, LW, LD, W, H } = f;
+  const rampChannel = design.rampChannel;
   const outdoor = level.level.outdoor ?? [];
   const labelled = level.rooms.filter((r) => r.box || r.region);
+  const balconies = Object.values((level.level.balconies ?? {}) as Record<string, unknown>).map(xyBox).filter((b): b is Box => !!b);
+  const stairRoom = level.rooms.find((r) => r.kind === "stair");
+  const stairLevels = design.house.levels.filter((l) => l.stairs?.length && typeof l.level === "number").map((l) => l.level as number);
+  const topStair = level.level.level === Math.max(...stairLevels);
+  return (
+    <svg className={className} viewBox={crop ? `${M - 6} ${M - 6} ${LW * S + 12} ${LD * S + 12}` : `0 0 ${W} ${H}`} role="img" aria-label={label}>
+      <rect className="p-lot" x={px(LX)} y={py(LY + LD)} width={LW * S} height={LD * S} />
+      {level.elev <= 0.9 && rampChannel && <R f={f} b={rampChannel} className="p-ramp" />}
+      {level.key === "0" && design.parking.map((b, i) => <R f={f} key={`pk${i}`} b={b} className="p-drive" />)}
+      {level.slab.map((b, i) => <R f={f} key={`s${i}`} b={b} className="p-slab" />)}
+      {outdoor.filter((o) => o.from && o.to).map((o) => (
+        <R f={f} key={o.id} b={[o.from![0], o.from![1], o.to![0], o.to![1]]} className={/garden|planter/.test(o.id) ? "p-garden" : "p-outdoor"} />
+      ))}
+      {balconies.map((b, i) => <R f={f} key={`b${i}`} b={b} className="p-balcony" />)}
+      {labelled.map((r) => r.box && <R f={f} key={r.id} b={r.box} className={r.outdoor ? "p-outdoor" : r.kind === "void" ? "p-void" : "p-room"} />)}
+      {stairRoom?.box && design.stairSpec?.open && (
+        <StairTreads f={f} box={stairRoom.box} spec={design.stairSpec} down={topStair} label={t(topStair ? "plan.down" : "plan.up")} />
+      )}
+      {[...specFixtureItems(level.level), ...(furniture ? stagingItems(design, level.level) : [])]
+        .sort((a, b) => (a.type === "rug" ? -1 : 0) - (b.type === "rug" ? -1 : 0))
+        .map((item, i) => <FurnitureSymbol f={f} key={`f${i}`} item={item} />)}
+      {level.plan.map((b, i) => <R f={f} key={`w${i}`} b={b} className="p-wall" />)}
+      {level.openings.map((o, i) => <g key={`o${i}`}>{o.kind === "door" ? doorSwing(f, level, o) : openingLine(f, o)}</g>)}
+      {level.guards.map((gl, i) => gl.axis === "x"
+        ? <line key={`g${i}`} className="p-guard" x1={px(gl.a0)} x2={px(gl.a1)} y1={py(gl.line)} y2={py(gl.line)} />
+        : <line key={`g${i}`} className="p-guard" x1={px(gl.line)} x2={px(gl.line)} y1={py(gl.a0)} y2={py(gl.a1)} />)}
+      {review && labelled.filter((r) => r.proposed && r.box).map((r) => <R f={f} key={`rv${r.id}`} b={r.box!} className="p-review" />)}
+      {review && level.openings.filter((o) => o.proposed).map((o, i) => <g key={`ro${i}`} className="p-review-line">{openingLine(f, o)}</g>)}
+      {labels && balconies.map((b, i) => (
+        <text key={`bl${i}`} className="p-balcony-label" x={px((b[0] + b[2]) / 2)} y={py((b[1] + b[3]) / 2) + 4} textAnchor="middle">{t("plan.balcony")}</text>
+      ))}
+      {labels && labelled.map((r) => {
+        const b = (r.box ?? r.region)!;
+        const cx = px((b[0] + b[2]) / 2), cy = py((b[1] + b[3]) / 2);
+        const wide = (b[2] - b[0]) * S > 70;
+        return (
+          <g key={`l${r.id}`} className="p-label">
+            <text x={cx} y={cy - (r.box && wide ? 4 : -4)} textAnchor="middle">{t(`rooms.${r.id}`)}</text>
+            {r.box && wide && (
+              <text className="p-dim" x={cx} y={cy + 11} textAnchor="middle">
+                {(b[2] - b[0]).toFixed(2)} × {(b[3] - b[1]).toFixed(2)}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      {labels && <text className="p-street" x={W / 2} y={H - 8} textAnchor="middle">{t("plan.street")}</text>}
+      {labels && <text className="p-street" x={W / 2} y={20} textAnchor="middle">{t("plan.garden")}</text>}
+    </svg>
+  );
+}
+
+export function PlanView({ levelKey, levelName, review, furniture }: { levelKey: string; levelName: string; review: boolean; furniture: boolean }) {
+  const { t } = useTranslation();
+  const design = useDesign();
+  const model = houseModel(design);
+  if (levelKey === "roof") return <RoofPlan review={review} levelName={levelName} />;
+  const level: LevelModel = model.levels.find((l) => l.key === levelKey) ?? model.levels.find((l) => l.key === "0") ?? model.levels[0];
   return (
     <div className="plan-wrap">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("plan.aria", { level: t(`levels.${level.key}`) })}>
-        <rect className="p-lot" x={px(LX)} y={py(LY + LD)} width={LW * S} height={LD * S} />
-        {level.elev <= 0.9 && rampChannel && <R b={rampChannel} className="p-ramp" />}
-        {level.slab.map((b, i) => <R key={`s${i}`} b={b} className="p-slab" />)}
-        {outdoor.filter((o) => o.from && o.to).map((o) => (
-          <R key={o.id} b={[o.from![0], o.from![1], o.to![0], o.to![1]]} className="p-outdoor" />
-        ))}
-        {labelled.map((r) => r.box && <R key={r.id} b={r.box} className={r.outdoor ? "p-outdoor" : "p-room"} />)}
-        {[...specFixtureItems(level.level), ...(furniture ? stagingItems(level.level) : [])]
-          .sort((a, b) => (a.type === "rug" ? -1 : 0) - (b.type === "rug" ? -1 : 0))
-          .map((item, i) => <FurnitureSymbol key={`f${i}`} item={item} />)}
-        {level.plan.map((b, i) => <R key={`w${i}`} b={b} className="p-wall" />)}
-        {level.openings.map((o, i) => <g key={`o${i}`}>{openingLine(o)}</g>)}
-        {review && labelled.filter((r) => r.proposed && r.box).map((r) => <R key={`rv${r.id}`} b={r.box!} className="p-review" />)}
-        {review && level.openings.filter((o) => o.proposed).map((o, i) => <g key={`ro${i}`} className="p-review-line">{openingLine(o)}</g>)}
-        {labelled.map((r) => {
-          const b = (r.box ?? r.region)!;
-          const cx = px((b[0] + b[2]) / 2), cy = py((b[1] + b[3]) / 2);
-          const wide = (b[2] - b[0]) * S > 70;
-          return (
-            <g key={`l${r.id}`} className="p-label">
-              <text x={cx} y={cy - (r.box && wide ? 4 : -4)} textAnchor="middle">{t(`rooms.${r.id}`)}</text>
-              {r.box && wide && (
-                <text className="p-dim" x={cx} y={cy + 11} textAnchor="middle">
-                  {(b[2] - b[0]).toFixed(2)} × {(b[3] - b[1]).toFixed(2)}
-                </text>
-              )}
-            </g>
-          );
-        })}
-        <text className="p-street" x={W / 2} y={H - 8} textAnchor="middle">{t("plan.street")}</text>
-        <text className="p-street" x={W / 2} y={20} textAnchor="middle">{t("plan.garden")}</text>
-      </svg>
+      <LevelDrawing design={design} level={level} review={review} furniture={furniture} label={t("plan.aria", { level: levelName })} />
       <ul className="plan-legend">
         <li><i className="sw sw-wall" />{t("plan.legend.wall")}</li>
         <li><i className="sw sw-glass" />{t("plan.legend.glass")}</li>

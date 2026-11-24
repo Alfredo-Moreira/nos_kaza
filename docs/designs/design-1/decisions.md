@@ -1,0 +1,135 @@
+# Decision Log
+
+Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
+
+- 2026-11-23 — [garden] Green space at the parents' level over the roofed part of the ramp (y 6.30 to the back wall), joined to the garden — me
+- 2026-11-23 — [garage] The wall between ramp and garage ends at 8.23 m; the flat landing opens into the aisle (1–2 columns) — me
+- 2026-11-23 — [garage] No street waiting area; convex mirror + motion light at the gate; exiting cars wait on the landing — me
+- 2026-11-23 — [garage] Ramp steeper: 2.00 m @11%, 5.73 m @22%, 2.00 m @11% (9.73 m); flat ~7.4 m landing for a safe SUV turn. Replaces the 16.9 m code ramp — me — (cars could not turn at the bottom; no car lift)
+- 2026-11-23 — [roof] Starlink is dedicated per apartment: three dishes and three routers, not shared; replaces the shared router cabinet in the stair-top room — me
+- 2026-11-23 — [roof] Stair-top room gets two lockable doors off the top landing: west to the solar panels, east to the tanks and AC units — me
+- 2026-11-23 — [second] My bedroom 2 also gets a pocket door into the shared bathroom, same as the brother's floor — me
+- 2026-11-23 — [first] Brother's bedroom 2 gets its own pocket door into the shared bathroom (the passage door stays for everyone else) — me
+- 2026-11-23 — [roof] Heavy kit front right around the stair-top room; panels on the rear wing + front left — me
+- 2026-11-23 — [water] Greywater + rain tank 1,500 L in the pump room; rain feeds the planters first; overflow to the sewer — me
+- 2026-11-23 — [roof] Parapet 1.30 m; all three rooftop tanks 2,000 L (~6 t on the stair core) — me
+- 2026-11-23 — [roof] Rainwater -> first-flush -> greywater tank + direct to the planters (not the cistern) — me
+- 2026-11-23 — [roof] Cool roof (insulation + white membrane); 3 multi-split AC units behind the louvre screen; stair-top room with pump, Starlink cabinet, roof tap; dish on a mast — me
+- 2026-11-23 — [roof] Rooftop tanks are 2,000 L each (parents, brother, me), over the stair core in a louvre enclosure — me
+- 2026-11-23 — [roof] 27 solar panels (~12 kWp) — me
+- 2026-11-23 — [roof] Parapet higher than 1.10 m (proposed 1.30 m) — me
+- 2026-11-23 — [garden] Tree planters 1.20 m wide × 1.20 m soil along the back wall + a block behind the hobby room, raised 0.60 m as seating edges — me
+- 2026-11-23 — [cistern] Buried 20 m³ concrete tank (~4.00 × 2.50 × 2.00) under the pump room, hatch + fixed ladder — me
+- 2026-11-23 — [basement] Garage layout rev. 5 accepted — me
+- 2026-11-23 — [basement] Garage = the "first plan": one left turn into a wide rear aisle, nose-in spacious spaces, storage/pump/battery behind the spaces — me
+- 2026-11-23 — [garden] Fruit trees go in long deep planters on the main floor; no natural-ground tree corner; the garage extends under the whole garden — me
+- 2026-11-23 — [basement] The cistern alone goes on a new level −2; the garage, stair door, pump room, battery room and storage stay on level −1 — me
+- 2026-11-23 — [basement] Garden must not be affected further; the tree corner stays natural ground; storage may shrink as needed to keep parking spacious — me
+- 2026-11-23 — [basement] Parking must be very spacious (priority over storage); storage = per-apartment cages + a shared tools bay with workbench; a car-wash tap + drain — me
+- 2026-11-23 — [basement] EV conduits to every space; polished concrete floor; painted block walls — me
+- 2026-11-23 — [basement] Mechanical ventilation with a CO sensor, motion LEDs, floor drain + sump pump — me
+- 2026-11-23 — [basement] Separate fire-rated battery room next to the utility room, not under a bedroom — me
+- 2026-11-23 — [basement] Utility room at the front beside the stair, cistern hatch in its floor — me
+- 2026-11-23 — [basement] Basement extends under most of the rear garden as a turning aisle; rear-left tree corner stays natural ground; deep planters behind the deck — me — (replaces "under the building only"; cars could not turn at the ramp bottom)
+- 2026-11-23 — [second] No guest WC in my apartment (the shared bathroom serves guests); 2 bedrooms + office kept — me
+- 2026-11-23 — [second] Landing room = guest suite: queen-size bedroom 3.38 × 3.08 with a built-in wardrobe, small entry with a kitchenette niche, 1.76 × 1.80 bathroom — me
+- 2026-11-23 — [second] Finishes, kitchen, glass, guards = the brother's floor — me
+- 2026-11-23 — [second] Away mode: keypad locks (codes for family and a cleaning service), remote water shut-off, remote dehumidify schedule, lockable street screens — me
+- 2026-11-23 — [second] Main apartment copies the brother's layout (2 bedrooms front, office rear left) — me
+- 2026-11-23 — [second] The space over the BBQ support rooms is a full room with a bathroom, own door off the landing (replaces the lock-up storage idea) — me
+- 2026-11-23 — [second] Sea view not planned for; living stays at the back — me
+- 2026-11-23 — [second] Front balcony only — me
+- 2026-11-23 — [second] Same zoning/stacking as the first floor, plus side windows over the BBQ area — me
+- 2026-11-23 — [second] Locked and empty while away; family guest apartment if necessary — me
+- 2026-11-23 — [second] 2 bedrooms + office; L-shaped floor (full width at the front, not over the BBQ area) — me
+- 2026-11-23 — [first] BBQ support: guest WC, outer storage, inner BBQ pantry (fridge, prep counter) — me
+- 2026-11-23 — [first] Brother's kitchen = the parents' design, stacked; dining for 6 — me
+- 2026-11-23 — [first] Door/window schedule mirrors the ground floor; bedroom sliders open to the front balcony; 1.20 m gated opening from the landing to the BBQ area — me
+- 2026-11-23 — [first] Front balcony: 1.30 m vertical bronze guard, planters inside (off the guard) — me
+- 2026-11-23 — [first] Rear floor-to-ceiling sliders get 1.30 m French-balcony guards (no rear balcony) — me
+- 2026-11-23 — [first] Linen column becomes a passage: hall -> shared bath door -> glass door to the front balcony — me
+- 2026-11-23 — [first] Brother's finishes/doors/glass/cooling = the parents', minus grab-bar blocking — me
+- 2026-11-23 — [first] Lockable glass door from the brother's dining area to the BBQ area — me
+- 2026-11-23 — [first] BBQ neighbour screen + garden guard integrated with the pergola (vertical bronze louvres); guard 1.30 m — me
+- 2026-11-23 — [first] Brother layout: bedrooms front, office rear left, LDK rear right, wet rooms stacked over the ground floor — me
+- 2026-11-23 — [first] BBQ guard: not glass, taller (~1.30 m), vertical-only and child-safe; 1.80 m neighbour wall — me — (kids)
+- 2026-11-23 — [first] BBQ fittings: portable grill spot, gas cage, sink + drain, table for 10–12, planters, lights, outlets — me
+- 2026-11-23 — [first] BBQ area covered by a bioclimatic louvred pergola — me
+- 2026-11-23 — [first] BBQ area = behind the stair + over the ramp (~35 m²); the piece beside the stair holds a BBQ guest WC + storage; the brother keeps ~118 m² left of the stair — me
+- 2026-11-23 — [first] Front balcony is the brother's only (not connected to the BBQ area); no rear balcony on the first floor — me
+- 2026-11-23 — [first] The BBQ area is not covered by the second floor; it gets its own outdoor covering — me
+- 2026-11-23 — [first] Stair landing: walk straight on into the shared BBQ area; the brother's door is to the left — me
+- 2026-11-23 — [first] Brother: 2 bedrooms + office; main en-suite, shared bath, guest WC; same zoning as the ground floor; wet rooms stacked over the parents' — me
+- 2026-11-23 — [first] Shared BBQ area on the first floor, reached from the stairwell; the brother's door is off the same landing; grill optional and portable — me — (replaces "grill on each balcony" and "no other shared spaces")
+- 2026-11-23 — [ground] Door and window schedule accepted as drawn; the garden-side glass wall is 4.40 m — me
+- 2026-11-23 — [ground] Front entry: 5 sideways steps with handrails to a 1.50 × 1.50 landing; 1.00 m wood-look door; one shared pedestrian gate — me
+- 2026-11-23 — [ground] Guest WC moved beside the main bath, off the hall — me
+- 2026-11-23 — [ground] Front foyer is a 1.30 m hallway from the front door to the hall; bath 2 is 2.14 × 2.20, laundry 2.14 × 1.48 — me
+- 2026-11-23 — [site] Front strip 1.50 m; the freed 0.50 m goes to the garden (now 4.50 m) — me
+- 2026-11-23 — [access] The parents' apartment gets two entries: its own front door from the front strip + the stairwell door (from the garage). Replaces "only ramp + stairwell". The front strip is to be reduced a bit — me
+- 2026-11-23 — [ground] Cooling: ceiling fans (living, bedrooms) + split AC (both bedrooms, office), outdoor units on the roof — me
+- 2026-11-23 — [ground] Finishes: sand-stone large-format porcelain in living areas/baths/deck, wood-look porcelain in bedrooms/office/hobby; warm-white plaster; basalt feature wall; recessed warm LEDs — me
+- 2026-11-23 — [ground] Glazing: floor-to-ceiling sliders on the garden side, slat-screened floor-to-ceiling glass on the street side; laminated solar-control glass — me
+- 2026-11-23 — [ground] Doors: 2.40 m flush hidden-frame doors, pockets for baths/closets, 1.00 m wood-look apartment door — me
+- 2026-11-23 — [ground] Kitchen moved to the back beside the office (direct rear hood vent, sink window); dining in the right-middle; laundry takes the hall storage closet — me
+- 2026-11-23 — [ground] Rear deck 2.00 m deep across the living room; fruit trees behind the hobby room and along the back — me
+- 2026-11-23 — [ground] Revised layout with a hall from the stair door; main bedroom 4.00 × 3.80, main bath 3.20 × 2.56; all room coordinates agreed — me
+- 2026-11-23 — [site] Rear garden reduced to 4.00 m; house 11.32 m deep (+13.4 m² per floor) — me
+- 2026-11-23 — [ground] Bedroom 2 is 3.00 × 3.60-ish with a built-in wardrobe; hobby room 2.70 × 2.70 — me
+- 2026-11-23 — [ground] Outdoor relaxing spot = a raised step-free deck at +0.90 off the living room (pergola, pots) joining the covered ramp bottom; a planter-topped wall along the open ramp — me — (a ramp cover beside the house lacks car headroom)
+- 2026-11-22 — [ground] Kitchen hood duct in a ~0.25 m lowered ceiling strip over the kitchen — me
+- 2026-11-22 — [ground] Bedroom 2 and the hobby room may be smaller; bedroom 2 gets a built-in wardrobe instead of a walk-in closet — me
+- 2026-11-22 — [ground] Layout: hobby rear left, office rear right, both opening onto the living space; suites and entry at the front — me
+- 2026-11-22 — [site] Rear garden and front strip may shrink if needed; there is a wall at the back boundary too — me — (owner judges window privacy is handled by the walls)
+- 2026-11-22 — [ground] L-shaped kitchen + island, table for 8, hood vented through the rear wall — me
+- 2026-11-22 — [ground] Small laundry/back room for the washer and cleaning supplies; no cooking there — me
+- 2026-11-22 — [ground] Office and hobby room are separate rooms — me
+- 2026-11-22 — [ground] Main bath: one room, 2 sinks, large curbless shower, separate WC compartment — me
+- 2026-11-22 — [ground] Garden side: office, hobby room, living/dining/kitchen; street side: both bedroom suites + entry — me
+- 2026-11-22 — [ground] Accessibility designed in from the start, enhanceable later (step-free, 0.90 m doors, curbless showers, grab-bar blocking, levers) — me
+- 2026-11-22 — [ground] Fully open kitchen with a strong hood; no back kitchen — me
+- 2026-11-22 — [ground] Bathrooms: main en-suite (his & hers), second-bedroom en-suite, guest half bath — me
+- 2026-11-22 — [ground] Dad's office and a hobby room, both facing the garden — me
+- 2026-11-22 — [ground] 2 bedrooms: main suite (walk-in closet, his & hers bath) + a smaller second bedroom (own bath, small walk-in closet) — me
+- 2026-11-22 — [stairs] Shared stair is U-shaped — me
+- 2026-11-22 — [style] Palette: warm off-white, charcoal basalt, teak-tone composite, dark bronze, planter green — me
+- 2026-11-22 — [program] No other shared spaces for now — me
+- 2026-11-22 — [garden] Rear garden is the parents' private garden, reached through their apartment — me
+- 2026-11-22 — [basement] Shared utility room (cistern pump, greywater, electrical, inverter, 24 h battery bank for all apartments) + shared storage — me
+- 2026-11-22 — [access] Stairwell continues to the roof through a lockable stair-top room — me
+- 2026-11-22 — [access] Shared stairwell at the front right beside the ramp, serving the basement up to every apartment, parents included — me
+- 2026-11-22 — [access] Front wall has a garage gate + pedestrian gate; a walkway along the ramp leads to the stairwell, bypassing the parents — me
+- 2026-11-22 — [access] The only entrances are the car ramp and the shared stairwell; no separate parents' front door, no rear stair — me
+- 2026-11-22 — [site] Front strip ~2.00 m (proposed until the Câmara confirms) — me
+- 2026-11-22 — [garage] Ramp on the right side facing from the street — me
+- 2026-11-22 — [garden] Trees in the rear garden + front strip, passion fruit on the side walls, shallow planter over the ramp — me
+- 2026-11-22 — [structure] Ground floor raised 0.90 m (5 steps) so a code-compliant ramp fits — me
+- 2026-11-22 — [structure] Basement floor to floor cut to 2.60 m (~2.30 m clear, large SUVs comfortable); replaces 3.00 m — me — (shorter car ramp)
+- 2026-11-22 — [style] Warm modern: off-white render, basalt base, composite wood slats, bronze frames, balcony planters — me
+- 2026-11-22 — [façade] Floor-to-ceiling glass front and back; 1.50 m balconies on floors 1–2 give shade and serve as grill terraces; pergola over the parents' rear garden — me
+- 2026-11-22 — [structure] 3.20 m floor to floor above ground (2.70 m ceilings) — me
+- 2026-11-22 — [access] No lift shaft; the shared stairwell connects all apartments but is not the only way into each — me
+- 2026-11-22 — [basement] The basement is under the building footprint only (plus the ramp); gardens stay on natural ground — me
+- 2026-11-22 — [garden] Small fruit trees (banana, mango, …) along the house edges in 2–3 m strips; possible garden over the ramp cover — parents / me
+- 2026-11-22 — [site] Privacy walls on all 3 neighbour boundaries; a rear garden replaces building to the rear boundary — me
+- 2026-11-22 — [garage] The basement holds 3 cars plus storage; it can be dug under the full lot if needed — me
+- 2026-11-22 — [water] Greywater feeds daily drip irrigation; tank size waits for the green-area size — me
+- 2026-11-22 — [water] A small booster pump for any floor that needs it, instead of raising the roof tanks — me
+- 2026-11-22 — [water] Cistern sized for 5–6 people for one month; it may go below the basement level — me
+- 2026-11-22 — [access] The parents can use stairs; if that becomes a problem, they park at street level — me
+- 2026-11-22 — [water] Greywater (non-toilet) goes to a small tank for the garden; overflow joins the sewage — me — (save water)
+- 2026-11-22 — [program] Parents want greenery on the outer walls and a small garden — parents
+- 2026-11-22 — [water] Cistern holds ~1 month of reserve; it is pumped to separate per-apartment rooftop tanks that feed by gravity — me — (Praia supply interruptions)
+- 2026-11-22 — [roof] Flat service roof for solar, Starlink and water tanks; not a social terrace — me
+- 2026-11-22 — [program] Each floor is a separate apartment with a lockable door off a shared stairwell; shared areas to be defined — me
+- 2026-11-22 — [program] No lift — me
+- 2026-11-22 — [site] Built up to both side and rear boundaries (Cape Verdean practice) — me
+- 2026-11-22 — [program] Garage in a dug-out basement, reached by a car ramp — me
+- 2026-11-22 — [style] Modern, open-concept house with modern touches — me
+- 2026-11-22 — [site] Lot is flat; the street is not busy — me
+- 2026-11-22 — [site] Neighbours on east, west and north; street on the front only — me
+- 2026-11-22 — [site] Plan is drawn with the street at the bottom (plan "south"); true north unknown — me
+- 2026-11-22 — [site] Lot is 17.32 × 17.32 m (~300 m²) in Cidadela, Praia, Cape Verde; local building practice — me
+- 2026-11-22 — [program] Basement garage for at least 3 cars, plus an underground water reserve tank — me
+- 2026-11-22 — [program] Four levels: basement (shared), ground (parents, accessible), first (brother, full-time, may become a family unit), second (me, vacations) — me
+- 2026-11-22 — [project] The spec in `docs/house/` (since 2026-11-23 `docs/designs/<id>/`) is written before any house code — me — (agree with the family first, then render)

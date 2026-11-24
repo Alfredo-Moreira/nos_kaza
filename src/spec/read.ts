@@ -1,11 +1,10 @@
-import houseJson from "../data/house.json";
-import type { Field, House, Level, MaybeField, Room, Status } from "./types";
+// Pure helpers for reading spec values. Nothing here knows which design is shown:
+// per-design values (lot, structure, stair, ramp) live on the Design object (spec/design.ts).
+import type { Field, Level, MaybeField, Room, Status } from "./types";
 import type { Box } from "./text";
 
 export { regionFromText, yRangeFromText } from "./text";
 export type { Box } from "./text";
-
-export const house = houseJson as unknown as House;
 
 export function val<T>(field: MaybeField<T> | undefined): T | undefined {
   if (field && typeof field === "object" && "value" in (field as object)) return (field as Field<T>).value;
@@ -36,27 +35,6 @@ export const levelKey = (level: Level) => String(level.level);
 
 export function elevation(level: Level): number | undefined {
   return val(level.ffl_above_street) ?? val(level.roof_level_above_street) ?? undefined;
-}
-
-export const structure = {
-  exterior: val<number>(house.overview.structure?.exterior_wall) ?? 0.2,
-  interior: val<number>(house.overview.structure?.interior_wall) ?? 0.12,
-  slab: val<number>(house.overview.structure?.slab) ?? 0.2,
-};
-
-export function findLevel(key: number | "roof"): Level | undefined {
-  return house.levels.find((l) => l.level === key);
-}
-
-/** The shared stair box, read from whichever level defines it (ground floor). */
-export function stairBox(): Box | undefined {
-  for (const level of house.levels) {
-    for (const s of level.stairs ?? []) {
-      const b = val(s.box_interior as MaybeField<{ x: [number, number]; y: [number, number] }>);
-      if (b) return [b.x[0], b.y[0], b.x[1], b.y[1]];
-    }
-  }
-  return undefined;
 }
 
 export interface ProposedItem {

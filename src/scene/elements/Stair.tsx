@@ -2,7 +2,7 @@
 // Flight A climbs from the back landing toward the street, a mid landing turns,
 // flight B climbs back to the next level's back landing (architecture.md §6).
 import { useMemo } from "react";
-import { stairBox, structure } from "../../spec/read";
+import { useDesign } from "../../spec/DesignContext";
 import { mergeSolids, type Solid } from "../boxes";
 import type { Materials } from "../style";
 
@@ -11,8 +11,10 @@ const MID = 1.2; // mid landing depth, equal to the flight width
 const MAX_RISER = 0.18;
 
 export function Stair({ from, to, mats, review }: { from: number; to: number; mats: Materials; review: boolean }) {
+  const design = useDesign();
   const geo = useMemo(() => {
-    const box = stairBox();
+    const box = design.stair;
+    const { structure } = design;
     if (!box) return null;
     const [x0, y0, x1, y1] = box;
     const lane = (x1 - x0 - 0.1) / 2;
@@ -29,7 +31,7 @@ export function Stair({ from, to, mats, review }: { from: number; to: number; ma
     }
     solids.push({ box: [x0, y0, x1, y0 + MID], z0: half - structure.slab, z1: half }); // mid landing
     return mergeSolids(solids);
-  }, [from, to]);
+  }, [from, to, design]);
   if (!geo) return null;
   return (
     <>

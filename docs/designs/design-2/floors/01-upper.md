@@ -1,0 +1,130 @@
+# Floor 1 — Second floor (bedrooms)
+
+_First pass (2026-11-23): rooms and sizes. Second pass (2026-11-23): doors, windows, skylights, the gallery railing and the BBQ lounge. "Second floor" is US numbering: the floor directly above the main floor._
+
+## Description
+
+Only bedrooms. The open stair arrives on the hall, which doubles as a gallery overlooking the double-height living room.
+
+- **Front suite (me)**: on the left, over the parents' suite.
+- **Bedrooms 3 and 4**: on the street side.
+- **Back suite (brother)**: faces the garden. It opens onto the back balcony, which runs straight into the BBQ lounge; the roof stair takes the lounge's house wall, so there is no direct door.
+- **Hall**: a glass door at its right end opens onto the BBQ lounge, so guests reach it without passing a bedroom. Along the open side over the living room runs a solid, kid-safe railing (1.10 m, wood top rail).
+- **Skylights**: the shared bath, the dressing room and the back suite's bath have no outside window, so each gets a skylight through the roof.
+- **The baths stack over the parents' bathroom**, so the plumbing runs straight down.
+- **No upstairs half bath**: it was dropped so the double-height living room fits; the shared bath covers bedrooms 3 and 4 and guests.
+
+Outside, a 1.50 m balcony wraps the front, the right side (over the car lane) and the back (over the deck). It meets the **BBQ lounge**, which sits on top of the double parking bay.
+
+## Rooms
+
+- **Front suite** (left, street side): bedroom 4.00 × 3.70 m and its own bath 2.70 × 1.85 m.
+- **Shared bath**: 2.70 × 1.73 m, off the hall, behind the front suite's bath.
+- **Bedroom 3**: 3.16 × 3.70 m, street side.
+- **Bedroom 4**: 3.20 × 3.70 m, street side, opening onto the side balcony.
+- **Back suite** (garden side): bedroom 5.30 × 3.60 m, plus a dressing room (2.48 × 2.16 m) and a bath (2.70 × 2.16 m) between it and the hall.
+- **Hall / gallery**: 1.10 m wide across the house. A guard runs along the open side over the living room.
+- **Open to below**: the double-height living room, 5.50 × 6.00 m.
+
+## Sketch
+
+Facing the house from the street; numbers on the right are metres from the street line.
+
+```
+                       ┌─────────────────────────────────────────────┐  14.32 balcony edge
+                       │      back balcony 1.50 (over the deck)      │
+┌──────────────────────┼─────────────────────┬───────────────────────┤  12.82 back wall
+│     :                │ BACK SUITE BEDROOM  │                       │
+│  S  :    OPEN TO     │     5.30 x 3.60     │      BBQ LOUNGE       │
+│  T  :  LIVING BELOW  │                     ◄                       │
+│  A  :                ├─────────┬───────────┤ 6.00 x 6.00, pergola  │
+│  I  : (gallery guard │         │           │                       │
+│  R  :along the hall) │DRESSING │SUITE BATH │  roof stair ▲ along   │
+│     :                │2.48x2.16│ 2.70x2.16 │    the house wall     │
+│     :                │         │           │                       │
+│ HALL / GALLERY 1.10  └─────────┴───────────┴─▲ door──┬─────┬───────┤   6.82
+├────────────────┬──────────┬────────────┬─────────────┤     │       │
+│  FRONT SUITE   │SUITE BATH│ BEDROOM 3  │  BEDROOM 4  │side │       │
+│                ├──────────┤            │             │balc.│ (lane │
+│  4.00 x 3.70   │  SHARED  │3.16 x 3.70 │ 3.20 x 3.70 │1.50 │ below)│
+│                │   BATH   │            │             │     │       │
+├────────────────┴──────────┴────────────┴─────────────┴─────┤       │   1.50 house front
+│                     front balcony 1.50                     │
+└────────────────────────────────────────────────────────────┘   0.00 front balcony edge
+```
+
+```yaml
+level: 1
+ffl_above_street: { value: 3.35, status: proposed }   # main floor +0.15 plus 3.20
+floor_to_floor: { value: 3.20, status: proposed }
+ceiling_height: { value: 2.70, status: proposed }
+open_to_below: { value: { x: [0.20, 5.70], y: [5.12, 11.12] }, status: settled }   # double-height living room
+suites:
+  front: { value: "bedroom_2 + bedroom_2_bath", occupant: me, status: settled }
+  back: { value: "main_bedroom + main_closet + main_bath; reaches the BBQ lounge via the back balcony", occupant: brother, status: settled }
+half_bath: { value: false, status: settled }   # dropped so the double-height living fits
+rooms:   # origin = interior SW corner, size = [width_x, depth_y]
+  - { id: bedroom_2, name: Front suite bedroom, faces: street, origin: { value: [0.20, 0.20], status: settled }, size: { value: [4.00, 3.70], status: settled } }
+  - { id: bedroom_2_bath, name: Front suite bath, origin: { value: [4.32, 0.20], status: settled }, size: { value: [2.70, 1.85], status: settled } }
+  - { id: shared_bath, name: Shared bath (bedrooms 3 and 4, guests), origin: { value: [4.32, 2.17], status: settled }, size: { value: [2.70, 1.73], status: settled } }
+  - { id: bedroom_3, name: Bedroom 3, faces: street, origin: { value: [7.14, 0.20], status: settled }, size: { value: [3.16, 3.70], status: settled } }
+  - { id: bedroom_4, name: Bedroom 4 (door to the side balcony), faces: street, origin: { value: [10.42, 0.20], status: settled }, size: { value: [3.20, 3.70], status: settled } }
+  - { id: hall, name: Hall / gallery over the living room, origin: { value: [0.20, 4.02], status: settled }, size: { value: [13.42, 1.10], status: settled } }
+  - { id: main_closet, name: Back suite dressing room (entry from the hall), origin: { value: [5.82, 5.24], status: settled }, size: { value: [2.48, 2.16], status: settled } }
+  - { id: main_bath, name: Back suite bath, origin: { value: [8.42, 5.24], status: settled }, size: { value: [2.70, 2.16], status: settled } }
+  - { id: main_bedroom, name: Back suite bedroom (garden view; door to the BBQ lounge), faces: garden, origin: { value: [5.82, 7.52], status: settled }, size: { value: [5.30, 3.60], status: settled } }
+  - { id: bbq_lounge, name: BBQ lounge (outdoor, on top of the double parking bay), origin: { value: [11.32, 5.32], status: settled }, size: { value: [6.00, 6.00], status: settled } }
+bbq_lounge:
+  over: { value: "parking bay for cars 2 and 3", status: settled }
+  cover: { value: pergola, status: settled }
+  guard: { value: "solid, not glass, tall (kid-safe), as Design 1's BBQ terrace", status: settled }
+  guard_height: { value: 1.30, status: proposed }   # as Design 1's kid-safe guards
+  columns: { value: [[17.02, 5.32, 17.32, 5.62], [17.02, 11.02, 17.32, 11.32]], status: proposed }   # 0.30 m square at the two outer corners, down to the ground; the house wall carries the other side
+  pergola_height: { value: 2.60, status: proposed }
+  access: { value: "glass door from the hall's right end; the back balcony runs into it", status: settled }
+  kit: { value: "built-in counter with a sink along the right boundary wall; space for a portable grill; power and lighting under the pergola; no outdoor WC", status: settled }
+balconies:
+  depth: { value: 1.50, status: settled }
+  sides: { value: [front, right, back], status: settled }
+  front: { value: { x: [0.00, 15.32], y: [-1.50, 0.00] }, status: proposed }
+  right: { value: { x: [13.82, 15.32], y: [0.00, 5.32] }, status: proposed }   # over the car lane
+  back: { value: { x: [5.82, 17.32], y: [11.32, 12.82] }, status: settled }   # stops short of the living room's tall glass
+  guard: { value: "solid, not glass, tall (kid-safe)", status: settled }
+  guard_height: { value: 1.30, status: proposed }
+gallery_guard: { value: { along: "hall north edge, x 1.40-5.70", height: 1.10, style: "solid, kid-safe, wood top rail" }, status: settled }
+skylights: { value: { rooms: [shared_bath, main_closet, main_bath], size: [0.80, 0.80] }, status: settled }
+fixtures:
+  - { type: bbq_counter, from: [16.72, 6.40], to: [17.32, 9.40], sink: true, note: "along the right boundary wall", status: proposed }
+doors:   # wall = side of the named room; offset from that wall's west/south end (README)
+  defaults: { height: 2.40, width: 0.90, style: "flush, hidden frame, wall colour", status: proposed }   # as the main floor
+  list:
+    - { room: bedroom_2, wall: north, offset: 2.80, type: hinged, swing: in, to: hall, status: settled }
+    - { room: bedroom_2, wall: east, offset: 0.50, type: pocket, to: bedroom_2_bath, status: settled }
+    - { room: shared_bath, wall: north, offset: 0.20, type: pocket, to: hall, status: settled }
+    - { room: bedroom_3, wall: north, offset: 0.30, type: hinged, swing: in, to: hall, status: settled }
+    - { room: bedroom_4, wall: north, offset: 0.30, type: hinged, swing: in, to: hall, status: settled }
+    - { room: main_closet, wall: south, offset: 0.20, type: hinged, swing: in, to: hall, status: settled }
+    - { room: main_closet, wall: north, offset: 0.20, type: pocket, to: main_bedroom, status: settled }
+    - { room: main_bedroom, wall: south, offset: 3.00, type: pocket, to: main_bath, status: settled }
+    - { room: hall, wall: north, offset: 12.30, width: 1.00, type: glass_door, to: bbq_lounge, status: settled }
+windows:
+  front_back: { value: "floor-to-ceiling sliding glass, as the main floor", status: settled }
+  list:
+    - { room: bedroom_2, wall: south, offset: 0.80, width: 2.40, height: 2.50, sill: 0.00, type: slider, to: balcony_front, status: settled }
+    - { room: bedroom_2_bath, wall: south, offset: 0.75, width: 1.20, height: 0.60, sill: 1.60, type: frosted_strip, status: settled }
+    - { room: bedroom_3, wall: south, offset: 0.58, width: 2.00, height: 2.50, sill: 0.00, type: slider, to: balcony_front, status: settled }
+    - { room: bedroom_4, wall: south, offset: 0.60, width: 2.00, height: 2.50, sill: 0.00, type: slider, to: balcony_front, status: settled }
+    - { room: bedroom_4, wall: east, offset: 1.05, width: 1.60, height: 2.50, sill: 0.00, type: slider, to: balcony_right, status: settled }
+    - { room: main_bedroom, wall: north, offset: 1.45, width: 2.40, height: 2.50, sill: 0.00, type: slider, to: balcony_back, status: settled }
+  mechanical_extract: { value: [shared_bath, main_bath, bedroom_2_bath], status: proposed }
+stairs:
+  - id: main_stair
+    arrives: { value: "hall at y 5.12, x 0.20-1.40", status: proposed }
+  - id: roof_stair
+    type: { value: "outdoor, straight, from the BBQ lounge to the roof", status: settled }
+    position: { value: "along the house wall on the lounge's left side (x 11.32-12.32, y ~5.60-10.40), landing on the roof over the back suite", status: settled }
+    gate: { value: "lockable, at the bottom", status: settled }
+    box: { value: { x: [11.32, 12.32], y: [5.60, 10.36] }, status: proposed }   # 18 risers of 0.178, 17 treads of 0.28
+    rises: { value: south, status: proposed }
+    tread: { value: 0.28, status: proposed }
+```

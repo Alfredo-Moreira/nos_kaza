@@ -2,9 +2,9 @@
 // transitions and the steep main run, dropping from the street to the garage floor.
 import { useMemo } from "react";
 import * as THREE from "three";
-import { rampChannel } from "../../geometry/levelModel";
-import { elevation, findLevel, house } from "../../spec/read";
-import { val } from "../../spec/read";
+import { useDesign } from "../../spec/DesignContext";
+import { elevation, val } from "../../spec/read";
+import { metreUVs } from "../boxes";
 import type { Materials } from "../style";
 
 /** Parse "5.00 m @4% waiting, 3.50 m @9%, main @18%, 3.50 m @9%" into segments. */
@@ -19,9 +19,11 @@ function profile(text: string, total: number) {
 }
 
 export function Ramp({ mats }: { mats: Materials }) {
+  const design = useDesign();
   const geo = useMemo(() => {
-    const ramp = house.overview.ramp ?? {};
-    const garage = findLevel(-1);
+    const { rampChannel } = design;
+    const ramp = design.house.overview.ramp ?? {};
+    const garage = design.findLevel(-1);
     const bottom = garage ? elevation(garage) : undefined;
     const text = val<string>(ramp.profile);
     if (!rampChannel || bottom === undefined || !text) return null;
@@ -46,6 +48,7 @@ export function Ramp({ mats }: { mats: Materials }) {
     const surface = new THREE.BufferGeometry();
     surface.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     surface.computeVertexNormals();
+    metreUVs(surface);
     // retaining wall on the boundary side, from the ramp up to street level
     const wall: number[] = [];
     const wx = x1 + 0.0;
@@ -56,15 +59,14 @@ export function Ramp({ mats }: { mats: Materials }) {
     const retaining = new THREE.BufferGeometry();
     retaining.setAttribute("position", new THREE.Float32BufferAttribute(wall, 3));
     retaining.computeVertexNormals();
+    metreUVs(retaining);
     return { surface, retaining };
-  }, []);
+  }, [design]);
   if (!geo) return null;
   return (
     <group>
-      <mesh geometry={geo.surface} material={mats.street} receiveShadow />
-      <mesh geometry={geo.retaining} receiveShadow>
-        <meshStandardMaterial color="#a8a59f" side={THREE.DoubleSide} roughness={0.9} />
-      </mesh>
+      <mesh geometry={geo.surface} material={mats.ramp} receiveShadow />
+      <mesh geometry={geo.retaining} material={mats.retaining} receiveShadow />
     </group>
   );
 }

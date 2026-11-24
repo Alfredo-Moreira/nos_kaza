@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+  <title id="t">Nôs Kaza, Creole K symbol</title>
+  <path fill="#F2AE2F" d="M34 0H206A34 34 0 0 1 240 34V206A34 34 0 0 1 206 240H34A34 34 0 0 1 0 206V34A34 34 0 0 1 34 0Z"/>
+  <g transform="translate(71.3 185) scale(1.3)">
+    <path fill="#24262A" fill-rule="evenodd" d="M0 -100H34V0H0Z"/>
+    <path fill="#24262A" fill-rule="evenodd" d="M55.1 -100L105.3 -100L17 -18.9L17 -65.1Z"/>
+    <path fill="#24262A" fill-rule="evenodd" d="M35.6 -59L61.6 -83L102.6 0L64.6 0Z"/>
+  </g>
+</svg>

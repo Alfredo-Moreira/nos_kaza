@@ -1,0 +1,55 @@
+# Decision Log: Design 2
+
+Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
+
+- 2026-11-24 — [basement] Extras: basement WC with a small sewage pump, snack bar in the entertainment room, waterproofing + sump pump + mechanical ventilation with dehumidification, finished storage (shelving, cool cupboard, lockable cabinet), sofa bed so the entertainment room doubles as a guest room — me
+- 2026-11-24 — [basement] Utilities split: wet group at the back (WC, pump room with main pump + greywater tank, cistern); dry battery room at the front (batteries, inverter, main panel) behind a fire-rated door with its own ventilation — me
+- 2026-11-24 — [basement] Entertainment room 6.20 × 5.60 m at the back where the stair lands: 3 m projector screen, no windows, sound insulation, sliding door — me
+- 2026-11-24 — [basement] Offices get daylight from a ~1.0 m light well along the front, covered by walkable steel grating; one liftable section + ladder for emergency exit — me
+- 2026-11-24 — [basement] Layout: two offices (brother's, mine), battery room and storage at the front; corridor; entertainment room and the water rooms at the back — me
+- 2026-11-24 — [basement] Basement extends under the whole house (~141 m²), replacing "back half only"; it becomes a finished floor (revises 2026-11-23) — me
+- 2026-11-23 — [roof] Solid 1.30 m parapet with a guarded gap at the stair top; cool white membrane over insulation; roof rain via first-flush filter to the greywater tank and planters — me
+- 2026-11-23 — [roof] One Starlink dish for now on a short mast near the tanks, router in the upstairs hall; may need more than one later — me
+- 2026-11-23 — [roof] Two multi-split AC outdoor units behind a bronze louvre screen beside the tanks — me
+- 2026-11-23 — [roof] Two 2000 L tanks on the flat roof over the back suite's walls, beside the stair top; booster pump in a small lockable box beside them — me
+- 2026-11-23 — [roof] Solar: ~18-20 panels in low-tilt rows on the front flat roof (clear of the skylight), up to ~8 on the sloped roof if it faces the sun — me
+- 2026-11-23 — [roof] Living-room roof is a single slope falling toward the garden (~7.5 m inside at the gallery, ~5.9 m at the glass); gutter over the deck feeds the planters — me
+- 2026-11-23 — [basement] Fire-rated door from the storage room to the utility room (batteries); sealed inspection hatch and ladder into the cistern — me
+- 2026-11-23 — [second] BBQ lounge kit: built-in counter with a sink along the right boundary wall, space for a portable grill, power and lighting under the pergola, no outdoor WC — me
+- 2026-11-23 — [second] Solid, kid-safe 1.10 m railing with a wood top rail along the gallery over the living room — me
+- 2026-11-23 — [second] Back suite reaches the BBQ lounge via the back balcony (the roof stair takes the lounge's house wall); the hall gets a glass door onto the lounge — me
+- 2026-11-23 — [second] Windows: floor-to-ceiling sliders onto the balconies (bedroom 4 also onto the side balcony), frosted strips in the baths, skylights in the shared bath, dressing room and back suite bath — me
+- 2026-11-23 — [second] Doors: every bedroom off the hall; front suite pocket door to its bath; back suite hall -> dressing room -> bedroom, bath off the bedroom — me
+- 2026-11-23 — [garden] 2.50 m step-free deck across the back, shaded by the back balcony; fruit trees in long deep planters along the back and left boundary walls; planting behind the parking bay; greywater drip — me
+- 2026-11-23 — [main] Living room TV on a freestanding low unit; no feature wall — me
+- 2026-11-23 — [main] Kitchen: L along the right and back walls, sink under a garden window, island seating 3, hood vented out the back wall; dining table for 8 — me
+- 2026-11-23 — [main] Windows: floor-to-ceiling sliders front and back (slat screens on the street side), frosted strips in the baths, full double-height glass in the living room — me
+- 2026-11-23 — [main] Doors: front and side entries into the foyer, pocket doors for the parents' bedroom and bath, guest WC off the foyer, kid-safe gate on the basement stair — me
+- 2026-11-23 — [basement] Basement under the back half only (~72 m²): storage, utility room, and the 20 m³ cistern as a tank room on the basement floor (no deeper dig) — me
+- 2026-11-23 — [roof] Solar target stays 27; settle once true north is known (likely needs the sloped roof over the living room too) — me
+- 2026-11-23 — [second] Roof stair runs along the house wall on the BBQ lounge's left side; the back balcony stops short of the living room's tall glass — me
+- 2026-11-23 — [second] Back suite (garden, door to the BBQ lounge) is my brother's; the front suite is mine — me
+- 2026-11-23 — [second] Second-floor layout as drawn: front suite, bedrooms 3 and 4, shared bath, back suite with dressing room; hall doubles as a gallery; no upstairs half bath — me
+- 2026-11-23 — [main] Parents' bathroom takes the full 2.70 × 3.70 m; built-in wardrobes in the bedroom instead of a walk-in — me
+- 2026-11-23 — [main] Main-floor layout as drawn: parents' bedroom, bath, office, WC, laundry and foyer on the street side; open living (double height), dining and kitchen on the garden side — me
+- 2026-11-23 — [stairs] One open stair along the left wall inside the living room, from the basement to an upstairs gallery — me
+- 2026-11-23 — [entrances] Front door from the front strip plus a step-free side door from the parking lane by car 1 — me
+- 2026-11-23 — [roof] Outdoor roof stair starts in the BBQ lounge, with a lockable gate at the bottom — me
+- 2026-11-23 — [second] Wrap-around balcony 1.50 m on the front, right side and back, meeting the BBQ lounge; kid-safe solid guard — me
+- 2026-11-23 — [second] BBQ lounge on top of the double parking bay (6.00 × 6.00 m) with a pergola; shades cars 2 and 3 — me
+- 2026-11-23 — [main] Only the living room is double height, with a vaulted ceiling; kitchen and dining at normal height under the bedrooms — me
+- 2026-11-23 — [roof] Two 2000 L tanks; one Starlink for the house; as many solar panels as fit (27 to be checked) — me
+- 2026-11-23 — [structure] Main floor 0.15 m above the parking and garden: step-free from the car to the door — me
+- 2026-11-23 — [basement] Cistern (20 m³), utility room (pumps, batteries, electrical) and storage; no offices for now; laundry on the main floor instead — me
+- 2026-11-23 — [parking] Right side: car 1 in a 3.50 m lane by the gate, then 6.00 × 6.00 m for cars 2 and 3 side by side; parking ends where the garden starts, so the garden keeps the full lot width (4.50 m deep). House footprint ~141 m² — me
+- 2026-11-23 — [parking] Three big SUVs — me
+- 2026-11-23 — [people] Parents in the main-floor suite; me and my brother in the two second-floor suites; the other bedrooms for family and guests — me
+- 2026-11-23 — [levels] Two storeys above ground (main + second floor, US numbering), plus basement and roof — me
+- 2026-11-23 — [process] First pass is the doc plus 2D plans; 3D only after the 2D is approved — me
+- 2026-11-23 — [roof] Same roof set-up as Design 1 (solar, Starlink), but two 2000 L water tanks; reached by an outdoor stair, not from inside — me
+- 2026-11-23 — [second] Second floor is only bedrooms: about 4, at least 2 full suites (me, brother), the others share a bathroom, maybe a half bath; a wrap-around balcony leads into a big outdoor BBQ lounge — me
+- 2026-11-23 — [main] Main floor: kitchen, living and dining (vaulted ceilings if possible), one full suite, an office, a guest half bath — me
+- 2026-11-23 — [parking] Cars park at ground level along the side of the house, one behind another, widening to two side by side about halfway back; no basement garage, no ramp — me
+- 2026-11-23 — [basement] Basement holds the cistern and storage; offices maybe — me
+- 2026-11-23 — [garden] Green space at the back with a deck, trees and plants — me
+- 2026-11-23 — [program] One fully shared house, no separate apartments — me

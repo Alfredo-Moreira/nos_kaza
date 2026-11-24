@@ -1,0 +1,137 @@
+/*
+ * Nôs Kaza brand tokens. Direction: "Stone, lime and sun".
+ * All values are PROPOSED until the owner confirms them (docs/brand/brand.md).
+ *
+ * Fonts (one request, add to <head>):
+ * https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400..600&display=swap
+ *
+ * Display type needs its width set too:
+ *   font-family: var(--brand-font-display);
+ *   font-stretch: var(--brand-display-stretch);
+ *   font-weight: 800;
+ *
+ * WCAG 2.x contrast is noted beside each colour. Body-text pairs are AAA (7:1 or more).
+ */
+
+:root {
+  /* ---- Materials (the palette) ---- */
+  --brand-basalt: #24262a;         /* dark basalt stone: ink and dark grounds */
+  --brand-lime: #f3f2ed;           /* limewash white: the page */
+  --brand-plaster: #fcfbf8;        /* fresh plaster: raised panels */
+  --brand-sun: #f2ae2f;            /* Cape Verde sun: the one accent, used as a fill */
+  --brand-teak: #9c6b45;           /* wood slats, pergola: illustration only, never text */
+  --brand-leaf: #3d6b3b;           /* banana leaf: gardens, "done" states */
+  --brand-sea: #1f5c86;            /* Atlantic: links, water, focus ring */
+  --brand-bougainvillea: #b23a7c;  /* Review mode only */
+
+  /* ---- Required roles (other code builds against these names) ---- */
+  --brand-bg: var(--brand-lime);              /* ink on bg 13.52:1 */
+  --brand-surface: var(--brand-plaster);      /* ink on surface 14.64:1 */
+  --brand-ink: var(--brand-basalt);
+  --brand-ink-muted: #4a4b48;                 /* 7.83:1 on bg, 8.49:1 on surface */
+  --brand-line: #d3d0c7;                      /* dividers only (decorative, 1.38:1) */
+  --brand-accent: var(--brand-sun);           /* fills: primary buttons, highlights, the roof */
+  --brand-on-accent: var(--brand-basalt);     /* 7.85:1 on accent */
+  --brand-font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --brand-font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* ---- More roles ---- */
+  --brand-font-mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, Consolas, monospace; /* dimensions only */
+  --brand-display-stretch: 118%;
+  --brand-line-strong: #8a877e;               /* input borders, chips: 3.20:1 on bg (UI needs 3:1) */
+  --brand-accent-ink: #8a5a00;                /* sun-family text or thin lines on light: 5.29:1 */
+  --brand-link: var(--brand-sea);             /* 6.39:1 on bg */
+  --brand-focus: var(--brand-sea);            /* 3px outline, 2px offset */
+  --brand-review: var(--brand-bougainvillea); /* 4.94:1 on bg */
+  --brand-on-review: var(--brand-plaster);    /* 5.36:1 on review */
+  --brand-success: var(--brand-leaf);         /* 5.57:1 on bg */
+  --brand-danger: #b3261e;                    /* 5.83:1 on bg */
+  --brand-dark-bg: var(--brand-basalt);       /* dark bands on light pages */
+  --brand-dark-ink: var(--brand-lime);        /* 13.52:1 on basalt */
+
+  /* ---- Logo colours (read by src/brand/Logo.tsx) ---- */
+  --brand-logo-roof: currentColor;            /* wordmark roof: one colour on light grounds */
+  --brand-logo-tile: var(--brand-basalt);
+  --brand-logo-ring: var(--brand-lime);
+  --brand-logo-tile-roof: var(--brand-sun);
+
+  /* ---- Type scale (root 16px; body 18px; nothing smaller than 16px) ---- */
+  --brand-text-sm: 1rem;                      /* 16px captions, labels, plan dimensions */
+  --brand-text-base: 1.125rem;                /* 18px body, buttons */
+  --brand-text-lg: 1.375rem;                  /* 22px lead paragraph, room names */
+  --brand-text-xl: 1.75rem;                   /* 28px h3, floor names */
+  --brand-text-2xl: 2.1875rem;                /* 35px h2 */
+  --brand-text-3xl: 2.75rem;                  /* 44px h1 */
+  --brand-text-display: clamp(2.75rem, 1.4rem + 5.6vw, 5.5rem); /* 44-88px hero */
+  --brand-leading-body: 1.6;
+  --brand-leading-heading: 1.12;
+  --brand-leading-display: 1;
+  --brand-measure: 62ch;
+
+  /* ---- Shape and touch ---- */
+  --brand-radius-control: 10px;               /* buttons, inputs, chips */
+  --brand-radius-panel: 4px;                  /* panels, plan sheet: crisp, like plaster edges */
+  --brand-tap: 48px;                          /* minimum touch target */
+
+  /* ---- Motion ("built, not bounced": see brand.md) ---- */
+  --brand-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);  /* GSAP "power4.out": arrive and settle */
+  --brand-ease-move: cubic-bezier(0.65, 0, 0.35, 1);    /* GSAP "power2.inOut": camera, view changes */
+  --brand-ease-leave: cubic-bezier(0.32, 0, 0.67, 0);   /* GSAP "power2.in": leave */
+  --brand-dur-fast: 160ms;                    /* press, hover, toggle */
+  --brand-dur-base: 280ms;                    /* panels, menus, tooltips */
+  --brand-dur-slow: 600ms;                    /* 3D <-> 2D, isolate a floor */
+  --brand-dur-camera: 1200ms;                 /* camera moves */
+  --brand-dur-intro: 1400ms;                  /* logo intro, total (timeline in brand.md) */
+
+  color-scheme: light;
+}
+
+/* Dark: follows the device setting unless the page sets data-theme="light". */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand-bg: #1c1e21;                      /* ink on bg 13.88:1 */
+    --brand-surface: #26292d;                 /* ink on surface 12.14:1 */
+    --brand-ink: #eceae3;
+    --brand-ink-muted: #b8b6ae;               /* 8.23:1 on bg, 7.19:1 on surface */
+    --brand-line: #3a3d42;
+    --brand-line-strong: #7a7871;             /* 3.78:1 */
+    --brand-on-accent: #1c1e21;               /* 8.65:1 on sun */
+    --brand-accent-ink: var(--brand-sun);     /* 8.65:1 */
+    --brand-link: #7fb3db;                    /* 7.46:1 */
+    --brand-focus: #7fb3db;
+    --brand-review: #e07bb0;                  /* 6.07:1 */
+    --brand-on-review: #1c1e21;               /* 6.07:1 */
+    --brand-success: #8fbf7f;                 /* 7.90:1 */
+    --brand-logo-roof: var(--brand-sun);
+    --brand-logo-tile: var(--brand-sun);
+    --brand-logo-ring: var(--brand-basalt);
+    --brand-logo-tile-roof: var(--brand-basalt);
+    color-scheme: dark;
+  }
+}
+
+/*
+ * A basalt band on a light page (e.g. a hero): add class="brand-dark" and set
+ * background: var(--brand-bg); color: var(--brand-ink) on it.
+ * data-theme="dark" on <html> forces the same values for the whole page.
+ */
+.brand-dark,
+:root[data-theme="dark"] {
+  --brand-bg: var(--brand-basalt);
+  --brand-surface: #2f3236;                   /* ink on surface 11.49:1 */
+  --brand-ink: var(--brand-lime);             /* 13.52:1 */
+  --brand-ink-muted: #b8b6ae;                 /* 7.46:1 */
+  --brand-line: #3f4247;
+  --brand-line-strong: #7a7871;               /* 3.43:1 */
+  --brand-accent-ink: var(--brand-sun);       /* 7.85:1 */
+  --brand-link: #7fb3db;                      /* 6.76:1 */
+  --brand-focus: #7fb3db;
+  --brand-review: #e07bb0;                    /* 5.51:1 */
+  --brand-on-review: #1c1e21;
+  --brand-success: #8fbf7f;                   /* 7.16:1 */
+  --brand-logo-roof: var(--brand-sun);
+  --brand-logo-tile: var(--brand-sun);
+  --brand-logo-ring: var(--brand-basalt);
+  --brand-logo-tile-roof: var(--brand-basalt);
+  color-scheme: dark;
+}

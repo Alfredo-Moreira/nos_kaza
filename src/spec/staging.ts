@@ -1,14 +1,13 @@
 // Furniture for one level: the spec's own fixtures (decided, always shown) plus the
-// illustrative staging from docs/house/staging.md (shown when "Furniture" is on).
+// illustrative staging from docs/designs/<id>/staging.md (shown when "Furniture" is on).
 import type { StagingItem } from "../scene/furniture";
-import { type Box, findLevel, house, status, val } from "./read";
+import type { Design } from "./design";
+import { type Box, status, val } from "./read";
 import type { Level } from "./types";
 
-const staging = ((house as unknown as { staging?: Record<string, StagingItem[]> }).staging ?? {});
-
-export function stagingItems(level: Level): StagingItem[] {
+export function stagingItems(design: Design, level: Level): StagingItem[] {
   const key = String(level.level);
-  return [...(staging[key] ?? []), ...(staging[`${key}_outdoor`] ?? [])];
+  return [...(design.staging[key] ?? []), ...(design.staging[`${key}_outdoor`] ?? [])];
 }
 
 /** The spec's kitchen and dining fixtures, turned into the same furniture models. */
@@ -40,8 +39,8 @@ export function specFixtureItems(level: Level): StagingItem[] {
 }
 
 /** Rooms with wood-look floors. The parents' finishes list them; the upper floors are "same as". */
-export function woodFloorRooms(): string[] {
-  const ground = findLevel(0);
+export function woodFloorRooms(design: Design): string[] {
+  const ground = design.findLevel(0);
   const list = (ground?.finishes as { floor_private?: { rooms?: string[] } } | undefined)?.floor_private?.rooms;
   return list ?? [];
 }

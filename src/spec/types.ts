@@ -1,4 +1,4 @@
-// Types for src/data/house.json, generated from docs/house/ by export_spec.py.
+// Types for src/data/designs/<id>.json and index.json, generated from docs/designs/ by export_spec.py.
 // The spec grows as the family decides things, so types stay permissive:
 // known fields are typed, everything else is carried through as unknown.
 
@@ -76,7 +76,35 @@ export interface Level {
   [extra: string]: unknown;
 }
 
+export type Stage = "draft" | "ready";
+
+/** The overview's `design` block, as plain values (export_spec.py). */
+export interface DesignMeta {
+  id: string;
+  name: string | null;
+  summary: string | null;
+  stage: Stage;
+}
+
+/** One design's exported spec: src/data/designs/<id>.json. */
 export interface House {
+  design: DesignMeta;
   overview: Record<string, any>;
   levels: Level[];
+  staging?: Record<string, unknown[]>;
+}
+
+/** Room counts for the landing page cards, derived from room ids by export_spec.py. */
+export interface DesignCounts {
+  levels: number;
+  bedrooms: number;
+  bathrooms: number;
+  toilets: number;
+}
+
+/** One entry of src/data/designs/index.json. Only `exported` designs have a <id>.json. */
+export interface DesignIndexEntry extends DesignMeta {
+  exported: boolean;
+  errors: number;
+  counts: DesignCounts | null;
 }

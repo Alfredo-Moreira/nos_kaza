@@ -1,26 +1,67 @@
 #!/usr/bin/env python3
-"""Validate the house spec before it is rendered.
+"""Validate the house designs before they are rendered, one design at a time.
 
-Errors (exit 1): yaml that does not parse, rooms outside the lot, overlapping rooms,
-openings on unknown rooms or running past the end of their wall.
+Each folder in docs/designs/ is a design, at one of three stages (its overview's
+design.stage): draft (still being described), plan (2D plans only) or ready (2D + 3D).
+Its report lists:
+Errors: yaml that does not parse, a missing or wrong `design` block, a missing lot,
+rooms outside the lot, overlapping rooms, openings on unknown rooms or running past
+the end of their wall.
 Warnings: wet rooms that do not stack over a wet room on the level below; enclosed rooms
-with no door into the rest of the building.
+with no door into the rest of the building; staging furniture out of place.
 Always prints how many fields are settled / proposed / open.
 
-Usage: validate_spec.py [repo_root]
+One design's errors never hide or block another's report. The exit code is 1 when a
+`plan` or `ready` design has errors (or the design picked with --design has any). A
+draft's errors are reported but do not fail the run: a draft is still being described.
+
+Usage: validate_spec.py [repo_root] [--design <id>]
 """
+import argparse
 import re
 import sys
 from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
 
-from spec_lib import load_block, level_key, room_box, spec_files, statuses, value
+from spec_lib import (
+    DESIGN_ID,
+    EXPORTED_STAGES,
+    STAGES,
+    design_dir,
+    design_ids,
+    design_meta,
+    level_key,
+    load_block,
+    lot_box,
+    room_box,
+    spec_files,
+    stair_box,
+    statuses,
+    value,
+)
 
-LOT = (0.0, -1.50, 17.32, 15.82)  # house coordinates, see docs/house/README.md
-SHARED_STAIR = (11.12, 0.20, 13.62, 5.20)
 WET = ("bath", "wc", "kitchen", "laundry")
 # Open-plan zones inside larger spaces (mirrors UNWALLED in src/geometry/levelModel.ts).
-UNWALLED = re.compile(r"^(hall|aisle.*|walkway|bikes|ramp_link|ramp_landing|turning_area|parking_.*|bbq_area)$")
+UNWALLED = re.compile(r"^(hall|aisle.*|walkway|bikes|ramp_link|ramp_landing|turning_area|parking_.*|bbq_area|bbq_lounge)$")
 EPS = 0.005
+
+
+@dataclass
+class Report:
+    """Everything validation learned about one design; export_spec.py reuses it."""
+    id: str
+    meta: dict
+    overview: dict = None
+    floors: list = field(default_factory=list)  # (file name, parsed yaml) for every floor file that parses
+    errors: list = field(default_factory=list)
+    warnings: list = field(default_factory=list)
+    counts: Counter = field(default_factory=Counter)
+    open_items: list = field(default_factory=list)
+
+    @property
+    def ok(self):
+        return not self.errors
 
 
 def overlaps(a, b):
@@ -33,13 +74,15 @@ def wall_length(box, wall):
 
 def check_access(name, data, warnings):
     """Every enclosed room needs a door or opening to another indoor space, not only to outside."""
-    rooms = data.get("rooms") or []
+    rooms = [r for r in data.get("rooms") or [] if isinstance(r, dict) and "id" in r]
     # rooms, the shared stair, and named zones inside open-plan rooms (living, kitchen, dining)
     indoor = {r["id"] for r in rooms} | {"shared_stair", "living", "kitchen", "dining"} | set(data.get("zones") or {})
     doors = (data.get("doors") or {}).get("list", [])
+    # a room holding an open stair (`in_room`) is reached by that stair
+    stair_rooms = {value(s["in_room"]) for s in data.get("stairs") or [] if isinstance(s, dict) and s.get("in_room")}
     for room in rooms:
         rid = room["id"]
-        if UNWALLED.match(rid) or room.get("polygon") or room_box(room) is None:
+        if UNWALLED.match(rid) or room.get("polygon") or room_box(room) is None or rid in stair_rooms:
             continue
         inside = [d for d in doors if (d.get("room") == rid and d.get("to") in indoor) or d.get("to") == rid]
         if not inside:
@@ -82,16 +125,13 @@ def door_zones(data, boxes):
     return zones
 
 
-def check_staging(root, floor_data, warnings):
+def check_staging(path, floor_data, warnings):
     """Staging furniture stays in its room, off other furniture, and out of door swings."""
-    from spec_lib import load_block
-    from pathlib import Path
-    path = Path(root) / "docs" / "house" / "staging.md"
     if not path.exists():
         return
-    staging = (load_block(path) or {}).get("staging", {})
+    staging = load_block(path).get("staging") or {}
     for key, items in staging.items():
-        data = floor_data.get(key)
+        data = floor_data.get(str(key))
         if data is None:
             continue  # outdoor groups are not checked against rooms
         rooms = {r["id"]: r for r in data.get("rooms") or []}
@@ -123,23 +163,30 @@ def check_staging(root, floor_data, warnings):
                     warnings.append(f"{where}: overlaps {other['room']}/{other['type']}")
 
 
-def check_floor(name, data, errors):
+def check_floor(name, data, errors, lot, stair):
     boxes = {}
     for room in data.get("rooms") or []:
+        if not isinstance(room, dict) or "id" not in room:
+            errors.append(f"{name}: a room has no id")
+            continue
         box = room_box(room)
         if box is None:
             continue
-        if not (LOT[0] - EPS <= box[0] and box[2] <= LOT[2] + EPS and LOT[1] - EPS <= box[1] and box[3] <= LOT[3] + EPS):
+        if lot and not (lot[0] - EPS <= box[0] and box[2] <= lot[2] + EPS and lot[1] - EPS <= box[1] and box[3] <= lot[3] + EPS):
             errors.append(f"{name}: room '{room['id']}' {box} lies outside the lot")
         boxes[room["id"]] = box
-    if data.get("stairs"):
-        boxes.setdefault("shared_stair", SHARED_STAIR)
+    if data.get("stairs") and stair:
+        boxes.setdefault("shared_stair", stair)
+    # an open stair declared `in_room` stands inside that room on this level, so they may overlap
+    open_in = {value(s["in_room"]) for s in data.get("stairs") or [] if isinstance(s, dict) and s.get("in_room")}
     ids = list(boxes)
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
+            if "shared_stair" in (a, b) and ({a, b} - {"shared_stair"}) & open_in:
+                continue
             if overlaps(boxes[a], boxes[b]):
                 errors.append(f"{name}: rooms '{a}' and '{b}' overlap")
-    known = {r.get("id") for r in data.get("rooms") or []}
+    known = {r.get("id") for r in data.get("rooms") or [] if isinstance(r, dict)}
     for kind in ("doors", "windows"):
         for item in (data.get(kind) or {}).get("list", []):
             room = item.get("room")
@@ -155,48 +202,137 @@ def check_floor(name, data, errors):
     return boxes
 
 
-def main(root="."):
-    errors, warnings, floors = [], [], []
-    floor_data = {}
-    counts = Counter()
-    open_items = []
-    for path in spec_files(root):
-        try:
-            data = load_block(path)
-        except ValueError as exc:
-            errors.append(str(exc))
-            continue
-        for field, status in statuses(data):
-            counts[status] += 1
-            if status == "open":
-                open_items.append(f"{path.name}: {field}")
-        if path.name != "00-overview.md" and isinstance(data.get("level"), int):
-            floors.append((level_key(data), path.name, check_floor(path.name, data, errors)))
-            check_access(path.name, data, warnings)
-            floor_data[str(data["level"])] = data
+def check_design_block(design_id, overview, errors, warnings):
+    block = overview.get("design")
+    if not isinstance(block, dict):
+        errors.append("00-overview.md: no `design` block (id, name, summary, stage); treated as a draft")
+        return
+    if block.get("id") != design_id:
+        errors.append(f"00-overview.md: design.id '{block.get('id')}' does not match the folder name '{design_id}'")
+    if value(block.get("stage")) not in STAGES:
+        errors.append(f"00-overview.md: design.stage must be one of {', '.join(STAGES)}; treated as a draft")
+    for key in ("name", "summary"):
+        if not value(block.get(key)):
+            warnings.append(f"00-overview.md: design.{key} is missing; the landing page cannot show it")
 
-    floors.sort()
-    for (_, below_name, below), (_, name, above) in zip(floors, floors[1:]):
+
+def validate_design(root, design_id):
+    """Validate one design folder. Never raises on bad spec content: problems become errors."""
+    path = design_dir(root, design_id)
+    report = Report(id=design_id, meta=design_meta(design_id, None))
+    if not DESIGN_ID.match(design_id):
+        report.errors.append(f"folder name '{design_id}' is not a valid design id (lowercase letters, digits, dashes)")
+    files = spec_files(path)
+    parsed = []
+    for file in files:
+        try:
+            data = load_block(file)
+        except ValueError as exc:
+            report.errors.append(str(exc))
+            continue
+        for fld, status in statuses(data):
+            report.counts[status] += 1
+            if status == "open":
+                report.open_items.append(f"{file.name}: {fld}")
+        parsed.append((file, data))
+
+    overview = next((d for f, d in parsed if f.name == "00-overview.md"), None)
+    if overview is not None:
+        report.overview = overview
+        report.meta = design_meta(design_id, overview)
+        check_design_block(design_id, overview, report.errors, report.warnings)
+    lot = lot_box(overview)
+    if overview is not None and lot is None:
+        report.errors.append("00-overview.md: site.lot_size is missing, so rooms cannot be checked against the lot")
+
+    floors = [(f, d) for f, d in parsed if f.name != "00-overview.md"]
+    if not floors and len(files) == 1:
+        report.errors.append("floors/: no floor files yet")
+    report.floors = [(f.name, d) for f, d in floors]
+    stair = stair_box([d for _, d in floors])
+
+    seen, checked, floor_data = {}, [], {}
+    for f, data in floors:
+        level = data.get("level")
+        if level is None:
+            report.errors.append(f"{f.name}: no `level`")
+            continue
+        if level in seen:
+            report.errors.append(f"{f.name}: level {level} is also used by {seen[level]}")
+        seen[level] = f.name
+        if isinstance(level, int) and not isinstance(level, bool):
+            checked.append((level_key(data), f.name, check_floor(f.name, data, report.errors, lot, stair)))
+            check_access(f.name, data, report.warnings)
+            floor_data[str(level)] = data
+
+    checked.sort()
+    for (_, below_name, below), (_, name, above) in zip(checked, checked[1:]):
         if not any(any(w in bid for w in WET) for bid in below):
             continue  # nothing wet below (e.g. the garage), so stacking does not apply
         for rid, box in above.items():
             if any(w in rid for w in WET) and not any(
                 any(w in bid for w in WET) and overlaps(box, bbox) for bid, bbox in below.items()
             ):
-                warnings.append(f"{name}: wet room '{rid}' does not sit over a wet room in {below_name}")
+                report.warnings.append(f"{name}: wet room '{rid}' does not sit over a wet room in {below_name}")
 
-    check_staging(root, floor_data, warnings)
+    try:
+        check_staging(path / "staging.md", floor_data, report.warnings)
+    except (ValueError, KeyError, TypeError, IndexError) as exc:
+        report.errors.append(f"staging.md: {exc}")
+    return report
 
-    for line in errors:
+
+def blocking(report, picked=False):
+    """A design's errors fail the run when it is exported (plan or ready), or when it was
+    picked with --design."""
+    return bool(report.errors) and (picked or report.meta["stage"] in EXPORTED_STAGES)
+
+
+def print_report(report, picked=False):
+    name = report.meta["name"] or "no name yet"
+    print(f"== {report.id}: {name} ({report.meta['stage']})")
+    for line in report.errors:
         print(f"ERROR   {line}")
-    for line in warnings:
+    for line in report.warnings:
         print(f"WARNING {line}")
-    print(f"status: {counts['settled']} settled, {counts['proposed']} proposed, {counts['open']} open")
-    for item in open_items:
+    c = report.counts
+    print(f"status: {c['settled']} settled, {c['proposed']} proposed, {c['open']} open")
+    for item in report.open_items:
         print(f"open    {item}")
-    print("OK" if not errors else f"{len(errors)} error(s)")
-    return 1 if errors else 0
+    if report.ok:
+        print("OK")
+    elif blocking(report, picked):
+        print(f"{len(report.errors)} error(s)")
+    else:
+        print(f"{len(report.errors)} error(s), not blocking: {report.id} is a draft")
+
+
+def main(root=".", design=None):
+    known = design_ids(root)
+    if not known:
+        print(f"ERROR   no designs found in {Path(root) / 'docs' / 'designs'}")
+        return 1
+    if design is not None and design not in known:
+        print(f"ERROR   unknown design '{design}'; known designs: {', '.join(known)}")
+        return 1
+    picked = [design] if design else known
+    failed = False
+    for i, design_id in enumerate(picked):
+        if i:
+            print()
+        report = validate_design(root, design_id)
+        print_report(report, picked=design is not None)
+        failed |= blocking(report, picked=design is not None)
+    return 1 if failed else 0
+
+
+def cli(argv=None):
+    parser = argparse.ArgumentParser(description="Validate the Nôs Kaza house designs.")
+    parser.add_argument("root", nargs="?", default=".", help="repository root (default: .)")
+    parser.add_argument("--design", help="validate only this design id (its errors fail the run even as a draft)")
+    args = parser.parse_args(argv)
+    return main(args.root, args.design)
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:]))
+    sys.exit(cli())

@@ -2,7 +2,8 @@
   "app": {
     "title": "Nôs Kaza",
     "tagline": "Our house in Cidadela, Praia",
-    "loading": "Building the house…"
+    "loading": "Building the house…",
+    "docTitle": "{{name}} – Nôs Kaza"
   },
   "ui": {
     "view3d": "3D",
@@ -18,23 +19,43 @@
     "language": "Language",
     "hint": "Drag to turn · scroll to zoom · pick a floor to look inside",
     "reviewTitle": "Still proposed",
-    "reviewIntro": "These items are recommendations that nobody has confirmed yet. They are tinted amber on the model.",
+    "reviewIntro": "These items are recommendations that nobody has confirmed yet. They are tinted pink on the model and outlined in pink on the plan.",
     "reviewNone": "Everything on this floor is settled.",
     "indicative": "Placed by the site from the spec's description (exact positions not decided): roof kit layout, tree planter block, ramp planter wall.",
     "close": "Close",
-    "furniture": "Furniture"
+    "furniture": "Furniture",
+    "allDesigns": "All designs",
+    "plansOnly": "Floor plans only for now. The 3D model comes later.",
+    "level": "Level {{level}}"
   },
-  "levels": {
-    "-1": "Garage",
-    "0": "Ground · Mom & Dad",
-    "1": "First · brother + BBQ",
-    "2": "Second · my home",
+  "levelNames": {
+    "cistern": "Cistern",
+    "basement": "Basement",
+    "ground": "Ground floor",
+    "main": "Main floor",
+    "first": "First floor",
+    "upper": "Upper floor",
+    "second": "Second floor",
     "roof": "Roof"
+  },
+  "designs": {
+    "design-1": {
+      "levels": {
+        "-1": "Garage",
+        "0": "Ground · Mom & Dad",
+        "1": "First · brother + BBQ",
+        "2": "Second · my home",
+        "roof": "Roof"
+      }
+    }
   },
   "plan": {
     "aria": "Floor plan of {{level}}",
-    "street": "STREET",
-    "garden": "GARDEN SIDE",
+    "street": "Street",
+    "up": "Up",
+    "down": "Down",
+    "balcony": "Balcony",
+    "garden": "Garden side",
     "note": "Sizes are inside the walls, in metres. The street is at the bottom. Furniture is illustrative (staging), not part of the agreed plan.",
     "roofNote": "The roof is a service roof. Panel, tank and AC positions are laid out by the site inside the zones the spec names; exact positions are not decided yet.",
     "legend": {
@@ -91,6 +112,50 @@
     "suite_entry": "Suite entry",
     "suite_bath": "Suite bath",
     "shared_stair": "Shared stair",
-    "ramp_landing": "Ramp landing (flat)"
+    "ramp_landing": "Ramp landing (flat)",
+    "bedroom_3": "Bedroom 3",
+    "bedroom_4": "Bedroom 4",
+    "utility": "Utility room",
+    "cistern": "Cistern",
+    "main_stair": "Stair",
+    "open_to_below": "Open to below",
+    "bbq_lounge": "BBQ lounge",
+    "office_1": "Office 1",
+    "office_2": "Office 2",
+    "entertainment": "Entertainment room",
+    "basement_wc": "WC"
+  },
+  "landing": {
+    "title": "Here are the designs for our house",
+    "intro": "Nôs Kaza means “our house” in Cape Verdean Creole. We are planning it for our lot in Cidadela, Praia. Open a design to walk around it in 3D, or to read its floor plans one floor at a time.",
+    "designsHeading": "The designs",
+    "none": "There are no designs yet. They appear here once the family starts describing one.",
+    "open": "Open {{name}}",
+    "openHint": "In 3D and floor by floor",
+    "openHintPlans": "Floor plans",
+    "plansOnly": "Its floor plans are ready to look at. The 3D model comes later.",
+    "beingDesigned": "Being designed",
+    "notReady": "Still being designed, so it can’t be opened yet.",
+    "untitled": "Untitled design ({{id}})",
+    "planCaption": "Seen from above. The street is at the bottom.",
+    "planAria": "Floor plan of the {{level}} of {{name}}",
+    "planLoading": "Drawing the plan…",
+    "planError": "This plan could not be drawn.",
+    "counts": {
+      "levels_one": "<n>{{count}}</n> level",
+      "levels_other": "<n>{{count}}</n> levels",
+      "bedrooms_one": "<n>{{count}}</n> bedroom",
+      "bedrooms_other": "<n>{{count}}</n> bedrooms",
+      "bathrooms_one": "<n>{{count}}</n> bathroom",
+      "bathrooms_other": "<n>{{count}}</n> bathrooms",
+      "toilets_one": "<n>{{count}}</n> extra toilet",
+      "toilets_other": "<n>{{count}}</n> extra toilets"
+    },
+    "notice": {
+      "draft": "{{name}} is still being designed, so it can’t be opened yet. Here are all the designs.",
+      "unknown": "There is no design called “{{name}}”. Here are all the designs.",
+      "failed": "{{name}} could not be loaded. Check the connection and open it again."
+    },
+    "footer": "Every drawing here is made from the family’s written description of the house, so it changes whenever a decision changes."
   }
 }

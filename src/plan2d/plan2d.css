@@ -1,0 +1,10 @@
+/* Plan elements for open stairs, voids, balconies and at-grade parking (see PlanView.tsx). */
+.p-void { fill: none; stroke: var(--brand-ink-muted); stroke-width: 1; stroke-dasharray: 2 5; }
+.p-guard { stroke: var(--brand-ink); stroke-width: 4; stroke-linecap: square; }
+.p-tread { stroke: var(--brand-ink-muted); stroke-width: 1; }
+.p-arrow { fill: none; stroke: var(--brand-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.p-stair-label { font: 700 10px var(--brand-font-body); fill: var(--brand-ink); }
+.p-balcony { fill: color-mix(in srgb, var(--plan-wood) 16%, var(--brand-surface)); stroke: var(--brand-ink); stroke-width: 2; }
+.p-balcony-label { font: 600 10px var(--brand-font-body); fill: var(--brand-ink-muted); }
+.p-drive { fill: color-mix(in srgb, var(--brand-ink-muted) 16%, var(--brand-surface)); stroke: var(--brand-line-strong); stroke-width: 1; stroke-dasharray: 8 4; }
+.p-garden { fill: color-mix(in srgb, var(--brand-leaf) 24%, var(--brand-surface)); stroke: var(--brand-leaf); stroke-width: 1; }
