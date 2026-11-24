@@ -2,6 +2,7 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-24 — [name] This design is called "Kada Un" — me — ("each one": one home per floor, each family with its own front door)
 - 2026-11-23 — [garden] Green space at the parents' level over the roofed part of the ramp (y 6.30 to the back wall), joined to the garden — me
 - 2026-11-23 — [garage] The wall between ramp and garage ends at 8.23 m; the flat landing opens into the aisle (1–2 columns) — me
 - 2026-11-23 — [garage] No street waiting area; convex mirror + motion light at the gate; exiting cars wait on the landing — me

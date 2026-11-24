@@ -60,7 +60,7 @@ Five levels: **cistern −2** (water reserve only), **basement −1** (garage, p
 ```yaml
 design:
   id: design-1
-  name: { value: "Design 1", status: proposed }
+  name: { value: "Kada Un", status: settled }   # Kriolu; chosen 2026-11-24
   summary: { value: "Warm modern house with one apartment per floor off a shared stair, a garage underneath and a garden at the back", status: proposed }
   stage: { value: ready, status: settled }   # draft = still being described; ready = fully specified
 site:

@@ -57,7 +57,7 @@ Distances on the right are measured from the street line. The plan is drawn faci
 ```yaml
 design:
   id: design-2
-  name: { value: "Design 2", status: proposed }
+  name: { value: "Morabeza", status: settled }   # Kriolu; chosen 2026-11-24
   summary: { value: "One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge", status: proposed }
   stage: { value: ready, status: settled }   # draft = still being described; plan = 2D only; ready = 2D + 3D
 site:

@@ -3,7 +3,7 @@
   "conventions": "docs/designs/README.md",
   "design": {
     "id": "design-2",
-    "name": "Design 2",
+    "name": "Morabeza",
     "summary": "One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge",
     "stage": "ready"
   },
@@ -11,8 +11,8 @@
     "design": {
       "id": "design-2",
       "name": {
-        "value": "Design 2",
-        "status": "proposed"
+        "value": "Morabeza",
+        "status": "settled"
       },
       "summary": {
         "value": "One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge",
