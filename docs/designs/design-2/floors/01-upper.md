@@ -23,34 +23,37 @@ Outside, a 1.50 m balcony wraps the front, the right side (over the car lane) an
 - **Bedroom 3**: 3.16 × 3.70 m, street side.
 - **Bedroom 4**: 3.20 × 3.70 m, street side, opening onto the side balcony.
 - **Back suite** (garden side): bedroom 5.30 × 3.60 m, plus a dressing room (2.48 × 2.16 m) and a bath (2.70 × 2.16 m) between it and the hall.
+- **Linen cupboard** (1.30 m) built into bedroom 3's back corner, opening onto the hall; bedroom 3's door shifts right.
+- **Bedroom 4** now sits partly over the carport, on the column between the cars, with an insulated floor.
+- **Front balcony planters** along the house side between the sliders, on greywater drip, away from the railing.
 - **Hall / gallery**: 1.10 m wide across the house. A guard runs along the open side over the living room.
 - **Open to below**: the double-height living room, 5.50 × 6.00 m.
 
 ## Sketch
 
-Facing the house from the street; numbers on the right are metres from the street line.
+Revised 2026-11-24. Facing the house from the street; numbers on the right are metres from the street line. (roof = outdoor stair to the roof; GST STR = where the guest stair from the carport comes up.)
 
 ```
-                       ┌─────────────────────────────────────────────┐  14.32 balcony edge
+                       ┌─────────────────────────────────────────────┐  14.32  balcony edge
                        │      back balcony 1.50 (over the deck)      │
-┌──────────────────────┼─────────────────────┬───────────────────────┤  12.82 back wall
-│     :                │ BACK SUITE BEDROOM  │                       │
-│  S  :    OPEN TO     │     5.30 x 3.60     │      BBQ LOUNGE       │
-│  T  :  LIVING BELOW  │                     ◄                       │
-│  A  :                ├─────────┬───────────┤ 6.00 x 6.00, pergola  │
-│  I  : (gallery guard │         │           │                       │
-│  R  :along the hall) │DRESSING │SUITE BATH │  roof stair ▲ along   │
-│     :                │2.48x2.16│ 2.70x2.16 │    the house wall     │
-│     :                │         │           │                       │
-│ HALL / GALLERY 1.10  └─────────┴───────────┴─▲ door──┬─────┬───────┤   6.82
-├────────────────┬──────────┬────────────┬─────────────┤     │       │
-│  FRONT SUITE   │SUITE BATH│ BEDROOM 3  │  BEDROOM 4  │side │       │
-│                ├──────────┤            │             │balc.│ (lane │
-│  4.00 x 3.70   │  SHARED  │3.16 x 3.70 │ 3.20 x 3.70 │1.50 │ below)│
-│                │   BATH   │            │             │     │       │
-├────────────────┴──────────┴────────────┴─────────────┴─────┤       │   1.50 house front
+┌──────────────────────┼─────────────────────┬───────────────────────┤  12.82  back wall
+│     :                │  BROTHER'S BEDROOM  │   │                   │
+│  S  :    OPEN TO     │     5.30 x 3.60     │ r │  BBQ LOUNGE  ┌────┤
+│  T  :  LIVING BELOW  │                     │ o │ 6.00 x 6.00  │GST │
+│  A  :                ├─────────┬───────────┤ o │              │STR │
+│  I  :(gallery guard) │         │           │ f │ table, sofa, │    │
+│  R  :                │DRESSING │SUITE BATH │   │counter, grill└────┤
+│     :                │         │           │   │                   │
+│     :                │         │           │   │                   │
+│ HALL / GALLERY 1.10  └─────────┴───────────┴─────▲ door────┬───────┘   6.82
+├────────────────┬──────────┬────────────┬─────────────┤     │
+│   YOUR SUITE   │YOUR BATH │ BEDROOM 3  │  BEDROOM 4  │side │
+│                ├──────────┤            │             │balc.│ (carport
+│  4.00 x 3.70   │  SHARED  │3.16 x 3.70 │ 3.20 x 3.70 │1.50 │ below)
+│                │   BATH   │            │             │     │
+├────────────────┴──────────┴────────────┴─────────────┴─────┤   1.50  house front
 │                     front balcony 1.50                     │
-└────────────────────────────────────────────────────────────┘   0.00 front balcony edge
+└────────────────────────────────────────────────────────────┘   0.00
 ```
 
 ```yaml
@@ -92,17 +95,22 @@ balconies:
   back: { value: { x: [5.82, 17.32], y: [11.32, 12.82] }, status: settled }   # stops short of the living room's tall glass
   guard: { value: "solid, not glass, tall (kid-safe)", status: settled }
   guard_height: { value: 1.30, status: proposed }
+  planters: { value: [[3.55, -0.50, 7.60, -0.10], [9.80, -0.50, 10.92, -0.10], [13.15, -0.50, 15.20, -0.10]], status: proposed }   # front balcony, house side, between the sliders; greywater drip; away from the railing
+built_ins: { value: [{ id: linen, box: [7.14, 3.30, 8.44, 3.90], opens: north }], status: settled }   # 1.30 m linen cupboard in bedroom 3's back corner, opening onto the hall (2026-11-24)
+front_suite_wardrobe: { value: "built-in, 2.6 m; no walk-in (vacation use)", status: settled }
+bedroom_4_floor: { value: "insulated underside (it sits over the open carport)", status: settled }
 gallery_guard: { value: { along: "hall north edge, x 1.40-5.70", height: 1.10, style: "solid, kid-safe, wood top rail" }, status: settled }
 skylights: { value: { rooms: [shared_bath, main_closet, main_bath], size: [0.80, 0.80] }, status: settled }
 fixtures:
   - { type: bbq_counter, from: [14.00, 10.72], to: [16.40, 11.32], sink: true, note: "along the lounge's back edge (the guest stair now arrives along the right boundary)", status: proposed }
+  - { type: bbq_cupboard, from: [16.45, 10.72], to: [17.00, 11.32], note: "weatherproof: cushions and grill tools", status: proposed }
 doors:   # wall = side of the named room; offset from that wall's west/south end (README)
   defaults: { height: 2.40, width: 0.90, style: "flush, hidden frame, wall colour", status: proposed }   # as the main floor
   list:
     - { room: bedroom_2, wall: north, offset: 2.80, type: hinged, swing: in, to: hall, status: settled }
     - { room: bedroom_2, wall: east, offset: 0.50, type: pocket, to: bedroom_2_bath, status: settled }
     - { room: shared_bath, wall: north, offset: 0.20, type: pocket, to: hall, status: settled }
-    - { room: bedroom_3, wall: north, offset: 0.30, type: hinged, swing: in, to: hall, status: settled }
+    - { room: bedroom_3, wall: north, offset: 1.40, type: hinged, swing: in, to: hall, status: settled }   # moved 2026-11-24 for the linen cupboard
     - { room: bedroom_4, wall: north, offset: 0.30, type: hinged, swing: in, to: hall, status: settled }
     - { room: main_closet, wall: south, offset: 0.20, type: hinged, swing: in, to: hall, status: settled }
     - { room: main_closet, wall: north, offset: 0.20, type: pocket, to: main_bedroom, status: settled }

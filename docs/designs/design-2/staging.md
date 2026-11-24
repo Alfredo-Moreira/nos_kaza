@@ -90,7 +90,7 @@ staging:
     - { room: shared_bath, type: vanity, box: [4.32, 2.25, 4.82, 3.25], facing: east, basins: 1 }
     - { room: bedroom_3, type: bed, box: [8.30, 1.20, 10.30, 2.60], facing: west, size: double 1.40 x 2.00 }
     - { room: bedroom_3, type: nightstand, box: [9.85, 0.70, 10.30, 1.15], facing: west }
-    - { room: bedroom_3, type: wardrobe, box: [8.50, 3.30, 10.30, 3.90], facing: south }
+    - { room: bedroom_3, type: wardrobe, box: [9.50, 3.30, 10.30, 3.90], facing: south, note: "beside the door; the linen cupboard takes the other corner" }
     - { room: bedroom_3, type: desk, box: [7.14, 0.60, 7.74, 1.80], facing: east }
     - { room: bedroom_3, type: chair, box: [7.85, 1.00, 8.25, 1.40], facing: west }
     - { room: bedroom_4, type: bed, box: [10.42, 1.10, 12.42, 2.50], facing: east, size: double 1.40 x 2.00 }
@@ -110,5 +110,5 @@ staging:
     - { room: bbq_lounge, type: outdoor_table, box: [13.20, 7.40, 15.60, 8.40], facing: south, seats: 8 }
     - { room: bbq_lounge, type: grill, box: [13.30, 10.72, 13.90, 11.32], facing: south, note: "portable (spec), beside the counter" }
     - { room: bbq_lounge, type: outdoor_sofa, box: [12.50, 9.40, 14.90, 10.20], facing: south }
-    - { room: bbq_lounge, type: plant, box: [16.85, 10.85, 17.25, 11.25], facing: west }
+    - { room: bbq_lounge, type: plant, box: [15.55, 9.40, 15.95, 9.80], facing: west }
 ```

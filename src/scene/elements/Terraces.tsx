@@ -14,6 +14,8 @@ import { type Box, elevation, val } from "../../spec/read";
 import { mergeSolids, mergeSolidsTopSplit, type Solid } from "../boxes";
 import type { Materials } from "../style";
 import { flightGeometry, openSide } from "./StraightStair";
+import { emptyParts, planting } from "../foliage";
+import { mergeAll } from "./Outdoor";
 
 const LOUNGE = "bbq_lounge";
 const GUARD_T = 0.12;
@@ -53,7 +55,8 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
     const { grid: g, structure } = design;
     const level = model.level as typeof model.level & { balconies?: Section; bbq_lounge?: Section };
     const slab: Solid[] = [], guards: Solid[] = [], posts: Solid[] = [], teak: Solid[] = [], stone: Solid[] = [], dark: Solid[] = [], paving: Solid[] = [];
-    const proposed: Solid[] = [], concrete: Solid[] = [], water: Solid[] = [], grating: Solid[] = [];
+    const proposed: Solid[] = [], concrete: Solid[] = [], water: Solid[] = [], grating: Solid[] = [], soil: Solid[] = [];
+    const plants = emptyParts();
     const guardGeos: THREE.BufferGeometry[] = [];
     let treads: Solid[] = [];
 
@@ -129,6 +132,13 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
       const cover = g.union(model.shell, ...terraces.map((b) => g.box(b)));
       const covered = (x: number, y: number) => !!g.at(cover, x, y);
       const guardH = val<number>(level.balconies?.guard_height as any) ?? 1.3;
+      // planter boxes on the balconies (house side, away from the guards), on greywater drip
+      for (const [i, pb] of (val<Box[]>(level.balconies?.planters as any) ?? []).entries()) {
+        teak.push({ box: pb, z0: 0, z1: 0.45 });
+        const s: Box = [pb[0] + 0.04, pb[1] + 0.04, pb[2] - 0.04, pb[3] - 0.04];
+        soil.push({ box: s, z0: 0.39, z1: 0.43 });
+        planting(s, 0.42, 900 + i, 0.5, 0.5, plants);
+      }
       for (const t of terraces) {
         const h = t === lounge ? val<number>(level.bbq_lounge?.guard_height as any) ?? guardH : guardH;
         for (const e of openEdges(t, covered)) {
@@ -156,6 +166,10 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
       for (let x = x0 + 0.15; x < x1 - 0.3; x += 0.3) teak.push({ box: [x, y0, x + 0.06, y1], z0: ph + 0.22, z1: ph + 0.34 });
       // the built-in counter with a sink (spec fixture)
       for (const f of level.fixtures ?? []) {
+        if (f.type === "bbq_cupboard" && f.from && f.to) {
+          teak.push({ box: [f.from[0], f.from[1], f.to[0], f.to[1]], z0: 0, z1: 1.0 }); // weatherproof cupboard
+          continue;
+        }
         if (f.type !== "bbq_counter" || !f.from || !f.to) continue;
         const box: Box = [f.from[0], f.from[1], f.to[0], f.to[1]];
         dark.push({ box, z0: 0, z1: 0.86 });
@@ -186,6 +200,7 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
       slab: mergeSolidsTopSplit(slab), guards: mergeSolids(guards), posts: mergeSolids(posts), teak: mergeSolids(teak),
       stone: mergeSolids(stone), dark: mergeSolids(dark), paving: mergeSolids(paving), treads: mergeSolids(treads), stairGuard: guardGeos.length ? mergeGeometries(guardGeos.map((g) => (g.index ? g.toNonIndexed() : g)), false) : null,
       proposed: mergeSolids(proposed), concrete: mergeSolids(concrete), water: mergeSolids(water), grating: mergeSolids(grating),
+      soil: mergeSolids(soil), bark: mergeAll(plants.bark), stem: mergeAll(plants.stem), leaves: mergeAll(plants.leaves), core: mergeAll(plants.core),
     };
   }, [design, model]);
   useEffect(() => () => Object.values(geo).forEach((g) => g?.dispose()), [geo]);
@@ -203,6 +218,11 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
       {geo.concrete && <mesh geometry={geo.concrete} material={mats.concrete} receiveShadow castShadow />}
       {geo.water && <mesh geometry={geo.water} material={mats.water} />}
       {geo.grating && <mesh geometry={geo.grating} material={mats.steel} receiveShadow castShadow />}
+      {geo.soil && <mesh geometry={geo.soil} material={mats.soil} receiveShadow />}
+      {geo.bark && <mesh geometry={geo.bark} material={mats.bark} castShadow receiveShadow />}
+      {geo.stem && <mesh geometry={geo.stem} material={mats.stem} castShadow receiveShadow />}
+      {geo.core && <mesh geometry={geo.core} material={mats.foliage} castShadow receiveShadow />}
+      {geo.leaves && <mesh geometry={geo.leaves} material={mats.leaf} customDepthMaterial={mats.leafDepth} castShadow receiveShadow />}
       {review && geo.proposed && <mesh geometry={geo.proposed} material={mats.review} renderOrder={10} />}
     </group>
   );

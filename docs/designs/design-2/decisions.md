@@ -2,6 +2,11 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-24 — [second] Weatherproof cupboard at the end of the BBQ lounge counter for cushions and grill tools — me
+- 2026-11-24 — [second] Planter boxes on the front balcony, house side, between the sliders, on greywater drip — me
+- 2026-11-24 — [second] 1.30 m linen cupboard opening onto the hall, built into bedroom 3's back corner; bedroom 3's door shifts right — me
+- 2026-11-24 — [second] Bedroom 4 sits partly over the carport: insulated floor underneath, carried by the column between the cars — me
+- 2026-11-24 — [second] My suite keeps its 2.6 m built-in wardrobe (no walk-in) — me
 - 2026-11-24 — [second] The BBQ lounge's built-in counter moves to its back edge; the guest stair arrives through the lounge floor along the right boundary — me
 - 2026-11-24 — [basement] Basement follows the new footprint (none under the carport): main storage under the new back-right rooms; battery room moves under the main-floor office (dry); a small store under the parents' bathroom — me
 - 2026-11-24 — [main] Guest stair: outdoor, along the right boundary, from the back of the carport straight up into the BBQ lounge — me

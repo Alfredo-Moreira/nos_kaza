@@ -15,7 +15,7 @@ const GLASS_TYPES = /slider|window|frosted|fixed|glass_door/;
 
 export interface RoomInfo {
   id: string;
-  kind?: "stair" | "void"; // the stair box, or an "open to below" void over a double-height room
+  kind?: "stair" | "void" | "builtin"; // the stair box, an "open to below" void, or a built-in cupboard
   box?: Box; // rectangular rooms
   region?: Box; // "remainder of ..." zones such as the open living area
   walled: boolean;
@@ -147,13 +147,25 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
     const field = b === main ? level.open_to_below : level.floor_openings;
     rooms.push({ id: "open_to_below", kind: "void", box: b, walled: false, outdoor: false, shared: false, proposed: status(field) === "proposed" });
   }
+  // Built-in cupboards carved out of a room's corner, opening one way (a linen cupboard onto the hall).
+  const builtIns: Array<{ id: string; box: Box; opens: Side }> = [];
+  const rawBuiltIns = val<unknown>(level.built_ins as never);
+  if (Array.isArray(rawBuiltIns)) {
+    for (const b of rawBuiltIns as Array<{ id?: string; box?: Box; opens?: Side }>) if (b?.id && b.box && b.opens) builtIns.push({ id: b.id, box: b.box, opens: b.opens });
+  }
+  for (const b of builtIns) rooms.push({ id: b.id, kind: "builtin", box: b.box, walled: true, outdoor: false, shared: false, proposed: status(level.built_ins) === "proposed" });
 
   const interiorCells = cells(structure.interior);
   const exteriorCells = cells(structure.exterior);
 
   // 1. Space: enclosed rooms, plus open zones closed over thin gaps within the same unit.
-  const walled = g.newMask();
+  let walled = g.newMask();
   for (const r of rooms) if (r.walled && r.box) g.fill(walled, r.box);
+  // a built-in gets its own ring of interior wall inside the room it sits in
+  for (const b of builtIns) {
+    walled = g.minus(walled, g.dilate(g.box(b.box), interiorCells));
+    g.fill(walled, b.box);
+  }
   const walledGrown = g.dilate(walled, interiorCells);
   const groups = new Map<string, Mask>();
   for (const r of rooms) {
@@ -186,6 +198,11 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
     ...(level.doors?.list ?? []).map((o): [Opening, boolean] => [o, true]),
     ...(level.windows?.list ?? []).map((o): [Opening, boolean] => [o, false]),
     ...tallFromBelow(design, level),
+    // each built-in opens across its whole front
+    ...builtIns.map((b): [Opening, boolean] => [
+      { room: b.id, wall: b.opens, offset: 0, width: b.opens === "north" || b.opens === "south" ? b.box[2] - b.box[0] : b.box[3] - b.box[1], height: 2.1, type: "cupboard" } as Opening,
+      true,
+    ]),
   ];
   for (const [o, isDoor, given] of all) {
     if (isOpen(o)) continue;
