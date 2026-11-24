@@ -176,7 +176,7 @@ Things arrive the way the house will be built: they rise from the ground and set
 | `--brand-dur-base` | 280 ms | | Panels, menus, tooltips |
 | `--brand-dur-slow` | 600 ms | | 3D ↔ 2D, isolate a floor |
 | `--brand-dur-camera` | 1200 ms | | Camera moves |
-| `--brand-dur-intro` | 1400 ms | | Logo intro, total |
+| `--brand-dur-intro` | 3300 ms | | Landing opening, total (logo, headline, plans drawn, sun roof last) |
 
 Never use `back`, `elastic` or `bounce` easings, and never rotate, scale up from zero, or flash.
 
@@ -188,10 +188,10 @@ Targets in `Logo.tsx`: `.nk-tile` (the whole tile), `.nk-tile-roof`, `.nk-letter
 |---|---|---|---|
 | 0.00–0.50 s | `.nk-tile` | y +60, opacity 0 → y 0, opacity 1 | `power4.out` |
 | 0.15–0.95 s | `.nk-letter`, stagger 0.05 s left to right, 0.5 s each | y +170 → 0, **clipped at the baseline** (clip rect from y −420 to y +3 on `.nk-word`), so letters grow out of the ground like walls | `power4.out` |
-| 0.85–1.40 s | `.nk-roof` and `.nk-tile-roof` together, 0.55 s | y −70, opacity 0 → y 0, opacity 1 (opacity is full by 45%) | `power3.out` |
+| 2.75–3.30 s | `.nk-roof` and `.nk-tile-roof` together, 0.55 s, after the plans are drawn (revised 2026-11-24) | y −70, opacity 0 → y 0, opacity 1 (opacity is full by 45%) | `power3.out` |
 | 1.40 s | | Everything still. No loop, no idle animation. | |
 
-- **Play rules:** play once per browser session (for example a `sessionStorage` flag); skip to the end on any click, key or scroll; never block interaction; never hold the page longer than 1.4 s.
+- **Play rules (revised 2026-11-24, owner's request):** play on every open of the landing page as one ~3.3 s sequence: logo walls rise, headline line by line, each design's plan drawn like an architect's sketch, then the sun roof lands. Skip to the end on any click, key, scroll or touch; never block interaction. The exact timeline lives in `src/landing/entrance.ts`.
 - **Optional hand-off:** if the intro is a full-screen overlay, the logo then moves into the header slot (FLIP) over 0.6 s with `power2.inOut`.
 - **Reduced motion** (`prefers-reduced-motion: reduce`): no transforms. Show the final state at once, or at most fade the whole logo in over 200 ms.
 - `board.html` contains a working CSS version of this timeline (the hero and "Play it again").
@@ -213,6 +213,6 @@ Targets in `Logo.tsx`: `.nk-tile` (the whole tile), `.nk-tile-roof`, `.nk-letter
 5. **Fonts:** Archivo (expanded) plus Atkinson Hyperlegible Next, replacing Bricolage Grotesque, Public Sans and IBM Plex Mono.
 6. **Text size:** 18 px body, 16 px minimum. Test on the parents' own phones.
 7. **Dark mode:** follow the device (as specified), or always light?
-8. **Logo intro:** 1.4 s, once per session. Keep it, or always show the logo still?
+8. **Landing opening:** ~3.3 s on every open (owner asked for it, 2026-11-24). Confirm it feels right on the family's phones.
 9. **Colour names:** English for now. If you want Creole names, supply the Kriolu words (we did not guess spellings).
 10. **Gate plaque:** engraved basalt or painted metal, and whether to include a house number (none is in the spec).

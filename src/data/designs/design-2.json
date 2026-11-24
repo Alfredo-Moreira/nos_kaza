@@ -77,7 +77,7 @@
     },
     "footprint": {
       "rule": {
-        "value": "uses the left boundary; parking strip on the right; garden across the back",
+        "value": "uses the left boundary; carport at the front right; house wraps behind it to a 1.20 m guest-stair strip on the right boundary; garden across the back",
         "status": "settled"
       },
       "polygon": {
@@ -87,19 +87,19 @@
             0.0
           ],
           [
-            13.82,
+            11.32,
             0.0
           ],
           [
-            13.82,
-            5.32
+            11.32,
+            4.3
           ],
           [
-            11.32,
-            5.32
+            16.12,
+            4.3
           ],
           [
-            11.32,
+            16.12,
             11.32
           ],
           [
@@ -107,7 +107,7 @@
             11.32
           ]
         ],
-        "status": "settled"
+        "status": "proposed"
       },
       "rear_garden_depth": {
         "value": 4.5,
@@ -219,10 +219,12 @@
           "kitchen",
           "living",
           "dining",
-          "full_suite",
+          "full_suite_with_walk_in_closet",
           "office",
-          "guest_half_bath",
-          "laundry"
+          "foyer",
+          "guest_wc",
+          "laundry",
+          "pantry"
         ],
         "status": "settled"
       },
@@ -248,9 +250,12 @@
       },
       "entrances": {
         "value": [
-          "front_door",
-          "side_door_from_parking"
+          "main_entrance_from_carport"
         ],
+        "status": "settled"
+      },
+      "guest_stair": {
+        "value": "outdoor stair along the right boundary from the back of the carport straight into the BBQ lounge",
         "status": "settled"
       },
       "laundry": {
@@ -276,7 +281,7 @@
         "status": "settled"
       },
       "arrangement": {
-        "value": "along the side of the house, one car behind another; widens to two side by side about halfway back",
+        "value": "two cars side by side in a carport at the front right; a third car on the street",
         "status": "settled"
       },
       "side": {
@@ -284,40 +289,59 @@
         "status": "settled"
       },
       "cars": {
-        "value": 3,
+        "value": 2,
         "status": "settled"
       },
-      "lane": {
-        "value": {
-          "x": [
-            13.82,
-            17.32
-          ],
-          "y": [
-            -1.5,
-            5.32
-          ]
-        },
+      "street_parking": {
+        "value": "third car",
         "status": "settled"
       },
-      "double": {
+      "bay": {
         "value": {
           "x": [
             11.32,
             17.32
           ],
           "y": [
-            5.32,
-            11.32
+            -1.5,
+            4.3
           ]
         },
+        "status": "proposed"
+      },
+      "cover": {
+        "value": "fully covered: garage-style pergola over the whole bay, with bedroom 4 and the side balcony above part of it",
         "status": "settled"
+      },
+      "pergola": {
+        "value": {
+          "box": [
+            11.32,
+            -1.5,
+            17.32,
+            4.3
+          ],
+          "height": 2.6,
+          "style": "teak-tone slats on bronze posts"
+        },
+        "status": "proposed"
+      },
+      "columns": {
+        "value": [
+          [
+            14.4,
+            -0.3,
+            14.7,
+            0.0
+          ]
+        ],
+        "status": "proposed"
       }
     },
     "water": {
       "cistern": {
-        "value": "basement, beside the pump room; on the floor or sunk under the pump room (open)",
-        "status": "proposed"
+        "value": "buried tank under the basement pump room and WC",
+        "status": "settled"
       },
       "cistern_volume_m3": {
         "value": 20,
@@ -372,7 +396,7 @@
         "status": "proposed"
       },
       "extent": {
-        "value": "under the whole house (the main floor's footprint)",
+        "value": "under the whole house (the main floor's footprint); not under the carport",
         "status": "settled"
       },
       "finish": {
@@ -417,18 +441,36 @@
           }
         },
         {
+          "id": "store",
+          "name": "Store (cleaning, linen; boxed drains above)",
+          "origin": {
+            "value": [
+              7.24,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.0,
+              4.0
+            ],
+            "status": "proposed"
+          }
+        },
+        {
           "id": "battery_room",
           "name": "Battery room (batteries, solar inverter, main electrical panel; dry, fire-rated, ventilated)",
           "origin": {
             "value": [
-              7.24,
+              9.36,
               0.2
             ],
             "status": "settled"
           },
           "size": {
             "value": [
-              2.0,
+              1.76,
               4.0
             ],
             "status": "settled"
@@ -439,17 +481,17 @@
           "name": "Storage (finished: shelving, cool cupboard, lockable cabinet)",
           "origin": {
             "value": [
-              9.36,
-              0.2
+              11.44,
+              4.5
             ],
-            "status": "settled"
+            "status": "proposed"
           },
           "size": {
             "value": [
-              4.26,
-              4.0
+              4.48,
+              6.62
             ],
-            "status": "settled"
+            "status": "proposed"
           }
         },
         {
@@ -525,21 +567,21 @@
           }
         },
         {
-          "id": "cistern",
-          "name": "Cistern (sealed concrete tank room)",
+          "id": "flex_room",
+          "name": "Flex room (left open on purpose)",
           "origin": {
             "value": [
               6.52,
               8.04
             ],
-            "status": "proposed"
+            "status": "settled"
           },
           "size": {
             "value": [
               4.6,
               3.08
             ],
-            "status": "proposed"
+            "status": "settled"
           }
         }
       ],
@@ -549,15 +591,23 @@
           "status": "settled"
         },
         "level": {
-          "value": null,
-          "status": "open"
+          "value": "buried tank under the pump room and WC (only its pit is deeper)",
+          "status": "settled"
         },
-        "water_depth": {
-          "value": 1.45,
+        "tank": {
+          "value": {
+            "box": [
+              6.52,
+              5.54,
+              11.12,
+              7.92
+            ],
+            "depth": 1.85
+          },
           "status": "proposed"
         },
         "access": {
-          "value": "hatch + ladder from the pump room",
+          "value": "hatch in the pump-room floor + ladder",
           "status": "settled"
         }
       },
@@ -615,6 +665,14 @@
         }
       },
       "services": {
+        "battery_room_under_dry_room": {
+          "value": true,
+          "status": "settled"
+        },
+        "office_2_drain_box": {
+          "value": "boxed-in drain section in Office 2's ceiling for the parents' bathroom above, with an access panel",
+          "status": "settled"
+        },
         "waterproofing": {
           "value": "external tanking on all basement walls",
           "status": "settled"
@@ -677,9 +735,18 @@
             "status": "proposed"
           },
           {
-            "room": "storage",
+            "room": "store",
             "wall": "north",
-            "offset": 0.2,
+            "offset": 0.55,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "storage",
+            "wall": "west",
+            "offset": 0.0,
             "type": "hinged",
             "swing": "in",
             "to": "hall",
@@ -713,14 +780,12 @@
             "status": "proposed"
           },
           {
-            "room": "pump_room",
-            "wall": "north",
-            "offset": 0.4,
-            "width": 0.6,
-            "height": 0.6,
-            "type": "inspection_hatch",
-            "note": "sealed, with a ladder",
-            "to": "cistern",
+            "room": "flex_room",
+            "wall": "west",
+            "offset": 2.1,
+            "type": "hinged",
+            "swing": "in",
+            "to": "entertainment",
             "status": "proposed"
           }
         ]
@@ -784,6 +849,14 @@
         "value": "x 0.20-13.62 for y 0.20-5.12; x 0.20-11.12 for y 5.12-11.12",
         "status": "proposed"
       },
+      "drains_through_ceiling_below": {
+        "value": [
+          "main_bath",
+          "guest_wc",
+          "laundry"
+        ],
+        "status": "proposed"
+      },
       "accessibility": {
         "step_free": {
           "value": true,
@@ -821,11 +894,18 @@
         "street_side": {
           "value": [
             "main_bedroom",
+            "main_closet",
             "main_bath",
-            "office",
+            "office"
+          ],
+          "status": "settled"
+        },
+        "back_right": {
+          "value": [
+            "foyer",
             "guest_wc",
             "laundry",
-            "foyer"
+            "pantry"
           ],
           "status": "settled"
         },
@@ -839,13 +919,13 @@
         }
       },
       "parents_wardrobes": {
-        "value": "built-in, in the bedroom (no walk-in closet)",
+        "value": "walk-in closet between the bedroom and the bath (revised 2026-11-24)",
         "status": "settled"
       },
       "rooms": [
         {
           "id": "main_bedroom",
-          "name": "Parents' bedroom (built-in wardrobes)",
+          "name": "Parents' bedroom",
           "faces": "street",
           "origin": {
             "value": [
@@ -863,11 +943,29 @@
           }
         },
         {
+          "id": "main_closet",
+          "name": "Parents' walk-in closet (walk-through to the bath)",
+          "origin": {
+            "value": [
+              4.32,
+              0.2
+            ],
+            "status": "settled"
+          },
+          "size": {
+            "value": [
+              1.8,
+              3.7
+            ],
+            "status": "settled"
+          }
+        },
+        {
           "id": "main_bath",
           "name": "Parents' bathroom (accessible: 2 basins, curbless shower, WC)",
           "origin": {
             "value": [
-              4.32,
+              6.24,
               0.2
             ],
             "status": "settled"
@@ -882,72 +980,18 @@
         },
         {
           "id": "office",
-          "name": "Office",
+          "name": "Office (smaller)",
           "faces": "street",
           "origin": {
             "value": [
-              7.14,
+              9.06,
               0.2
             ],
             "status": "settled"
           },
           "size": {
             "value": [
-              3.16,
-              3.7
-            ],
-            "status": "settled"
-          }
-        },
-        {
-          "id": "guest_wc",
-          "name": "Guest half bath",
-          "origin": {
-            "value": [
-              10.42,
-              0.2
-            ],
-            "status": "settled"
-          },
-          "size": {
-            "value": [
-              1.3,
-              1.6
-            ],
-            "status": "settled"
-          }
-        },
-        {
-          "id": "laundry",
-          "name": "Laundry",
-          "origin": {
-            "value": [
-              10.42,
-              1.92
-            ],
-            "status": "settled"
-          },
-          "size": {
-            "value": [
-              1.3,
-              1.98
-            ],
-            "status": "settled"
-          }
-        },
-        {
-          "id": "foyer",
-          "name": "Foyer (front door + side door from the parking)",
-          "origin": {
-            "value": [
-              11.84,
-              0.2
-            ],
-            "status": "settled"
-          },
-          "size": {
-            "value": [
-              1.78,
+              2.06,
               3.7
             ],
             "status": "settled"
@@ -965,7 +1009,7 @@
           },
           "size": {
             "value": [
-              13.42,
+              10.92,
               1.1
             ],
             "status": "settled"
@@ -986,6 +1030,78 @@
             "value": [
               10.92,
               6.0
+            ],
+            "status": "settled"
+          }
+        },
+        {
+          "id": "foyer",
+          "name": "Foyer (main entrance from the carport)",
+          "origin": {
+            "value": [
+              11.44,
+              4.5
+            ],
+            "status": "settled"
+          },
+          "size": {
+            "value": [
+              2.24,
+              4.4
+            ],
+            "status": "settled"
+          }
+        },
+        {
+          "id": "guest_wc",
+          "name": "Guest WC",
+          "origin": {
+            "value": [
+              13.8,
+              4.5
+            ],
+            "status": "settled"
+          },
+          "size": {
+            "value": [
+              2.12,
+              2.1
+            ],
+            "status": "settled"
+          }
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry",
+          "origin": {
+            "value": [
+              13.8,
+              6.72
+            ],
+            "status": "settled"
+          },
+          "size": {
+            "value": [
+              2.12,
+              2.18
+            ],
+            "status": "settled"
+          }
+        },
+        {
+          "id": "pantry",
+          "name": "Walk-in pantry",
+          "origin": {
+            "value": [
+              11.44,
+              9.02
+            ],
+            "status": "settled"
+          },
+          "size": {
+            "value": [
+              4.48,
+              2.1
             ],
             "status": "settled"
           }
@@ -1125,29 +1241,21 @@
           {
             "room": "foyer",
             "wall": "south",
-            "offset": 0.39,
+            "offset": 0.6,
             "width": 1.0,
             "type": "front_entry",
-            "to": "front_strip",
+            "to": "carport",
+            "note": "main entrance, under the carport pergola",
             "status": "settled"
           },
           {
             "room": "foyer",
-            "wall": "east",
-            "offset": 1.6,
-            "width": 1.0,
-            "type": "side_entry",
-            "to": "parking_lane",
-            "note": "step-free, beside car 1",
-            "status": "settled"
-          },
-          {
-            "room": "foyer",
-            "wall": "north",
-            "offset": 0.29,
-            "width": 1.2,
+            "wall": "west",
+            "offset": 0.0,
+            "width": 2.2,
             "type": "opening",
             "to": "hall",
+            "note": "open to the hall and the dining area",
             "status": "settled"
           },
           {
@@ -1161,6 +1269,14 @@
           },
           {
             "room": "main_bedroom",
+            "wall": "east",
+            "offset": 2.6,
+            "type": "pocket",
+            "to": "main_closet",
+            "status": "settled"
+          },
+          {
+            "room": "main_closet",
             "wall": "east",
             "offset": 2.6,
             "type": "pocket",
@@ -1178,21 +1294,28 @@
           },
           {
             "room": "guest_wc",
-            "wall": "east",
-            "offset": 0.4,
-            "width": 0.8,
-            "type": "hinged",
-            "swing": "out",
+            "wall": "west",
+            "offset": 0.6,
+            "type": "pocket",
             "to": "foyer",
-            "status": "settled"
+            "status": "proposed"
           },
           {
             "room": "laundry",
-            "wall": "north",
-            "offset": 0.2,
+            "wall": "west",
+            "offset": 0.6,
             "type": "pocket",
-            "to": "hall",
-            "status": "settled"
+            "to": "foyer",
+            "status": "proposed"
+          },
+          {
+            "room": "pantry",
+            "wall": "south",
+            "offset": 0.4,
+            "type": "pocket",
+            "to": "foyer",
+            "note": "groceries straight from the car",
+            "status": "proposed"
           },
           {
             "room": "living_kitchen",
@@ -1240,23 +1363,43 @@
           {
             "room": "office",
             "wall": "south",
-            "offset": 0.58,
-            "width": 2.0,
+            "offset": 0.33,
+            "width": 1.4,
             "height": 2.5,
             "sill": 0.0,
             "type": "slider",
             "screen": "composite_slats",
-            "status": "settled"
+            "status": "proposed"
           },
           {
             "room": "guest_wc",
-            "wall": "south",
-            "offset": 0.35,
-            "width": 0.6,
+            "wall": "east",
+            "offset": 0.6,
+            "width": 0.8,
             "height": 0.6,
             "sill": 1.6,
             "type": "frosted_strip",
-            "status": "settled"
+            "status": "proposed"
+          },
+          {
+            "room": "laundry",
+            "wall": "east",
+            "offset": 0.6,
+            "width": 0.9,
+            "height": 0.8,
+            "sill": 1.2,
+            "type": "window",
+            "status": "proposed"
+          },
+          {
+            "room": "pantry",
+            "wall": "north",
+            "offset": 1.8,
+            "width": 1.0,
+            "height": 0.6,
+            "sill": 1.4,
+            "type": "window",
+            "status": "proposed"
           },
           {
             "room": "living_kitchen",
@@ -1310,6 +1453,7 @@
           "value": "wood-look porcelain",
           "rooms": [
             "main_bedroom",
+            "main_closet",
             "office"
           ],
           "status": "proposed"
@@ -1386,6 +1530,42 @@
               "style": "solid, kid-safe"
             },
             "status": "proposed"
+          }
+        },
+        {
+          "id": "guest_stair",
+          "type": {
+            "value": "outdoor, straight, from the back of the carport up into the BBQ lounge",
+            "status": "settled"
+          },
+          "box": {
+            "value": {
+              "x": [
+                16.12,
+                17.32
+              ],
+              "y": [
+                4.4,
+                9.16
+              ]
+            },
+            "status": "proposed"
+          },
+          "rises": {
+            "value": "north",
+            "status": "proposed"
+          },
+          "tread": {
+            "value": 0.28,
+            "status": "proposed"
+          },
+          "goes_to_level": {
+            "value": 1,
+            "status": "settled"
+          },
+          "purpose": {
+            "value": "guests reach the lounge from the gate without going through the house",
+            "status": "settled"
           }
         }
       ],
@@ -1474,6 +1654,21 @@
           ]
         },
         "status": "settled"
+      },
+      "floor_openings": {
+        "value": [
+          {
+            "x": [
+              16.12,
+              17.32
+            ],
+            "y": [
+              6.0,
+              9.16
+            ]
+          }
+        ],
+        "status": "proposed"
       },
       "suites": {
         "front": {
@@ -1718,7 +1913,7 @@
           "status": "proposed"
         },
         "access": {
-          "value": "glass door from the hall's right end; the back balcony runs into it",
+          "value": "glass door from the hall's right end; the back balcony runs into it; the guest stair from the carport arrives along the right boundary",
           "status": "settled"
         },
         "kit": {
@@ -1813,15 +2008,15 @@
         {
           "type": "bbq_counter",
           "from": [
-            16.72,
-            6.4
+            14.0,
+            10.72
           ],
           "to": [
-            17.32,
-            9.4
+            16.4,
+            11.32
           ],
           "sink": true,
-          "note": "along the right boundary wall",
+          "note": "along the lounge's back edge (the guest stair now arrives along the right boundary)",
           "status": "proposed"
         }
       ],
@@ -2350,87 +2545,6 @@
         "facing": "west"
       },
       {
-        "room": "battery_room",
-        "type": "battery_rack",
-        "box": [
-          7.24,
-          0.2,
-          9.24,
-          0.8
-        ],
-        "facing": "north",
-        "note": "24 h backup"
-      },
-      {
-        "room": "battery_room",
-        "type": "panel",
-        "box": [
-          8.99,
-          1.2,
-          9.24,
-          2.4
-        ],
-        "facing": "west",
-        "note": "inverter + main electrical panel"
-      },
-      {
-        "room": "storage",
-        "type": "shelving",
-        "box": [
-          9.36,
-          0.2,
-          11.36,
-          0.8
-        ],
-        "facing": "north"
-      },
-      {
-        "room": "storage",
-        "type": "shelving",
-        "box": [
-          11.46,
-          0.2,
-          13.62,
-          0.8
-        ],
-        "facing": "north"
-      },
-      {
-        "room": "storage",
-        "type": "shelving",
-        "box": [
-          13.02,
-          1.0,
-          13.62,
-          3.4
-        ],
-        "facing": "west"
-      },
-      {
-        "room": "storage",
-        "type": "cupboard",
-        "box": [
-          11.0,
-          3.55,
-          12.6,
-          4.2
-        ],
-        "facing": "south",
-        "note": "cool cupboard + lockable cabinet"
-      },
-      {
-        "room": "storage",
-        "type": "bikes",
-        "box": [
-          9.6,
-          1.6,
-          11.6,
-          2.6
-        ],
-        "facing": "south",
-        "note": "bikes and beach gear"
-      },
-      {
         "room": "entertainment",
         "type": "tv_unit",
         "box": [
@@ -2545,6 +2659,88 @@
         ],
         "facing": "west",
         "note": "1500 L greywater + rain tank"
+      },
+      {
+        "room": "store",
+        "type": "shelving",
+        "box": [
+          7.24,
+          0.2,
+          9.24,
+          0.8
+        ],
+        "facing": "north",
+        "note": "cleaning things and linen"
+      },
+      {
+        "room": "battery_room",
+        "type": "battery_rack",
+        "box": [
+          9.36,
+          0.2,
+          11.12,
+          0.8
+        ],
+        "facing": "north",
+        "note": "24 h backup; under the main-floor office (dry)"
+      },
+      {
+        "room": "battery_room",
+        "type": "panel",
+        "box": [
+          10.87,
+          1.2,
+          11.12,
+          2.4
+        ],
+        "facing": "west",
+        "note": "inverter + main electrical panel"
+      },
+      {
+        "room": "storage",
+        "type": "shelving",
+        "box": [
+          11.44,
+          10.52,
+          15.92,
+          11.12
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "storage",
+        "type": "shelving",
+        "box": [
+          15.32,
+          5.6,
+          15.92,
+          10.4
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "storage",
+        "type": "cupboard",
+        "box": [
+          12.6,
+          4.5,
+          14.2,
+          5.15
+        ],
+        "facing": "north",
+        "note": "cool cupboard + lockable cabinet"
+      },
+      {
+        "room": "storage",
+        "type": "bikes",
+        "box": [
+          12.2,
+          7.0,
+          14.2,
+          8.0
+        ],
+        "facing": "south",
+        "note": "bikes and beach gear"
       }
     ],
     "0": [
@@ -2584,18 +2780,6 @@
       },
       {
         "room": "main_bedroom",
-        "type": "wardrobe",
-        "box": [
-          0.2,
-          3.3,
-          2.9,
-          3.9
-        ],
-        "facing": "south",
-        "note": "built-in, sliding doors (spec)"
-      },
-      {
-        "room": "main_bedroom",
         "type": "rug",
         "box": [
           1.4,
@@ -2628,12 +2812,47 @@
         "facing": "west"
       },
       {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          4.32,
+          0.2,
+          4.92,
+          2.7
+        ],
+        "facing": "east",
+        "note": "walk-in closet"
+      },
+      {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          4.92,
+          0.2,
+          6.12,
+          0.8
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "main_closet",
+        "type": "console",
+        "box": [
+          5.67,
+          1.0,
+          6.12,
+          2.4
+        ],
+        "facing": "west",
+        "note": "drawers / bench"
+      },
+      {
         "room": "main_bath",
         "type": "shower",
         "box": [
-          5.52,
+          7.44,
           0.2,
-          7.02,
+          8.94,
           1.4
         ],
         "facing": "south",
@@ -2644,9 +2863,9 @@
         "room": "main_bath",
         "type": "vanity",
         "box": [
-          6.47,
+          8.39,
           1.7,
-          7.02,
+          8.94,
           3.1
         ],
         "facing": "west",
@@ -2656,9 +2875,9 @@
         "room": "main_bath",
         "type": "toilet",
         "box": [
-          5.4,
+          7.32,
           3.2,
-          5.8,
+          7.72,
           3.9
         ],
         "facing": "south"
@@ -2667,10 +2886,10 @@
         "room": "office",
         "type": "desk",
         "box": [
-          9.65,
-          1.0,
-          10.3,
-          2.6
+          10.47,
+          0.8,
+          11.12,
+          2.2
         ],
         "facing": "west"
       },
@@ -2678,10 +2897,10 @@
         "room": "office",
         "type": "chair",
         "box": [
-          9.05,
-          1.55,
-          9.55,
-          2.05
+          9.9,
+          1.25,
+          10.35,
+          1.7
         ],
         "facing": "east"
       },
@@ -2689,89 +2908,21 @@
         "room": "office",
         "type": "bookshelf",
         "box": [
-          8.5,
+          10.4,
           3.55,
-          10.3,
+          11.12,
           3.9
         ],
         "facing": "south"
       },
       {
-        "room": "office",
-        "type": "armchair",
-        "box": [
-          7.3,
-          0.4,
-          8.1,
-          1.2
-        ],
-        "facing": "north"
-      },
-      {
-        "room": "guest_wc",
-        "type": "toilet",
-        "box": [
-          10.42,
-          0.7,
-          11.12,
-          1.1
-        ],
-        "facing": "east"
-      },
-      {
-        "room": "guest_wc",
-        "type": "basin",
-        "box": [
-          10.42,
-          1.25,
-          10.87,
-          1.75
-        ],
-        "facing": "east"
-      },
-      {
-        "room": "laundry",
-        "type": "washer_dryer",
-        "box": [
-          10.42,
-          1.92,
-          11.02,
-          2.52
-        ],
-        "facing": "east",
-        "note": "stacked"
-      },
-      {
-        "room": "laundry",
-        "type": "utility_counter",
-        "box": [
-          10.42,
-          2.55,
-          11.0,
-          3.35
-        ],
-        "facing": "east",
-        "sink": true
-      },
-      {
-        "room": "laundry",
-        "type": "cupboard",
-        "box": [
-          11.15,
-          1.92,
-          11.72,
-          2.8
-        ],
-        "facing": "west"
-      },
-      {
         "room": "foyer",
         "type": "console",
         "box": [
-          11.84,
-          1.5,
-          12.19,
-          3.2
+          11.44,
+          7.0,
+          11.79,
+          8.4
         ],
         "facing": "east",
         "note": "shoe bench"
@@ -2780,12 +2931,92 @@
         "room": "foyer",
         "type": "plant",
         "box": [
-          13.1,
-          2.95,
-          13.5,
-          3.35
+          13.2,
+          4.6,
+          13.6,
+          5.0
         ],
         "facing": "west"
+      },
+      {
+        "room": "guest_wc",
+        "type": "toilet",
+        "box": [
+          15.22,
+          5.2,
+          15.92,
+          5.6
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "guest_wc",
+        "type": "basin",
+        "box": [
+          15.47,
+          4.6,
+          15.92,
+          5.05
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "laundry",
+        "type": "washer_dryer",
+        "box": [
+          15.32,
+          6.72,
+          15.92,
+          7.32
+        ],
+        "facing": "west",
+        "note": "stacked"
+      },
+      {
+        "room": "laundry",
+        "type": "utility_counter",
+        "box": [
+          15.34,
+          7.4,
+          15.92,
+          8.4
+        ],
+        "facing": "west",
+        "sink": true
+      },
+      {
+        "room": "laundry",
+        "type": "cupboard",
+        "box": [
+          13.8,
+          8.3,
+          14.4,
+          8.9
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "pantry",
+        "type": "shelving",
+        "box": [
+          11.6,
+          10.52,
+          15.8,
+          11.12
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "pantry",
+        "type": "fridge",
+        "box": [
+          15.27,
+          9.1,
+          15.92,
+          9.8
+        ],
+        "facing": "west",
+        "note": "second fridge / freezer"
       },
       {
         "room": "living_kitchen",
@@ -2928,40 +3159,30 @@
     ],
     "0_outdoor": [
       {
-        "room": "parking",
+        "room": "carport",
         "type": "car",
         "box": [
-          15.12,
-          -0.9,
-          17.12,
-          4.1
+          12.2,
+          -1.1,
+          14.2,
+          3.9
         ],
         "facing": "north",
-        "note": "car 1 in the lane; 1.30 m left free by the house wall for the side door"
+        "z": -0.15,
+        "note": "car A; 0.88 m to the house wall for the driver's door"
       },
       {
-        "room": "parking",
+        "room": "carport",
         "type": "car",
         "box": [
-          11.82,
-          5.82,
-          13.82,
-          10.82
+          14.9,
+          -1.1,
+          16.9,
+          3.9
         ],
         "facing": "north",
-        "note": "car 2, under the BBQ lounge"
-      },
-      {
-        "room": "parking",
-        "type": "car",
-        "box": [
-          14.82,
-          5.82,
-          16.82,
-          10.82
-        ],
-        "facing": "north",
-        "note": "car 3, under the BBQ lounge; 1.00 m between cars 2 and 3 for doors"
+        "z": -0.15,
+        "note": "car B; the column stands between the cars at the back of the bay"
       },
       {
         "room": "rear_deck",
@@ -3367,22 +3588,22 @@
         "room": "bbq_lounge",
         "type": "grill",
         "box": [
-          16.1,
-          9.8,
-          16.7,
-          10.4
+          13.3,
+          10.72,
+          13.9,
+          11.32
         ],
-        "facing": "west",
-        "note": "portable (spec)"
+        "facing": "south",
+        "note": "portable (spec), beside the counter"
       },
       {
         "room": "bbq_lounge",
         "type": "outdoor_sofa",
         "box": [
-          13.0,
-          10.4,
-          15.4,
-          11.2
+          12.5,
+          9.4,
+          14.9,
+          10.2
         ],
         "facing": "south"
       },
@@ -3390,10 +3611,10 @@
         "room": "bbq_lounge",
         "type": "plant",
         "box": [
-          16.8,
-          10.4,
-          17.2,
-          10.8
+          16.85,
+          10.85,
+          17.25,
+          11.25
         ],
         "facing": "west"
       }

@@ -81,7 +81,7 @@
   --brand-dur-base: 280ms;                    /* panels, menus, tooltips */
   --brand-dur-slow: 600ms;                    /* 3D <-> 2D, isolate a floor */
   --brand-dur-camera: 1200ms;                 /* camera moves */
-  --brand-dur-intro: 1400ms;                  /* logo intro, total (timeline in brand.md) */
+  --brand-dur-intro: 3300ms;                  /* landing opening, total (timeline in src/landing/entrance.ts) */
 
   color-scheme: light;
 }

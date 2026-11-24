@@ -251,7 +251,7 @@ def validate_design(root, design_id):
     report.floors = [(f.name, d) for f, d in floors]
     stair = stair_box([d for _, d in floors])
 
-    seen, checked, floor_data = {}, [], {}
+    seen, checked, floor_data, by_name = {}, [], {}, {}
     for f, data in floors:
         level = data.get("level")
         if level is None:
@@ -264,13 +264,16 @@ def validate_design(root, design_id):
             checked.append((level_key(data), f.name, check_floor(f.name, data, report.errors, lot, stair)))
             check_access(f.name, data, report.warnings)
             floor_data[str(level)] = data
+            by_name[f.name] = data
 
     checked.sort()
     for (_, below_name, below), (_, name, above) in zip(checked, checked[1:]):
         if not any(any(w in bid for w in WET) for bid in below):
             continue  # nothing wet below (e.g. the garage), so stacking does not apply
+        # wet rooms the family accepted draining through a boxed ceiling in the dry room below
+        accepted = set(value(by_name.get(name, {}).get("drains_through_ceiling_below")) or [])
         for rid, box in above.items():
-            if any(w in rid for w in WET) and not any(
+            if any(w in rid for w in WET) and rid not in accepted and not any(
                 any(w in bid for w in WET) and overlaps(box, bbox) for bid, bbox in below.items()
             ):
                 report.warnings.append(f"{name}: wet room '{rid}' does not sit over a wet room in {below_name}")

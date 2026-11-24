@@ -123,7 +123,11 @@
     "office_1": "Office 1",
     "office_2": "Office 2",
     "entertainment": "Entertainment room",
-    "basement_wc": "WC"
+    "basement_wc": "WC",
+    "flex_room": "Flex room",
+    "pantry": "Pantry",
+    "store": "Store",
+    "guest_stair": "Guest stair"
   },
   "landing": {
     "title": "Here are the designs for our house",

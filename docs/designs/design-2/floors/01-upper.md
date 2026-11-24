@@ -59,6 +59,7 @@ ffl_above_street: { value: 3.35, status: proposed }   # main floor +0.15 plus 3.
 floor_to_floor: { value: 3.20, status: proposed }
 ceiling_height: { value: 2.70, status: proposed }
 open_to_below: { value: { x: [0.20, 5.70], y: [5.12, 11.12] }, status: settled }   # double-height living room
+floor_openings: { value: [{ x: [16.12, 17.32], y: [6.00, 9.16] }], status: proposed }   # where the guest stair from the carport comes up into the BBQ lounge
 suites:
   front: { value: "bedroom_2 + bedroom_2_bath", occupant: me, status: settled }
   back: { value: "main_bedroom + main_closet + main_bath; reaches the BBQ lounge via the back balcony", occupant: brother, status: settled }
@@ -81,7 +82,7 @@ bbq_lounge:
   guard_height: { value: 1.30, status: proposed }   # as Design 1's kid-safe guards
   columns: { value: [[17.02, 5.32, 17.32, 5.62], [17.02, 11.02, 17.32, 11.32]], status: proposed }   # 0.30 m square at the two outer corners, down to the ground; the house wall carries the other side
   pergola_height: { value: 2.60, status: proposed }
-  access: { value: "glass door from the hall's right end; the back balcony runs into it", status: settled }
+  access: { value: "glass door from the hall's right end; the back balcony runs into it; the guest stair from the carport arrives along the right boundary", status: settled }
   kit: { value: "built-in counter with a sink along the right boundary wall; space for a portable grill; power and lighting under the pergola; no outdoor WC", status: settled }
 balconies:
   depth: { value: 1.50, status: settled }
@@ -94,7 +95,7 @@ balconies:
 gallery_guard: { value: { along: "hall north edge, x 1.40-5.70", height: 1.10, style: "solid, kid-safe, wood top rail" }, status: settled }
 skylights: { value: { rooms: [shared_bath, main_closet, main_bath], size: [0.80, 0.80] }, status: settled }
 fixtures:
-  - { type: bbq_counter, from: [16.72, 6.40], to: [17.32, 9.40], sink: true, note: "along the right boundary wall", status: proposed }
+  - { type: bbq_counter, from: [14.00, 10.72], to: [16.40, 11.32], sink: true, note: "along the lounge's back edge (the guest stair now arrives along the right boundary)", status: proposed }
 doors:   # wall = side of the named room; offset from that wall's west/south end (README)
   defaults: { height: 2.40, width: 0.90, style: "flush, hidden frame, wall colour", status: proposed }   # as the main floor
   list:

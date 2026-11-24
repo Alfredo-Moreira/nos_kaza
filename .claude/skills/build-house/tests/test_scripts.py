@@ -96,6 +96,17 @@ class ValidateTests(unittest.TestCase):
             code, out = run_validate(tmp)
             self.assertNotIn("'storage' has no door", out)
 
+    def test_accepted_drains_do_not_warn(self):
+        below = floor(-1, [("office", 0.2, 0.2, 4, 4, "settled"), ("basement_wc", 4.32, 0.2, 2, 2, "settled")])
+        above = floor(0, [("main_bath", 0.2, 0.2, 2, 2, "settled")])
+        accepted = floor(0, [("main_bath", 0.2, 0.2, 2, 2, "settled")], "drains_through_ceiling_below: { value: [main_bath], status: settled }\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            make_design(tmp, {"-1-basement.md": below, "00-ground.md": above})
+            self.assertIn("wet room 'main_bath' does not sit over", run_validate(tmp)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            make_design(tmp, {"-1-basement.md": below, "00-ground.md": accepted})
+            self.assertNotIn("does not sit over", run_validate(tmp)[1])
+
     def test_room_outside_lot_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             make_design(tmp, {"00-ground.md": floor(0, [("bed", 16.0, 0.2, 4, 3.8, "settled")])})

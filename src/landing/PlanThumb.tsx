@@ -1,7 +1,6 @@
 // A design card's drawing: the ground floor plan, drawn by the same code as the viewer's
 // 2D plan from the design's own spec. The design's JSON is fetched here, after the page has
 // painted, so the landing page itself only carries the small index.
-import gsap from "gsap";
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type LevelModel, levelModel, previewLevelKey } from "../geometry/levelModel";
@@ -9,7 +8,7 @@ import { levelLabel } from "../i18n/labels";
 import { LevelDrawing } from "../plan2d/PlanView";
 import type { Design } from "../spec/design";
 import { loadDesign } from "../spec/designs";
-import { EntranceContext, INTRO, planSlot } from "./entrance";
+import { EntranceContext } from "./entrance";
 
 interface Loaded {
   design: Design;
@@ -44,28 +43,14 @@ export function PlanThumb({ id, name, order }: { id: string; name: string; order
     };
   }, [id]);
 
-  // The last beat of the landing entrance: the plan unrolls from the street (bottom) up to
-  // the garden, rising out of the ground like the logo's letters. It joins the page's one
-  // timeline (Landing), in its slot or right away if that has passed. No timeline (the intro
-  // already played this session, was skipped, or motion is reduced): the plan just appears.
+  // Hand the drawn plan (with its caption) to the landing's opening, which draws it like an
+  // architect sketching, now or when it is scrolled to (entrance.ts). A plan that could not be
+  // drawn is reported too, so the opening does not wait for it. No opening playing: it just shows.
   useLayoutEffect(() => {
-    const timeline = entrance.current?.timeline;
-    if (!timeline || !loaded || !drawing.current) return;
-    const ctx = gsap.context(() => {
-      const { dur, caption } = INTRO.plans;
-      const unroll = gsap.timeline({ defaults: { ease: "power4.out" } })
-        .fromTo(drawing.current, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: dur })
-        .fromTo(".sheet-plan-caption", { opacity: 0 }, { opacity: 1, duration: caption }, `-=${caption}`);
-      timeline.add(unroll, planSlot(timeline, order));
-    }, drawing.current.parentElement ?? undefined);
-    return () => ctx.revert();
-  }, [loaded, order, entrance]);
-
-  // Tell the entrance this plan is drawn (or could not be), so it can start.
-  const settled = loaded !== null || failed;
-  useEffect(() => {
-    if (settled) entrance.current?.settled();
-  }, [settled, entrance]);
+    const card = drawing.current?.parentElement;
+    if (loaded && card) entrance.current?.plan(card, order);
+    else if (failed) entrance.current?.settled();
+  }, [loaded, failed, order, entrance]);
 
   if (failed) return <p className="sheet-plan-status">{t("landing.planError")}</p>;
   if (!loaded) return <p className="sheet-plan-status">{t("landing.planLoading")}</p>;

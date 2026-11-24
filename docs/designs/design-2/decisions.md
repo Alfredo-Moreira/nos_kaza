@@ -2,6 +2,22 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-24 — [second] The BBQ lounge's built-in counter moves to its back edge; the guest stair arrives through the lounge floor along the right boundary — me
+- 2026-11-24 — [basement] Basement follows the new footprint (none under the carport): main storage under the new back-right rooms; battery room moves under the main-floor office (dry); a small store under the parents' bathroom — me
+- 2026-11-24 — [main] Guest stair: outdoor, along the right boundary, from the back of the carport straight up into the BBQ lounge — me
+- 2026-11-24 — [main] Parents' suite: bedroom → walk-in closet (1.80 × 3.70) → bathroom (2.70 × 3.70); office shrinks to ~2.06 × 3.70 — me
+- 2026-11-24 — [main] Back-right space: foyer (open to the hall and dining), guest WC, laundry, walk-in pantry — me
+- 2026-11-24 — [main] One main entrance from the covered carport into the new foyer; no door on the street side (revises front + side doors) — me
+- 2026-11-24 — [main] The house grows into the back right where cars 2 and 3 parked (main floor ~141 → ~162 m²); the BBQ lounge stays above it as a terrace — me
+- 2026-11-24 — [parking] Carport at the front right, 6.00 × 5.80 m, two cars side by side, under a garage-style pergola; one slim column between the cars carries the upper floor's front edge — me
+- 2026-11-24 — [main] An outdoor stair leads straight into the BBQ lounge, so guests never go through the house (position to confirm) — me
+- 2026-11-24 — [parking] Cars fully covered from the sun, by the BBQ lounge and/or a garage-style pergola — me
+- 2026-11-24 — [parking] Only 2 cars, side by side; a 3rd car parks on the street. So the foyer moves, and the space behind the kitchen (where cars 2 and 3 were) becomes house (revises 2026-11-23: 3 cars, lane + double bay) — me
+- 2026-11-24 — [main] The office can be smaller — me
+- 2026-11-24 — [main] The parents' suite gets a walk-in closet (revises "built-in wardrobes, no walk-in") — me
+- 2026-11-24 — [basement] The freed space stays a flex room (no fixed use) — me
+- 2026-11-24 — [basement] The parents' bathroom drains through a boxed-in section of Office 2's ceiling (access panel); the battery room stays under a dry room — me
+- 2026-11-24 — [basement] Cistern becomes a buried tank under the pump room and WC (~4.6 × 2.4 × 1.85 m, ~20 m³; hatch in the pump-room floor), freeing ~14 m² of basement; no full level −2 — me — (no deep dig; water away from finished rooms)
 - 2026-11-24 — [basement] Extras: basement WC with a small sewage pump, snack bar in the entertainment room, waterproofing + sump pump + mechanical ventilation with dehumidification, finished storage (shelving, cool cupboard, lockable cabinet), sofa bed so the entertainment room doubles as a guest room — me
 - 2026-11-24 — [basement] Utilities split: wet group at the back (WC, pump room with main pump + greywater tank, cistern); dry battery room at the front (batteries, inverter, main panel) behind a fire-rated door with its own ventilation — me
 - 2026-11-24 — [basement] Entertainment room 6.20 × 5.60 m at the back where the stair lands: 3 m projector screen, no windows, sound insulation, sliding door — me

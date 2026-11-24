@@ -31,6 +31,9 @@ body:has(.landing) { background: var(--brand-bg); }
   font-stretch: var(--brand-display-stretch);
   letter-spacing: -0.01em; text-wrap: balance;
 }
+/* Each word is its own box so the opening can raise it out of its line (Landing.tsx). Inline
+   blocks break, align and measure exactly like the plain text, so nothing moves when it ends. */
+.landing-word, .landing-word > span { display: inline-block; }
 .landing-intro { margin: 0.9em 0 0; max-width: 34rem; font-size: 1.375rem; line-height: 1.5; text-wrap: pretty; }
 
 .landing-notice {

@@ -5,6 +5,7 @@
 // the level group sits at its own elevation, so everything is drawn relative to it.
 import { useEffect, useMemo } from "react";
 import type * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { LevelModel } from "../../geometry/levelModel";
 import { RES } from "../../geometry/raster";
 import { type Side, xyBox } from "../../spec/design";
@@ -52,24 +53,73 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
     const { grid: g, structure } = design;
     const level = model.level as typeof model.level & { balconies?: Section; bbq_lounge?: Section };
     const slab: Solid[] = [], guards: Solid[] = [], posts: Solid[] = [], teak: Solid[] = [], stone: Solid[] = [], dark: Solid[] = [], paving: Solid[] = [];
-    const proposed: Solid[] = [];
-    let stair: THREE.BufferGeometry | null = null;
+    const proposed: Solid[] = [], concrete: Solid[] = [], water: Solid[] = [], grating: Solid[] = [];
+    const guardGeos: THREE.BufferGeometry[] = [];
     let treads: Solid[] = [];
 
     // Guards along the open edges of a void (a gallery over a double-height room), on the floor side.
-    const voidBox = model.rooms.find((r) => r.kind === "void")?.box;
+    const voidBoxes = model.rooms.filter((r) => r.kind === "void" && r.box).map((r) => r.box!);
     const galleryH = val<{ height?: number }>((model.level as Record<string, any>).gallery_guard)?.height ?? 1.1;
-    if (voidBox) {
-      for (const gl of model.guards) {
-        const [lo, hi] = gl.axis === "x" ? [voidBox[1], voidBox[3]] : [voidBox[0], voidBox[2]];
-        const outside = Math.abs(gl.line - lo) < 0.01 ? [gl.line - GUARD_T, gl.line] : Math.abs(gl.line - hi) < 0.01 ? [gl.line, gl.line + GUARD_T] : undefined;
-        if (!outside) continue;
-        guards.push({ box: gl.axis === "x" ? [gl.a0, outside[0], gl.a1, outside[1]] : [outside[0], gl.a0, outside[1], gl.a1], z0: 0, z1: galleryH });
-      }
+    for (const gl of model.guards) {
+      // put each guard on the floor side of the void edge it belongs to
+      const vb = voidBoxes.find((b) => {
+        const [lo, hi] = gl.axis === "x" ? [b[1], b[3]] : [b[0], b[2]];
+        const [s0, s1] = gl.axis === "x" ? [b[0], b[2]] : [b[1], b[3]];
+        return (Math.abs(gl.line - lo) < 0.01 || Math.abs(gl.line - hi) < 0.01) && gl.a0 >= s0 - 0.01 && gl.a1 <= s1 + 0.01;
+      });
+      if (!vb) continue;
+      const lo = gl.axis === "x" ? vb[1] : vb[0];
+      const outside = Math.abs(gl.line - lo) < 0.01 ? [gl.line - GUARD_T, gl.line] : [gl.line, gl.line + GUARD_T];
+      guards.push({ box: gl.axis === "x" ? [gl.a0, outside[0], gl.a1, outside[1]] : [outside[0], gl.a0, outside[1], gl.a1], z0: 0, z1: galleryH });
     }
 
-    // Ground level: the at-grade parking surface, at street level.
-    if (model.key === "0") for (const b of design.parking) paving.push({ box: b, z0: -model.elev, z1: -model.elev + 0.02 });
+    // A buried tank below this level's slab (design-2's cistern under the pump room and WC).
+    const tank = val<{ box?: Box; depth?: number }>((model.level as Record<string, any>).cistern?.tank);
+    if (tank?.box && tank.depth) {
+      const [x0, y0, x1, y1] = tank.box, w = 0.2;
+      const top = -structure.slab, bottom = top - tank.depth - 0.3;
+      concrete.push({ box: [x0, y0, x1, y1], z0: bottom - w, z1: bottom });
+      for (const b of [[x0, y0, x1, y0 + w], [x0, y1 - w, x1, y1], [x0, y0, x0 + w, y1], [x1 - w, y0, x1, y1]] as Box[]) concrete.push({ box: b, z0: bottom, z1: top });
+      water.push({ box: [x0 + w, y0 + w, x1 - w, y1 - w], z0: bottom, z1: bottom + tank.depth });
+      proposed.push({ box: tank.box, z0: bottom - w, z1: top });
+    }
+
+    // A light well outside rooms below grade: retaining walls, floor, and a walkable grating at street level.
+    const well = xyBox((model.level as Record<string, any>).light_well?.area);
+    if (well) {
+      const [x0, y0, x1, y1] = well, w = 0.2;
+      const street = -model.elev; // street level, relative to this floor
+      concrete.push({ box: [x0, y0 - w, x1 + w, y0], z0: -structure.slab, z1: street });
+      concrete.push({ box: [x1, y0, x1 + w, y1], z0: -structure.slab, z1: street });
+      concrete.push({ box: [x0, y0, x1, y1], z0: -structure.slab, z1: 0 });
+      for (let x = x0 + 0.04; x < x1 - 0.02; x += 0.08) grating.push({ box: [x, y0, x + 0.025, y1], z0: street - 0.03, z1: street + 0.02 });
+      grating.push({ box: [x0, y0, x1, y0 + 0.05], z0: street - 0.05, z1: street + 0.02 });
+      grating.push({ box: [x0, y1 - 0.05, x1, y1], z0: street - 0.05, z1: street + 0.02 });
+      proposed.push({ box: well, z0: 0, z1: street });
+    }
+
+    // Ground level: the at-grade parking surface at street level, and its pergola and columns.
+    if (model.key === "0") {
+      for (const b of design.parking) paving.push({ box: b, z0: -model.elev, z1: -model.elev + 0.02 });
+      const parking = (design.house.overview.parking ?? {}) as Record<string, any>;
+      const pergola = val<{ box?: Box; height?: number }>(parking.pergola);
+      if (pergola?.box) {
+        const [x0, y0, x1, y1] = pergola.box, h = (pergola.height ?? 2.6) - model.elev, p = 0.12;
+        // posts on the open corners (the house wall carries the back and the left)
+        for (const [px, py] of [[x1 - p, y0], [x1 - p, y1 - p], [x0, y0]] as Array<[number, number]>) {
+          teak.push({ box: [px, py, px + p, py + p], z0: -model.elev, z1: h });
+        }
+        teak.push({ box: [x0, y0, x1, y0 + 0.14], z0: h, z1: h + 0.2 });
+        teak.push({ box: [x1 - 0.14, y0, x1, y1], z0: h, z1: h + 0.2 });
+        for (let x = x0 + 0.1; x < x1 - 0.15; x += 0.18) teak.push({ box: [x, y0, x + 0.05, y1], z0: h + 0.2, z1: h + 0.3 });
+      }
+      const upper = design.house.levels.find((l) => l.level === 1);
+      const upperElev = upper ? elevation(upper) : undefined;
+      for (const c of val<Box[]>(parking.columns) ?? []) {
+        posts.push({ box: c, z0: -model.elev, z1: (upperElev ?? model.elev + 3.2) - model.elev - structure.slab });
+        proposed.push({ box: c, z0: -model.elev, z1: 0.1 });
+      }
+    }
 
     const balconies = Object.values(level.balconies ?? {}).map(xyBox).filter((b): b is Box => !!b);
     const lounge = model.rooms.find((r) => r.id === LOUNGE)?.box;
@@ -117,23 +167,25 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
       }
     }
 
-    // An outdoor stair from this level's terrace up to the roof.
+    // Outdoor stairs from this level: to the level the spec names, or else up to the roof.
     const roof = design.findLevel("roof");
-    const roofElev = roof ? elevation(roof) : undefined;
     for (const s of model.level.stairs ?? []) {
       const box = xyBox(s.box);
       const rises = val<Side>(s.rises as any);
-      if (!box || !rises || roofElev === undefined) continue;
+      const to = val<number>(s.goes_to_level as any);
+      const target = to !== undefined ? design.findLevel(to) : roof;
+      const targetElev = target ? elevation(target) : undefined;
+      if (!box || !rises || targetElev === undefined) continue;
       const guardAt = openSide(box, rises, model.plan); // the side away from the house wall
-      const f = flightGeometry({ box, rises, tread: val<number>(s.tread as any) ?? 0.28, rise: roofElev - model.elev, guardAt, guardH: 1.0 });
+      const f = flightGeometry({ box, rises, tread: val<number>(s.tread as any) ?? 0.28, rise: targetElev - model.elev, guardAt, guardH: 1.0 });
       treads = treads.concat(f.treads);
-      stair = f.guard;
+      if (f.guard) guardGeos.push(f.guard);
     }
 
     return {
       slab: mergeSolidsTopSplit(slab), guards: mergeSolids(guards), posts: mergeSolids(posts), teak: mergeSolids(teak),
-      stone: mergeSolids(stone), dark: mergeSolids(dark), paving: mergeSolids(paving), treads: mergeSolids(treads), stairGuard: stair,
-      proposed: mergeSolids(proposed),
+      stone: mergeSolids(stone), dark: mergeSolids(dark), paving: mergeSolids(paving), treads: mergeSolids(treads), stairGuard: guardGeos.length ? mergeGeometries(guardGeos.map((g) => (g.index ? g.toNonIndexed() : g)), false) : null,
+      proposed: mergeSolids(proposed), concrete: mergeSolids(concrete), water: mergeSolids(water), grating: mergeSolids(grating),
     };
   }, [design, model]);
   useEffect(() => () => Object.values(geo).forEach((g) => g?.dispose()), [geo]);
@@ -148,6 +200,9 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
       {geo.stone && <mesh geometry={geo.stone} material={mats.floor} receiveShadow castShadow />}
       {geo.treads && <mesh geometry={geo.treads} material={mats.floor} receiveShadow castShadow />}
       {geo.stairGuard && <mesh geometry={geo.stairGuard} material={mats.render} receiveShadow castShadow />}
+      {geo.concrete && <mesh geometry={geo.concrete} material={mats.concrete} receiveShadow castShadow />}
+      {geo.water && <mesh geometry={geo.water} material={mats.water} />}
+      {geo.grating && <mesh geometry={geo.grating} material={mats.steel} receiveShadow castShadow />}
       {review && geo.proposed && <mesh geometry={geo.proposed} material={mats.review} renderOrder={10} />}
     </group>
   );

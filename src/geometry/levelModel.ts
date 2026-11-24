@@ -80,6 +80,28 @@ function roomInfo(room: Room): RoomInfo {
   };
 }
 
+/** The top edges of stairs that arrive on this level: the design's main stair, and stairs
+ * with a `box` and `rises` on this level or climbing to it from the level below. */
+function stairTops(design: Design, level: Level): Array<{ box: Box; axis: "x" | "y"; line: number }> {
+  const out: Array<{ box: Box; axis: "x" | "y"; line: number }> = [];
+  const top = (box: Box, rises: Side) => {
+    const axis: "x" | "y" = rises === "north" || rises === "south" ? "x" : "y";
+    const line = { south: box[1], north: box[3], west: box[0], east: box[2] }[rises];
+    out.push({ box, axis, line });
+  };
+  if (design.stair && design.stairSpec?.rises && level.stairs?.length) top(design.stair, design.stairSpec.rises);
+  const here = typeof level.level === "number" ? level.level : undefined;
+  for (const l of design.house.levels) {
+    for (const s of l.stairs ?? []) {
+      const box = xyBox(s.box), rises = val<Side>(s.rises as never);
+      if (!box || !rises) continue;
+      const to = val<number>(s.goes_to_level as never);
+      if (l === level || (to !== undefined && to === here)) top(box, rises);
+    }
+  }
+  return out;
+}
+
 /** Windows on the level below that rise past its floor-to-floor height (a double-height room's
  * glass): they continue on this level from its floor, on the same wall line. */
 function tallFromBelow(design: Design, level: Level): Array<[Opening, boolean, Box]> {
@@ -114,10 +136,16 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
     const id = design.stairSpec?.id ?? "shared_stair";
     rooms.push({ id, kind: "stair", box: stair, walled: !stairOpen, outdoor: false, shared: !stairOpen, proposed: true });
   }
-  // Open to below: the upper part of a double-height room. Space without a floor.
-  const voidBox = xyBox(level.open_to_below);
-  if (voidBox) {
-    rooms.push({ id: "open_to_below", kind: "void", box: voidBox, walled: false, outdoor: false, shared: false, proposed: status(level.open_to_below) === "proposed" });
+  // Voids: the upper part of a double-height room (`open_to_below`) and any `floor_openings`,
+  // such as where an outdoor stair comes up through a terrace. Space without a floor.
+  const voids: Box[] = [];
+  const main = xyBox(level.open_to_below);
+  if (main) voids.push(main);
+  const extra = val<unknown>(level.floor_openings as never);
+  if (Array.isArray(extra)) for (const o of extra) { const b = xyBox(o); if (b) voids.push(b); }
+  for (const b of voids) {
+    const field = b === main ? level.open_to_below : level.floor_openings;
+    rooms.push({ id: "open_to_below", kind: "void", box: b, walled: false, outdoor: false, shared: false, proposed: status(field) === "proposed" });
   }
 
   const interiorCells = cells(structure.interior);
@@ -218,24 +246,25 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
     const hole = g.box(stairOpen ? stair : [stair[0], stair[1], stair[2], stair[3] - 1.5]);
     slabMask = g.minus(slabMask, hole);
   }
-  if (voidBox) slabMask = g.minus(slabMask, g.box(voidBox));
+  for (const b of voids) slabMask = g.minus(slabMask, g.box(b));
   const slab = g.greedy(slabMask).map((r) => r.box);
 
-  // 5. Guards: wherever a void's edge meets floor (not a wall, not the stair's arrival).
+  // 5. Guards: wherever a void's edge meets floor, except the edge where a stair arrives.
   const guards: GuardLine[] = [];
-  if (voidBox) {
-    const inStair = (x: number, y: number) => hasStair && !!stair && x > stair[0] && x < stair[2] && y > stair[1] && y < stair[3];
+  const tops = stairTops(design, level);
+  for (const vb of voids) {
     const edges: Array<{ axis: "x" | "y"; line: number; out: 1 | -1 }> = [
-      { axis: "x", line: voidBox[1], out: -1 }, { axis: "x", line: voidBox[3], out: 1 },
-      { axis: "y", line: voidBox[0], out: -1 }, { axis: "y", line: voidBox[2], out: 1 },
+      { axis: "x", line: vb[1], out: -1 }, { axis: "x", line: vb[3], out: 1 },
+      { axis: "y", line: vb[0], out: -1 }, { axis: "y", line: vb[2], out: 1 },
     ];
     for (const e of edges) {
-      const [from, to] = e.axis === "x" ? [voidBox[0], voidBox[2]] : [voidBox[1], voidBox[3]];
+      const [from, to] = e.axis === "x" ? [vb[0], vb[2]] : [vb[1], vb[3]];
       let start: number | undefined;
       for (let a = from + RES / 2; a <= to; a += RES) {
         const out = e.line + e.out * RES * 1.5, inside = e.line - e.out * RES * 1.5;
         const [ox, oy, ix, iy] = e.axis === "x" ? [a, out, a, inside] : [out, a, inside, a];
-        const edgeOpen = !!g.at(space, ox, oy) && !g.at(wallMask, ox, oy) && !inStair(ix, iy);
+        const arrival = tops.some((s) => s.axis === e.axis && Math.abs(s.line - e.line) < 0.01 && ix > s.box[0] && ix < s.box[2] && iy > s.box[1] && iy < s.box[3]);
+        const edgeOpen = !!g.at(space, ox, oy) && !g.at(wallMask, ox, oy) && !arrival;
         if (edgeOpen && start === undefined) start = a - RES / 2;
         if ((!edgeOpen || a + RES > to) && start !== undefined) {
           const end = edgeOpen ? to : a - RES / 2;

@@ -1,9 +1,11 @@
-import { AdaptiveDpr, Environment, Lightformer, OrbitControls, PerformanceMonitor, Sky } from "@react-three/drei";
+import { AdaptiveDpr, OrbitControls, PerformanceMonitor, Sky } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping } from "@react-three/postprocessing";
 import gsap from "gsap";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import * as THREE from "three";
 import type { Group } from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { isolate, type LevelHandle, MOTION, playBuild, reducedMotion } from "../animation/buildSequence";
 import { houseModel } from "../geometry/levelModel";
 import type { Design } from "../spec/design";
@@ -36,6 +38,25 @@ const CAMERA_START: [number, number, number] =
   typeof window !== "undefined" && window.innerWidth < window.innerHeight ? [-30, 30, 34] : [-17, 17, 19];
 // One stable object: a new camera prop on every render would reset the camera position.
 const CAMERA = { position: CAMERA_START, fov: 40, near: 0.1, far: 400 };
+
+/** Image-based light from three's built-in RoomEnvironment (generated locally, nothing
+ * downloaded), so mirrors, steel, glass and car paint reflect a soft studio instead of black. */
+function RoomLight({ intensity }: { intensity: number }) {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  useEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = env;
+    scene.environmentIntensity = intensity;
+    return () => {
+      if (scene.environment === env) scene.environment = null;
+      env.dispose();
+      pmrem.dispose();
+    };
+  }, [gl, scene, intensity]);
+  return null;
+}
 
 function HouseContent({ selected, review, buildKey, furniture }: Omit<Props, "light" | "design">) {
   const mats = useMemo(makeMaterials, []);
@@ -165,11 +186,7 @@ export function HouseScene({ design, selected, review, light, buildKey, furnitur
         shadow-camera-bottom={-18}
         shadow-camera-far={90}
       />
-      <Environment resolution={256} frames={1}>
-        <Lightformer intensity={2} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[30, 30, 1]} />
-        <Lightformer intensity={1.2} position={[-20, 4, 6]} rotation-y={Math.PI / 2} scale={[20, 6, 1]} color={preset.color} />
-        <Lightformer intensity={0.6} position={[20, 4, -6]} rotation-y={-Math.PI / 2} scale={[20, 6, 1]} />
-      </Environment>
+      <RoomLight intensity={light === "sunset" ? 0.4 : 0.5} />
       {/* Re-provided inside the Canvas so the scene never depends on context bridging. */}
       <DesignProvider design={design}>
         <HouseContent selected={selected} review={review} buildKey={buildKey} furniture={furniture} />

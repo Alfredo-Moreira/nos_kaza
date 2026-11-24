@@ -309,6 +309,13 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
       {stairRoom?.box && design.stairSpec?.open && (
         <StairTreads f={f} box={stairRoom.box} spec={design.stairSpec} down={topStair} label={t(topStair ? "plan.down" : "plan.up")} />
       )}
+      {(level.level.stairs ?? []).map((s, i) => {
+        // outdoor stairs with their own box (the guest stair, the roof stair), climbing from this level
+        const box = xyBox(s.box), rises = val<StairSpec["rises"]>(s.rises as never);
+        if (!box || !rises) return null;
+        const spec: StairSpec = { id: String(s.id ?? `stair_${i}`), open: true, tread: val<number>(s.tread as never) ?? 0.28, rises };
+        return <StairTreads key={`os${i}`} f={f} box={box} spec={spec} down={false} label={t("plan.up")} />;
+      })}
       {[...specFixtureItems(level.level), ...(furniture ? stagingItems(design, level.level) : [])]
         .sort((a, b) => (a.type === "rug" ? -1 : 0) - (b.type === "rug" ? -1 : 0))
         .map((item, i) => <FurnitureSymbol f={f} key={`f${i}`} item={item} />)}
