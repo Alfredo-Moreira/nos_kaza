@@ -14,7 +14,7 @@ Each design has a `stage` (its overview's `design` block, see `docs/designs/READ
 - **Never invent geometry.** Every measurement on screen comes from the design's `src/data/designs/<id>.json`, which is generated from its spec. If the code needs a number the spec doesn't have, stop and ask the user (or add it to that design's `open-questions.md`) instead of guessing. Don't assume one design's features exist in another (a ramp, a shared stair, a garage level): read them from the design and skip what it lacks. A guessed wall shown to the parents becomes a "decision" nobody made.
 - **Don't edit the spec to make the code easier.** Spec changes go through the user. If you find a real conflict (two rooms overlap, a door runs past its wall), report it and suggest `/grill-house` for that floor.
 - **Respect status.** `open` is skipped. `proposed` renders normally but is tagged for Review mode. Only `settled` is final.
-- **English UI, translatable.** Every user-facing string goes through i18n (see the architecture reference). Room names come from `rooms.<id>` keys.
+- **English UI, translated into Kriolu.** Every user-facing string goes through i18n (see the architecture reference). Room names come from `rooms.<id>` keys. Every key in `src/i18n/locales/en.json` must also exist in `kea.json` (Kriolu, Santiago variety, ALUPEC spelling); new Kriolu words are drafts, so add them to `docs/i18n/kriolu-glossary.md` for the parents to confirm.
 
 ## Workflow
 
@@ -40,7 +40,7 @@ Each design has a `stage` (its overview's `design` block, see `docs/designs/READ
 New concepts appear as the family keeps grilling (a new fixture type, a new outdoor element, a new field). Handle them in this order:
 1. Add the type to `src/spec/types.ts`.
 2. Render it generically from its data.
-3. Add its translation keys. `npm test` fails if any room or level has no English name.
+3. Add its translation keys to `en.json` **and** `kea.json` (plus a glossary line for each new Kriolu word). `npm test` fails if any room or level has no English name, or if any English key has no Kriolu one.
 4. Show it in the 2D plan if it has a footprint.
 
 If the new concept's meaning is unclear from the spec text, ask. Don't interpret creatively.

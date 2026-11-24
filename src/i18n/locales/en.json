@@ -3,7 +3,8 @@
     "title": "Nôs Kaza",
     "tagline": "Our house in Cidadela, Praia",
     "loading": "Building the house…",
-    "docTitle": "{{name}} – Nôs Kaza"
+    "docTitle": "{{name}} – Nôs Kaza",
+    "description": "The house we are building in Cidadela, Praia: explore it in 3D and floor by floor."
   },
   "ui": {
     "view3d": "3D",
@@ -17,10 +18,12 @@
     "noon": "Noon",
     "sunset": "Sunset",
     "language": "Language",
+    "languageDraft": "This translation is a draft: the family is still checking it.",
     "hint": "Drag to turn · scroll to zoom · pick a floor to look inside",
     "reviewTitle": "Still proposed",
     "reviewIntro": "These items are recommendations that nobody has confirmed yet. They are tinted pink on the model and outlined in pink on the plan.",
     "reviewNone": "Everything on this floor is settled.",
+    "reviewWhere": "{{level}} · {{room}}",
     "indicative": "Placed by the site from the spec's description (exact positions not decided): roof kit layout, tree planter block, ramp planter wall.",
     "close": "Close",
     "furniture": "Furniture",
@@ -58,6 +61,7 @@
     "garden": "Garden side",
     "note": "Sizes are inside the walls, in metres. The street is at the bottom. Furniture is illustrative (staging), not part of the agreed plan.",
     "roofNote": "The roof is a service roof. Panel, tank and AC positions are laid out by the site inside the zones the spec names; exact positions are not decided yet.",
+    "size": "{{width}} × {{depth}}",
     "legend": {
       "wall": "Wall",
       "glass": "Glass",
@@ -74,8 +78,10 @@
       "solar": "Solar panels ({{count}})",
       "stairRoom": "Stair-top room",
       "starlink": "Starlink × {{count}} (one per apartment)",
-      "tanks": "{{count}} tanks × {{litres}} L",
-      "ac": "+ {{count}} AC units, louvre screen"
+      "tanks_one": "{{count}} tank × {{litres}} L",
+      "tanks_other": "{{count}} tanks × {{litres}} L",
+      "ac_one": "+ {{count}} AC unit, louvre screen",
+      "ac_other": "+ {{count}} AC units, louvre screen"
     }
   },
   "rooms": {

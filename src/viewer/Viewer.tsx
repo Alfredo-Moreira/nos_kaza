@@ -5,7 +5,6 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Logo } from "../brand/Logo";
 import { houseModel } from "../geometry/levelModel";
-import { languages } from "../i18n";
 import { designName, levelLabel } from "../i18n/labels";
 import { PlanView } from "../plan2d/PlanView";
 import { goHome, homeHref, linkClick } from "../route";
@@ -13,6 +12,7 @@ import type { LightPreset } from "../scene/HouseScene";
 import type { Design } from "../spec/design";
 import { DesignProvider } from "../spec/DesignContext";
 import { proposedItems } from "../spec/read";
+import { LanguageSelect } from "../ui/LanguageSelect";
 
 const HouseScene = lazy(() => import("../scene/HouseScene").then((m) => ({ default: m.HouseScene })));
 
@@ -21,6 +21,11 @@ type View = "3d" | "2d";
 export function Viewer({ design }: { design: Design }) {
   const { t, i18n } = useTranslation();
   const model = houseModel(design);
+  /** The room a proposed item belongs to (its spec path names it, e.g. doors.list[office_1]), translated. */
+  const roomOf = (path: string) => {
+    const id = /\[([a-z0-9_]+)\]/.exec(path)?.[1];
+    return id && i18n.exists(`rooms.${id}`) ? t(`rooms.${id}`) : null;
+  };
   const keys = useMemo(() => [...model.levels.map((l) => l.key), ...(model.roof ? [model.roof.key] : [])], [model]);
   // Shareable state in the URL: ?design=design-1&floor=0&view=2d&review=1&light=noon&furniture=0
   const [params] = useState(() => new URLSearchParams(window.location.search));
@@ -116,14 +121,7 @@ export function Viewer({ design }: { design: Design }) {
               <input id="review" type="checkbox" checked={review} onChange={(e) => setReview(e.target.checked)} />
               <span>{t("ui.review")}</span>
             </label>
-            {languages.length > 1 && (
-              <label className="lang">
-                <span className="sr-only">{t("ui.language")}</span>
-                <select id="language" value={i18n.language} onChange={(e) => void i18n.changeLanguage(e.target.value)}>
-                  {languages.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
-                </select>
-              </label>
-            )}
+            <LanguageSelect className="lang" />
           </div>
         </header>
 
@@ -147,12 +145,16 @@ export function Viewer({ design }: { design: Design }) {
                 <p>{t("ui.reviewNone")}</p>
               ) : (
                 <ul>
-                  {proposed.map((p, i) => (
-                    <li key={i}>
-                      <span className="review-level">{label(p.level)}</span>
-                      <code>{p.path}</code>
-                    </li>
-                  ))}
+                  {proposed.map((p, i) => {
+                    const room = roomOf(p.path);
+                    return (
+                      <li key={i}>
+                        <span className="review-level">{room ? t("ui.reviewWhere", { level: label(p.level), room }) : label(p.level)}</span>
+                        {/* The spec's own path, as written in docs/designs (an identifier, not translated) */}
+                        <code translate="no">{p.path}</code>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
               <p className="review-note">{t("ui.indicative")}</p>

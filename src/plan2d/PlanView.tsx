@@ -4,6 +4,7 @@
 import { useTranslation } from "react-i18next";
 import { houseModel, type LevelModel, type Opening3D } from "../geometry/levelModel";
 import { roofLayout } from "../geometry/roofLayout";
+import { formatNumber } from "../i18n/labels";
 import type { StagingItem } from "../scene/furniture";
 import { openingInfo } from "../scene/openingInfo";
 import { type Design, type StairSpec, xyBox } from "../spec/design";
@@ -39,7 +40,7 @@ function openingLine(f: Frame, o: Opening3D) {
 }
 
 function RoofPlan({ review, levelName }: { review: boolean; levelName: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const design = useDesign();
   const f = frame(design);
   const { px, py, LX, LY, LW, LD, W, H } = f;
@@ -72,16 +73,22 @@ function RoofPlan({ review, levelName }: { review: boolean; levelName: string })
               {t("plan.roof.starlink", { count: layout.masts.length })}
             </text>
           )}
-          {layout.kitZone && (
-            <>
-              <text x={px(layout.kitZone[0])} y={py(layout.kitZone[3] + 1.15)} textAnchor="start">
-                {t("plan.roof.tanks", { count: volumes.length, litres: volumes[0]?.toLocaleString("en") ?? "" })}
-              </text>
-              <text className="p-dim" x={px(layout.kitZone[0])} y={py(layout.kitZone[3] + 0.7)} textAnchor="start">
-                {t("plan.roof.ac", { count: layout.ac.length })}
-              </text>
-            </>
-          )}
+          {layout.kitZone && (() => {
+            // Written toward the middle of the lot, so a longer line (or language) stays on the sheet.
+            const [k0, , k1, k3] = layout.kitZone;
+            const right = (k0 + k1) / 2 > LX + LW / 2;
+            const at = { x: px(right ? k1 : k0), textAnchor: right ? "end" : "start" } as const;
+            return (
+              <>
+                <text {...at} y={py(k3 + 1.15)}>
+                  {t("plan.roof.tanks", { count: volumes.length, litres: volumes[0] === undefined ? "" : formatNumber(volumes[0], i18n.language) })}
+                </text>
+                <text className="p-dim" {...at} y={py(k3 + 0.7)}>
+                  {t("plan.roof.ac", { count: layout.ac.length })}
+                </text>
+              </>
+            );
+          })()}
         </g>
         <text className="p-street" x={W / 2} y={H - 8} textAnchor="middle">{t("plan.street")}</text>
         <text className="p-street" x={W / 2} y={20} textAnchor="middle">{t("plan.garden")}</text>
@@ -270,6 +277,30 @@ function doorSwing(f: Frame, level: LevelModel, o: Opening3D) {
   );
 }
 
+/** Room names are 12 px bold (styles.css .p-label): about 0.5 em per character (measured; 0.55 to be safe). */
+const NAME = { size: 12, em: 0.55, min: 9, pad: 8 };
+
+/**
+ * A room name that fits its room: on one line if it can, else broken in two where the longer
+ * line is shortest (never before a "·"), and only then made smaller. Translations run longer
+ * than English (Kriolu "Kasa di banhu prinsipal" for "Main bath").
+ */
+function fitName(text: string, roomWidth: number): { lines: string[]; size?: number; line: number } {
+  const room = roomWidth - NAME.pad;
+  const width = (s: string) => s.length * NAME.size * NAME.em;
+  if (width(text) <= room) return { lines: [text], line: NAME.size + 1 };
+  const words = text.split(/ (?!·)/);
+  let lines = [text];
+  for (let i = 1, best = Infinity; i < words.length; i++) {
+    const pair = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+    const longest = Math.max(...pair.map((l) => l.length));
+    if (longest < best) [best, lines] = [longest, pair];
+  }
+  const longest = Math.max(...lines.map(width));
+  const size = longest > room ? Math.max(NAME.min, Math.floor((NAME.size * room) / longest)) : undefined;
+  return { lines, size, line: (size ?? NAME.size) + 1 };
+}
+
 interface DrawingProps {
   design: Design;
   level: LevelModel;
@@ -285,7 +316,8 @@ interface DrawingProps {
 
 /** One level's plan as SVG: lot, slab, rooms, furniture, walls and openings. */
 export function LevelDrawing({ design, level, review, furniture, labels = true, label, className, crop = false }: DrawingProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const metres = (m: number) => formatNumber(m, i18n.language, 2);
   const f = frame(design);
   const { px, py, LX, LY, LW, LD, W, H } = f;
   const rampChannel = design.rampChannel;
@@ -333,12 +365,16 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
         const b = (r.box ?? r.region)!;
         const cx = px((b[0] + b[2]) / 2), cy = py((b[1] + b[3]) / 2);
         const wide = (b[2] - b[0]) * S > 70;
+        const name = fitName(t(`rooms.${r.id}`), (b[2] - b[0]) * S);
+        const lift = ((name.lines.length - 1) * name.line) / 2; // keeps a two-line name centred
         return (
           <g key={`l${r.id}`} className="p-label">
-            <text x={cx} y={cy - (r.box && wide ? 4 : -4)} textAnchor="middle">{t(`rooms.${r.id}`)}</text>
+            <text x={cx} y={cy - (r.box && wide ? 4 : -4) - lift} textAnchor="middle" style={name.size ? { fontSize: name.size } : undefined}>
+              {name.lines.map((line, i) => <tspan key={i} x={cx} dy={i ? name.line : 0}>{line}</tspan>)}
+            </text>
             {r.box && wide && (
-              <text className="p-dim" x={cx} y={cy + 11} textAnchor="middle">
-                {(b[2] - b[0]).toFixed(2)} × {(b[3] - b[1]).toFixed(2)}
+              <text className="p-dim" x={cx} y={cy + 11 + lift} textAnchor="middle">
+                {t("plan.size", { width: metres(b[2] - b[0]), depth: metres(b[3] - b[1]) })}
               </text>
             )}
           </g>

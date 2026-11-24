@@ -4,11 +4,11 @@
 import gsap from "gsap";
 import { Fragment, useLayoutEffect, useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { languages } from "../i18n";
-import { designName } from "../i18n/labels";
+import { designName, designSummary } from "../i18n/labels";
 import { designHref, linkClick, openDesign } from "../route";
 import { designIndex } from "../spec/designs";
 import type { DesignIndexEntry } from "../spec/types";
+import { LanguageSelect } from "../ui/LanguageSelect";
 import { BrandMark } from "./BrandMark";
 import { EntranceContext, type EntranceHandle, INTRO, sketch } from "./entrance";
 import { PlanThumb } from "./PlanThumb";
@@ -38,6 +38,7 @@ function Counts({ counts }: { counts: NonNullable<DesignIndexEntry["counts"]> })
 function DesignSheet({ entry, order }: { entry: DesignIndexEntry; order: number }) {
   const { t } = useTranslation();
   const name = designName(t, entry);
+  const summary = designSummary(t, entry);
   const m = mode(entry);
   const titleId = `design-${entry.id}`;
   return (
@@ -53,7 +54,7 @@ function DesignSheet({ entry, order }: { entry: DesignIndexEntry; order: number 
       <div className="sheet-title">
         <div className="sheet-about">
           <h3 id={titleId}>{name}</h3>
-          {entry.summary && <p className="sheet-summary">{entry.summary}</p>}
+          {summary && <p className="sheet-summary">{summary}</p>}
           {m === "closed" && <p className="sheet-stage">{t("landing.notReady")}</p>}
           {m === "plans" && <p className="sheet-stage">{t("landing.plansOnly")}</p>}
         </div>
@@ -74,10 +75,11 @@ function DesignSheet({ entry, order }: { entry: DesignIndexEntry; order: number 
 /**
  * The headline as words that React owns, so the opening can raise it line by line without
  * rewriting its text (SplitText's revert would swap out the text node React updates when the
- * language changes). Screen readers get the sentence once, from the hidden copy.
+ * language changes). Screen readers get the sentence once, from the hidden copy. Words break
+ * at ordinary spaces only, so a translation can keep words together with a no-break space.
  */
 function Headline({ text }: { text: string }) {
-  const words = text.split(/\s+/).filter(Boolean);
+  const words = text.split(/[^\S\u00A0\u202F]+/).filter(Boolean);
   return (
     <h1 className="landing-title">
       <span className="sr-only">{text}</span>
@@ -98,7 +100,7 @@ const WORD_MASK = "inset(-0.4em -0.25em -0.25em -0.25em)";
 const SKIP_INPUTS = ["keydown", "pointerdown", "wheel", "touchstart", "scroll"] as const;
 
 export function Landing({ notice }: { notice?: Notice }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const root = useRef<HTMLDivElement>(null);
   const entrance = useRef<EntranceHandle | null>(null);
 
@@ -220,14 +222,7 @@ export function Landing({ notice }: { notice?: Notice }) {
       <div className="landing" ref={root}>
         <header className="landing-bar">
           <BrandMark ground />
-          {languages.length > 1 && (
-            <label className="landing-lang">
-              <span className="sr-only">{t("ui.language")}</span>
-              <select value={i18n.language} onChange={(e) => void i18n.changeLanguage(e.target.value)}>
-                {languages.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
-              </select>
-            </label>
-          )}
+          <LanguageSelect className="landing-lang" />
         </header>
         <main>
           <section className="landing-hero">
