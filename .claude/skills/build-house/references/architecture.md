@@ -126,6 +126,25 @@ Implemented in `src/geometry/raster.ts` and `src/geometry/levelModel.ts` as a **
   - **Kitchen fixtures** may say which way they face (`facing`), for floors without `living` / `kitchen` zones.
   - **Dev-only screenshot camera:** `?cam=x,y,z&look=x,y,z` in spec coordinates (z up) places the 3D camera in `npm run dev` (ignored in production builds). `route.ts` keeps the opening query string (`initialSearch`), because the viewer rewrites the URL.
 
+### 6c. Site walls and gates (all designs)
+
+The overview's `site_walls` block (`src/geometry/siteWalls.ts`, drawn by `elements/SiteWalls.tsx` and on the level-0 plan):
+- `street: { height, style }` for the street (south) edge, and `boundary: { height, style }` for the three neighbour edges.
+- `thickness`, which defaults to 0.20.
+- `gates: [{ id, side: south|north|west|east, from, to, height, type: sliding|swing|hinged, style }]`. `from`/`to` run along the edge in house coordinates: x for south and north, y for west and east.
+  - Optional gate fields: `parks: [from, to]` is where a sliding leaf parks behind the wall, drawn dashed with an arrow on the plan. `hinge` (`west`/`east`, or `south`/`north` on side edges) and `swing: in|out` place a swing gate's arc. `wicket: { from, to }` puts a walk-in door in the leaf. A type or style that mentions "telescopic" draws two staggered leaves.
+- Edge styles also take `base_height` (the basalt base, 0.60 by default) and `screen: { from }`: solid up to `from`, then open teak-tone slats in a bronze frame up to `height`.
+- `segments: [{ side, from, to, height }]` changes the wall's height along part of an edge (e.g. stepping down at the front corners).
+- `piers: [{ id, side, from, to, height, style }]` are solid pieces in the wall line (basalt unless the style says otherwise), for the house number, intercom, letterbox and meter niches. They can be taller than the wall.
+- Proposed walls, piers and gates are tinted in Review mode, in 3D and on the plan, and listed in the Review panel under the ground level.
+
+Rendering:
+- Walls run just inside each lot edge, skip the gate spans, and **stop wherever the ground floor's shell touches the edge** (the house is the boundary there).
+- A style mentioning "basalt" gets a 0.60 m basalt base.
+- A gate style mentioning "slat" or "teak" gets teak-tone slats in a bronze frame; otherwise it gets a solid bronze leaf.
+
+The validator checks that every gate sits on a real edge, within it, and that gates on one edge don't overlap.
+
 ## 7. 2D plan
 
 `PlanView` draws one level as SVG from the same data: the lot dashed, walls dark, rooms labelled with their translated names and `w × d` in metres, doors and windows as coloured gaps, the street at the bottom and the garden at the top. It is the fallback view for weak devices and the printable view. A prototype generator exists in this session's history, and its drawing rules (colours, line styles, label sizes) are the reference.

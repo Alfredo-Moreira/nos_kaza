@@ -107,6 +107,18 @@ class ValidateTests(unittest.TestCase):
             make_design(tmp, {"-1-basement.md": below, "00-ground.md": accepted})
             self.assertNotIn("does not sit over", run_validate(tmp)[1])
 
+    def test_site_wall_gates_must_fit_their_edge_and_not_overlap(self):
+        ok = "site_walls:\n  gates: { value: [{ id: car, side: south, from: 10.0, to: 16.0 }, { id: walk, side: south, from: 8.5, to: 9.5 }], status: proposed }\n"
+        bad = "site_walls:\n  gates: { value: [{ id: car, side: south, from: 10.0, to: 16.0 }, { id: walk, side: south, from: 15.0, to: 16.5 }, { id: far, side: east, from: 2.0, to: 30.0 }], status: proposed }\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            make_design(tmp, CLEAN, overview_text=overview(extra=ok))
+            self.assertEqual(run_validate(tmp)[0], 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            make_design(tmp, CLEAN, overview_text=overview(extra=bad))
+            out = run_validate(tmp)[1]
+            self.assertIn("gates 'car' and 'walk' overlap", out)
+            self.assertIn("gate 'far' must run from < to within its lot edge", out)
+
     def test_room_outside_lot_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             make_design(tmp, {"00-ground.md": floor(0, [("bed", 16.0, 0.2, 4, 3.8, "settled")])})

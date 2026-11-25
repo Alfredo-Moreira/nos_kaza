@@ -6,7 +6,7 @@ _Proposed 2026-11-24 (Design 3). Every value is `proposed`._
 
 The family floor and the parents' home, **step-free from the car to the bed**. It sits 0.15 m above the street; the carport floor rises gently (about 2.6 %) to meet it, so there is no step and no visible ramp.
 
-- **Arrival:** two cars park side by side in the carport under the front left of the house (6.80 m wide, no column between them). The **front door**, solid wood-look in a dark **basalt wall**, is at the back of the carport, under cover. A pedestrian gate beside the carport gate leads the same way.
+- **Arrival:** two cars park side by side in the carport under the front left of the house (6.80 m wide, no column between them). The **front door**, solid wood-look in a dark **basalt wall**, is at the back of the carport, under cover. A walk-in door in the carport gate, over the aisle between the cars, leads the same way (see "Walls and gates" in the overview).
 - **The street front of the main floor** is clad in **dark basalt**, with a row of high slot windows (pantry, utility, guest WC) and the parents' office slider behind slats: a stone base under the white upper floor.
 - **Entry and living room:** you step in under the upper gallery (2.70 m), and the room opens up to **double height** under a ceiling that slopes up toward the house. Tall glass on two sides: the **garden** to the north and the **kintal** (courtyard) to the east. The open stair climbs along the blind west party wall. The dining table sits by the kitchen opening.
 - **Kintal (courtyard):** 4.20 × 4.32 m, open to the sky and to the garden, paved in light stone with a long basalt planter of **bananas** (sheltered from the trade wind), a bench and a slat-screened view to the deck. The living room, the kitchen and the parents' bedroom each have a sliding glass door onto it.
@@ -145,8 +145,8 @@ cistern:
   tank: { value: { box: [7.20, -1.20, 11.00, 2.30], depth: 1.52 }, status: proposed }   # 3.80 x 3.50 x 1.52 = ~20.2 m³; under the utility, pantry and front strip
   access: { value: "hatch in the utility floor + ladder; fill point at the street for the water truck", status: proposed }
 screens:   # teak-tone slat screens and gates (vertical slats), and basalt cladding panels (kind: basalt); z above this floor (the street is at -0.15)
-  - { id: carport_gate, from: [0.32, -1.44], to: [6.80, -1.44], z0: -0.15, z1: 1.80, note: "sliding slat gate", status: proposed }
-  - { id: guest_gate, from: [16.12, -1.44], to: [17.30, -1.44], z0: -0.15, z1: 2.10, note: "guests' gate at the foot of the outdoor stair", status: proposed }
+  # the street front (2026-11-25): the gates, the basalt plinth and the neighbour walls are in the overview's site_walls;
+  # the slat veil on the plinth (0.60 to 1.85 m above the street) and the three basalt piers are drawn here
   # the dark basalt base: the street wall of the main floor, cut around the high slot windows and the office slider
   - { id: base_low, kind: basalt, from: [6.80, -0.03], to: [13.12, -0.03], z0: -0.15, z1: 1.66, status: proposed }
   - { id: base_pier_1, kind: basalt, from: [6.80, -0.03], to: [7.36, -0.03], z0: 1.66, z1: 2.24, status: proposed }

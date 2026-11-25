@@ -66,6 +66,32 @@ Facing the house from the street; distances on the right are from the house fron
                   buried 20 m³ cistern under the utility room
 ```
 
+## Walls and gates
+
+_Proposed 2026-11-25 by Claude; every value is `proposed`, pending the family (open question 16)._
+
+**The idea:** the loggia's slat veil comes down to the street. The street front is a **0.60 m dark basalt plinth** (the same stone as the main floor behind it, at sitting height) carrying a **teak-tone slat veil in a dark bronze frame up to 1.85 m**, the sill line of the high slot windows behind. Vertical slats give no foothold and no view in as you walk past, but the trade wind and the light reach the front planter and the windows. Three basalt piers frame the gates. It is secure without being a fortress: the house's own basalt front, with only high windows, is the real security line; the street wall keeps the kids in and strangers out.
+
+**Neighbour walls: 2.40 m**, warm off-white lime render on a 0.60 m basalt base, with a dark bronze coping. They run along the carport's west side, round the rear garden and beside the outdoor stair; wherever the house stands on the boundary, the house is the wall. At the back they stay 1.65 m above the raised fruit-tree planter (0.75 m above the ground), so a child can't climb out and the neighbours can't see in: the garden becomes a true *kintal*, the walled family yard.
+
+**Gates** (both close and latch by themselves, for the kids):
+- **Car gate:** 6.20 m clear across the carport (x 0.60 to 6.80), 1.85 m high, teak-tone slats, **motorised sliding**.
+  - It slides east behind the veil, into the slot in front of the front planter (open, it sits at x 6.80 to 13.20). Swinging is ruled out: the cars park 0.10 m behind it, and a gate may not swing out over the pavement.
+  - Remote in both cars; photocells and a safety edge (a sliding gate can trap a child); the motor runs on the house battery in a power cut, with a manual release.
+  - A **walk-in door** (1.05 m) is set into the leaf over the 1.15 m aisle between the two cars, so visitors on foot walk straight between the cars to the front door, under cover. It is self-closing with a latch at 1.50 m, released from the intercom, over a flush track (threshold under 2 cm).
+- **Guest gate:** 1.00 m at the foot of the outdoor stair (x 16.12 to 17.12), **2.40 m high** like the neighbour wall beside it, because it guards the stair to the upper landing and the roof. It **slides** west behind the guest pier: the first step is right behind it, so it cannot swing in, and it may not swing out. Self-closing on a gently sloped track, self-latching; keypad and intercom release, and it can be held open for a party.
+
+**Along the street front:**
+- **Address pier** (west, x 0.20 to 0.60): house number with a light, an intercom with a camera (it rings the kitchen, the parents and the owner's phone abroad), the letterbox (emptied from the carport side), and lockable niches for the electricity and water meters, readable from the street.
+- **Guest pier** (x 15.72 to 16.12): a second intercom station that rings the roof lounge and the house.
+- **Cistern fill point:** a lockable inlet in the plinth just east of the car-gate pier, right over the buried tank, for the water truck's hose.
+- **Lighting:** low lights under the veil washing the pavement, a light over the house number, the stair's tread lights, and a motion light in the carport.
+- **For the architect:** both sliding leaves run in the 0.10 m slot between the plinth and the front planter. The planter's street face may need to step back 0.10 m.
+
+**Rules:** the shared research has no rule on wall heights, and none was found in the PDM-Praia (Decreto-Lei 43/2010) [UNVERIFIED]. Confirm the street and neighbour heights with the Câmara.
+
+**How the website draws it:** `site_walls` below gives the plinth, the neighbour walls and the gates. The slat veil and the three piers are in the main floor's `screens` (`street_veil`, `address_pier`, `car_gate_pier`, `guest_pier`) until `site_walls` can carry a slatted infill. The walk-in door is in the spec (`wicket`) but not drawn yet.
+
 ```yaml
 design:
   id: design-3
@@ -130,6 +156,16 @@ parking:
   columns: { value: [[0.00, 0.00, 0.30, 0.30]], status: proposed }   # one corner column at the boundary; none between the cars
   door_clearance: { value: "0.95 m beside car A, 1.15 m between the cars, 0.70 m beside car B", status: proposed }
   gate: { value: "sliding teak-tone slat gate at the street line", status: proposed }
+site_walls:   # proposed 2026-11-25 by Claude, pending the family: see "Walls and gates" above
+  street: { value: { height: 1.85, style: "dark basalt plinth with a teak-tone slat veil in a dark bronze frame on it", base_height: 0.60, screen: { from: 0.60, style: "teak-tone slats, dark bronze frame" } }, status: proposed }   # the veil lines up with the slot windows' sills
+  boundary: { value: { height: 2.40, style: "warm off-white lime render on a 0.60 m dark basalt base, dark bronze coping" }, status: proposed }
+  thickness: { value: 0.20, status: proposed }
+  piers: { value: [{ id: address_pier, side: south, from: 0.20, to: 0.60, height: 1.85, style: "basalt; house number, intercom with camera, letterbox, electricity and water meter niches" }, { id: car_gate_pier, side: south, from: 6.80, to: 7.20, height: 1.85, style: "basalt; the car gate slides behind it; cistern fill point beside it" }, { id: guest_pier, side: south, from: 15.72, to: 16.12, height: 1.85, style: "basalt; second intercom station; the guest gate slides behind it" }], status: proposed }
+  gates:
+    value:
+      - { id: car_gate, side: south, from: 0.60, to: 6.80, height: 1.85, type: sliding, parks: [6.80, 13.20], style: "teak-tone slats in a dark bronze frame, motorised", slides_to: "east, behind the street veil", wicket: { from: 3.00, to: 4.05, type: hinged, swing: in, latch_height: 1.50, note: "walk-in door over the aisle between the cars, to the front door" }, status: proposed }
+      - { id: guest_gate, side: south, from: 16.12, to: 17.12, height: 2.40, type: sliding, parks: [14.92, 16.12], style: "teak-tone slats in a dark bronze frame", slides_to: "west, behind the guest pier", note: "foot of the outdoor stair; self-closing, keypad and intercom", status: proposed }
+    status: proposed
 water:
   cistern_volume_m3: { value: 20, status: settled }        # 5-6 people x 30 days
   cistern: { value: "buried tank under the utility room and the front strip; a water truck fills it from the street; pump right above it", status: proposed }

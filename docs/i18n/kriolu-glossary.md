@@ -144,6 +144,8 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | + 3 AC units, louvre screen | + 3 AC, ku grelha | | Medium | PC (*grelha*) |
 | Starlink × 3 (one per apartment) | Starlink × 3 (un pa kada apartamentu) | | High | PC |
 | Sizes in metres | métru, written 3,45 × 2,70 | | High | PC (*métru*); CLDR (decimal comma) |
+| Boundary wall (plan legend) | Muru di kintal | muru (wall); kintal = the yard it encloses | low: draft, needs Mom & Dad | Portuguese *muro*; Kriolu *kintal* (yard) |
+| Gate | Portãu | purtãu | low: draft | Portuguese *portão* |
 
 ## Buttons and menus
 

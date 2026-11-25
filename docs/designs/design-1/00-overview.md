@@ -44,6 +44,38 @@ The parents want greenery and **small fruit trees (bananas, mango, etc.) around 
 - **Front strip**: **1.50 m** between the street wall and the house (to be confirmed against the Câmara's setback). The parents' **front steps** are here. The street wall has a **garage gate** at the ramp and a separate **pedestrian gate**. From the pedestrian gate, a **walkway alongside the top of the ramp** leads to the shared stairwell, so the brother, me and visitors never pass through the parents' apartment.
 - **True north**: unknown. The plan is drawn with the street at the bottom (plan "south") until the real orientation is confirmed.
 
+## Walls and gates
+
+_Proposed by Claude on 2026-11-25, pending the family. This answers open question 14. Every value below is `proposed`._
+
+- **Street wall: 2.00 m**, with a dark basalt base, off-white render above and a slim bronze coping. It matches the house's basalt plinth and render, so the wall reads as part of the house, not a separate fortress.
+  - About a third of the frontage is warm teak-tone slatted gates, which let light and air through and break the wall up.
+  - At 2.00 m, the wall hides the parents' street-side bedrooms (floor at +0.90) from passers-by.
+  - It also stands 1.10 m above the front landing, so it doubles as the landing's guard on the street side. If the family wants its 1.30 m child-safe guard height here too, the wall would rise to 2.20 m.
+- **Neighbour walls: 2.70 m above the street.** The garden and the deck sit 0.90 m up, over the garage, so this is **1.80 m above the garden**, the usual privacy height.
+  - A 2.20 m wall would leave only 1.30 m above the garden, so neighbours could see over it.
+  - On the neighbours' side, the wall is 2.70 m above their natural ground.
+  - The walls are off-white render on both faces, with passion fruit on wires on the garden side.
+  - On the left, the house itself is the boundary from y 0.00 to 11.32, so the wall only runs along the front strip and the garden. On the right, it runs the full depth, beside the ramp and the ramp garden.
+- **Three gates, all teak-tone composite slats in a dark bronze frame, 2.00 m tall** (flush with the wall top):
+  - **Car gate, x 13.82 to 17.12 (3.30 m clear of the side wall):** an automatic **telescopic sliding gate**.
+    - Its two leaves park behind the 1.82 m of wall between the shared gate and the ramp. A single leaf would need 3.40 m of run-back, which would hit the front landing.
+    - It has a remote, a keypad, photocells and an auto-close timer, so it stops if a child or car is in the way and never stays open.
+    - The slats let an exiting driver glimpse the pavement. The convex mirror and the motion-sensor light (already decided) go on the gate posts.
+  - **Parents' gate, x 7.20 to 8.30 (1.10 m):** at the foot of the front steps, leaving a level spot to turn before the first step at x 8.38. It leads only to the parents' front door.
+  - **Shared gate, x 11.00 to 12.00 (1.00 m):** for the brother, me and visitors. It opens onto the walkway between the front landing and the ramp, straight to the stairwell's street door, so nobody passes the parents' door.
+  - **Why two pedestrian gates:** the ground-floor notes say one pedestrian gate serves both the steps and the walkway. But the front landing (+0.90) fills the whole front strip between them, so a single gate can't reach both. One gate would mean redesigning the front steps and landing.
+- **Kids and safety:**
+  - Both pedestrian gates open inward (never over the pavement), with a hydraulic closer and a self-latching lock. The inside handle sits at about 1.50 m, out of small children's reach.
+  - The slats are vertical with gaps under 0.09 m, so they can't be climbed or squeezed through.
+- **Practical** (not drawn in the model):
+  - The pier between the shared gate and the car gate holds an intercom with a camera and three buttons (parents, brother, me), three letterboxes posted from the street, and the house number.
+  - The parents' gate gets a bell that rings in their apartment.
+  - A lockable **meter niche** for water and electricity, readable from the street, sits in the wall just left of the parents' gate. That is right above the basement pump room and electrical panel, so the runs are short.
+  - Wall lights wash the street face by each gate, with low step lights along the walkway and the front steps.
+- **Rules:** no Cape Verdean height rule for street or boundary walls was found, in the CTE or online (searched 2026-11-25). Some Portuguese municipal rules cap walls at 1.80 m ([example](https://diariodarepublica.pt/dr/detalhe/aviso/6010-2013-3329499)), so confirm the heights with the Câmara together with the front setback.
+- **Front strip:** the wall stands just inside the lot, so the clear strip between the wall and the house is 1.30 m. The front steps and landing now start at the wall's inner face (y −1.30), so the landing is 1.50 × 1.30 m. See `floors/00-ground.md`.
+
 ## Massing & style
 
 - **Floor heights**: 3.20 m floor to floor above ground (2.70 m clear ceilings), **2.60 m in the basement** (about 2.30 m clear, enough for large SUVs with roof rails; it is a garage and storage only).
@@ -74,6 +106,18 @@ site:
   street_side: { value: south, status: settled }         # plan convention: street at the bottom
   neighbours: { value: [east, west, north], status: settled }
   street_traffic: { value: quiet, status: settled }
+site_walls:   # proposed by Claude 2026-11-25, pending the family (open question 14); heights are above the street
+  street: { value: { height: 2.00, style: "dark basalt base, off-white render above, bronze coping", base_height: 0.90 }, status: proposed }   # base lines up with the house's 0.90 m basalt plinth   # 1.10 m above the front landing (+0.90), so it is the landing's street-side guard
+  boundary: { value: { height: 2.70, style: "off-white render both faces, passion fruit on wires on the garden side" }, status: proposed }   # 1.80 m above the raised garden and deck (+0.90)
+  thickness: { value: 0.20, status: proposed }
+  segments: { value: [{ side: west, from: -1.50, to: 0.00, height: 2.00 }, { side: east, from: -1.50, to: 0.00, height: 2.00 }], status: proposed }   # neighbour walls step down to the street wall along the front strip
+  piers: { value: [{ id: meter_pier, side: south, from: 6.60, to: 7.20, height: 2.00, style: "basalt; electricity and water meter niches" }, { id: intercom_pier, side: south, from: 12.00, to: 12.40, height: 2.00, style: "basalt; intercom with camera, three letterboxes, house number" }], status: proposed }
+  gates:
+    value:
+      - { id: parents_gate, side: south, from: 7.20, to: 8.30, height: 2.00, type: swing, hinge: west, swing: in, style: "teak-tone composite slats in a dark bronze frame; opens inward, self-closing, latch out of children's reach", status: proposed }   # at the foot of the front steps (first riser x 8.38)
+      - { id: shared_gate, side: south, from: 11.00, to: 12.00, height: 2.00, type: swing, hinge: west, swing: in, style: "teak-tone composite slats in a dark bronze frame; opens inward, self-closing, intercom release", status: proposed }   # onto the walkway to the stairwell, beside the front landing
+      - { id: car_gate, side: south, from: 13.82, to: 17.12, height: 2.00, type: sliding, parks: [12.00, 13.82], style: "teak-tone composite slats in a dark bronze frame; telescopic (two leaves), automatic", status: proposed }   # ramp width less the east boundary wall; leaves park behind the wall
+    status: proposed
 footprint:
   rule: { value: "uses side boundaries; rear garden; privacy wall on all 3 neighbour boundaries", status: settled }
   rear_garden_depth: { value: 4.50, status: settled }

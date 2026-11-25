@@ -34,6 +34,8 @@ Available area: interior 13.42 × 10.92 m (x 0.20 → 13.62, y 0.20 → 11.12) �
 
 **Front entry**: **5 steps** of 0.18 m run sideways along the façade, with **handrails on both sides**, up to a **1.50 × 1.50 m landing** at the **1.00 m wood-look front door**. Everything is in outdoor slip-resistant sand-stone porcelain and sheltered by the first-floor balcony above. One pedestrian gate in the street wall serves both these steps and the walkway to the stairwell.
 
+_Update 2026-11-25, proposed by Claude and pending the family: the street wall is now drawn just inside the lot (0.20 m thick), so the landing and the steps start at its inner face. The landing is 1.50 × 1.30 m, and the wall is its guard on the street side. The landing fills the front strip between the steps and the walkway, so the walls-and-gates proposal in `00-overview.md` uses **two** pedestrian gates: one at the foot of these steps, and one onto the walkway._
+
 ## Doors, windows, finishes, cooling
 
 - **Interior doors**: 2.40 m tall, 0.90 m wide, flush with hidden frames, painted the wall colour. **Pocket sliding doors** for the bathrooms and closets. **Apartment door**: 1.00 m, solid, wood-look.
@@ -145,8 +147,8 @@ stairs:
     street_entry: { value: "street level, partway up: 5 steps up to +0.90, 10 steps down to -1.70", status: proposed }
 outdoor:
   - { id: rear_garden, private: true, depth: { value: 4.50, status: settled } }
-  - { id: front_steps, risers: 5, riser: 0.18, tread: 0.28, width: 1.10, direction: "sideways along façade", from: [8.38, -1.40], to: [9.50, -0.30], handrails: both, status: proposed }
-  - { id: front_landing, from: [9.50, -1.50], to: [11.00, 0.00], level: 0.90, status: proposed }
+  - { id: front_steps, risers: 5, riser: 0.18, tread: 0.28, width: 1.10, direction: "sideways along façade", from: [8.38, -1.30], to: [9.50, -0.20], handrails: both, status: proposed }   # 2026-11-25: starts at the street wall's inner face (was y -1.40 to -0.30)
+  - { id: front_landing, from: [9.50, -1.30], to: [11.00, 0.00], level: 0.90, status: proposed }   # 2026-11-25: starts at the street wall's inner face, 1.30 deep (was from y -1.50)
   - { id: rear_deck, level: 0.90, step_free: true, pergola: true, potted_plants: true, depth: { value: 2.00, status: settled }, width: { value: "living-room width (~7.50)", status: settled } }
   - { id: tree_planters, size: "1.20 wide x 1.20 soil, ~13 m along the back wall + block behind the hobby room", raised_above_deck: 0.60, irrigation: greywater_drip, status: settled }
   - { id: fruit_trees, where: "long deep planters (~1.20 m soil) along the back wall and behind the hobby room, over the garage; shrub planters behind the deck; passion fruit on walls", status: settled }

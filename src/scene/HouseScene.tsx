@@ -15,6 +15,7 @@ import { Ramp } from "./elements/Ramp";
 import { RoofKit } from "./elements/RoofKit";
 import { SlopedRoof } from "./elements/SlopedRoof";
 import { Site } from "./elements/Site";
+import { SiteWalls } from "./elements/SiteWalls";
 import { Level } from "./Level";
 import { makeMaterials } from "./style";
 
@@ -153,6 +154,7 @@ function HouseContent({ selected, review, buildKey, furniture }: Omit<Props, "li
   return (
     <group position={centre}>
       <Site mats={mats} />
+      <SiteWalls mats={mats} review={review} />
       <Ramp mats={mats} />
       {model.levels.map((l, i) => (
         <group key={l.key} ref={(g) => { groups.current[l.key] = g; }} position={[0, l.elev, 0]}>

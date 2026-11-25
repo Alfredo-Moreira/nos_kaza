@@ -203,6 +203,43 @@ def check_floor(name, data, errors, lot, stair):
     return boxes
 
 
+def check_site_walls(overview, lot, errors):
+    """Gates sit on a lot edge (south = street, north, west, east), within it, and don't overlap."""
+    walls = overview.get("site_walls")
+    if not isinstance(walls, dict):
+        return
+    gates = value(walls.get("gates")) or []
+    spans = {"south": (lot[0], lot[2]), "north": (lot[0], lot[2]), "west": (lot[1], lot[3]), "east": (lot[1], lot[3])}
+    seen = []
+    for g in gates:
+        if not isinstance(g, dict):
+            continue
+        gid, side = g.get("id", "gate"), g.get("side")
+        if side not in spans:
+            errors.append(f"00-overview.md: gate '{gid}' has side '{side}' (use south, north, west or east)")
+            continue
+        a, b = g.get("from"), g.get("to")
+        lo, hi = spans[side]
+        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)) or not (lo - EPS <= a < b <= hi + EPS):
+            errors.append(f"00-overview.md: gate '{gid}' must run from < to within its lot edge ({lo:.2f} to {hi:.2f})")
+            continue
+        for other_id, other_side, oa, ob in seen:
+            if other_side == side and a < ob - EPS and oa < b - EPS:
+                errors.append(f"00-overview.md: gates '{other_id}' and '{gid}' overlap")
+        seen.append((gid, side, a, b))
+        parks = g.get("parks")
+        if parks is not None and not (isinstance(parks, list) and len(parks) == 2 and lo - EPS <= parks[0] < parks[1] <= hi + EPS):
+            errors.append(f"00-overview.md: gate '{gid}' parks must be [from, to] within its lot edge")
+    for kind in ("piers", "segments"):
+        for item in value(walls.get(kind)) or []:
+            if not isinstance(item, dict):
+                continue
+            iid, side = item.get("id", kind[:-1]), item.get("side")
+            a, b = item.get("from"), item.get("to")
+            if side not in spans or not isinstance(a, (int, float)) or not isinstance(b, (int, float)) or not (spans[side][0] - EPS <= a < b <= spans[side][1] + EPS):
+                errors.append(f"00-overview.md: {kind[:-1]} '{iid}' must sit on a lot edge with from < to within it")
+
+
 def check_design_block(design_id, overview, errors, warnings):
     block = overview.get("design")
     if not isinstance(block, dict):
@@ -245,6 +282,8 @@ def validate_design(root, design_id):
     lot = lot_box(overview)
     if overview is not None and lot is None:
         report.errors.append("00-overview.md: site.lot_size is missing, so rooms cannot be checked against the lot")
+    if overview is not None and lot is not None:
+        check_site_walls(overview, lot, report.errors)
 
     floors = [(f, d) for f, d in parsed if f.name != "00-overview.md"]
     if not floors and len(files) == 1:

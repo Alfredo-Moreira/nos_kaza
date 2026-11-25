@@ -4,10 +4,11 @@
 import { useTranslation } from "react-i18next";
 import { houseModel, levelOverhangs, levelScreens, type LevelModel, type Opening3D, slopedPart } from "../geometry/levelModel";
 import { canopyPanels, roofLayout } from "../geometry/roofLayout";
+import { siteWalls } from "../geometry/siteWalls";
 import { formatNumber } from "../i18n/labels";
 import type { StagingItem } from "../scene/furniture";
 import { openingInfo } from "../scene/openingInfo";
-import { type Design, type StairSpec, xyBox } from "../spec/design";
+import { type Design, type Side, type StairSpec, xyBox } from "../spec/design";
 import { useDesign } from "../spec/DesignContext";
 import { type Box, val } from "../spec/read";
 import { specFixtureItems, stagingItems } from "../spec/staging";
@@ -263,6 +264,62 @@ function FurnitureSymbol({ f, item }: { f: Frame; item: StagingItem }) {
 
 /** A hinged door: its leaf drawn open on the side the spec swings it, with the swing arc
  * (hinge side as in 3D, scene/openingInfo.ts). */
+/** Walls round the lot, piers, and gates: swing arcs, sliding gates with their parking zone,
+ * and walk-in doors in a gate leaf. Drawn on the ground-floor plan. */
+function SiteWallsPlan({ f, design, review }: { f: Frame; design: Design; review: boolean }) {
+  const { px, py } = f;
+  const { walls, piers, gates } = siteWalls(design);
+  const arcs: React.ReactNode[] = [];
+  const P = (x: number, y: number) => [px(x), py(y)] as const;
+  // the inner face of a wall strip and the direction into the lot
+  const inner = (side: Side, b: Box) => ({ south: { line: b[3], dir: [0, 1] }, north: { line: b[1], dir: [0, -1] }, west: { line: b[2], dir: [1, 0] }, east: { line: b[0], dir: [-1, 0] } }[side]);
+  const swing = (key: string, side: Side, b: Box, hingeAtStart: boolean, into: boolean, a0: number, a1: number) => {
+    const along = side === "south" || side === "north";
+    const { line, dir } = inner(side, b);
+    const sgn = into ? 1 : -1;
+    const [ha, fa] = hingeAtStart ? [a0, a1] : [a1, a0];
+    const w = Math.abs(a1 - a0);
+    const H = along ? [ha, line] : [line, ha];
+    const F = along ? [fa, line] : [line, fa];
+    const O = [H[0] + dir[0] * sgn * w, H[1] + dir[1] * sgn * w];
+    const [hx, hy] = P(H[0], H[1]), [fx, fy] = P(F[0], F[1]), [ox, oy] = P(O[0], O[1]);
+    const cross = (fx - hx) * (oy - hy) - (fy - hy) * (ox - hx);
+    const r = w * S;
+    arcs.push(
+      <g key={key} className="p-gate-swing">
+        <line x1={hx} y1={hy} x2={ox} y2={oy} />
+        <path d={`M ${fx} ${fy} A ${r} ${r} 0 0 ${cross > 0 ? 1 : 0} ${ox} ${oy}`} />
+      </g>,
+    );
+  };
+  gates.forEach((g, i) => {
+    const along = g.side === "south" || g.side === "north";
+    const [a0, a1] = along ? [g.box[0], g.box[2]] : [g.box[1], g.box[3]];
+    if (g.sliding && g.park) {
+      const [c0x, c0y] = P((g.box[0] + g.box[2]) / 2, (g.box[1] + g.box[3]) / 2);
+      const [c1x, c1y] = P((g.park[0] + g.park[2]) / 2, (g.park[1] + g.park[3]) / 2);
+      arcs.push(<line key={`gs${i}`} className="p-gate-slide" x1={c0x} y1={c0y} x2={c1x} y2={c1y} markerEnd="url(#p-arrow)" />);
+    }
+    if (!g.sliding) swing(`gw${i}`, g.side, g.box, g.hinge !== "end", g.swingIn, a0, a1);
+    if (g.wicket) swing(`gk${i}`, g.side, g.box, true, true, g.wicket.a0, g.wicket.a1);
+  });
+  return (
+    <g>
+      <defs>
+        <marker id="p-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" className="p-gate-arrowhead" />
+        </marker>
+      </defs>
+      {walls.map((w, i) => <R f={f} key={`sw${i}`} b={w.box} className={w.screened ? "p-site-wall p-site-screen" : "p-site-wall"} />)}
+      {piers.map((p, i) => <R f={f} key={`sp${i}`} b={p.box} className="p-pier" />)}
+      {gates.map((g, i) => g.park && <R f={f} key={`gp${i}`} b={g.park} className="p-gate-park" />)}
+      {gates.map((g, i) => <R f={f} key={`sg${i}`} b={g.box} className="p-gate" />)}
+      {arcs}
+      {review && [...walls, ...piers, ...gates].filter((x) => x.proposed).map((x, i) => <R f={f} key={`rv${i}`} b={x.box} className="p-review" />)}
+    </g>
+  );
+}
+
 function doorSwing(f: Frame, level: LevelModel, o: Opening3D) {
   const info = openingInfo(level, o);
   const out = info.swing === "out";
@@ -374,6 +431,7 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
         ? <line key={`sc${i}`} className={sc.kind === "slats" ? "p-screen" : "p-stone"} x1={px(sc.a0)} x2={px(sc.a1)} y1={py(sc.line)} y2={py(sc.line)} />
         : <line key={`sc${i}`} className={sc.kind === "slats" ? "p-screen" : "p-stone"} x1={px(sc.line)} x2={px(sc.line)} y1={py(sc.a0)} y2={py(sc.a1)} />)}
       {level.openings.map((o, i) => <g key={`o${i}`}>{o.kind === "door" ? doorSwing(f, level, o) : openingLine(f, o)}</g>)}
+      {level.key === "0" && <SiteWallsPlan f={f} design={design} review={review} />}
       {level.guards.map((gl, i) => gl.axis === "x"
         ? <line key={`g${i}`} className="p-guard" x1={px(gl.a0)} x2={px(gl.a1)} y1={py(gl.line)} y2={py(gl.line)} />
         : <line key={`g${i}`} className="p-guard" x1={px(gl.line)} x2={px(gl.line)} y1={py(gl.a0)} y2={py(gl.a1)} />)}
@@ -425,6 +483,8 @@ export function PlanView({ levelKey, levelName, review, furniture }: { levelKey:
         <li><i className="sw sw-door" />{t("plan.legend.door")}</li>
         <li><i className="sw sw-entry" />{t("plan.legend.entry")}</li>
         <li><i className="sw sw-outdoor" />{t("plan.legend.outdoor")}</li>
+        {level.key === "0" && siteWalls(design).walls.length > 0 && <li><i className="sw sw-site-wall" />{t("plan.legend.siteWall")}</li>}
+        {level.key === "0" && siteWalls(design).gates.length > 0 && <li><i className="sw sw-gate" />{t("plan.legend.gate")}</li>}
         {review && <li><i className="sw sw-review" />{t("plan.legend.proposed")}</li>}
       </ul>
       <p className="plan-note">{t("plan.note")}</p>

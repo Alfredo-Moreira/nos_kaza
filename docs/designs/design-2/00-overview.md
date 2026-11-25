@@ -29,6 +29,43 @@ Revised 2026-11-24: **two cars side by side** in a carport at the front right (6
 
 The back keeps **green space with a deck, trees and plants**.
 
+## Walls and gates
+
+_Proposed by Claude on 2026-11-25, pending the family. Every value in the `site_walls` block below is `proposed`._
+
+Every house in Praia is walled, and this one is too. Where the house is built on the boundary (the whole left side), its own wall is the boundary. Everywhere else a wall runs just inside the lot line, and the only ways in are two gates at the carport.
+
+- **Street wall, 2.00 m.** A dark basalt base (0.60 m) and off-white render up to 1.20 m, then a screen of teak-tone vertical slats in a bronze frame up to the top.
+  - **Solid below, open above.** The parents' bedroom, their bathroom and the office sit 1.30 m behind this wall, with the basement offices' light well in between, all under the front balcony. A solid 2.00 m wall would darken the bedroom and starve the light well. The open top lets light and breeze through.
+  - **Private and hard to climb.** The slats are vertical, so there is no foothold. The gaps are under 0.10 m and the slats are angled, so passers-by can't see in at a slant. The parents' windows also keep their own slat screens.
+  - **The building code.** CTE art. 77 nº1 wants more than 3 m between the glass of a bedroom or living room and any facing wall that blocks its daylight. The open top is meant to keep this wall from counting as one (the architect should confirm).
+- **Neighbour walls, 2.20 m**, in off-white render with a flat cap. They run along the right side (the carport, the guest stair and the garden), across the back, and on the left side's short stretches in front of and behind the house. They are taller than the street wall to keep the garden and deck private. The fruit-tree planters and climbers soften them on the garden side.
+- **Pedestrian gate, 1.10 m** (about 1.00 m clear), at the left end of the carport, in line with the house's side wall.
+  - **The way in.** You step through and walk straight along the house wall, under the pergola, to the main entrance 6 m ahead. Guests carry on along the back of the carport to the guest stair. Nobody crosses the cars' way in or walks between the cars.
+  - **The gate.** Teak-tone slats, 2.00 m tall, matching the wall. It is hinged on the house side and opens inward, folding back into the front strip, clear of the left car's bay. There is no sill, so the parents can walk in step-free from the street.
+  - **Safe for children.** Self-closing hinges, a latch on the inside at 1.50 m (out of children's reach), and an electric lock released from the intercom.
+- **Car gate, 4.70 m**, from the pedestrian gate to the right boundary wall. It is a motorised, telescopic sliding gate (two leaves) that parks behind the street wall in front of the office (x 8.70–11.32), clear of the light well.
+  - **Why sliding.** A swing gate can't open onto the street, there is no room inside for one to swing in over parked cars, and there is no room to slide right.
+  - **Opening for each car.** The right-hand car needs only the car gate. The left-hand car also needs the pedestrian gate, so one remote button opens both (the car gate first, then the pedestrian gate) and closes them in reverse.
+  - **Safety.** It closes by itself on a timer. Photocells sit at two heights, one at a child's height, plus a safety edge. It runs on the house batteries in a power cut and has a manual release key.
+
+```
+            house front: parents' bedroom · walk-in · bath · office   │  CARPORT
+ ─────────────────────────────────────────────────────────────────────┤  walk to the door ▲
+  ░░░░░░░░░ light well (grating) ░░░░░░░░░    ════ car gate parks ════ │  along the house wall
+ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ street wall 2.00 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ├ ped ┤══ car gate 4.70 ══┤
+ 0.00                                   7.32        8.70            11.32 12.42             17.12
+                                          street (third car parks here, clear of both gates)
+```
+
+Practical items, described here but not drawn:
+- **Intercom**: a video intercom and bell on the pedestrian gate's street post, answered in the foyer, in the BBQ lounge and on phones, with a keypad for the family.
+- **Number and post**: the house number, lit, on the street wall beside the pedestrian gate, and a mail slot in the gate with a lockable box on the inside.
+- **Meters**: electricity (Electra) and water (Águas de Santiago) meter niches in the street wall, read from the street, between the light well and where the car gate parks. The battery room and the main panel are just behind, under the office.
+- **Lighting**: dusk-to-dawn lights in the basalt base, a motion light at each gate, and the pergola lighting along the walk to the door and the stair.
+- **Wheel stops** in the carport, so the cars stop about 0.90 m short of the back wall. That keeps the walk from the front door to the guest stair clear.
+- **Guest stair**: the 2.20 m neighbour wall is lower than the stair's upper treads, so the stair needs its own solid guard on the boundary side above the wall.
+
 ## Site and main floor (revised 2026-11-24)
 
 Distances on the right are measured from the street line. The plan is drawn facing the house from the street. Main floor ~162 m² (was ~141 m²): the front-right corner became the carport and the back right became house.
@@ -109,6 +146,15 @@ program:
   internal_stair: { value: "one open stair along the left wall inside the double-height living room, basement to an upstairs gallery; not to the roof", status: settled }
   lift: { value: false, status: proposed }
   garden: { value: "green space at the back with a deck, trees and plants", status: settled }
+site_walls:   # proposed by Claude 2026-11-25, pending the family; see "Walls and gates"
+  street: { value: { height: 2.00, style: "dark basalt base, off-white render to 1.20 m, teak-tone vertical slat screen above", screen: { from: 1.20, style: "teak-tone vertical slats in a bronze frame, gaps under 0.10 m" } }, status: proposed }
+  boundary: { value: { height: 2.20, style: "off-white render, flat cap" }, status: proposed }   # right side, back, and the left side's short stretches in front of and behind the house
+  thickness: { value: 0.20, status: proposed }
+  gates:
+    value:
+      - { id: pedestrian_gate, side: south, from: 11.32, to: 12.42, height: 2.00, type: hinged, hinge: west, swing: in, style: "teak-tone slats in a bronze frame; self-closing, opens inward, no sill", status: proposed }   # in line with the house wall; the walk to the door starts right behind it
+      - { id: car_gate, side: south, from: 12.42, to: 17.12, height: 2.00, type: sliding, parks: [8.70, 11.32], style: "teak-tone slats in a bronze frame; motorised, telescopic, parks behind the street wall", status: proposed }   # closes against the right boundary wall
+    status: proposed
 parking:
   level: { value: ground, status: settled }
   arrangement: { value: "two cars side by side in a carport at the front right; a third car on the street", status: settled }   # revised 2026-11-24

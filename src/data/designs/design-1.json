@@ -78,6 +78,108 @@
         "status": "settled"
       }
     },
+    "site_walls": {
+      "street": {
+        "value": {
+          "height": 2.0,
+          "style": "dark basalt base, off-white render above, bronze coping",
+          "base_height": 0.9
+        },
+        "status": "proposed"
+      },
+      "boundary": {
+        "value": {
+          "height": 2.7,
+          "style": "off-white render both faces, passion fruit on wires on the garden side"
+        },
+        "status": "proposed"
+      },
+      "thickness": {
+        "value": 0.2,
+        "status": "proposed"
+      },
+      "segments": {
+        "value": [
+          {
+            "side": "west",
+            "from": -1.5,
+            "to": 0.0,
+            "height": 2.0
+          },
+          {
+            "side": "east",
+            "from": -1.5,
+            "to": 0.0,
+            "height": 2.0
+          }
+        ],
+        "status": "proposed"
+      },
+      "piers": {
+        "value": [
+          {
+            "id": "meter_pier",
+            "side": "south",
+            "from": 6.6,
+            "to": 7.2,
+            "height": 2.0,
+            "style": "basalt; electricity and water meter niches"
+          },
+          {
+            "id": "intercom_pier",
+            "side": "south",
+            "from": 12.0,
+            "to": 12.4,
+            "height": 2.0,
+            "style": "basalt; intercom with camera, three letterboxes, house number"
+          }
+        ],
+        "status": "proposed"
+      },
+      "gates": {
+        "value": [
+          {
+            "id": "parents_gate",
+            "side": "south",
+            "from": 7.2,
+            "to": 8.3,
+            "height": 2.0,
+            "type": "swing",
+            "hinge": "west",
+            "swing": "in",
+            "style": "teak-tone composite slats in a dark bronze frame; opens inward, self-closing, latch out of children's reach",
+            "status": "proposed"
+          },
+          {
+            "id": "shared_gate",
+            "side": "south",
+            "from": 11.0,
+            "to": 12.0,
+            "height": 2.0,
+            "type": "swing",
+            "hinge": "west",
+            "swing": "in",
+            "style": "teak-tone composite slats in a dark bronze frame; opens inward, self-closing, intercom release",
+            "status": "proposed"
+          },
+          {
+            "id": "car_gate",
+            "side": "south",
+            "from": 13.82,
+            "to": 17.12,
+            "height": 2.0,
+            "type": "sliding",
+            "parks": [
+              12.0,
+              13.82
+            ],
+            "style": "teak-tone composite slats in a dark bronze frame; telescopic (two leaves), automatic",
+            "status": "proposed"
+          }
+        ],
+        "status": "proposed"
+      }
+    },
     "footprint": {
       "rule": {
         "value": "uses side boundaries; rear garden; privacy wall on all 3 neighbour boundaries",
@@ -1548,11 +1650,11 @@
           "direction": "sideways along façade",
           "from": [
             8.38,
-            -1.4
+            -1.3
           ],
           "to": [
             9.5,
-            -0.3
+            -0.2
           ],
           "handrails": "both",
           "status": "proposed"
@@ -1561,7 +1663,7 @@
           "id": "front_landing",
           "from": [
             9.5,
-            -1.5
+            -1.3
           ],
           "to": [
             11.0,

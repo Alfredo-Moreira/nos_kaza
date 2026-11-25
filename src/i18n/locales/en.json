@@ -69,6 +69,8 @@
       "door": "Door",
       "entry": "Front door",
       "outdoor": "Deck, balcony or terrace",
+      "siteWall": "Boundary wall",
+      "gate": "Gate",
       "proposed": "Still proposed",
       "parapet": "Parapet / walls",
       "solar": "Solar panel",

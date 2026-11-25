@@ -2,6 +2,8 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-25 — [site] **Proposed by Claude, pending the family:** walls and gates. A 2.00 m street wall (basalt base, off-white render to 1.20 m, teak-tone slat screen above) and 2.20 m rendered neighbour walls. A 1.10 m self-closing hinged pedestrian gate at the carport's left end, in line with the house wall, plus a 4.70 m motorised telescopic sliding car gate that parks behind the street wall in front of the office. — Claude — (secure and private without a blank front; light and air for the parents' rooms and the light well; guests reach the door and the guest stair without crossing the cars' way in)
+
 - 2026-11-24 — [name] This design is called "Morabeza" — me — (Cape Verde's word for warmth and hospitality: one shared house built around the BBQ lounge and its guests)
 - 2026-11-24 — [roof] Roof tap fed from the tanks with a hose point, and 0.60 m paths to every panel row, for cleaning off Saharan dust — me
 - 2026-11-24 — [roof] Solar water heating: 2 collectors + 300 L tank at the right end of the front roof, electric backup, gravity-fed — me

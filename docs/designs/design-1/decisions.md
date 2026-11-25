@@ -2,6 +2,7 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-25 — [site] **Proposed by Claude, pending the family:** street wall 2.00 m (basalt base, off-white render); neighbour walls 2.70 m above the street (1.80 m above the raised garden); an automatic telescopic sliding car gate at the ramp (x 13.82–17.12); two self-closing pedestrian gates, the parents' at the foot of the front steps (x 7.20–8.30) and a shared one onto the walkway to the stairwell (x 11.00–12.00); all gates teak-tone slats in bronze, 2.00 m. The front steps and landing start at the wall's inner face (y −1.30; landing 1.50 × 1.30) — Claude (proposed) — (answers open question 14; the front landing fills the front strip, so one pedestrian gate can't reach both the steps and the walkway, unlike the 2026-11-23 "one shared pedestrian gate")
 - 2026-11-24 — [name] This design is called "Kada Un" — me — ("each one": one home per floor, each family with its own front door)
 - 2026-11-23 — [garden] Green space at the parents' level over the roofed part of the ramp (y 6.30 to the back wall), joined to the garden — me
 - 2026-11-23 — [garage] The wall between ramp and garage ends at 8.23 m; the flat landing opens into the aisle (1–2 columns) — me

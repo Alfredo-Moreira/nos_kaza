@@ -318,6 +318,104 @@
         "status": "proposed"
       }
     },
+    "site_walls": {
+      "street": {
+        "value": {
+          "height": 1.85,
+          "style": "dark basalt plinth with a teak-tone slat veil in a dark bronze frame on it",
+          "base_height": 0.6,
+          "screen": {
+            "from": 0.6,
+            "style": "teak-tone slats, dark bronze frame"
+          }
+        },
+        "status": "proposed"
+      },
+      "boundary": {
+        "value": {
+          "height": 2.4,
+          "style": "warm off-white lime render on a 0.60 m dark basalt base, dark bronze coping"
+        },
+        "status": "proposed"
+      },
+      "thickness": {
+        "value": 0.2,
+        "status": "proposed"
+      },
+      "piers": {
+        "value": [
+          {
+            "id": "address_pier",
+            "side": "south",
+            "from": 0.2,
+            "to": 0.6,
+            "height": 1.85,
+            "style": "basalt; house number, intercom with camera, letterbox, electricity and water meter niches"
+          },
+          {
+            "id": "car_gate_pier",
+            "side": "south",
+            "from": 6.8,
+            "to": 7.2,
+            "height": 1.85,
+            "style": "basalt; the car gate slides behind it; cistern fill point beside it"
+          },
+          {
+            "id": "guest_pier",
+            "side": "south",
+            "from": 15.72,
+            "to": 16.12,
+            "height": 1.85,
+            "style": "basalt; second intercom station; the guest gate slides behind it"
+          }
+        ],
+        "status": "proposed"
+      },
+      "gates": {
+        "value": [
+          {
+            "id": "car_gate",
+            "side": "south",
+            "from": 0.6,
+            "to": 6.8,
+            "height": 1.85,
+            "type": "sliding",
+            "parks": [
+              6.8,
+              13.2
+            ],
+            "style": "teak-tone slats in a dark bronze frame, motorised",
+            "slides_to": "east, behind the street veil",
+            "wicket": {
+              "from": 3.0,
+              "to": 4.05,
+              "type": "hinged",
+              "swing": "in",
+              "latch_height": 1.5,
+              "note": "walk-in door over the aisle between the cars, to the front door"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "guest_gate",
+            "side": "south",
+            "from": 16.12,
+            "to": 17.12,
+            "height": 2.4,
+            "type": "sliding",
+            "parks": [
+              14.92,
+              16.12
+            ],
+            "style": "teak-tone slats in a dark bronze frame",
+            "slides_to": "west, behind the guest pier",
+            "note": "foot of the outdoor stair; self-closing, keypad and intercom",
+            "status": "proposed"
+          }
+        ],
+        "status": "proposed"
+      }
+    },
     "water": {
       "cistern_volume_m3": {
         "value": 20,
@@ -1130,36 +1228,6 @@
         }
       },
       "screens": [
-        {
-          "id": "carport_gate",
-          "from": [
-            0.32,
-            -1.44
-          ],
-          "to": [
-            6.8,
-            -1.44
-          ],
-          "z0": -0.15,
-          "z1": 1.8,
-          "note": "sliding slat gate",
-          "status": "proposed"
-        },
-        {
-          "id": "guest_gate",
-          "from": [
-            16.12,
-            -1.44
-          ],
-          "to": [
-            17.3,
-            -1.44
-          ],
-          "z0": -0.15,
-          "z1": 2.1,
-          "note": "guests' gate at the foot of the outdoor stair",
-          "status": "proposed"
-        },
         {
           "id": "base_low",
           "kind": "basalt",

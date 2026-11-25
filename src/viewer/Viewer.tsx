@@ -76,7 +76,11 @@ export function Viewer({ design }: { design: Design }) {
   const planKey = selected === "all" ? "0" : selected;
   const proposed = useMemo(() => {
     const levels = design.house.levels.filter((l) => selected === "all" || String(l.level) === selected);
-    return levels.flatMap(proposedItems);
+    // the walls and gates round the lot belong to the ground level
+    const site = design.house.overview.site_walls && (selected === "all" || selected === "0")
+      ? proposedItems({ level: 0, source: "", site_walls: design.house.overview.site_walls } as never)
+      : [];
+    return [...levels.flatMap(proposedItems), ...site];
   }, [design, selected]);
 
   return (

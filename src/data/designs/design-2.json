@@ -275,6 +275,61 @@
         "status": "settled"
       }
     },
+    "site_walls": {
+      "street": {
+        "value": {
+          "height": 2.0,
+          "style": "dark basalt base, off-white render to 1.20 m, teak-tone vertical slat screen above",
+          "screen": {
+            "from": 1.2,
+            "style": "teak-tone vertical slats in a bronze frame, gaps under 0.10 m"
+          }
+        },
+        "status": "proposed"
+      },
+      "boundary": {
+        "value": {
+          "height": 2.2,
+          "style": "off-white render, flat cap"
+        },
+        "status": "proposed"
+      },
+      "thickness": {
+        "value": 0.2,
+        "status": "proposed"
+      },
+      "gates": {
+        "value": [
+          {
+            "id": "pedestrian_gate",
+            "side": "south",
+            "from": 11.32,
+            "to": 12.42,
+            "height": 2.0,
+            "type": "hinged",
+            "hinge": "west",
+            "swing": "in",
+            "style": "teak-tone slats in a bronze frame; self-closing, opens inward, no sill",
+            "status": "proposed"
+          },
+          {
+            "id": "car_gate",
+            "side": "south",
+            "from": 12.42,
+            "to": 17.12,
+            "height": 2.0,
+            "type": "sliding",
+            "parks": [
+              8.7,
+              11.32
+            ],
+            "style": "teak-tone slats in a bronze frame; motorised, telescopic, parks behind the street wall",
+            "status": "proposed"
+          }
+        ],
+        "status": "proposed"
+      }
+    },
     "parking": {
       "level": {
         "value": "ground",

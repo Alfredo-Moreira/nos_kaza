@@ -28,6 +28,7 @@ Design 3 was proposed by Claude on 2026-11-24, when the owner asked for "a new d
 
 ## Proposed by Claude for Design 3 (to accept, change or reject)
 
+- 2026-11-25 — [site] Walls and gates: a 0.60 m basalt plinth on the street carrying a teak-tone slat veil to 1.85 m, between three basalt piers; 2.40 m neighbour walls in white lime render on a basalt base; a 6.20 m motorised sliding car gate (slides east behind the veil) with a self-closing walk-in door over the aisle between the cars; a 1.00 m sliding guest gate, 2.40 m high, at the foot of the outdoor stair — **proposed by Claude, pending the family** — (every house in Praia needs them; the veil continues the loggia's language and lets the wind through; sliding because the cars park right behind the gate and the stair starts right behind the guest gate; see "Walls and gates" in the overview)
 - 2026-11-24 — [concept] A family house around a courtyard (*kintal*) open to the sky and the garden, so every main room has two sides open to the air — Claude — (cross-ventilation is the best cooling in Praia's steady trade wind; works whichever way north is; see the research)
 - 2026-11-24 — [name] "Kintal" (the family yard) — Claude — (spelling for Mom and Dad to confirm)
 - 2026-11-24 — [levels] Main floor (parents + family rooms), upper floor (brother's wing + owner's lockable wing), roof terrace (BBQ lounge, sun terrace, sky room); no basement — Claude — (one level per generation; no excavation in rock, no tanking; ~330 m², under the 600 m² allowed by right)
