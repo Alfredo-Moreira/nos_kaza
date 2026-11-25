@@ -1,0 +1,11 @@
+# The image builds the site from the repo root (deploy/homelab/Dockerfile): only what Vite needs.
+node_modules
+dist
+.git
+.claude
+docs
+tests
+furniture-lab.html
+deploy/homelab/.env
+**/__pycache__
+**/.DS_Store

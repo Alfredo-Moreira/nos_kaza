@@ -23,6 +23,11 @@ Rules:
 - Post-processing (e.g. ambient occlusion, bloom, depth of field) is supported.
 - Planned stack (not yet scaffolded): Vite + React + TypeScript, React Three Fiber + drei, @react-three/postprocessing, GSAP for scroll/build animations, react-i18next.
 
+## Deploy
+
+- The site is deployed to the homelab NAS from `deploy/homelab/` (README, "Deploying to the homelab NAS"): `build-and-push.sh` builds a multi-arch nginx image and pushes it to the private registry; deploying is pasting `docker-compose.homelab.yml` into the UGOS Docker UI. The NAS never builds, and nothing is published on it: Zoraxy reaches `nos-kaza:8080` on `internal_public_apps`.
+- New third-party origins (fonts, scripts, APIs) must be added to the Content-Security-Policy in `deploy/homelab/nginx.conf`, or the deployed site blocks them.
+
 ## Skills
 
 - `grill-me` / `grilling`: generic interview method (from mattpocock/skills, MIT).

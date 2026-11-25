@@ -1,0 +1,33 @@
+## TO BE USED IN THE HOMELAB (NAS) ENVIRONMENT ONLY
+##
+## Deploy: run deploy/homelab/build-and-push.sh on a machine on the home network, then paste
+## this file into the UGOS Docker UI. Nothing else goes on the NAS: the site is static and is
+## baked into the image (no settings, no secrets, no volumes).
+##
+## Expose: Zoraxy routes the site's hostname to http://nos-kaza:8080 (upstream health check
+## /healthz), and the Cloudflare Tunnel has that public hostname pointing at Zoraxy. Nothing is
+## published on the NAS itself.
+services:
+  nos-kaza:
+    image: 192.168.4.29:5000/nos-kaza:v0.1.0
+    platform: linux/arm64
+    container_name: nos-kaza
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      # nginx's pid file and temp files
+      - /tmp:size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    pids_limit: 64
+    networks:
+      # Zoraxy's network only: a static site needs nothing else in the lab, and no outbound
+      # connections.
+      - internal_public_apps
+
+networks:
+  internal_public_apps:
+    external: true
