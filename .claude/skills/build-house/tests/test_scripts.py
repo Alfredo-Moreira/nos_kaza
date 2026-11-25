@@ -150,6 +150,19 @@ class ValidateTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("'foyer' has no door into the rest of the building", out)
 
+    def test_open_air_room_needs_no_door(self):
+        # a courtyard or roof terrace marked `outdoor: true` is reached from outside, not by a door
+        text = (
+            "# Floor\n\n```yaml\nlevel: 0\nrooms:\n"
+            "  - { id: courtyard, outdoor: true, origin: { value: [0.2, 0.2], status: proposed }, size: { value: [4, 4], status: proposed } }\n"
+            "```\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            make_design(tmp, {"00-ground.md": text})
+            code, out = run_validate(tmp)
+            self.assertEqual(code, 0, out)
+            self.assertNotIn("'courtyard' has no door", out)
+
     def test_staging_item_blocking_a_door_warns(self):
         doors = "doors:\n  list:\n    - { room: bed, wall: north, offset: 1.0, width: 0.90, type: hinged, swing: in, to: hall, status: settled }\n"
         staging = (

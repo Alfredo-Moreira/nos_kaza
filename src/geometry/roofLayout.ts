@@ -45,7 +45,8 @@ const list = <T,>(field: unknown): T[] => {
 
 function explicitLayout(spec: Record<string, any>): RoofLayout | undefined {
   const zones = list<unknown>(spec.solar?.zones).map(xyBox).filter((b): b is Box => !!b);
-  if (!zones.length) return undefined;
+  // a roof whose panels are all elsewhere (on a solar canopy) still places its kit by tank centres
+  if (!zones.length && !list<unknown>(spec.water_tanks?.centers).length) return undefined;
   const out: RoofLayout = { solarZones: zones, panels: [], tanks: [], ac: [], masts: [] };
   const count = val<number>(spec.solar?.flat_count) ?? val<number>(spec.solar?.panels) ?? 0;
   fillPanels(zones, typeof count === "number" ? count : 0, out);
@@ -97,5 +98,21 @@ export function roofLayout(design: Design, roof: RoofModel): RoofLayout {
   const dishes = val<number>(spec.starlink?.dishes) ?? 0;
   const mx = (stair[0] + stair[2]) / 2;
   for (let i = 0; i < dishes; i++) out.masts.push({ x: mx, y: stair[1] + ((i + 1) * (stair[3] - stair[1])) / (dishes + 1) });
+  return out;
+}
+
+/** Panels on a solar canopy (the roof spec's `solar.pergola_zone` and `pergola_count`), laid flat
+ * in rows from the zone's south-west corner. Shared by the 3D canopy and the roof plan. */
+export function canopyPanels(roofSpec: Record<string, any> | undefined): Box[] {
+  const solar = roofSpec?.solar ?? {};
+  const zone = xyBox(solar.pergola_zone);
+  const count = val<number>(solar.pergola_count) ?? 0;
+  const out: Box[] = [];
+  if (!zone || !(count > 0)) return out;
+  for (let y = zone[1]; y + PANEL.d <= zone[3] + 1e-6 && out.length < count; y += PANEL.d + 0.04) {
+    for (let x = zone[0]; x + PANEL.w <= zone[2] + 1e-6 && out.length < count; x += PANEL.w + 0.04) {
+      out.push([x, y, x + PANEL.w, y + PANEL.d]);
+    }
+  }
   return out;
 }

@@ -37,7 +37,7 @@ src/
   viewer/Viewer.tsx        the viewer for one design (floors, 3D/2D, review, light, furniture)
   scene/HouseScene.tsx     Canvas, camera, controls, lights, environment, effects
   scene/Level.tsx          one level: slab, walls, openings, fixtures, outdoor
-  scene/elements/          Stair, Ramp, RoofKit, Site, Outdoor, Openings, Furniture
+  scene/elements/          Stair, Ramp, RoofKit, Site, Outdoor, Openings, Furniture, Terraces, Screens, SlopedRoof
   scene/textures.ts        procedural canvas textures (render, basalt, tiles, wood, fabric, leaves...), cached
   scene/foliage.ts         banana and mango trees, shrubs (merged geometry, one leaf atlas)
   scene/openingInfo.ts     a door's spec type, swing and hinge end (shared by 3D leaves and 2D swings)
@@ -101,6 +101,30 @@ Implemented in `src/geometry/raster.ts` and `src/geometry/levelModel.ts` as a **
   - When the roof spec gives `solar.zones` (+ `flat_count`), `water_tanks.centers`, `ac_boxes`, `kit_enclosure` and `starlink.masts`, the kit is placed exactly there. Otherwise design-1's derived layout applies.
   - The top floor's `skylights.rooms` get skylights on the roof.
 - **At-grade parking** is drawn in 2D too (`p-drive`), and outdoor items whose id contains "garden" or "planter" are drawn green.
+- **Added for design-3** (all generic and opt-in, so designs without these fields render exactly as before):
+  - **Open-air rooms** (`outdoor: true` on a room): a courtyard, a roof terrace, an outdoor stair landing.
+    - They are floor only, with no walls of their own (`RoomInfo.openAir`), and close gaps only with each other, never with indoor zones.
+    - The validator doesn't ask them for a door.
+    - Where the floor is ≥ 0.50 m above the ground (CTE art. 131), `Terraces` puts the solid terrace guard on every open edge.
+    - A **courtyard open to the sky** is an open-air room on the ground floor, with no room in that area on the floors above. The shell then leaves a hole through every slab and the roof, ringed by exterior walls (and guards on terraces).
+  - **Sloped part on a numbered level** (`sloped_part` in a floor file, as on the roof): the sloping roof of the level below, beside a roof terrace.
+    - `slopedPart()` reads it, and `SlopedPart` draws it with the same geometry as the roof's (`slopeGeometry` in `elements/SlopedRoof.tsx`).
+    - It sits in the level's group, outside `walls`, so it is not cut down when the floor is opened.
+    - In 2D it is a light hatched area with a `rooms.sloped_roof` label.
+  - **Screens** (a floor's `screens` list: `{id, from, to, z0, z1, kind, depth}`, one axis per run, z above that floor; negative z0 reaches the street):
+    - `slats` (default): teak-tone vertical slats in a bronze frame (a loggia's veil, gates);
+    - `basalt`: a solid cladding panel (a stone base, cut around windows by listing pieces);
+    - `wall`: a rendered fin of `depth` (a loggia's ends).
+    - `elements/Screens.tsx` draws them in the level's `walls` group, so they are cut down with the walls. In 2D they are a dashed wood line (`p-screen`) or a solid dark line (`p-stone`).
+  - **Overhangs** (a floor's `overhangs`: `[{x, y}]`): thin roof slabs at that floor's height over open space below (a loggia's ceiling). They have no guard of their own, so neighbouring terraces keep their guards at their own edge. 2D: `p-slope`.
+  - **Planters** (`outdoor` entries with `type: planter`, `box`, `height`, optional `trees: [banana, mango]`): a basalt-clad raised bed with soil, shrubs and the named trees spaced along it (tinted as indicative in Review mode). They work on any level (courtyard, roof terrace) and are drawn green in 2D.
+  - **Deck:** `rear_deck` spans the living and kitchen zones when the floor has them, else its own `from`/`to`. `pergola: { post_spacing }` adds a post every that many metres (`pergola: true` keeps two).
+  - **Lounge canopy:**
+    - `bbq_lounge.columns_to_ground: false` stands the pergola posts on the terrace slab (a roof-terrace lounge). Posts on the lounge's west edge give it its own beam there.
+    - The canopy's panels (`solar.pergola_zone`, `pergola_count`) come from `canopyPanels()` in `roofLayout.ts`. The roof plan shows them when the roof has no flat-roof panel zones.
+    - A roof that places its kit by `water_tanks.centers` uses the explicit layout even without `solar.zones`.
+  - **Kitchen fixtures** may say which way they face (`facing`), for floors without `living` / `kitchen` zones.
+  - **Dev-only screenshot camera:** `?cam=x,y,z&look=x,y,z` in spec coordinates (z up) places the 3D camera in `npm run dev` (ignored in production builds). `route.ts` keeps the opening query string (`initialSearch`), because the viewer rewrites the URL.
 
 ## 7. 2D plan
 

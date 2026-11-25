@@ -2,8 +2,8 @@
 // view, so walls, rooms and openings always match. Street at the bottom.
 // LevelDrawing is the bare drawing; the landing page's design cards reuse it.
 import { useTranslation } from "react-i18next";
-import { houseModel, type LevelModel, type Opening3D } from "../geometry/levelModel";
-import { roofLayout } from "../geometry/roofLayout";
+import { houseModel, levelOverhangs, levelScreens, type LevelModel, type Opening3D, slopedPart } from "../geometry/levelModel";
+import { canopyPanels, roofLayout } from "../geometry/roofLayout";
 import { formatNumber } from "../i18n/labels";
 import type { StagingItem } from "../scene/furniture";
 import { openingInfo } from "../scene/openingInfo";
@@ -47,6 +47,9 @@ function RoofPlan({ review, levelName }: { review: boolean; levelName: string })
   const roof = houseModel(design).roof;
   if (!roof) return null;
   const layout = roofLayout(design, roof);
+  // when every panel is on a solar canopy (no flat-roof panel zones), the roof plan shows the
+  // canopy's panels, so it still says where the power comes from
+  const canopy = layout.solarZones.length ? [] : canopyPanels(roof.level as Record<string, any>);
   const volumes = Object.values(val<Record<string, number>>((roof.level as any).water_tanks?.volumes_l) ?? {});
   const label = (b: [number, number, number, number], text: string, dy = 0) => (
     <text x={px((b[0] + b[2]) / 2)} y={py((b[1] + b[3]) / 2) + dy} textAnchor="middle">{text}</text>
@@ -57,6 +60,7 @@ function RoofPlan({ review, levelName }: { review: boolean; levelName: string })
         <rect className="p-lot" x={px(LX)} y={py(LY + LD)} width={LW * S} height={LD * S} />
         {roof.slab.map((b, i) => <R f={f} key={`s${i}`} b={b} className="p-slab" />)}
         {layout.panels.map((p, i) => <R f={f} key={`p${i}`} b={p.box} className="p-solar" />)}
+        {canopy.map((b, i) => <R f={f} key={`cp${i}`} b={b} className="p-solar" />)}
         {layout.enclosure && <R f={f} b={layout.enclosure} className="p-louvre" />}
         {layout.ac.map((b, i) => <R f={f} key={`a${i}`} b={b} className="p-kit" />)}
         {layout.tanks.map((tk, i) => <circle key={`t${i}`} className="p-tank" cx={px(tk.x)} cy={py(tk.y)} r={tk.r * S} />)}
@@ -67,6 +71,7 @@ function RoofPlan({ review, levelName }: { review: boolean; levelName: string })
         {review && [...layout.solarZones, ...(layout.kitZone ? [layout.kitZone] : [])].map((b, i) => <R f={f} key={`rv${i}`} b={b} className="p-review" />)}
         <g className="p-label">
           {layout.solarZones[0] && label(layout.solarZones[0], t("plan.roof.solar", { count: layout.panels.length }))}
+          {canopy.length > 0 && label([canopy[0][0], canopy[0][1], canopy[canopy.length - 1][2], canopy[canopy.length - 1][3]], t("plan.roof.solar", { count: canopy.length }))}
           {roof.stair && <text x={px((roof.stair[0] + roof.stair[2]) / 2)} y={py(roof.stair[3]) + 18} textAnchor="middle">{t("plan.roof.stairRoom")}</text>}
           {roof.stair && layout.masts.length > 0 && (
             <text className="p-dim" x={px((roof.stair[0] + roof.stair[2]) / 2)} y={py(roof.stair[1] - 0.75)} textAnchor="middle">
@@ -327,6 +332,13 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
   const stairRoom = level.rooms.find((r) => r.kind === "stair");
   const stairLevels = design.house.levels.filter((l) => l.stairs?.length && typeof l.level === "number").map((l) => l.level as number);
   const topStair = level.level.level === Math.max(...stairLevels);
+  // a sloping roof of the floor below, seen from this level's terraces, with fall lines
+  const slope = slopedPart(level.level);
+  const slopeLines: number[] = [];
+  if (slope) for (let a = 0.6; a < (slope.fallsTo === "north" || slope.fallsTo === "south" ? slope.box[2] - slope.box[0] : slope.box[3] - slope.box[1]); a += 0.6) slopeLines.push(a);
+  // planters the spec places with a box, and slat screens and gates
+  const planters = outdoor.filter((o) => (o as { type?: string }).type === "planter" && Array.isArray((o as { box?: Box }).box)).map((o) => (o as { box?: Box }).box!);
+  const screens = levelScreens(level.level);
   return (
     <svg className={className} viewBox={crop ? `${M - 6} ${M - 6} ${LW * S + 12} ${LD * S + 12}` : `0 0 ${W} ${H}`} role="img" aria-label={label}>
       <rect className="p-lot" x={px(LX)} y={py(LY + LD)} width={LW * S} height={LD * S} />
@@ -337,6 +349,11 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
         <R f={f} key={o.id} b={[o.from![0], o.from![1], o.to![0], o.to![1]]} className={/garden|planter/.test(o.id) ? "p-garden" : "p-outdoor"} />
       ))}
       {balconies.map((b, i) => <R f={f} key={`b${i}`} b={b} className="p-balcony" />)}
+      {levelOverhangs(level.level).map((b, i) => <R f={f} key={`oh${i}`} b={b} className="p-slope" />)}
+      {slope && <R f={f} b={slope.box} className="p-slope" />}
+      {slope && slopeLines.map((a, i) => (slope.fallsTo === "north" || slope.fallsTo === "south"
+        ? <line key={`sl${i}`} className="p-slope-line" x1={px(slope.box[0] + a)} x2={px(slope.box[0] + a)} y1={py(slope.box[1])} y2={py(slope.box[3])} />
+        : <line key={`sl${i}`} className="p-slope-line" x1={px(slope.box[0])} x2={px(slope.box[2])} y1={py(slope.box[1] + a)} y2={py(slope.box[1] + a)} />))}
       {labelled.map((r) => r.box && <R f={f} key={r.id} b={r.box} className={r.outdoor ? "p-outdoor" : r.kind === "void" ? "p-void" : "p-room"} />)}
       {stairRoom?.box && design.stairSpec?.open && (
         <StairTreads f={f} box={stairRoom.box} spec={design.stairSpec} down={topStair} label={t(topStair ? "plan.down" : "plan.up")} />
@@ -351,13 +368,20 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
       {[...specFixtureItems(level.level), ...(furniture ? stagingItems(design, level.level) : [])]
         .sort((a, b) => (a.type === "rug" ? -1 : 0) - (b.type === "rug" ? -1 : 0))
         .map((item, i) => <FurnitureSymbol f={f} key={`f${i}`} item={item} />)}
+      {planters.map((b, i) => <R f={f} key={`pl${i}`} b={b} className="p-garden" />)}
       {level.plan.map((b, i) => <R f={f} key={`w${i}`} b={b} className="p-wall" />)}
+      {screens.map((sc, i) => sc.axis === "x"
+        ? <line key={`sc${i}`} className={sc.kind === "slats" ? "p-screen" : "p-stone"} x1={px(sc.a0)} x2={px(sc.a1)} y1={py(sc.line)} y2={py(sc.line)} />
+        : <line key={`sc${i}`} className={sc.kind === "slats" ? "p-screen" : "p-stone"} x1={px(sc.line)} x2={px(sc.line)} y1={py(sc.a0)} y2={py(sc.a1)} />)}
       {level.openings.map((o, i) => <g key={`o${i}`}>{o.kind === "door" ? doorSwing(f, level, o) : openingLine(f, o)}</g>)}
       {level.guards.map((gl, i) => gl.axis === "x"
         ? <line key={`g${i}`} className="p-guard" x1={px(gl.a0)} x2={px(gl.a1)} y1={py(gl.line)} y2={py(gl.line)} />
         : <line key={`g${i}`} className="p-guard" x1={px(gl.line)} x2={px(gl.line)} y1={py(gl.a0)} y2={py(gl.a1)} />)}
       {review && labelled.filter((r) => r.proposed && r.box).map((r) => <R f={f} key={`rv${r.id}`} b={r.box!} className="p-review" />)}
       {review && level.openings.filter((o) => o.proposed).map((o, i) => <g key={`ro${i}`} className="p-review-line">{openingLine(f, o)}</g>)}
+      {labels && slope && (
+        <text className="p-balcony-label" x={px((slope.box[0] + slope.box[2]) / 2)} y={py((slope.box[1] + slope.box[3]) / 2) + 4} textAnchor="middle">{t("rooms.sloped_roof")}</text>
+      )}
       {labels && balconies.map((b, i) => (
         <text key={`bl${i}`} className="p-balcony-label" x={px((b[0] + b[2]) / 2)} y={py((b[1] + b[3]) / 2) + 4} textAnchor="middle">{t("plan.balcony")}</text>
       ))}

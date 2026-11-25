@@ -20,6 +20,9 @@ export interface RoomInfo {
   region?: Box; // "remainder of ..." zones such as the open living area
   walled: boolean;
   outdoor: boolean;
+  /** Marked `outdoor: true` in the spec (a courtyard, a roof terrace, an outdoor stair landing):
+   * open air, floor only, never merged with indoor zones, guarded where it is above the ground. */
+  openAir?: boolean;
   shared: boolean;
   proposed: boolean;
 }
@@ -69,12 +72,14 @@ export interface LevelModel {
 
 function roomInfo(room: Room): RoomInfo {
   const region = room.polygon ? regionFromText(val(room.polygon)) : undefined;
+  const openAir = val(room.outdoor as never) === true;
   return {
     id: room.id,
     box: roomBox(room),
     region,
-    walled: !UNWALLED.test(room.id) && !room.polygon,
-    outdoor: OUTDOOR.has(room.id),
+    walled: !UNWALLED.test(room.id) && !room.polygon && !openAir,
+    outdoor: OUTDOOR.has(room.id) || openAir,
+    openAir: openAir || undefined,
     shared: room.shared === true,
     proposed: [room.origin, room.size, room.polygon].some((f) => status(f) === "proposed"),
   };
@@ -170,7 +175,8 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
   const groups = new Map<string, Mask>();
   for (const r of rooms) {
     if (r.walled) continue;
-    const key = r.shared ? "shared" : "private";
+    // open-air rooms flagged in the spec close gaps only with each other, never with indoor zones
+    const key = r.openAir ? "open-air" : r.shared ? "shared" : "private";
     const zone = groups.get(key) ?? g.newMask();
     if (r.box) g.fill(zone, r.box);
     if (r.region) {
@@ -304,6 +310,16 @@ export interface SlopedRoof {
   proposed: boolean;
 }
 
+/** A level's `sloped_part` (area, falls_to, rise), if it has one. On the roof it is the roof's
+ * own slope; on a numbered level it is the sloping roof of the level below, starting at this
+ * level's floor (e.g. over a double-height room beside a roof terrace). */
+export function slopedPart(level: Level): SlopedRoof | undefined {
+  const spec = (level as Record<string, any>).sloped_part;
+  const box = xyBox(spec?.area);
+  if (!box) return undefined;
+  return { box, fallsTo: val<Side>(spec.falls_to) ?? "north", rise: val<number>(spec.rise) ?? 1.5, proposed: status(spec.rise) === "proposed" };
+}
+
 /** An outdoor stair that climbs from the top floor's terrace onto the roof. */
 export interface RoofStair {
   box: Box;
@@ -316,14 +332,10 @@ export interface RoofStair {
 export function buildRoof(design: Design, level: Level, top: LevelModel) {
   const { grid: g, structure } = design;
   const elev = elevation(level) ?? top.elev + top.wallH + structure.slab;
-  const spec = level as Record<string, any>;
   // the roof covers the top floor's indoor shell, not its open-air terraces
   let covered = top.shell;
   for (const r of top.rooms) if (r.outdoor && r.box) covered = g.minus(covered, g.box(r.box));
-  const slopedBox = xyBox(spec.sloped_part?.area);
-  const sloped: SlopedRoof | undefined = slopedBox
-    ? { box: slopedBox, fallsTo: val<Side>(spec.sloped_part?.falls_to) ?? "north", rise: val<number>(spec.sloped_part?.rise) ?? 1.5, proposed: status(spec.sloped_part?.rise) === "proposed" }
-    : undefined;
+  const sloped = slopedPart(level);
   const roofStairSpec = (top.level.stairs ?? []).find((s) => xyBox(s.box) && val(s.rises as any));
   const roofStair: RoofStair | undefined = roofStairSpec
     ? { box: xyBox(roofStairSpec.box)!, rises: val<Side>(roofStairSpec.rises as any)!, tread: val<number>(roofStairSpec.tread as any) ?? 0.28 }
@@ -439,4 +451,45 @@ export function previewLevelKey(design: Design): string | undefined {
   const keys = roomLevels(design).map((l) => l.level as number);
   const pick = keys.includes(0) ? 0 : keys.filter((k) => k > 0).sort((a, b) => a - b)[0] ?? keys[0];
   return pick === undefined ? undefined : String(pick);
+}
+
+/** A slat screen or gate from a level's `screens` list: vertical slats between two points on
+ * one axis, from z0 to z1 above the level's floor (negative z0 reaches down to the street). */
+export interface ScreenLine {
+  id: string;
+  axis: "x" | "y"; // the screen runs along this axis
+  line: number; // its centre line on the other axis
+  a0: number;
+  a1: number;
+  z0: number;
+  z1: number;
+  /** "slats" (default): teak-tone vertical slats in a bronze frame; "basalt": a solid dark
+   * basalt cladding panel on the wall face; "wall": a rendered fin (e.g. a loggia's end). */
+  kind: "slats" | "basalt" | "wall";
+  /** Thickness across the run (metres); slats and cladding default to 0.05. */
+  depth: number;
+  proposed: boolean;
+}
+
+export function levelScreens(level: Level): ScreenLine[] {
+  const raw = val<unknown>((level as Record<string, any>).screens);
+  if (!Array.isArray(raw)) return [];
+  const out: ScreenLine[] = [];
+  for (const [i, s] of (raw as Array<Record<string, any>>).entries()) {
+    const from = s?.from as [number, number] | undefined, to = s?.to as [number, number] | undefined;
+    if (!from || !to || isOpen(s)) continue;
+    const axis: "x" | "y" = Math.abs(to[1] - from[1]) < 1e-6 ? "x" : "y";
+    if (axis === "y" && Math.abs(to[0] - from[0]) > 1e-6) continue; // only straight runs
+    const [a0, a1] = axis === "x" ? [Math.min(from[0], to[0]), Math.max(from[0], to[0])] : [Math.min(from[1], to[1]), Math.max(from[1], to[1])];
+    const kind = s.kind === "basalt" || s.kind === "wall" ? s.kind : "slats";
+    out.push({ id: String(s.id ?? `screen_${i}`), axis, line: axis === "x" ? from[1] : from[0], a0, a1, z0: Number(s.z0 ?? 0), z1: Number(s.z1 ?? 2.4), kind, depth: Number(s.depth ?? 0.05), proposed: status(s) === "proposed" });
+  }
+  return out;
+}
+
+/** A level's `overhangs`: thin roof slabs at its floor height over the open space below (a
+ * loggia's ceiling), with no walkable edge. Terraces beside them keep their guards. */
+export function levelOverhangs(level: Level): Box[] {
+  const raw = val<unknown>((level as Record<string, any>).overhangs);
+  return Array.isArray(raw) ? raw.map(xyBox).filter((b): b is Box => !!b) : [];
 }

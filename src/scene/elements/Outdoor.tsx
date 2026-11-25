@@ -114,7 +114,9 @@ function build(design: Design, model: LevelModel): Built {
   const deck = items.get("rear_deck");
   if (deck) {
     const zones = level.zones ?? {};
-    const x0 = val(zones.living)?.x[0], x1 = val(zones.kitchen)?.x[1];
+    // across the living and kitchen zones when the floor has them, else the deck's own from/to
+    const x0 = val(zones.living)?.x[0] ?? (zones.living ? undefined : deck.from?.[0]);
+    const x1 = val(zones.kitchen)?.x[1] ?? (zones.kitchen ? undefined : deck.to?.[0]);
     const deckDepth = val<number>(deck.depth as any) ?? 2;
     if (x0 !== undefined && x1 !== undefined && depth !== undefined) {
       const box: Box = [x0, depth, x1, depth + deckDepth];
@@ -122,8 +124,12 @@ function build(design: Design, model: LevelModel): Built {
       // garden surface: the garage roof between the house and the back wall
       b.lawn.push({ box: [wall, depth, eastEdge, lotBack - wall], z0: -structure.slab, z1: -0.08 });
       if (deck.pergola) {
-        // two posts on the outer edge, a beam on them, a ledger on the house wall, teak-tone slats across
-        for (const px of [box[0] + 0.08, box[2] - 0.08]) b.bronze.push({ box: [px - 0.06, box[3] - 0.14, px + 0.06, box[3] - 0.02], z0: 0, z1: ceiling - 0.16 });
+        // posts on the outer edge (two, or one every `post_spacing`), a beam on them, a ledger on
+        // the house wall, teak-tone slats across
+        const spacing = Number((deck.pergola as { post_spacing?: number }).post_spacing ?? 0);
+        const n = spacing > 0 ? Math.max(1, Math.ceil((box[2] - box[0] - 0.16) / spacing)) : 1;
+        const postXs = Array.from({ length: n + 1 }, (_, i) => box[0] + 0.08 + ((box[2] - box[0] - 0.16) * i) / n);
+        for (const px of postXs) b.bronze.push({ box: [px - 0.06, box[3] - 0.14, px + 0.06, box[3] - 0.02], z0: 0, z1: ceiling - 0.16 });
         b.bronze.push({ box: [box[0], box[3] - 0.15, box[2], box[3] - 0.01], z0: ceiling - 0.36, z1: ceiling - 0.16 });
         b.bronze.push({ box: [box[0], depth, box[2], depth + 0.1], z0: ceiling - 0.36, z1: ceiling - 0.16 });
         for (let x = box[0] + 0.1; x <= box[2] - 0.1; x += 0.22) b.teak.push({ box: [x, depth, x + 0.05, box[3] + 0.08], z0: ceiling - 0.16, z1: ceiling });
@@ -247,6 +253,27 @@ function build(design: Design, model: LevelModel): Built {
     const box: Box = [cx - size[0] / 2, cy - size[1] / 2, cx + size[0] / 2, cy + size[1] / 2];
     b.water.push({ box, z0: -structure.slab - size[2] + 0.1, z1: -structure.slab - 0.15 });
     b.bronze.push({ box: [box[0] - 0.2, box[1] - 0.2, box[2] + 0.2, box[3] + 0.2], z0: -structure.slab - size[2] - 0.1, z1: -structure.slab - size[2] + 0.1 });
+  }
+
+  // Planters the spec places exactly (`type: planter` with a box): a basalt-clad raised bed
+  // with soil and shrubs, and the named trees spaced along its long side (indicative).
+  for (const o of level.outdoor ?? []) {
+    const box = (o as { box?: Box }).box;
+    if ((o as { type?: string }).type !== "planter" || !Array.isArray(box)) continue;
+    const h = Number((o as { height?: number }).height ?? 0.45);
+    b.planters.push({ box, z0: -0.02, z1: h });
+    const soil: Box = [box[0] + 0.07, box[1] + 0.07, box[2] - 0.07, box[3] - 0.07];
+    b.soil.push({ box: soil, z0: h - 0.08, z1: h - 0.04 });
+    planting(soil, h - 0.05, seed++, 0.5, 0.6, b.plants);
+    const kinds = ((o as { trees?: unknown }).trees ?? []) as string[];
+    const alongX = box[2] - box[0] >= box[3] - box[1];
+    kinds.forEach((kind, i) => {
+      const t = (i + 0.5) / kinds.length;
+      const x = alongX ? box[0] + (box[2] - box[0]) * t : (box[0] + box[2]) / 2;
+      const y = alongX ? (box[1] + box[3]) / 2 : box[1] + (box[3] - box[1]) * t;
+      trees.push({ x, y, z: h - 0.05, kind: kind === "mango" ? "mango" : "banana", scale: kind === "mango" ? 0.8 : 0.9 });
+    });
+    if (kinds.length) b.indicative.push({ box, z0: h, z1: h + 0.05 });
   }
 
   // Fruit trees (the spec names banana and mango), alternating along the planters.

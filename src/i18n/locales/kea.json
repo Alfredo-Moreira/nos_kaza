@@ -39,7 +39,8 @@
     "first": "Primeru andar",
     "upper": "Andar di riba",
     "second": "Sugundu andar",
-    "roof": "Terasu"
+    "roof": "Terasu",
+    "terrace": "Terasu di riba"
   },
   "designs": {
     "design-1": {
@@ -56,6 +57,10 @@
     "design-2": {
       "summary": "Un kaza pa tudu família djuntu: lugar di karu na ladu, kuartu na andar di riba, sala ku tétu altu i un spasu di xurasku",
       "summarySource": "One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge"
+    },
+    "design-3": {
+      "summary": "Un kaza di família na volta di un kintal: andar prinsipal sen degrau, un parti di donu ki ta fitxa ku txabi i un spasu di xurasku na terasu, dibaxu di painel solar",
+      "summarySource": "A family house around a garden courtyard: a step-free main floor, a lockable owner's wing and a rooftop lounge under a solar canopy"
     }
   },
   "plan": {
@@ -139,7 +144,20 @@
     "flex_room": "Kuartu livri",
     "pantry": "Dispensa",
     "store": "Kuartinhu di guarda kuza",
-    "guest_stair": "Skada di vizita"
+    "guest_stair": "Skada di vizita",
+    "living": "Sala",
+    "kitchen": "Kuzinha",
+    "courtyard": "Kintal",
+    "owner_bedroom": "Kuartu di donu",
+    "owner_office": "Skritóriu di donu",
+    "owner_bath": "Kasa di banhu di donu",
+    "brother_bedroom": "Kuartu di irmon",
+    "brother_closet": "Kuartu di ropa di irmon",
+    "brother_bath": "Kasa di banhu di irmon",
+    "brother_office": "Skritóriu di irmon",
+    "lounge_wc": "WC di terasu",
+    "roof_terrace": "Terasu di sol",
+    "sloped_roof": "Tétu inklinadu (sala)"
   },
   "landing": {
     "title": "Es é kes prujétu pa nôs kaza",

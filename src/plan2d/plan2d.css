@@ -8,3 +8,8 @@
 .p-balcony-label { font: 600 10px var(--brand-font-body); fill: var(--brand-ink-muted); }
 .p-drive { fill: color-mix(in srgb, var(--brand-ink-muted) 16%, var(--brand-surface)); stroke: var(--brand-line-strong); stroke-width: 1; stroke-dasharray: 8 4; }
 .p-garden { fill: color-mix(in srgb, var(--brand-leaf) 24%, var(--brand-surface)); stroke: var(--brand-leaf); stroke-width: 1; }
+/* A sloping roof seen from the terrace beside it, and slat screens / gates (dashed, wood tone). */
+.p-slope { fill: color-mix(in srgb, var(--brand-ink-muted) 10%, var(--brand-surface)); stroke: var(--brand-ink-muted); stroke-width: 1; }
+.p-slope-line { stroke: var(--brand-ink-muted); stroke-width: 0.8; stroke-dasharray: 1 4; }
+.p-screen { stroke: var(--plan-wood); stroke-width: 3; stroke-dasharray: 2 2; }
+.p-stone { stroke: var(--brand-ink); stroke-width: 3; }

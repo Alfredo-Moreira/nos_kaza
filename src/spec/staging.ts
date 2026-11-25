@@ -21,7 +21,10 @@ export function specFixtureItems(level: Level): StagingItem[] {
       const box: Box = [f.from[0], f.from[1], f.to[0], f.to[1]];
       const alongY = box[3] - box[1] > box[2] - box[0];
       let facing: StagingItem["facing"];
-      if (f.type === "kitchen_island") {
+      const given = (f as { facing?: unknown }).facing;
+      if (given === "north" || given === "south" || given === "east" || given === "west") {
+        facing = given; // the spec says which way the counter faces
+      } else if (f.type === "kitchen_island") {
         facing = living && (living.x[0] + living.x[1]) / 2 < (box[0] + box[2]) / 2 ? "west" : "east";
       } else if (alongY) {
         facing = kitchen && box[2] >= kitchen.x[1] - 0.05 ? "west" : "east";

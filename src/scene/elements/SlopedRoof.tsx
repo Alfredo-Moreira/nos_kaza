@@ -1,10 +1,12 @@
 // The parts of a roof that aren't flat: a single-slope roof over a double-height room (its
 // slab, the triangular infill on the walls along its sides, and the face at its high edge),
 // plus skylights over rooms the spec lists. Drawn in the roof group: z = 0 is the top of the
-// flat roof slab, so the top floor's walls end at z = -slab.
+// flat roof slab, so the top floor's walls end at z = -slab. SlopedPart draws the same slope
+// for a numbered level's `sloped_part` (the roof of the level below, beside a roof terrace),
+// in that level's group, so it lifts away with it when a lower floor is opened.
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
-import type { RoofModel } from "../../geometry/levelModel";
+import type { RoofModel, SlopedRoof as Slope } from "../../geometry/levelModel";
 import { useDesign } from "../../spec/DesignContext";
 import { type Box, roomBox, val } from "../../spec/read";
 import { mergeSolids, metreUVs, type Solid } from "../boxes";
@@ -39,6 +41,53 @@ function gable(axisY: boolean, line: number, thick: number, from: number, to: nu
   return metreUVs(g);
 }
 
+/** A single-slope roof over `s.box`: the tilted slab, the triangles on the walls along its
+ * sides, and the face at its high edge. z = 0 is the flat roof (or terrace floor) beside it. */
+export function slopeGeometry(s: Slope, structure: { slab: number; exterior: number; interior: number }) {
+  const parts: THREE.BufferGeometry[] = [];
+  const solids: Solid[] = [];
+  const [x0, y0, x1, y1] = s.box;
+  const slab = structure.slab, ext = structure.exterior, int = structure.interior;
+  // the slab spans the side walls too (the inner side wall stands just outside the box)
+  const alongY = s.fallsTo === "north" || s.fallsTo === "south";
+  const box: Box = alongY ? [x0, y0, x1 + int, y1] : [x0, y0, x1, y1 + int];
+  parts.push(tiltedSlab(box, s.fallsTo, s.rise, slab));
+  // triangles on the side walls, from the top floor's wall top up to the slab's underside
+  const base = -slab;
+  if (alongY) {
+    const high = s.fallsTo === "north" ? y0 : y1, low = s.fallsTo === "north" ? y1 : y0;
+    parts.push(gable(true, x0, ext, low, high, high, base, s.rise));
+    parts.push(gable(true, x1, int, low, high, high, base, s.rise));
+    // the face at the high edge, standing on the flat roof next to it
+    const yy = high === y0 ? [y0 - ext, y0] : [y1, y1 + ext];
+    solids.push({ box: [x0, yy[0], x1 + int, yy[1]], z0: 0, z1: s.rise });
+  } else {
+    const high = s.fallsTo === "east" ? x0 : x1, low = s.fallsTo === "east" ? x1 : x0;
+    parts.push(gable(false, y0, ext, low, high, high, base, s.rise));
+    parts.push(gable(false, y1, int, low, high, high, base, s.rise));
+    const xx = high === x0 ? [x0 - ext, x0] : [x1, x1 + ext];
+    solids.push({ box: [xx[0], y0, xx[1], y1 + int], z0: 0, z1: s.rise });
+  }
+  return { parts, solids };
+}
+
+/** A numbered level's `sloped_part`, drawn at that level's floor. */
+export function SlopedPart({ slope, mats, review }: { slope: Slope; mats: Materials; review: boolean }) {
+  const design = useDesign();
+  const geo = useMemo(() => {
+    const { parts, solids } = slopeGeometry(slope, design.structure);
+    return { parts, solids: mergeSolids(solids) };
+  }, [design, slope]);
+  useEffect(() => () => { geo.parts.forEach((p) => p.dispose()); geo.solids?.dispose(); }, [geo]);
+  return (
+    <group>
+      {geo.parts.map((p, i) => <mesh key={i} geometry={p} material={mats.render} castShadow receiveShadow />)}
+      {geo.solids && <mesh geometry={geo.solids} material={mats.render} castShadow receiveShadow />}
+      {review && slope.proposed && geo.parts.map((p, i) => <mesh key={`r${i}`} geometry={p} material={mats.review} renderOrder={10} />)}
+    </group>
+  );
+}
+
 export function SlopedRoof({ roof, mats, review }: { roof: RoofModel; mats: Materials; review: boolean }) {
   const design = useDesign();
   const geo = useMemo(() => {
@@ -51,28 +100,9 @@ export function SlopedRoof({ roof, mats, review }: { roof: RoofModel; mats: Mate
     const collectors: THREE.BufferGeometry[] = [];
     const tanks: THREE.BufferGeometry[] = [];
     if (s) {
-      const [x0, y0, x1, y1] = s.box;
-      const slab = structure.slab, ext = structure.exterior, int = structure.interior;
-      // the slab spans the side walls too (the inner side wall stands just outside the box)
-      const alongY = s.fallsTo === "north" || s.fallsTo === "south";
-      const box: Box = alongY ? [x0, y0, x1 + int, y1] : [x0, y0, x1, y1 + int];
-      parts.push(tiltedSlab(box, s.fallsTo, s.rise, slab));
-      // triangles on the side walls, from the top floor's wall top up to the slab's underside
-      const base = -slab;
-      if (alongY) {
-        const high = s.fallsTo === "north" ? y0 : y1, low = s.fallsTo === "north" ? y1 : y0;
-        parts.push(gable(true, x0, ext, low, high, high, base, s.rise));
-        parts.push(gable(true, x1, int, low, high, high, base, s.rise));
-        // the face at the high edge, standing on the flat roof next to it
-        const yy = high === y0 ? [y0 - ext, y0] : [y1, y1 + ext];
-        solids.push({ box: [x0, yy[0], x1 + int, yy[1]], z0: 0, z1: s.rise });
-      } else {
-        const high = s.fallsTo === "east" ? x0 : x1, low = s.fallsTo === "east" ? x1 : x0;
-        parts.push(gable(false, y0, ext, low, high, high, base, s.rise));
-        parts.push(gable(false, y1, int, low, high, high, base, s.rise));
-        const xx = high === x0 ? [x0 - ext, x0] : [x1, x1 + ext];
-        solids.push({ box: [xx[0], y0, xx[1], y1 + int], z0: 0, z1: s.rise });
-      }
+      const g = slopeGeometry(s, structure);
+      parts.push(...g.parts);
+      solids.push(...g.solids);
     }
     // solar water heating: tilted collectors, with the hot-water tank on a frame behind them
     const hw = (roof.level as Record<string, any>).hot_water ?? {};

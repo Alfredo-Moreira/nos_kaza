@@ -6,7 +6,7 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { LevelModel } from "../../geometry/levelModel";
+import { levelOverhangs, type LevelModel } from "../../geometry/levelModel";
 import { RES } from "../../geometry/raster";
 import { type Side, xyBox } from "../../spec/design";
 import { useDesign } from "../../spec/DesignContext";
@@ -16,7 +16,7 @@ import type { Materials } from "../style";
 import { flightGeometry, openSide } from "./StraightStair";
 import { emptyParts, planting } from "../foliage";
 import { mergeAll } from "./Outdoor";
-import { PANEL } from "../../geometry/roofLayout";
+import { canopyPanels, PANEL } from "../../geometry/roofLayout";
 
 const LOUNGE = "bbq_lounge";
 const GUARD_T = 0.12;
@@ -126,9 +126,14 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
       }
     }
 
+    // roof overhangs at this floor's height (a loggia's ceiling): slab only, no guard of their own
+    const roofSlab: Solid[] = levelOverhangs(model.level).map((box) => ({ box, z0: -structure.slab, z1: 0 }));
     const balconies = Object.values(level.balconies ?? {}).map(xyBox).filter((b): b is Box => !!b);
     const lounge = model.rooms.find((r) => r.id === LOUNGE)?.box;
-    const terraces = [...balconies, ...(lounge ? [lounge] : [])];
+    // open-air rooms the spec marks `outdoor: true` (a roof terrace, an outdoor stair landing) are
+    // terraces too wherever their floor is a real drop above the ground (CTE art. 131: 0.50 m)
+    const openAir = model.elev >= 0.5 ? model.rooms.filter((r) => r.openAir && r.box).map((r) => r.box!) : [];
+    const terraces = [...balconies, ...(lounge ? [lounge] : []), ...openAir];
     if (terraces.length) {
       for (const b of balconies) slab.push({ box: b, z0: -structure.slab, z1: 0 });
       const cover = g.union(model.shell, ...terraces.map((b) => g.box(b)));
@@ -155,13 +160,17 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
       const spec = level.bbq_lounge ?? {};
       const ph = val<number>(spec.pergola_height as any) ?? 2.6;
       const cols = val<Box[]>(spec.columns as any) ?? [];
+      // posts run down to the ground, unless the spec stands them on the slab (a roof-terrace lounge)
+      const toGround = val<boolean>(spec.columns_to_ground as any) !== false;
       for (const c of cols) {
-        posts.push({ box: c, z0: -model.elev, z1: -structure.slab }); // down to the ground
+        if (toGround) posts.push({ box: c, z0: -model.elev, z1: -structure.slab }); // down to the ground
         posts.push({ box: c, z0: 0, z1: ph }); // and up as pergola posts
-        proposed.push({ box: c, z0: -model.elev, z1: ph });
+        proposed.push({ box: c, z0: toGround ? -model.elev : 0, z1: ph });
       }
       // pergola: perimeter beams on the open sides, slats across, carried by the house wall
       const [x0, y0, x1, y1] = lounge;
+      // posts on the west edge too mean no house wall carries that side: it gets its own beam
+      if (cols.some((c) => c[0] <= x0 + 0.01)) teak.push({ box: [x0, y0, x0 + 0.3, y1], z0: ph, z1: ph + 0.22 });
       // the strip over an outdoor stair to the roof stays open (no slats or panels over people's heads)
       const roofStairs = (model.level.stairs ?? []).map((s) => (val(s.goes_to_level as any) === undefined ? xyBox(s.box) : undefined)).filter((b): b is Box => !!b);
       const slatsFrom = Math.max(x0 + 0.15, ...roofStairs.filter((b) => b[0] <= x0 + 0.01).map((b) => b[2] + 0.05));
@@ -170,21 +179,12 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
       teak.push({ box: [x1 - 0.3, y0, x1, y1], z0: ph, z1: ph + 0.22 });
       for (let x = slatsFrom; x < x1 - 0.3; x += 0.3) teak.push({ box: [x, y0, x + 0.06, y1], z0: ph + 0.22, z1: ph + 0.34 });
       // a solar pergola: the roof spec lays panels on top of the slats
-      const roofSolar = (design.findLevel("roof") as Record<string, any> | undefined)?.solar ?? {};
-      const zone = xyBox(roofSolar.pergola_zone);
-      const count = val<number>(roofSolar.pergola_count) ?? 0;
-      if (zone && count > 0) {
-        let placed = 0;
-        for (let y = zone[1]; y + PANEL.d <= zone[3] + 1e-6 && placed < count; y += PANEL.d + 0.04) {
-          for (let x = zone[0]; x + PANEL.w <= zone[2] + 1e-6 && placed < count; x += PANEL.w + 0.04) {
-            // one box per panel with 0..1 UVs, so the cell texture maps once per panel (as on the roof)
-            const pg = new THREE.BoxGeometry(PANEL.w, 0.04, PANEL.d);
-            pg.translate(x + PANEL.w / 2, ph + 0.36, -(y + PANEL.d / 2));
-            solar.push(pg.toNonIndexed());
-            pg.dispose();
-            placed++;
-          }
-        }
+      for (const [x, y] of canopyPanels(design.findLevel("roof") as Record<string, any> | undefined)) {
+        // one box per panel with 0..1 UVs, so the cell texture maps once per panel (as on the roof)
+        const pg = new THREE.BoxGeometry(PANEL.w, 0.04, PANEL.d);
+        pg.translate(x + PANEL.w / 2, ph + 0.36, -(y + PANEL.d / 2));
+        solar.push(pg.toNonIndexed());
+        pg.dispose();
       }
       // the built-in counter with a sink (spec fixture)
       for (const f of level.fixtures ?? []) {
@@ -219,7 +219,7 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
     }
 
     return {
-      slab: mergeSolidsTopSplit(slab), guards: mergeSolids(guards), posts: mergeSolids(posts), teak: mergeSolids(teak),
+      slab: mergeSolidsTopSplit(slab), roofSlab: mergeSolidsTopSplit(roofSlab), guards: mergeSolids(guards), posts: mergeSolids(posts), teak: mergeSolids(teak),
       stone: mergeSolids(stone), dark: mergeSolids(dark), paving: mergeSolids(paving), treads: mergeSolids(treads), stairGuard: guardGeos.length ? mergeGeometries(guardGeos.map((g) => (g.index ? g.toNonIndexed() : g)), false) : null,
       proposed: mergeSolids(proposed), concrete: mergeSolids(concrete), water: mergeSolids(water), grating: mergeSolids(grating),
       soil: mergeSolids(soil), solar: solar.length ? mergeGeometries(solar, false) : null, bark: mergeAll(plants.bark), stem: mergeAll(plants.stem), leaves: mergeAll(plants.leaves), core: mergeAll(plants.core),
@@ -230,6 +230,7 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
     <group>
       {geo.paving && <mesh geometry={geo.paving} material={mats.sidewalk} receiveShadow />}
       {geo.slab && <mesh geometry={geo.slab} material={[mats.floor, mats.render]} receiveShadow castShadow />}
+      {geo.roofSlab && <mesh geometry={geo.roofSlab} material={[mats.membrane, mats.render]} receiveShadow castShadow />}
       {geo.guards && <mesh geometry={geo.guards} material={mats.render} receiveShadow castShadow />}
       {geo.posts && <mesh geometry={geo.posts} material={mats.render} receiveShadow castShadow />}
       {geo.teak && <mesh geometry={geo.teak} material={mats.teak} receiveShadow castShadow />}

@@ -49,6 +49,7 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Upper floor | Andar di riba | | High | PC (*riba* = above) |
 | Second floor | Sugundu andar | | High | PC |
 | Roof | Terasu | *tétu*, *riba di kaza* | Low | PC |
+| Roof terrace (Design 3, level 2; draft) | Terasu di riba | *terasu*, *plaka di riba* | Medium | PC (*terasu*, *riba*) |
 | Garage (design 1, level −1) | Garaji | | High | PC |
 | Ground · Mom & Dad | Rés-di-txon · Mamá ku Papá | *Mai ku Pai* | Medium | PC (*mai*, *pai*, *papá*) |
 | First · brother + BBQ | Primeru andar · irmon + xurasku | *armun* (sibling) | Medium | PC |
@@ -106,6 +107,19 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Cistern | Sistérna | *tanki* | Medium | PC |
 | Parking 1, 2, 3 | Lugar di karu 1, 2, 3 | *paraji*, *stasionamentu* | Medium | PC (*lugar*, *karu*, *paraji*) |
 | Bikes | Biskleta | | High | PC |
+| Living · dining (Design 3; draft) | Sala | *sala ku mesa di kumi* | High | PC (*sala*) |
+| Kitchen (Design 3; draft) | Kuzinha | | High | PC |
+| Kintal (courtyard) (Design 3; draft) | Kintal | *kintalinhu*, *pátiu* | Medium | Portuguese *quintal* in ALUPEC; also the design's proposed name |
+| Owner's bedroom (Design 3; draft) | Kuartu di donu | *kuartu di dónu*, *nha kuartu* | Low | Portuguese *dono* said the Kriolu way; not found written |
+| Owner's office (Design 3; draft) | Skritóriu di donu | | Low | PC (*skritóriu*); see *donu* |
+| Owner's bath (Design 3; draft) | Kasa di banhu di donu | | Low | PC; see *donu* |
+| Brother's bedroom (Design 3; draft) | Kuartu di irmon | *kuartu di armun* | Medium | PC (*irmon*, as in Design 1's level label) |
+| Brother's walk-in closet (Design 3; draft) | Kuartu di ropa di irmon | | Medium | PC |
+| Brother's bath (Design 3; draft) | Kasa di banhu di irmon | | Medium | PC |
+| Brother's office (Design 3; draft) | Skritóriu di irmon | | Medium | PC |
+| Lounge WC (Design 3; draft) | WC di terasu | *WC di xurasku* | Medium | PC (*terasu*) |
+| Sun terrace (Design 3; draft) | Terasu di sol | *terasu abertu* | Medium | PC (*sol*, *terasu*) |
+| Sloping roof (living room) (Design 3; draft) | Tétu inklinadu (sala) | *tétu di rampa* | Low | PC (*tétu*); *inklinadu* from Portuguese *inclinado*, not found written |
 
 ## On the plans
 
@@ -175,6 +189,7 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Every drawing here is made from the family's written description of the house, so it changes whenever a decision changes. | Tudu dizenhu li é fetu ku bazi na diskrison ki família skrebi di kaza; purisu el ta muda senpri ki un disison muda. | Medium |
 | Kada Un: Warm modern house with one apartment per floor off a shared stair, a garage underneath and a garden at the back | Kaza modérnu i sabi, ku un apartamentu pa kada andar, tudu ligadu pa un skada kumun, garaji na baxu i jardin na tras | Medium ("warm" is rendered *sabi*, pleasant) |
 | Morabeza: One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge | Un kaza pa tudu família djuntu: lugar di karu na ladu, kuartu na andar di riba, sala ku tétu altu i un spasu di xurasku | Medium ("vaulted" is rendered *ku tétu altu*, with a high ceiling) |
+| Kintal (Design 3; draft): A family house around a garden courtyard: a step-free main floor, a lockable owner's wing and a rooftop lounge under a solar canopy | Un kaza di família na volta di un kintal: andar prinsipal sen degrau, un parti di donu ki ta fitxa ku txabi i un spasu di xurasku na terasu, dibaxu di painel solar | Low ("step-free" is rendered *sen degrau*, without a step; "owner's wing that locks with a key" is *parti di donu ki ta fitxa ku txabi*; *degrau* not found written) |
 
 The design names *Kada Un* and *Morabeza* are already Kriolu and stay as they are. Place names keep their official spelling (*Cidadela*, *Praia*).
 

@@ -4,6 +4,10 @@ import { useSyncExternalStore } from "react";
 
 const EVENT = "nk:navigate";
 
+/** The query string the page was opened with, before the viewer rewrites the URL to its own
+ * state (used by dev-only screenshot options such as `cam` and `look`). */
+export const initialSearch = typeof window !== "undefined" ? window.location.search : "";
+
 function subscribe(onChange: () => void) {
   window.addEventListener("popstate", onChange);
   window.addEventListener(EVENT, onChange);

@@ -28,6 +28,20 @@
         "bathrooms": 4,
         "toilets": 2
       }
+    },
+    {
+      "id": "design-3",
+      "name": "Kintal",
+      "summary": "A family house around a garden courtyard: a step-free main floor, a lockable owner's wing and a rooftop lounge under a solar canopy",
+      "stage": "ready",
+      "exported": true,
+      "errors": 0,
+      "counts": {
+        "levels": 3,
+        "bedrooms": 3,
+        "bathrooms": 4,
+        "toilets": 2
+      }
     }
   ]
 }

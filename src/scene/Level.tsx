@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import type { LevelModel, Opening3D } from "../geometry/levelModel";
+import { type LevelModel, type Opening3D, slopedPart } from "../geometry/levelModel";
 import { useDesign } from "../spec/DesignContext";
 import { type Box, roomBox, status } from "../spec/read";
 import { specFixtureItems, stagingItems, woodFloorRooms } from "../spec/staging";
@@ -8,6 +8,8 @@ import { mergeSolids, mergeSolidsTopSplit, type Solid } from "./boxes";
 import { Furniture } from "./elements/Furniture";
 import { Openings } from "./elements/Openings";
 import { Outdoor } from "./elements/Outdoor";
+import { Screens } from "./elements/Screens";
+import { SlopedPart } from "./elements/SlopedRoof";
 import { Stair } from "./elements/Stair";
 import { StraightStair } from "./elements/StraightStair";
 import { Terraces } from "./elements/Terraces";
@@ -70,6 +72,8 @@ export function Level({ model, next, mats, review, labels, furniture }: Props) {
     [model, furniture, design],
   );
   const labelled = model.rooms.filter((r) => !r.kind && r.id !== "shared_stair" && (r.box || r.region));
+  // the sloping roof of the level below, beside this level's terraces (not cut down with the walls)
+  const slope = useMemo(() => slopedPart(model.level), [model]);
   // the stair continues up only if the level above has it too (or the roof has a stair-top room)
   const stairUp = !!next && (!!next.level?.stairs?.length || !!next.level?.stair_top_room);
   const roomLabels = useMemo<RoomLabel[]>(
@@ -89,6 +93,8 @@ export function Level({ model, next, mats, review, labels, furniture }: Props) {
         {geo.walls && <mesh geometry={geo.walls} material={wallMat} castShadow receiveShadow />}
         {geo.basalt && <mesh geometry={geo.basalt} material={mats.basalt} receiveShadow />}
         <Openings model={model} mats={mats} />
+        {/* slat screens are cut down with the walls when a floor is opened */}
+        <Screens model={model} mats={mats} review={review} />
       </group>
       <group name="contents">
         {geo.wood && <mesh geometry={geo.wood} material={mats.woodFloor} receiveShadow />}
@@ -99,6 +105,7 @@ export function Level({ model, next, mats, review, labels, furniture }: Props) {
         <Outdoor model={model} mats={mats} review={review} />
         <Terraces model={model} mats={mats} review={review} />
       </group>
+      {slope && <SlopedPart slope={slope} mats={mats} review={review} />}
       {review && geo.review && <mesh geometry={geo.review} material={mats.review} renderOrder={10} />}
       {labels && <RoomLabels labels={roomLabels} />}
     </group>

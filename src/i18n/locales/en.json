@@ -39,7 +39,8 @@
     "first": "First floor",
     "upper": "Upper floor",
     "second": "Second floor",
-    "roof": "Roof"
+    "roof": "Roof",
+    "terrace": "Roof terrace"
   },
   "designs": {
     "design-1": {
@@ -133,7 +134,20 @@
     "flex_room": "Flex room",
     "pantry": "Pantry",
     "store": "Store",
-    "guest_stair": "Guest stair"
+    "guest_stair": "Guest stair",
+    "living": "Living · dining",
+    "kitchen": "Kitchen",
+    "courtyard": "Kintal (courtyard)",
+    "owner_bedroom": "Owner's bedroom",
+    "owner_office": "Owner's office",
+    "owner_bath": "Owner's bath",
+    "brother_bedroom": "Brother's bedroom",
+    "brother_closet": "Brother's walk-in closet",
+    "brother_bath": "Brother's bath",
+    "brother_office": "Brother's office",
+    "lounge_wc": "Lounge WC",
+    "roof_terrace": "Sun terrace",
+    "sloped_roof": "Sloping roof (living room)"
   },
   "landing": {
     "title": "Here are the designs for our house",

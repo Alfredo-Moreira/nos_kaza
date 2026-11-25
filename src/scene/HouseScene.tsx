@@ -8,6 +8,7 @@ import type { Group } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { isolate, type LevelHandle, MOTION, playBuild, reducedMotion } from "../animation/buildSequence";
 import { houseModel } from "../geometry/levelModel";
+import { initialSearch } from "../route";
 import type { Design } from "../spec/design";
 import { DesignProvider, useDesign } from "../spec/DesignContext";
 import { Ramp } from "./elements/Ramp";
@@ -36,6 +37,18 @@ const LIGHT = {
 // Portrait screens (phones) start further back so the whole house fits.
 const CAMERA_START: [number, number, number] =
   typeof window !== "undefined" && window.innerWidth < window.innerHeight ? [-30, 30, 34] : [-17, 17, 19];
+/** Dev-only: `?cam=x,y,z&look=x,y,z` in spec coordinates (x east, y away from the street, z up)
+ * places the camera for screenshots of a façade or a corner. Ignored in production builds. */
+function devCamera(): { cam: [number, number, number]; look: [number, number, number] } | undefined {
+  if (!import.meta.env.DEV || typeof window === "undefined") return undefined;
+  const q = new URLSearchParams(initialSearch);
+  const parse = (k: string) => q.get(k)?.split(",").map(Number);
+  const cam = parse("cam"), look = parse("look");
+  if (!cam || cam.length !== 3 || cam.some(Number.isNaN)) return undefined;
+  const target = look && look.length === 3 && !look.some(Number.isNaN) ? look : [cam[0], cam[1] + 10, 3];
+  return { cam: cam as [number, number, number], look: target as [number, number, number] };
+}
+
 // One stable object: a new camera prop on every render would reset the camera position.
 const CAMERA = { position: CAMERA_START, fov: 40, near: 0.1, far: 400 };
 
@@ -106,7 +119,15 @@ function HouseContent({ selected, review, buildKey, furniture }: Omit<Props, "li
 
   useEffect(() => {
     animate(() => isolate(handles(), selected));
-    if (controls) {
+    const dev = devCamera();
+    if (controls && dev && selected === "all") {
+      // spec (x, y, z) -> three (x, z, -y), shifted like the house group
+      const to3 = ([x, y, z]: [number, number, number]) => new THREE.Vector3(x + centre[0], z, -y + centre[2]);
+      const t = controls.target as unknown as THREE.Vector3;
+      t.copy(to3(dev.look));
+      camera.position.copy(to3(dev.cam));
+      controls.update();
+    } else if (controls) {
       const level = [...model.levels, ...(model.roof ? [model.roof] : [])].find((l) => l.key === selected);
       const targetY = level ? level.elev + 1 : 4;
       // Move in closer on a single floor (an isometric-style view of its rooms); back out for the whole house.

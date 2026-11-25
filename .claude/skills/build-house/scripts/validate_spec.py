@@ -82,7 +82,8 @@ def check_access(name, data, warnings):
     stair_rooms = {value(s["in_room"]) for s in data.get("stairs") or [] if isinstance(s, dict) and s.get("in_room")}
     for room in rooms:
         rid = room["id"]
-        if UNWALLED.match(rid) or room.get("polygon") or room_box(room) is None or rid in stair_rooms:
+        # open-air rooms (`outdoor: true`: a courtyard, a roof terrace) are reached from outside
+        if UNWALLED.match(rid) or room.get("polygon") or room_box(room) is None or rid in stair_rooms or value(room.get("outdoor")) is True:
             continue
         inside = [d for d in doors if (d.get("room") == rid and d.get("to") in indoor) or d.get("to") == rid]
         if not inside:
