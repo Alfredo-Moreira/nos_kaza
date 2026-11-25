@@ -2,7 +2,7 @@
 // owner's parents first: large type, plain words, big targets, works on a phone.
 // Styled only through the --brand-* custom properties (landing.css).
 import gsap from "gsap";
-import { Fragment, useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { designName, designSummary } from "../i18n/labels";
 import { designHref, linkClick, openDesign } from "../route";
@@ -11,6 +11,7 @@ import type { DesignIndexEntry } from "../spec/types";
 import { LanguageSelect } from "../ui/LanguageSelect";
 import { BrandMark } from "./BrandMark";
 import { EntranceContext, type EntranceHandle, INTRO, sketch } from "./entrance";
+import { FamilyIntro, familyIntroDue } from "./FamilyIntro";
 import { PlanThumb } from "./PlanThumb";
 import "./landing.css";
 
@@ -103,6 +104,16 @@ export function Landing({ notice }: { notice?: Notice }) {
   const { t } = useTranslation();
   const root = useRef<HTMLDivElement>(null);
   const entrance = useRef<EntranceHandle | null>(null);
+  // The family's opening (FamilyIntro) plays first, once per visit; this page's own opening
+  // waits under its curtain until it lifts.
+  const [introDue] = useState(familyIntroDue);
+  const reveal = useRef<() => void>(() => {});
+  // ...and it waits for the cards' plans too, which are computed on the main thread.
+  const [plansIn] = useState(() => {
+    let resolve = () => {};
+    const promise = new Promise<void>((r) => { resolve = r; });
+    return { promise, resolve };
+  });
 
   // The opening (entrance.ts), every time the page opens. Before the first paint it hides what
   // it will bring in; it starts on a frame once the fonts and the plans are in (at most
@@ -123,10 +134,11 @@ export function Landing({ notice }: { notice?: Notice }) {
       const belowFold = (n: Element) => n.getBoundingClientRect().top >= vh;
       const logo = q(".landing-bar .nk-logo");
       const titleParts = q(".sheet-about > *, .sheet-counts, .sheet-action").filter(inView);
+      const family = q(".landing-family");
 
       const tl = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
       // Until it starts, what it brings in is hidden (opacity only, so nothing stops being clickable).
-      const hold = gsap.set([...logo, ...q(".landing-title, .landing-intro"), ...titleParts], { opacity: 0 });
+      const hold = gsap.set([...logo, ...family, ...q(".landing-title, .landing-intro"), ...titleParts], { opacity: 0 });
       let phase: "waiting" | "playing" | "done" = "waiting";
       const sketched = new WeakSet<Element>();
       const observers: IntersectionObserver[] = [];
@@ -144,24 +156,36 @@ export function Landing({ notice }: { notice?: Notice }) {
       };
 
       let plansDue = designIndex.filter((d) => mode(d) !== "closed").length;
+      const planIn = () => { plansDue -= 1; if (plansDue <= 0) plansIn.resolve(); };
+      if (plansDue <= 0) plansIn.resolve();
       let fontsIn = false;
       let frame = 0;
-      const ready = () => fontsIn && plansDue <= 0 && begin();
-      const wait = window.setTimeout(() => begin(), INTRO.maxWait * 1000);
+      // Under the family's curtain, nothing starts (not even the INTRO.maxWait timer) until it lifts.
+      let revealed = !introDue;
+      let wait = 0;
+      const arm = () => { wait = window.setTimeout(() => begin(), INTRO.maxWait * 1000); };
+      const ready = () => revealed && fontsIn && plansDue <= 0 && begin();
+      if (revealed) arm();
+      reveal.current = () => context.add(() => {
+        if (context.isReverted || revealed) return;
+        revealed = true;
+        arm();
+        ready();
+      });
       void document.fonts?.ready.then(() => { fontsIn = true; ready(); });
 
       entrance.current = {
         plan: (card, order) => context.add(() => {
           if (context.isReverted || sketched.has(card)) return;
           sketched.add(card);
-          plansDue -= 1;
+          planIn();
           if (belowFold(card)) drawOnArrival(card);
           else if (phase !== "done" && inView(card)) {
             tl.add(sketch(card), Math.max(INTRO.plans.at + order * INTRO.plans.stagger, tl.time()));
           }
           ready();
         }),
-        settled: () => { plansDue -= 1; ready(); },
+        settled: () => { planIn(); ready(); },
       };
 
       function begin() {
@@ -171,7 +195,7 @@ export function Landing({ notice }: { notice?: Notice }) {
           if (context.isReverted || phase !== "waiting") return;
           phase = "playing";
           hold.revert();
-          const { tile, letters, headline, lead, titles, roof } = INTRO;
+          const { tile, letters, family: signature, headline, lead, titles, roof } = INTRO;
           const roofs = q(".landing-bar .nk-roof, .landing-bar .nk-tile-roof");
           // The headline's lines, measured now that the fonts are in.
           const words = q(".landing-word");
@@ -180,6 +204,8 @@ export function Landing({ notice }: { notice?: Notice }) {
           tl.from(q(".landing-bar .nk-tile"), { y: tile.rise, opacity: 0, duration: tile.dur }, tile.at)
             // The letters grow out of the ground (the logo's clip) like walls, left to right.
             .from(q(".landing-bar .nk-letter"), { y: letters.rise, duration: letters.dur, stagger: letters.stagger }, letters.at)
+            // The family's name signs the lockup once its walls are up.
+            .from(family, { y: signature.rise, opacity: 0, duration: signature.dur }, signature.at)
             .fromTo(words, { clipPath: WORD_MASK }, { clipPath: WORD_MASK, duration: 0 }, 0)
             .from(words.map((w) => w.firstElementChild), {
               yPercent: headline.rise, duration: headline.dur,
@@ -212,16 +238,24 @@ export function Landing({ notice }: { notice?: Notice }) {
         finish();
         for (const io of observers) io.disconnect();
         entrance.current = null;
+        reveal.current = () => {};
       };
     }, el);
     return () => mm.revert();
+    // introDue is fixed for the page's life (useState), like the opening itself
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <EntranceContext.Provider value={entrance}>
+      {introDue && <FamilyIntro onReveal={() => reveal.current()} plansIn={plansIn.promise} />}
       <div className="landing" ref={root}>
         <header className="landing-bar">
-          <BrandMark ground />
+          {/* The lockup signed with the family's name (brand.md "The family name") */}
+          <div className="landing-brand">
+            <BrandMark ground />
+            <p className="landing-family">{t("brand.family", { name: t("brand.familyName") })}</p>
+          </div>
           <LanguageSelect className="landing-lang" />
         </header>
         <main>

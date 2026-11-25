@@ -6,6 +6,10 @@
     "docTitle": "{{name}} – Nôs Kaza",
     "description": "The house we are building in Cidadela, Praia: explore it in 3D and floor by floor."
   },
+  "brand": {
+    "familyName": "Ramos Moreira",
+    "family": "The {{name}} family"
+  },
   "ui": {
     "view3d": "3D",
     "view2d": "Plan",

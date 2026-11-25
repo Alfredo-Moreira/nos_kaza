@@ -76,6 +76,34 @@ The files are drawn with SVG fills plus one stroke (the s, 22 units wide). Befor
 
 The dark values switch automatically under `prefers-color-scheme: dark`, inside any element with `class="brand-dark"`, or with `<html data-theme="dark">`.
 
+## The family name
+
+_Added 2026-11-25 at the owner's request: the family is **Ramos Moreira**. Proposed, like the rest of this page._
+
+The house is *Nôs Kaza*, "our house"; the family name says whose. It signs the brand without changing the logo: the mark stays the same everywhere, and the name sits with it as an endorsement.
+
+- **The signature line:** under the wordmark, starting where its first letter starts (the tile is 22.45% of the lockup's width), in Atkinson Hyperlegible Next 700, muted ink, sentence case: *The Ramos Moreira family* in English, *Família Ramos Moreira* in Kriolu (`brand.family` in the locale files; the name itself is `brand.familyName`, the same in every language). It is never wider than the logo; a longer translation wraps.
+- **Where it appears:** the landing page's header, and the family's opening (below). The viewer keeps the plain logo, where space is for the house.
+- **Never:** the family name inside the tile or under the roof of the ô, or in a typeface other than the brand's; never all caps.
+- **Print** (gate plaque, letterhead), later: the lockup with the signature line set in Atkinson and converted to outlines, with clear space of one roof height as for the logo.
+
+### The family's opening (signature moment)
+
+The first time the landing page opens in a visit, before the page shows, a basalt screen builds the family's name the way the house will be built, under its own sun roof. It is the house's idea told with the family: walls on the ground, a roof over all of us.
+
+| Time | Element | From → to | Ease |
+|---|---|---|---|
+| 0.10–0.80 s | the ground line (muted lime, as wide as the name and its eaves) | drawn out from the middle (clip) | `power3.out` |
+| 0.30–1.44 s | the letters of *Ramos Moreira* (Archivo 800, lime), stagger 0.045 s, 0.6 s each | rise out of the ground line (clipped at it), like walls | `power4.out` |
+| 1.15–1.70 s | the sun roof over the name: a low gable with plumb-cut eaves, drawn like the logo's roof | y −60, opacity 0 → y 0, opacity 1 (opaque by 45%) | `power3.out` |
+| 1.40–2.00 s | the place line under the ground: *Our house in Cidadela, Praia* (`app.tagline`) | y +12, opacity 0 → settled | `power4.out` |
+| 2.30–3.05 s | the whole screen | lifts away like a curtain (y −100%) while the landing page's own opening starts under it | `power2.inOut` |
+
+- **Play rules:** once per visit (a session flag), only on the landing page, before its own opening (which waits for the curtain to lift). The basalt screen holds until the fonts and the cards' plans are in (at most 1.5 s), so the name is built without a stutter; the times in the table count from then. The first key, press, wheel or touch lifts the curtain at once; a second one ends it. The page under it never scrolls while it is up. The exact timeline lives in `src/landing/FamilyIntro.tsx` (`FAMILY_INTRO`).
+- **Reduced motion:** it never shows; the landing page appears at once, as before.
+- **Colours:** basalt ground (the `brand-dark` band), lime letters (13.52:1), the sun roof as a fill, muted lime ground line and place line (7.46:1).
+- **Dev only:** `?intro=replay` plays it again in `npm run dev`; `?intro=1.5` holds it at 1.5 s, for screenshots.
+
 ## Colour
 
 Eight colours, named after materials. Text pairs aim for AAA (7:1).
@@ -177,6 +205,7 @@ Things arrive the way the house will be built: they rise from the ground and set
 | `--brand-dur-slow` | 600 ms | | 3D ↔ 2D, isolate a floor |
 | `--brand-dur-camera` | 1200 ms | | Camera moves |
 | `--brand-dur-intro` | 3300 ms | | Landing opening, total (logo, headline, plans drawn, sun roof last) |
+| `--brand-dur-family` | 3050 ms | | The family's opening before it (name built, roof lands, the curtain lifts) |
 
 Never use `back`, `elastic` or `bounce` easings, and never rotate, scale up from zero, or flash.
 

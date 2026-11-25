@@ -129,6 +129,12 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Lounge store (Design 4; draft) | Dispensa di terasu | | Low | as *dispensa di xurasku* |
 | Roof garden (Design 4; draft) | Jardin di terasu | | Low | PC (*jardin*, *terasu*) |
 
+## The family name
+
+| English | Kriolu | Confidence | Note |
+|---|---|---|---|
+| The Ramos Moreira family (under the logo) | Família Ramos Moreira | High | *família* is the same in Portuguese and Kriolu; the name stays as it is |
+
 ## On the plans
 
 | English | Kriolu (proposed) | Alternatives / variants | Confidence | Sources |

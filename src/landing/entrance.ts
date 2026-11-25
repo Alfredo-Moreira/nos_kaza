@@ -1,7 +1,8 @@
 // The landing page's opening (brand.md "Motion: built, not bounced"). It plays every time
-// the page opens, as one timeline of about 3.3 s, in building order: the logo's block and
-// walls go up, the headline rises out of the ground line by line, each design's plan is
-// drawn the way an architect sketches it, and the roof lands on the logo last.
+// the page opens (the first time in a visit, as the family's opening in FamilyIntro.tsx lifts
+// away), as one timeline of about 3.3 s, in building order: the logo's block and walls go up,
+// the family's name signs it, the headline rises out of the ground line by line, each design's
+// plan is drawn the way an architect sketches it, and the roof lands on the logo last.
 // Nothing waits for it: everything is in place and clickable from the start, and any key,
 // press, scroll or touch jumps to the end. Under reduced motion it does not play at all.
 import gsap from "gsap";
@@ -15,6 +16,8 @@ export const INTRO = {
   // The logo (brand.md "Logo intro"): units are the logo's own (tile = 240, x-height = 100).
   tile: { at: 0, dur: 0.5, rise: 60 },
   letters: { at: 0.15, dur: 0.5, stagger: 0.05, rise: 170 },
+  // The family's name under the wordmark (brand.md "The family name") settles as the walls finish.
+  family: { at: 0.6, dur: 0.6, rise: 10 },
   // The headline rises out of each line's ground; the lead paragraph settles under it.
   headline: { at: 0.35, dur: 0.95, line: 0.13, rise: 140 }, // rise in % of a word's height
   lead: { at: 0.75, dur: 0.8, rise: 12 },

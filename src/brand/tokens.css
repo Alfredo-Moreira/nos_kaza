@@ -82,6 +82,7 @@
   --brand-dur-slow: 600ms;                    /* 3D <-> 2D, isolate a floor */
   --brand-dur-camera: 1200ms;                 /* camera moves */
   --brand-dur-intro: 3300ms;                  /* landing opening, total (timeline in src/landing/entrance.ts) */
+  --brand-dur-family: 3050ms;                 /* the family's opening before it (src/landing/FamilyIntro.tsx) */
 
   color-scheme: light;
 }

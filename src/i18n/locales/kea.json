@@ -6,6 +6,10 @@
     "docTitle": "{{name}} – Nôs Kaza",
     "description": "Kaza ki nu sta ta fazi na Cidadela, Praia: odja-l na 3D i andar pa andar."
   },
+  "brand": {
+    "familyName": "Ramos Moreira",
+    "family": "Família {{name}}"
+  },
   "ui": {
     "view3d": "3D",
     "view2d": "Planta",
