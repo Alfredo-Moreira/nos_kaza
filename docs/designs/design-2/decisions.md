@@ -2,6 +2,8 @@
 
 Newest first. Format: `YYYY-MM-DD — [area] decision — who — (why)`
 
+- 2026-11-25 — [upper] The brother's suite is reorganised: the bedroom moves to the living-room side with its door straight off the hall; the walk-in closet and the bath go in a strip along the BBQ lounge wall (by the roof stair). Replaces the entry through the dressing room — me — (walking in through the wardrobe was odd; the closet and bath also buffer the bedroom from the lounge)
+- 2026-11-25 — [upper] The front balcony's corner planter is cut back to the house corner, so the wrap-around balcony is open round onto the side — me
 - 2026-11-25 — [site] The right boundary wall stays inside the lot, leaving 2.42 m for the right-hand car in the carport (between the column and the wall) — me — (accepted with the walls-and-gates proposal; wall heights still to confirm with the Câmara)
 - 2026-11-25 — [site] **Proposed by Claude, pending the family:** walls and gates. A 2.00 m street wall (basalt base, off-white render to 1.20 m, teak-tone slat screen above) and 2.20 m rendered neighbour walls. A 1.10 m self-closing hinged pedestrian gate at the carport's left end, in line with the house wall, plus a 4.70 m motorised telescopic sliding car gate that parks behind the street wall in front of the office. — Claude — (secure and private without a blank front; light and air for the parents' rooms and the light well; guests reach the door and the guest stair without crossing the cars' way in)
 

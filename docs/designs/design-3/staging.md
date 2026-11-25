@@ -84,10 +84,11 @@ staging:
     - { room: flex_room, type: wardrobe, box: [12.80, 3.78, 14.40, 4.38], facing: south }
     - { room: storage, type: shelving, box: [15.32, 0.40, 15.92, 3.40], facing: west }
     - { room: storage, type: cupboard, box: [14.52, 0.20, 15.10, 1.40], facing: east, note: "lockable cabinet (the owner's things while he is away)" }
-    - { room: brother_closet, type: wardrobe, box: [12.75, 5.82, 13.40, 6.70], facing: west }
-    - { room: brother_bath, type: shower, box: [14.72, 5.82, 15.92, 7.02], facing: north, glass: west }
-    - { room: brother_bath, type: vanity, box: [13.52, 5.82, 14.52, 6.32], facing: north, basins: 1 }
-    - { room: brother_bath, type: toilet, box: [15.22, 7.30, 15.92, 7.70], facing: west }
+    - { room: brother_closet, type: wardrobe, box: [13.42, 5.82, 14.02, 7.88], facing: west }
+    - { room: brother_closet, type: wardrobe, box: [12.52, 7.38, 13.42, 7.88], facing: south }
+    - { room: brother_bath, type: shower, box: [14.92, 5.82, 15.92, 7.02], facing: north, glass: west }
+    - { room: brother_bath, type: vanity, box: [14.14, 5.82, 14.84, 6.32], facing: north, basins: 1 }
+    - { room: brother_bath, type: toilet, box: [15.22, 7.20, 15.92, 7.60], facing: west }
     - { room: brother_bedroom, type: bed, box: [13.92, 8.90, 15.92, 10.50], facing: west, size: queen 1.60 x 2.00 }
     - { room: brother_bedroom, type: nightstand, box: [15.47, 8.40, 15.92, 8.85], facing: west }
     - { room: brother_bedroom, type: nightstand, box: [15.47, 10.55, 15.92, 11.00], facing: west }

@@ -97,16 +97,18 @@ staging:
     - { room: bedroom_4, type: nightstand, box: [10.42, 0.60, 10.82, 1.05], facing: east }
     - { room: bedroom_4, type: wardrobe, box: [11.80, 3.30, 13.62, 3.90], facing: south }
     - { room: bedroom_4, type: plant, box: [13.10, 0.30, 13.50, 0.70], facing: west }
-    - { room: main_closet, type: wardrobe, box: [7.70, 5.24, 8.30, 7.40], facing: west, note: "walk-through dressing room" }
-    - { room: main_bath, type: shower, box: [9.92, 5.24, 11.12, 6.64], facing: north, glass: west }
-    - { room: main_bath, type: vanity, box: [8.42, 5.24, 9.62, 5.79], facing: north, basins: 2 }
-    - { room: main_bath, type: toilet, box: [10.42, 6.75, 11.12, 7.15], facing: west }
-    - { room: main_bedroom, type: bed, box: [9.12, 8.40, 11.12, 10.20], facing: west, size: king 1.80 x 2.00 }
-    - { room: main_bedroom, type: nightstand, box: [10.67, 7.90, 11.12, 8.35], facing: west }
-    - { room: main_bedroom, type: nightstand, box: [10.67, 10.25, 11.12, 10.70], facing: west }
-    - { room: main_bedroom, type: tv_unit, box: [5.82, 8.40, 6.27, 10.20], facing: east }
-    - { room: main_bedroom, type: rug, box: [7.60, 8.20, 9.40, 10.40], facing: west }
-    - { room: main_bedroom, type: armchair, box: [6.60, 10.20, 7.40, 11.00], facing: south }
+    - { room: main_closet, type: wardrobe, box: [10.52, 5.24, 11.12, 7.64], facing: west, note: "walk-in closet" }
+    - { room: main_closet, type: wardrobe, box: [9.12, 5.24, 10.52, 5.84], facing: north }
+    - { room: main_closet, type: wardrobe, box: [9.12, 7.04, 10.52, 7.64], facing: south }
+    - { room: main_bath, type: vanity, box: [10.57, 7.86, 11.12, 9.26], facing: west, basins: 2 }
+    - { room: main_bath, type: shower, box: [9.92, 9.82, 11.12, 11.12], facing: west, glass: south }
+    - { room: main_bath, type: toilet, box: [9.22, 7.76, 9.62, 8.46], facing: north }
+    - { room: main_bedroom, type: bed, box: [6.90, 7.80, 9.00, 9.60], facing: west, size: king 1.80 x 2.00 }
+    - { room: main_bedroom, type: nightstand, box: [8.60, 7.35, 9.00, 7.75], facing: west }
+    - { room: main_bedroom, type: nightstand, box: [8.60, 9.65, 9.00, 10.05], facing: west }
+    - { room: main_bedroom, type: tv_unit, box: [5.82, 7.90, 6.27, 9.50], facing: east }
+    - { room: main_bedroom, type: rug, box: [6.50, 7.50, 8.20, 9.90], facing: west }
+    - { room: main_bedroom, type: plant, box: [5.85, 10.65, 6.20, 11.05], facing: east }
     - { room: bbq_lounge, type: outdoor_table, box: [13.20, 7.40, 15.60, 8.40], facing: south, seats: 8 }
     - { room: bbq_lounge, type: grill, box: [13.30, 10.72, 13.90, 11.32], facing: south, note: "portable (spec), beside the counter" }
     - { room: bbq_lounge, type: outdoor_sofa, box: [12.50, 9.40, 14.90, 10.20], facing: south }

@@ -8,6 +8,7 @@ Design 3 was proposed by Claude on 2026-11-24, when the owner asked for "a new d
 
 ## Carried over from Designs 1 and 2 (the family's settled needs)
 
+- 2026-11-25 — [upper] The brother's bedroom gets its own door off the hall, through a short entry that opens straight into the bedroom; the walk-in closet opens off the entry and the bath off the bedroom (the closet and bath get narrower: 1.50 and 1.78 m). Replaces the entry through the walk-in closet — me — (walking in through the closet was odd)
 - 2026-11-24 — [roof] Roof tap with a hose point for cleaning Saharan dust (bruma seca) off the panels — me — (carried over from Design 2)
 - 2026-11-24 — [roof] Solar water heating, electric backup — me — (carried over from Design 2)
 - 2026-11-24 — [parking] Two cars fully covered, side by side; a third car on the street; car doors must never touch — me — (carried over from Design 2)

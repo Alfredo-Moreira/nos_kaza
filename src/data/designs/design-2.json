@@ -1859,8 +1859,9 @@
           }
         },
         {
-          "id": "main_closet",
-          "name": "Back suite dressing room (entry from the hall)",
+          "id": "main_bedroom",
+          "name": "Back suite bedroom (garden view; door off the hall)",
+          "faces": "garden",
           "origin": {
             "value": [
               5.82,
@@ -1870,10 +1871,28 @@
           },
           "size": {
             "value": [
-              2.48,
-              2.16
+              3.18,
+              5.88
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "main_closet",
+          "name": "Back suite walk-in closet",
+          "origin": {
+            "value": [
+              9.12,
+              5.24
             ],
             "status": "settled"
+          },
+          "size": {
+            "value": [
+              2.0,
+              2.4
+            ],
+            "status": "proposed"
           }
         },
         {
@@ -1881,36 +1900,17 @@
           "name": "Back suite bath",
           "origin": {
             "value": [
-              8.42,
-              5.24
+              9.12,
+              7.76
             ],
             "status": "settled"
           },
           "size": {
             "value": [
-              2.7,
-              2.16
+              2.0,
+              3.36
             ],
-            "status": "settled"
-          }
-        },
-        {
-          "id": "main_bedroom",
-          "name": "Back suite bedroom (garden view; door to the BBQ lounge)",
-          "faces": "garden",
-          "origin": {
-            "value": [
-              5.82,
-              7.52
-            ],
-            "status": "settled"
-          },
-          "size": {
-            "value": [
-              5.3,
-              3.6
-            ],
-            "status": "settled"
+            "status": "proposed"
           }
         },
         {
@@ -2057,7 +2057,7 @@
             [
               13.15,
               -0.5,
-              15.2,
+              13.82,
               -0.1
             ]
           ],
@@ -2190,9 +2190,9 @@
             "status": "settled"
           },
           {
-            "room": "main_closet",
+            "room": "main_bedroom",
             "wall": "south",
-            "offset": 0.2,
+            "offset": 0.4,
             "type": "hinged",
             "swing": "in",
             "to": "hall",
@@ -2200,19 +2200,20 @@
           },
           {
             "room": "main_closet",
-            "wall": "north",
-            "offset": 0.2,
+            "wall": "west",
+            "offset": 0.8,
             "type": "pocket",
             "to": "main_bedroom",
-            "status": "settled"
+            "status": "proposed"
           },
           {
-            "room": "main_bedroom",
-            "wall": "south",
-            "offset": 3.0,
+            "room": "main_bath",
+            "wall": "west",
+            "offset": 2.36,
+            "width": 0.8,
             "type": "pocket",
-            "to": "main_bath",
-            "status": "settled"
+            "to": "main_bedroom",
+            "status": "proposed"
           },
           {
             "room": "hall",
@@ -2288,13 +2289,24 @@
           {
             "room": "main_bedroom",
             "wall": "north",
-            "offset": 1.45,
+            "offset": 0.4,
             "width": 2.4,
             "height": 2.5,
             "sill": 0.0,
             "type": "slider",
             "to": "balcony_back",
             "status": "settled"
+          },
+          {
+            "room": "main_bath",
+            "wall": "north",
+            "offset": 0.4,
+            "width": 1.2,
+            "height": 0.6,
+            "sill": 1.6,
+            "type": "frosted_strip",
+            "to": "balcony_back",
+            "status": "proposed"
           }
         ],
         "mechanical_extract": {
@@ -2512,12 +2524,12 @@
         "centers": {
           "value": [
             [
-              8.36,
-              7.46
+              9.06,
+              7.7
             ],
             [
-              10.4,
-              7.46
+              9.06,
+              10.36
             ]
           ],
           "status": "proposed"
@@ -2592,9 +2604,9 @@
       "kit_enclosure": {
         "value": [
           5.95,
-          6.76,
+          6.95,
           11.05,
-          10.3
+          11.08
         ],
         "status": "proposed"
       },
@@ -2622,7 +2634,7 @@
         }
       },
       "skylights": {
-        "value": "dressing room and back-suite bath on the suite roof; shared bath on the front roof",
+        "value": "back-suite closet and bath on the suite roof; shared bath on the front roof",
         "status": "settled"
       },
       "insulation": {
@@ -3647,57 +3659,79 @@
         "room": "main_closet",
         "type": "wardrobe",
         "box": [
-          7.7,
+          10.52,
           5.24,
-          8.3,
-          7.4
+          11.12,
+          7.64
         ],
         "facing": "west",
-        "note": "walk-through dressing room"
+        "note": "walk-in closet"
+      },
+      {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          9.12,
+          5.24,
+          10.52,
+          5.84
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          9.12,
+          7.04,
+          10.52,
+          7.64
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "main_bath",
+        "type": "vanity",
+        "box": [
+          10.57,
+          7.86,
+          11.12,
+          9.26
+        ],
+        "facing": "west",
+        "basins": 2
       },
       {
         "room": "main_bath",
         "type": "shower",
         "box": [
           9.92,
-          5.24,
+          9.82,
           11.12,
-          6.64
+          11.12
         ],
-        "facing": "north",
-        "glass": "west"
-      },
-      {
-        "room": "main_bath",
-        "type": "vanity",
-        "box": [
-          8.42,
-          5.24,
-          9.62,
-          5.79
-        ],
-        "facing": "north",
-        "basins": 2
+        "facing": "west",
+        "glass": "south"
       },
       {
         "room": "main_bath",
         "type": "toilet",
         "box": [
-          10.42,
-          6.75,
-          11.12,
-          7.15
+          9.22,
+          7.76,
+          9.62,
+          8.46
         ],
-        "facing": "west"
+        "facing": "north"
       },
       {
         "room": "main_bedroom",
         "type": "bed",
         "box": [
-          9.12,
-          8.4,
-          11.12,
-          10.2
+          6.9,
+          7.8,
+          9.0,
+          9.6
         ],
         "facing": "west",
         "size": "king 1.80 x 2.00"
@@ -3706,10 +3740,10 @@
         "room": "main_bedroom",
         "type": "nightstand",
         "box": [
-          10.67,
-          7.9,
-          11.12,
-          8.35
+          8.6,
+          7.35,
+          9.0,
+          7.75
         ],
         "facing": "west"
       },
@@ -3717,10 +3751,10 @@
         "room": "main_bedroom",
         "type": "nightstand",
         "box": [
-          10.67,
-          10.25,
-          11.12,
-          10.7
+          8.6,
+          9.65,
+          9.0,
+          10.05
         ],
         "facing": "west"
       },
@@ -3729,9 +3763,9 @@
         "type": "tv_unit",
         "box": [
           5.82,
-          8.4,
+          7.9,
           6.27,
-          10.2
+          9.5
         ],
         "facing": "east"
       },
@@ -3739,23 +3773,23 @@
         "room": "main_bedroom",
         "type": "rug",
         "box": [
-          7.6,
+          6.5,
+          7.5,
           8.2,
-          9.4,
-          10.4
+          9.9
         ],
         "facing": "west"
       },
       {
         "room": "main_bedroom",
-        "type": "armchair",
+        "type": "plant",
         "box": [
-          6.6,
-          10.2,
-          7.4,
-          11.0
+          5.85,
+          10.65,
+          6.2,
+          11.05
         ],
-        "facing": "south"
+        "facing": "east"
       },
       {
         "room": "bbq_lounge",

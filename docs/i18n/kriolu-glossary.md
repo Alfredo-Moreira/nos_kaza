@@ -86,6 +86,7 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Hall, aisle, corridor | Koridor | | High | PC |
 | Aisle (under the garden) | Koridor (dibaxu di jardin) | | High | PC, MW |
 | Foyer | Entrada | | High | PC |
+| Brother's entry (into his bedroom) | Entrada di irmon | | Medium | PC (*entrada*, as Foyer) |
 | Walkway | Pasaji | *kaminhu* | Medium | PC (*kaminhu* = path) |
 | Stair | Skada | | High | PC |
 | Shared stair | Skada kumun | | High | PC |

@@ -1092,6 +1092,7 @@
             "office",
             "owner_bedroom",
             "owner_office",
+            "brother_entry",
             "brother_bedroom",
             "brother_closet",
             "brother_office",
@@ -1539,7 +1540,7 @@
           "status": "proposed"
         },
         "brother": {
-          "value": "brother_bedroom + brother_closet + brother_bath; brother_office at the front; flex room next to it",
+          "value": "brother_entry + brother_bedroom + brother_closet + brother_bath; brother_office at the front; flex room next to it",
           "occupant": "brother",
           "status": "proposed"
         }
@@ -1680,8 +1681,8 @@
           }
         },
         {
-          "id": "brother_closet",
-          "name": "Brother's walk-in closet",
+          "id": "brother_entry",
+          "name": "Brother's entry (the bedroom door)",
           "origin": {
             "value": [
               11.4,
@@ -1691,7 +1692,25 @@
           },
           "size": {
             "value": [
-              2.0,
+              1.0,
+              2.06
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "brother_closet",
+          "name": "Brother's walk-in closet",
+          "origin": {
+            "value": [
+              12.52,
+              5.82
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.5,
               2.06
             ],
             "status": "proposed"
@@ -1702,14 +1721,14 @@
           "name": "Brother's bath",
           "origin": {
             "value": [
-              13.52,
+              14.14,
               5.82
             ],
             "status": "proposed"
           },
           "size": {
             "value": [
-              2.4,
+              1.78,
               2.06
             ],
             "status": "proposed"
@@ -1971,28 +1990,39 @@
             "status": "proposed"
           },
           {
-            "room": "brother_closet",
+            "room": "brother_entry",
             "wall": "south",
-            "offset": 0.4,
+            "offset": 0.05,
             "type": "hinged",
             "swing": "in",
             "to": "hall",
+            "note": "the bedroom door",
             "status": "proposed"
           },
           {
-            "room": "brother_closet",
+            "room": "brother_entry",
             "wall": "north",
-            "offset": 0.4,
-            "type": "pocket",
+            "offset": 0.0,
+            "width": 1.0,
+            "height": 2.7,
+            "type": "opening",
             "to": "brother_bedroom",
             "status": "proposed"
           },
           {
-            "room": "brother_bath",
+            "room": "brother_closet",
             "wall": "west",
-            "offset": 1.0,
+            "offset": 0.6,
             "type": "pocket",
-            "to": "brother_closet",
+            "to": "brother_entry",
+            "status": "proposed"
+          },
+          {
+            "room": "brother_bath",
+            "wall": "north",
+            "offset": 0.1,
+            "type": "pocket",
+            "to": "brother_bedroom",
             "status": "proposed"
           },
           {
@@ -3575,18 +3605,29 @@
         "room": "brother_closet",
         "type": "wardrobe",
         "box": [
-          12.75,
+          13.42,
           5.82,
-          13.4,
-          6.7
+          14.02,
+          7.88
         ],
         "facing": "west"
+      },
+      {
+        "room": "brother_closet",
+        "type": "wardrobe",
+        "box": [
+          12.52,
+          7.38,
+          13.42,
+          7.88
+        ],
+        "facing": "south"
       },
       {
         "room": "brother_bath",
         "type": "shower",
         "box": [
-          14.72,
+          14.92,
           5.82,
           15.92,
           7.02
@@ -3598,9 +3639,9 @@
         "room": "brother_bath",
         "type": "vanity",
         "box": [
-          13.52,
+          14.14,
           5.82,
-          14.52,
+          14.84,
           6.32
         ],
         "facing": "north",
@@ -3611,9 +3652,9 @@
         "type": "toilet",
         "box": [
           15.22,
-          7.3,
+          7.2,
           15.92,
-          7.7
+          7.6
         ],
         "facing": "west"
       },

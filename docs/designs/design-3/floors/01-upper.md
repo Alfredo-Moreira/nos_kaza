@@ -19,7 +19,7 @@ The open stair arrives on a **gallery** that overlooks the double-height living 
   - lockable slat screens.
 - **The brother's wing (back right):**
   - a **bedroom** on the garden and the kintal (cross-ventilated);
-  - a **walk-in closet** from the gallery;
+  - a **private entry** off the hall, with the bedroom door: the bedroom is straight ahead, and the **walk-in closet** opens off the entry (revised 2026-11-25: before, the hall door led into the closet and you walked through it to the bedroom);
   - a **bath** stacked over the parents' bath.
 
   His **office** is at the front, on the street. The **flex room** next to it (3.00 × 4.18 m) is a playroom, gym or guest room today and a child's room later. The **shared bath** serves it, and the **storage** room (shelving and a lockable cabinet, also the owner's store while he is away) is beside it.
@@ -30,7 +30,7 @@ The open stair arrives on a **gallery** that overlooks the double-height living 
 ## Rooms
 
 - **Owner's wing:** bedroom 3.60 × 4.10 m, office 2.88 × 2.10 m, bath 2.88 × 1.88 m.
-- **Brother:** bedroom 4.52 × 3.12 m, walk-in closet 2.00 × 2.06 m, bath 2.40 × 2.06 m, office 4.20 × 2.62 m.
+- **Brother:** bedroom 4.52 × 3.12 m with a 1.00 × 2.06 m entry off the hall, walk-in closet 1.50 × 2.06 m, bath 1.78 × 2.06 m (shower room, entered from the bedroom), office 4.20 × 2.62 m.
 - **Flex room** 3.00 × 4.18 m; **storage** 1.40 × 4.18 m; **shared bath** 2.00 × 1.44 m (shower room); **linen** cupboard 0.96 × 1.44 m.
 - **Gallery and hall** 1.20 m wide, widening to 2.30 m at the kintal nook.
 - **Open to below:** the living room, 6.60 × 5.42 m.
@@ -44,10 +44,10 @@ Facing the house from the street; distances on the right are from the house fron
 │                      │ │            │ │  BROTHER'S BEDROOM   │ o │
 │ S   OPEN TO BELOW    │ │  KINTAL    │ │  4.52 x 3.12         │ u │
 │ T   (living room)    │ │  (open to  │ │  (garden + kintal)   │ t │
-│ A                    │ │   the sky) │ ├──────────┬───────────┤ d │   7.88
-│ I   gallery guard    │ │            │ │ WALK-IN  │ BROTHER'S │ o │
-│ R ↓ ─ ─ ─ ─ ─ ─ ─ ─ ─│ └────────────┘ │ CLOSET   │ BATH      │ o │
-│        GALLERY  ·  nook (window to the kintal)  ├──────────┴───────────┤ r │   5.70
+│ A                    │ │   the sky) │ │    ┌───────┬─────────┤ d │   7.88
+│ I   gallery guard    │ │            │ │  ↑ │WALK-IN│BROTHER'S│ o │
+│ R ↓ ─ ─ ─ ─ ─ ─ ─ ─ ─│ └────────────┘ │ IN │CLOSET │  BATH   │ o │
+│        GALLERY  ·  nook (window to the kintal)  ├─▲──┴───────┴─────────┤ r │   5.70
 │ ═ owner's door      ▲                 HALL                ◄ glass door ► │   landing
 ├────────────┬─────────┤  ┌──────┬───┐  ├────────────┬────────┤ s │   4.38
 │  OWNER'S   │ OWNER'S │  │SHARED│ L │  │  FLEX ROOM │STORAGE │ t │
@@ -68,7 +68,7 @@ open_to_below: { value: { x: [0.20, 6.80], y: [5.70, 11.12] }, status: proposed 
 floor_openings: { value: [{ x: [16.12, 17.32], y: [-1.50, 3.46] }], status: proposed }   # where the outdoor stair from the street comes up to the landing
 wings:
   owner: { value: "owner_bedroom + owner_office + owner_bath behind one lockable door off the gallery", occupant: owner, status: proposed }
-  brother: { value: "brother_bedroom + brother_closet + brother_bath; brother_office at the front; flex room next to it", occupant: brother, status: proposed }
+  brother: { value: "brother_entry + brother_bedroom + brother_closet + brother_bath; brother_office at the front; flex room next to it", occupant: brother, status: proposed }
 away_mode: { value: "keypad lock (codes for family and cleaners), remote water shut-off for the wing, dehumidifier schedule, own split AC left off, lockable slat screens", status: proposed }
 rooms:   # origin = interior SW corner, size = [width_x, depth_y]
   - { id: owner_bedroom, name: "Owner's bedroom (lockable wing)", faces: street, origin: { value: [0.20, 0.20], status: proposed }, size: { value: [3.60, 4.10], status: proposed } }
@@ -78,8 +78,9 @@ rooms:   # origin = interior SW corner, size = [width_x, depth_y]
   - { id: shared_bath, name: "Shared bath (flex room, guests)", origin: { value: [7.00, 2.94], status: proposed }, size: { value: [2.00, 1.44], status: proposed } }
   - { id: flex_room, name: "Flex room (playroom, gym or guest room; a child's room later)", faces: street, origin: { value: [11.40, 0.20], status: proposed }, size: { value: [3.00, 4.18], status: proposed } }
   - { id: storage, name: "Storage (shelving, lockable cabinet)", origin: { value: [14.52, 0.20], status: proposed }, size: { value: [1.40, 4.18], status: proposed } }
-  - { id: brother_closet, name: Brother's walk-in closet, origin: { value: [11.40, 5.82], status: proposed }, size: { value: [2.00, 2.06], status: proposed } }
-  - { id: brother_bath, name: Brother's bath, origin: { value: [13.52, 5.82], status: proposed }, size: { value: [2.40, 2.06], status: proposed } }
+  - { id: brother_entry, name: Brother's entry (the bedroom door), origin: { value: [11.40, 5.82], status: proposed }, size: { value: [1.00, 2.06], status: proposed } }   # 2026-11-25: the bedroom is reached straight from the hall, not through the closet
+  - { id: brother_closet, name: Brother's walk-in closet, origin: { value: [12.52, 5.82], status: proposed }, size: { value: [1.50, 2.06], status: proposed } }
+  - { id: brother_bath, name: Brother's bath, origin: { value: [14.14, 5.82], status: proposed }, size: { value: [1.78, 2.06], status: proposed } }   # still over the parents' bath
   - { id: brother_bedroom, name: Brother's bedroom, faces: [garden, courtyard], origin: { value: [11.40, 8.00], status: proposed }, size: { value: [4.52, 3.12], status: proposed } }
   - { id: hall, name: "Gallery, nook and hall", polygon: { value: "remainder of x 0.20-15.92, y 2.94-6.80", status: proposed } }
   - { id: guest_stair, name: "Outdoor stair and upper landing", outdoor: true, origin: { value: [16.12, -1.50], status: proposed }, size: { value: [1.20, 12.82], status: proposed } }
@@ -107,9 +108,10 @@ doors:   # wall = side of the named room; offset from that wall's west/south end
     - { room: shared_bath, wall: east, offset: 0.50, type: pocket, to: hall, status: proposed }
     - { room: flex_room, wall: north, offset: 0.30, type: hinged, swing: in, to: hall, status: proposed }
     - { room: storage, wall: north, offset: 0.25, type: hinged, swing: in, to: hall, status: proposed }
-    - { room: brother_closet, wall: south, offset: 0.40, type: hinged, swing: in, to: hall, status: proposed }
-    - { room: brother_closet, wall: north, offset: 0.40, type: pocket, to: brother_bedroom, status: proposed }
-    - { room: brother_bath, wall: west, offset: 1.00, type: pocket, to: brother_closet, status: proposed }
+    - { room: brother_entry, wall: south, offset: 0.05, type: hinged, swing: in, to: hall, note: "the bedroom door", status: proposed }
+    - { room: brother_entry, wall: north, offset: 0.00, width: 1.00, height: 2.70, type: opening, to: brother_bedroom, status: proposed }
+    - { room: brother_closet, wall: west, offset: 0.60, type: pocket, to: brother_entry, status: proposed }
+    - { room: brother_bath, wall: north, offset: 0.10, type: pocket, to: brother_bedroom, status: proposed }
     - { room: hall, wall: east, offset: 1.66, width: 1.00, type: glass_door, to: guest_stair, note: "lockable; the family's way to the roof terrace", status: proposed }
 windows:
   front_back: { value: "floor-to-ceiling sliders onto the loggia; slat panels outside", status: proposed }

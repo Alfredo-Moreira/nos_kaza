@@ -9,7 +9,7 @@ There is no stair from inside the house. The outdoor stair rises from the BBQ lo
 - **Living-room roof**: a single slope **falling toward the garden**, which makes the vaulted ceiling inside: about 7.5 m high at the gallery and 5.9 m at the garden glass. Rain runs to a gutter over the deck and feeds the planters.
 - **Flat roof over the street-side rooms**: 16 solar panels in low-tilt rows with 0.60 m cleaning paths, kept clear of the shared-bath skylight, and at its right end the **solar water heating**: two collectors and a 300 L hot-water tank (electric backup), gravity-fed like the cold water.
 - **Solar pergola over the BBQ lounge**: 12 panels form the pergola's roof, shading the lounge; the strip over the roof stair stays open. With the front roof that is **28 panels**, meeting the 27 target whichever way north is.
-- **Flat roof over the back suite**: the two 2000 L tanks over the suite's walls, a small lockable pump box for the booster pump, two multi-split AC outdoor units behind a bronze louvre screen, the Starlink mast, and the dressing room and bath skylights.
+- **Flat roof over the back suite**: the two 2000 L tanks over the suite's walls, a small lockable pump box for the booster pump, two multi-split AC outdoor units behind a bronze louvre screen, the Starlink mast, and the back suite's closet and bath skylights.
 - **Sloped roof panels**: up to about 8 more, if it faces the sun (decided once true north is known).
 - **Keeping the panels clean**: Saharan dust (*bruma seca*) settles in the dry season, so there is a **roof tap** fed from the tanks with a hose point, and every panel row is reachable along the 0.60 m paths.
 - **Starlink**: one dish for now. The family may need more than one, so there is room for a second mast.
@@ -71,7 +71,7 @@ water_tanks:
   volumes_l: { value: [2000, 2000], status: settled }
   position: { value: "flat roof over the back suite, over its walls, beside the stair top", status: settled }
   booster_pump: { value: "small lockable pump box beside the tanks", status: settled }
-  centers: { value: [[8.36, 7.46], [10.40, 7.46]], status: proposed }   # over the suite's dressing/bedroom and bath/bedroom walls; stair arrival kept clear
+  centers: { value: [[9.06, 7.70], [9.06, 10.36]], status: proposed }   # revised 2026-11-25: on the wall between the back suite's bedroom and its closet and bath (the first where the closet/bath wall meets it), clear of both skylights and the stair arrival
 hot_water:
   system: { value: "solar water heating: 2 collectors + 300 L tank, electric backup; gravity-fed", status: settled }
   collectors: { value: [[11.25, 0.70, 12.25, 2.70], [12.30, 0.70, 13.30, 2.70]], status: proposed }
@@ -81,13 +81,13 @@ maintenance:
   cleaning_paths: { value: "0.60 m between panel rows", status: settled }
 ac_outdoor_units: { value: "two multi-split units (one per floor) behind a bronze louvre screen beside the tanks; condensate to the gutters", status: settled }
 ac_boxes: { value: [[6.20, 8.60, 7.10, 9.00], [6.20, 9.40, 7.10, 9.80]], status: proposed }
-kit_enclosure: { value: [5.95, 6.76, 11.05, 10.30], status: proposed }   # louvre screen around tanks and AC units
+kit_enclosure: { value: [5.95, 6.95, 11.05, 11.08], status: proposed }   # louvre screen around tanks, AC units and the Starlink mast (the bath skylight inside it; the closet skylight just outside)
 starlink:
   dishes: { value: 1, status: proposed }   # may need more than one; decide after living with one
   position: { value: "short mast on the flat roof over the back suite, near the tanks; room for a second mast", status: settled }
   masts: { value: [[10.60, 9.80]], status: proposed }
   router: { value: "upstairs hall", status: settled }
-skylights: { value: "dressing room and back-suite bath on the suite roof; shared bath on the front roof", status: settled }
+skylights: { value: "back-suite closet and bath on the suite roof; shared bath on the front roof", status: settled }
 insulation: { value: "rigid insulation + white reflective waterproof membrane (cool roof)", status: settled }
 rainwater: { value: "first-flush filter -> greywater tank + planters, as Design 1", status: settled }
 ```

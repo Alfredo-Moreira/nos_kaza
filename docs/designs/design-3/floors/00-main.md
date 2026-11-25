@@ -119,7 +119,7 @@ windows:
   mechanical_extract: { value: [main_bath, guest_wc, pantry, utility], status: proposed }
 finishes:
   value: { value: "light stone-look porcelain in the living areas, kitchen, baths and kintal; wood-look porcelain in the parents' bedroom, closet and office; smooth warm-white lime plaster", status: proposed }
-  floor_private: { value: "wood-look porcelain", rooms: [main_bedroom, main_closet, office, owner_bedroom, owner_office, brother_bedroom, brother_closet, brother_office, flex_room, entertainment], status: proposed }
+  floor_private: { value: "wood-look porcelain", rooms: [main_bedroom, main_closet, office, owner_bedroom, owner_office, brother_entry, brother_bedroom, brother_closet, brother_office, flex_room, entertainment], status: proposed }
 cooling:
   ceiling_fans: { value: [living, kitchen, main_bedroom, office], status: proposed }
   split_ac: { value: [main_bedroom, office], outdoor_units: roof, status: proposed }
