@@ -450,7 +450,7 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
       ))}
       {labels && labelled.map((r) => {
         const b = (r.box ?? r.region)!;
-        const cx = px((b[0] + b[2]) / 2), cy = py((b[1] + b[3]) / 2);
+        const cx = px(r.labelAt?.[0] ?? (b[0] + b[2]) / 2), cy = py(r.labelAt?.[1] ?? (b[1] + b[3]) / 2);
         const wide = (b[2] - b[0]) * S > 70;
         const name = fitName(t(`rooms.${r.id}`), (b[2] - b[0]) * S);
         const lift = ((name.lines.length - 1) * name.line) / 2; // keeps a two-line name centred

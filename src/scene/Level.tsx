@@ -80,7 +80,8 @@ export function Level({ model, next, mats, review, labels, furniture }: Props) {
     () =>
       labelled.map((r) => {
         const b = (r.box ?? r.region)!;
-        return { id: r.id, text: t(`rooms.${r.id}`), at: [(b[0] + b[2]) / 2, 0.4, -(b[1] + b[3]) / 2] };
+        const [x, y] = r.labelAt ?? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+        return { id: r.id, text: t(`rooms.${r.id}`), at: [x, 0.4, -y] };
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [model, t],

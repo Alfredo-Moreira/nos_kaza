@@ -1,0 +1,4687 @@
+{
+  "generated_from": "docs/designs/design-4 (run .claude/skills/build-house/scripts/export_spec.py)",
+  "conventions": "docs/designs/README.md",
+  "design": {
+    "id": "design-4",
+    "name": "Ribera",
+    "summary": "Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces",
+    "stage": "ready"
+  },
+  "overview": {
+    "design": {
+      "id": "design-4",
+      "name": {
+        "value": "Ribera",
+        "status": "proposed"
+      },
+      "summary": {
+        "value": "Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces",
+        "status": "proposed"
+      },
+      "stage": {
+        "value": "ready",
+        "status": "settled"
+      }
+    },
+    "site": {
+      "location": {
+        "value": "Cidadela, Praia, Santiago, Cape Verde",
+        "status": "settled"
+      },
+      "lot_size": {
+        "value": [
+          17.32,
+          17.32
+        ],
+        "status": "settled"
+      },
+      "lot_origin": {
+        "value": [
+          0.0,
+          -1.5
+        ],
+        "status": "proposed"
+      },
+      "front_strip": {
+        "value": 1.5,
+        "status": "proposed"
+      },
+      "north_angle": {
+        "value": 0,
+        "status": "proposed"
+      },
+      "slope": {
+        "value": "flat",
+        "status": "settled"
+      },
+      "street_side": {
+        "value": "south",
+        "status": "settled"
+      },
+      "neighbours": {
+        "value": [
+          "east",
+          "west",
+          "north"
+        ],
+        "status": "settled"
+      },
+      "street_traffic": {
+        "value": "quiet",
+        "status": "settled"
+      }
+    },
+    "footprint": {
+      "rule": {
+        "value": "full width between the side boundaries, carport under the front left; 4.50 m rear garden across the whole back",
+        "status": "proposed"
+      },
+      "polygon": {
+        "value": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            17.32,
+            0.0
+          ],
+          [
+            17.32,
+            11.32
+          ],
+          [
+            0.0,
+            11.32
+          ]
+        ],
+        "status": "proposed"
+      },
+      "building_depth": {
+        "value": 11.32,
+        "status": "proposed"
+      },
+      "rear_garden_depth": {
+        "value": 4.5,
+        "status": "settled"
+      },
+      "coverage_m2": {
+        "value": 196,
+        "status": "proposed"
+      },
+      "gross_area_m2": {
+        "value": 510,
+        "status": "proposed"
+      }
+    },
+    "structure": {
+      "system": {
+        "value": "reinforced concrete frame, block infill; three bays across the lot (6.80, 4.40, 6.12 m); a waterproofed concrete box below ground",
+        "status": "proposed"
+      },
+      "exterior_wall": {
+        "value": 0.2,
+        "status": "proposed"
+      },
+      "interior_wall": {
+        "value": 0.12,
+        "status": "proposed"
+      },
+      "slab": {
+        "value": 0.2,
+        "status": "proposed"
+      },
+      "floor_to_floor": {
+        "value": 3.2,
+        "status": "proposed"
+      },
+      "basement_floor_to_floor": {
+        "value": 3.0,
+        "status": "proposed"
+      },
+      "ceiling_clear": {
+        "value": 2.7,
+        "status": "proposed"
+      },
+      "main_floor_raise": {
+        "value": 0.15,
+        "status": "proposed"
+      },
+      "carport_span": {
+        "value": "6.80 m deep beam in the upper floor's front and back walls; one corner column; no column between the cars",
+        "status": "proposed"
+      },
+      "basement": {
+        "value": "under the whole house except the carport; retaining walls against the neighbours' foundations need the engineer's design",
+        "status": "proposed"
+      }
+    },
+    "roof": {
+      "type": {
+        "value": "flat roof terrace over the upper floor; a single slope over the double-height living room; a solar canopy over the BBQ lounge; a flat service roof over the pavilion",
+        "status": "proposed"
+      },
+      "use": {
+        "value": "social (BBQ lounge, sun terrace, roof garden) and service (tanks, solar water heating, AC, Starlink)",
+        "status": "proposed"
+      },
+      "access": {
+        "value": "the outdoor guest stair from the street gate; the family joins it from the upper-floor landing through a lockable glass door",
+        "status": "proposed"
+      }
+    },
+    "floors": [
+      {
+        "level": -1,
+        "name": "basement",
+        "occupant": "shared",
+        "file": "floors/-1-basement.md",
+        "status": "proposed"
+      },
+      {
+        "level": 0,
+        "name": "main",
+        "occupant": "parents",
+        "file": "floors/00-main.md",
+        "status": "proposed"
+      },
+      {
+        "level": 1,
+        "name": "upper",
+        "occupant": "brother, owner and guests",
+        "file": "floors/01-upper.md",
+        "status": "proposed"
+      },
+      {
+        "level": 2,
+        "name": "terrace",
+        "occupant": "shared",
+        "file": "floors/02-terrace.md",
+        "status": "proposed"
+      },
+      {
+        "level": "roof",
+        "name": "roof",
+        "occupant": "shared",
+        "file": "floors/03-roof.md",
+        "status": "proposed"
+      }
+    ],
+    "program": {
+      "units": {
+        "value": "one family house; the owner's suite locks",
+        "status": "proposed"
+      },
+      "courtyard": {
+        "value": false,
+        "status": "settled"
+      },
+      "sunken_garden": {
+        "value": false,
+        "status": "settled"
+      },
+      "basement_rooms": {
+        "value": [
+          "office_1",
+          "office_2",
+          "flex_room",
+          "entertainment",
+          "storage",
+          "cellar",
+          "basement_bath",
+          "pump_room",
+          "battery_room",
+          "store"
+        ],
+        "status": "proposed"
+      },
+      "basement_offices": {
+        "value": 2,
+        "status": "settled"
+      },
+      "main_floor_rooms": {
+        "value": [
+          "living_double_height",
+          "kitchen",
+          "dining",
+          "pantry",
+          "laundry",
+          "guest_wc",
+          "parents_suite_with_walk_in_closet",
+          "parents_office"
+        ],
+        "status": "proposed"
+      },
+      "kitchen": {
+        "value": "no kintal: the living room runs straight to the parents' bedroom wall, and the kitchen is on that wall; the dining room where the kitchen was, with the table running north-south",
+        "status": "settled"
+      },
+      "upper_floor_rooms": {
+        "value": [
+          "owner_suite",
+          "brother_suite",
+          "bedroom_3",
+          "bedroom_4",
+          "shared_bath",
+          "storage",
+          "linen"
+        ],
+        "status": "proposed"
+      },
+      "roof_terrace": {
+        "value": [
+          "bbq_lounge_under_solar_canopy",
+          "sun_terrace",
+          "roof_garden",
+          "lounge_store",
+          "lounge_wc"
+        ],
+        "status": "proposed"
+      },
+      "internal_stair": {
+        "value": "one open straight stair along the west party wall inside the double-height living room, basement to upper floor",
+        "status": "proposed"
+      },
+      "guest_stair": {
+        "value": "outdoor, along the east boundary: gate -> landing on the upper floor -> BBQ lounge; the family joins at the landing",
+        "status": "proposed"
+      },
+      "lift": {
+        "value": false,
+        "status": "settled"
+      },
+      "laundry": {
+        "value": "main floor, next to the kitchen",
+        "status": "proposed"
+      },
+      "garden": {
+        "value": "a 2.00 m step-free deck across the whole back, then the lawn; fruit trees in a long deep planter along the back wall",
+        "status": "proposed"
+      }
+    },
+    "parking": {
+      "level": {
+        "value": "ground",
+        "status": "proposed"
+      },
+      "arrangement": {
+        "value": "two cars side by side in a carport under the front left of the house; a third car on the street",
+        "status": "proposed"
+      },
+      "cars": {
+        "value": 2,
+        "status": "settled"
+      },
+      "street_parking": {
+        "value": "third car",
+        "status": "settled"
+      },
+      "bay": {
+        "value": {
+          "x": [
+            0.0,
+            6.8
+          ],
+          "y": [
+            -1.5,
+            4.3
+          ]
+        },
+        "status": "proposed"
+      },
+      "cover": {
+        "value": "fully covered by the upper floor and its loggia",
+        "status": "proposed"
+      },
+      "columns": {
+        "value": [
+          [
+            0.0,
+            0.0,
+            0.3,
+            0.3
+          ]
+        ],
+        "status": "proposed"
+      },
+      "door_clearance": {
+        "value": "0.95 m beside car A, 1.15 m between the cars, 0.70 m beside car B",
+        "status": "proposed"
+      },
+      "gate": {
+        "value": "sliding teak-tone slat gate at the street line",
+        "status": "proposed"
+      }
+    },
+    "site_walls": {
+      "street": {
+        "value": {
+          "height": 1.85,
+          "style": "dark basalt plinth with a teak-tone slat veil in a dark bronze frame on it",
+          "base_height": 0.6,
+          "screen": {
+            "from": 0.6,
+            "style": "teak-tone slats, dark bronze frame"
+          }
+        },
+        "status": "proposed"
+      },
+      "boundary": {
+        "value": {
+          "height": 2.4,
+          "style": "warm off-white lime render on a 0.60 m dark basalt base, dark bronze coping"
+        },
+        "status": "proposed"
+      },
+      "thickness": {
+        "value": 0.2,
+        "status": "proposed"
+      },
+      "piers": {
+        "value": [
+          {
+            "id": "address_pier",
+            "side": "south",
+            "from": 0.2,
+            "to": 0.6,
+            "height": 1.85,
+            "style": "basalt; house number, intercom with camera, letterbox, electricity and water meter niches"
+          },
+          {
+            "id": "car_gate_pier",
+            "side": "south",
+            "from": 6.8,
+            "to": 7.2,
+            "height": 1.85,
+            "style": "basalt; the car gate slides behind it; cistern fill point beside it"
+          },
+          {
+            "id": "guest_pier",
+            "side": "south",
+            "from": 15.72,
+            "to": 16.12,
+            "height": 1.85,
+            "style": "basalt; second intercom station; the guest gate slides behind it"
+          }
+        ],
+        "status": "proposed"
+      },
+      "gates": {
+        "value": [
+          {
+            "id": "car_gate",
+            "side": "south",
+            "from": 0.6,
+            "to": 6.8,
+            "height": 1.85,
+            "type": "sliding",
+            "parks": [
+              6.8,
+              13.2
+            ],
+            "style": "teak-tone slats in a dark bronze frame, motorised",
+            "slides_to": "east, behind the street veil",
+            "wicket": {
+              "from": 3.0,
+              "to": 4.05,
+              "type": "hinged",
+              "swing": "in",
+              "latch_height": 1.5,
+              "note": "walk-in door over the aisle between the cars, to the front door"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "guest_gate",
+            "side": "south",
+            "from": 16.12,
+            "to": 17.12,
+            "height": 2.4,
+            "type": "sliding",
+            "parks": [
+              14.92,
+              16.12
+            ],
+            "style": "teak-tone slats in a dark bronze frame",
+            "slides_to": "west, behind the guest pier",
+            "note": "foot of the outdoor stair; self-closing, keypad and intercom",
+            "status": "proposed"
+          }
+        ],
+        "status": "proposed"
+      }
+    },
+    "water": {
+      "cistern_volume_m3": {
+        "value": 20,
+        "status": "settled"
+      },
+      "cistern": {
+        "value": "buried tank under the basement pump room; filled by the water truck through a short pipe from the street wall; pump right above it",
+        "status": "proposed"
+      },
+      "rooftop_tanks_l": {
+        "value": [
+          2000,
+          2000
+        ],
+        "status": "proposed"
+      },
+      "booster_pump": {
+        "value": "small booster on the roof for the upper floor showers",
+        "status": "proposed"
+      },
+      "greywater": {
+        "value": "showers, basins, washing machine -> 1500 L tank in the basement pump room -> daily drip in the planters; kitchen to the sewer",
+        "status": "proposed"
+      },
+      "rainwater": {
+        "value": "canopy, terraces and roofs -> first-flush filter -> greywater tank and planters; overflow to the street network",
+        "status": "proposed"
+      }
+    },
+    "energy": {
+      "solar_panels": {
+        "value": "30 on the solar canopy over the BBQ lounge (~13.5 kWp at 450 W); target 27 met whichever way north is",
+        "status": "proposed"
+      },
+      "batteries": {
+        "value": "24 h backup in the basement battery room, under the parents' office (dry): fire door, own ventilation",
+        "status": "proposed"
+      },
+      "hot_water": {
+        "value": "solar water heating on the pavilion roof: 2 collectors + 300 L, electric backup",
+        "status": "proposed"
+      },
+      "starlink": {
+        "value": "one dish on the pavilion roof; room for a second",
+        "status": "proposed"
+      },
+      "cooling": {
+        "value": "cross-ventilation between the garden glass, the kitchen doors and the high east glass; ceiling fans; split AC in the bedrooms, offices, flex room and entertainment room; mechanical ventilation in the basement",
+        "status": "proposed"
+      }
+    },
+    "climate": {
+      "strategy": {
+        "value": "big glass on the garden; opening top panes in the double-height glass, including the high east glass over the kitchen; solar canopy shading the roof; deep slatted loggia on the street; the basement's earth-cooled rooms; cool white roof membrane",
+        "status": "proposed"
+      }
+    },
+    "style": {
+      "concept": {
+        "value": "warm modern: lime-white body on a dark basalt base, a deep loggia behind teak-tone slats, a floating solar canopy, a full-width garden under a pergola",
+        "status": "proposed"
+      },
+      "exterior_materials": {
+        "value": [
+          "lime / mineral render, warm off-white",
+          "dark basalt base and planters",
+          "teak-tone composite slats (aluminium core)",
+          "dark bronze aluminium frames",
+          "solid rendered 1.30 m guards"
+        ],
+        "status": "settled"
+      },
+      "palette": {
+        "value": [
+          "warm off-white render",
+          "dark charcoal basalt",
+          "teak-tone composite",
+          "dark bronze frames",
+          "planter green"
+        ],
+        "status": "settled"
+      }
+    }
+  },
+  "levels": [
+    {
+      "level": -1,
+      "ffl_above_street": {
+        "value": -2.85,
+        "status": "proposed"
+      },
+      "floor_to_floor": {
+        "value": 3.0,
+        "status": "proposed"
+      },
+      "ceiling_height": {
+        "value": 2.7,
+        "status": "proposed"
+      },
+      "extent": {
+        "value": "under the house, not under the carport",
+        "status": "proposed"
+      },
+      "finish": {
+        "value": "finished floor: offices, entertainment room, flex room, storage, shower room; wet and dry service rooms",
+        "status": "proposed"
+      },
+      "rooms": [
+        {
+          "id": "entertainment",
+          "name": "Entertainment room (projector, snack bar, sofa bed)",
+          "origin": {
+            "value": [
+              0.2,
+              4.5
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              6.6,
+              6.62
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "flex_room",
+          "name": "Flex room (gym, playroom)",
+          "origin": {
+            "value": [
+              7.0,
+              7.54
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              4.2,
+              3.58
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "office_1",
+          "name": "Office 1 (the brother's)",
+          "origin": {
+            "value": [
+              11.4,
+              7.54
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.8,
+              3.58
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "office_2",
+          "name": "Office 2 (the owner's)",
+          "origin": {
+            "value": [
+              14.32,
+              7.54
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.8,
+              3.58
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "storage",
+          "name": "Storage (shelving, pantry overflow, lockable cabinet)",
+          "origin": {
+            "value": [
+              7.0,
+              3.42
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.88,
+              2.78
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "cellar",
+          "name": "Cellar (drinks; cool and dark)",
+          "origin": {
+            "value": [
+              11.4,
+              4.62
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.8,
+              1.58
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "basement_bath",
+          "name": "Shower room (gym and guests; small sewage pump)",
+          "origin": {
+            "value": [
+              14.32,
+              3.42
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.8,
+              2.78
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "pump_room",
+          "name": "Pump room (pump, booster, greywater tank + filter; cistern hatch)",
+          "origin": {
+            "value": [
+              7.0,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              4.2,
+              3.1
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "store",
+          "name": "Store (cleaning things, sump pump)",
+          "origin": {
+            "value": [
+              11.4,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.2,
+              3.1
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "battery_room",
+          "name": "Battery room (batteries, inverter, main panel; dry, fire-rated, ventilated)",
+          "origin": {
+            "value": [
+              12.72,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              3.2,
+              3.1
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "hall",
+          "name": "Hall",
+          "polygon": {
+            "value": "remainder of x 7.00-17.12, y 3.42-7.42",
+            "status": "proposed"
+          },
+          "label_at": [
+            12.6,
+            6.87
+          ]
+        }
+      ],
+      "cistern": {
+        "volume_m3": {
+          "value": 20,
+          "status": "settled"
+        },
+        "level": {
+          "value": "buried tank under the pump room",
+          "status": "proposed"
+        },
+        "tank": {
+          "value": {
+            "box": [
+              7.2,
+              0.4,
+              11.0,
+              3.1
+            ],
+            "depth": 1.95
+          },
+          "status": "proposed"
+        },
+        "access": {
+          "value": "hatch in the pump-room floor + ladder; fill pipe from the street wall for the water truck",
+          "status": "proposed"
+        }
+      },
+      "entertainment": {
+        "screen": {
+          "value": {
+            "wall": "east",
+            "width": 3.0,
+            "type": "projector screen (~130\")"
+          },
+          "status": "proposed"
+        },
+        "seating_distance": {
+          "value": 3.6,
+          "status": "proposed"
+        },
+        "windows": {
+          "value": false,
+          "status": "proposed"
+        },
+        "snack_bar": {
+          "value": "counter with a sink and a bar fridge by the door",
+          "status": "proposed"
+        },
+        "sofa_bed": {
+          "value": true,
+          "status": "proposed"
+        }
+      },
+      "daylight": {
+        "value": null,
+        "status": "open"
+      },
+      "services": {
+        "battery_room_under_dry_room": {
+          "value": true,
+          "status": "proposed"
+        },
+        "waterproofing": {
+          "value": "external tanking on all basement walls",
+          "status": "proposed"
+        },
+        "sump_pump": {
+          "value": "perimeter drain to a sump in the store",
+          "status": "proposed"
+        },
+        "ventilation": {
+          "value": "mechanical ventilation with dehumidification, whole floor",
+          "status": "proposed"
+        },
+        "sewage_pump": {
+          "value": "small pump for the shower room",
+          "status": "proposed"
+        },
+        "greywater_tank_l": {
+          "value": 1500,
+          "status": "proposed"
+        }
+      },
+      "doors": {
+        "defaults": {
+          "height": 2.1,
+          "width": 0.9,
+          "style": "flush, hidden frame, wall colour",
+          "status": "proposed"
+        },
+        "list": [
+          {
+            "room": "entertainment",
+            "wall": "east",
+            "offset": 1.92,
+            "type": "pocket",
+            "note": "sliding, keeps the room dark",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "flex_room",
+            "wall": "south",
+            "offset": 0.6,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "office_1",
+            "wall": "south",
+            "offset": 0.3,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "office_2",
+            "wall": "south",
+            "offset": 0.3,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "storage",
+            "wall": "east",
+            "offset": 0.4,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "cellar",
+            "wall": "south",
+            "offset": 0.95,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "basement_bath",
+            "wall": "north",
+            "offset": 1.7,
+            "type": "pocket",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "pump_room",
+            "wall": "north",
+            "offset": 3.1,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "store",
+            "wall": "north",
+            "offset": 0.15,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "battery_room",
+            "wall": "north",
+            "offset": 0.55,
+            "type": "fire_door",
+            "swing": "out",
+            "note": "fire-rated, self-closing",
+            "to": "hall",
+            "status": "proposed"
+          }
+        ]
+      },
+      "windows": {
+        "list": [],
+        "mechanical_extract": {
+          "value": [
+            "basement_bath",
+            "store",
+            "pump_room",
+            "battery_room"
+          ],
+          "status": "proposed"
+        }
+      },
+      "cooling": {
+        "split_ac": {
+          "value": [
+            "entertainment",
+            "office_1",
+            "office_2",
+            "flex_room"
+          ],
+          "outdoor_units": "roof",
+          "status": "proposed"
+        }
+      },
+      "stairs": [
+        {
+          "id": "main_stair",
+          "arrives": {
+            "value": "the basement flight, under the flight that goes up: 17 risers of 0.176, foot at y 10.18, x 0.20-1.40",
+            "status": "proposed"
+          },
+          "in_room": {
+            "value": "entertainment",
+            "status": "proposed"
+          }
+        }
+      ],
+      "source": "docs/designs/design-4/floors/-1-basement.md"
+    },
+    {
+      "level": 0,
+      "ffl_above_street": {
+        "value": 0.15,
+        "status": "proposed"
+      },
+      "floor_to_floor": {
+        "value": 3.2,
+        "status": "proposed"
+      },
+      "ceiling_height": {
+        "value": 2.7,
+        "status": "proposed"
+      },
+      "accessibility": {
+        "step_free": {
+          "value": true,
+          "status": "settled"
+        },
+        "carport_slope": {
+          "value": "the carport floor rises ~2.6 % from the street to the front door",
+          "status": "proposed"
+        },
+        "door_clear_width": {
+          "value": 0.9,
+          "status": "proposed"
+        },
+        "curbless_showers": {
+          "value": true,
+          "status": "proposed"
+        },
+        "grab_bar_blocking": {
+          "value": true,
+          "status": "proposed"
+        }
+      },
+      "double_height": {
+        "zone": {
+          "value": {
+            "x": [
+              0.2,
+              6.8
+            ],
+            "y": [
+              5.7,
+              11.12
+            ]
+          },
+          "status": "proposed"
+        },
+        "ceiling": {
+          "value": "slopes up from ~6.2 m at the garden glass to ~7.8 m at the gallery",
+          "status": "proposed"
+        },
+        "stack_ventilation": {
+          "value": "the top panes of the garden glass and of the high east glass open (top-hung, motorised) on still nights",
+          "status": "proposed"
+        }
+      },
+      "drains_through_ceiling_below": {
+        "value": [
+          "kitchen",
+          "laundry",
+          "guest_wc"
+        ],
+        "status": "proposed"
+      },
+      "rooms": [
+        {
+          "id": "living_room",
+          "name": "Living room (double height)",
+          "faces": "garden",
+          "origin": {
+            "value": [
+              0.2,
+              4.5
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              6.6,
+              6.62
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen (a run on the parents' bedroom wall, island)",
+          "faces": "garden",
+          "origin": {
+            "value": [
+              7.0,
+              7.0
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              4.2,
+              4.12
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "dining",
+          "name": "Dining room (where the kitchen was)",
+          "origin": {
+            "value": [
+              7.0,
+              2.52
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              4.2,
+              4.28
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "pantry",
+          "name": "Walk-in pantry",
+          "origin": {
+            "value": [
+              7.0,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.8,
+              2.2
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry (washer, dryer, sink, ironing)",
+          "origin": {
+            "value": [
+              8.92,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.28,
+              2.2
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "hall",
+          "name": "Parents' hall",
+          "origin": {
+            "value": [
+              11.4,
+              1.82
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.2,
+              5.58
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "guest_wc",
+          "name": "Guest WC",
+          "origin": {
+            "value": [
+              11.4,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.2,
+              1.5
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "office",
+          "name": "Parents' office / hobby room",
+          "faces": "street",
+          "origin": {
+            "value": [
+              12.72,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              3.2,
+              3.1
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "main_closet",
+          "name": "Parents' walk-in closet",
+          "origin": {
+            "value": [
+              12.72,
+              3.42
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.76,
+              3.98
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "main_bath",
+          "name": "Parents' bath (accessible: curbless shower, 2 basins, WC)",
+          "origin": {
+            "value": [
+              14.6,
+              3.66
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.52,
+              3.74
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "main_bedroom",
+          "name": "Parents' bedroom",
+          "faces": "garden",
+          "origin": {
+            "value": [
+              11.4,
+              7.52
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              5.72,
+              3.6
+            ],
+            "status": "proposed"
+          }
+        }
+      ],
+      "kitchen": {
+        "layout": {
+          "value": "a 4.12 m run on the wall shared with the parents' bedroom: tall units (fridge-freezer, oven tower, pantry cupboard), cooktop under a hood, dishwasher, deep drawers; a 1.00 x 2.40 m island running north-south with the sink and 3 stools; a full-height sideboard and coffee station in the dining room; the walk-in pantry",
+          "status": "proposed"
+        },
+        "sink": {
+          "value": "in the island, facing the living room",
+          "status": "proposed"
+        },
+        "hood_vent": {
+          "value": "ducted up through the kitchen's flat roof",
+          "status": "proposed"
+        },
+        "roof": {
+          "value": "single height under a flat cool roof; the living room's high east glass looks over it",
+          "status": "proposed"
+        },
+        "bedroom_wall": {
+          "value": "insulated double wall between the kitchen run and the parents' bedroom (sound, smells, plumbing)",
+          "status": "proposed"
+        },
+        "dining_seats": {
+          "value": 8,
+          "status": "proposed"
+        }
+      },
+      "fixtures": [
+        {
+          "type": "kitchen_counter",
+          "from": [
+            10.6,
+            7.0
+          ],
+          "to": [
+            11.2,
+            8.8
+          ],
+          "facing": "west",
+          "note": "tall units: fridge-freezer, oven tower, pantry cupboard",
+          "status": "proposed"
+        },
+        {
+          "type": "kitchen_counter",
+          "from": [
+            10.6,
+            8.8
+          ],
+          "to": [
+            11.2,
+            11.12
+          ],
+          "facing": "west",
+          "note": "cooktop under a hood, dishwasher, deep drawers",
+          "status": "proposed"
+        },
+        {
+          "type": "kitchen_island",
+          "from": [
+            8.4,
+            7.9
+          ],
+          "to": [
+            9.4,
+            10.3
+          ],
+          "facing": "west",
+          "seats": 3,
+          "note": "the sink, facing the living room; stools on the west side",
+          "status": "proposed"
+        },
+        {
+          "type": "kitchen_counter",
+          "from": [
+            10.6,
+            2.52
+          ],
+          "to": [
+            11.2,
+            4.8
+          ],
+          "facing": "west",
+          "note": "dining sideboard and coffee station: more cabinets",
+          "status": "proposed"
+        },
+        {
+          "type": "dining_table",
+          "center": [
+            8.7,
+            4.4
+          ],
+          "size": [
+            1.0,
+            2.4
+          ],
+          "facing": "east",
+          "seats": 8,
+          "note": "north-south, in line with the island",
+          "status": "proposed"
+        }
+      ],
+      "doors": {
+        "defaults": {
+          "height": 2.4,
+          "width": 0.9,
+          "style": "flush, hidden frame, wall colour",
+          "status": "proposed"
+        },
+        "list": [
+          {
+            "room": "living_room",
+            "wall": "south",
+            "offset": 4.4,
+            "width": 1.0,
+            "type": "front_entry",
+            "to": "carport",
+            "note": "front door at the back of the carport, under cover",
+            "status": "proposed"
+          },
+          {
+            "room": "kitchen",
+            "wall": "west",
+            "offset": 0.0,
+            "width": 4.12,
+            "height": 3.0,
+            "type": "opening",
+            "to": "living_room",
+            "note": "the kitchen is open to the living room",
+            "status": "proposed"
+          },
+          {
+            "room": "kitchen",
+            "wall": "south",
+            "offset": 0.0,
+            "width": 3.4,
+            "height": 3.0,
+            "type": "opening",
+            "to": "dining",
+            "note": "open to the dining room; the tall units end against a short wall",
+            "status": "proposed"
+          },
+          {
+            "room": "dining",
+            "wall": "west",
+            "offset": 1.98,
+            "width": 2.3,
+            "height": 3.0,
+            "type": "opening",
+            "to": "living_room",
+            "note": "dining open to the living room",
+            "status": "proposed"
+          },
+          {
+            "room": "pantry",
+            "wall": "north",
+            "offset": 0.45,
+            "type": "pocket",
+            "to": "dining",
+            "status": "proposed"
+          },
+          {
+            "room": "laundry",
+            "wall": "north",
+            "offset": 0.7,
+            "type": "pocket",
+            "to": "dining",
+            "status": "proposed"
+          },
+          {
+            "room": "dining",
+            "wall": "east",
+            "offset": 2.43,
+            "type": "pocket",
+            "to": "hall",
+            "note": "into the parents' wing",
+            "status": "proposed"
+          },
+          {
+            "room": "guest_wc",
+            "wall": "north",
+            "offset": 0.15,
+            "type": "pocket",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "office",
+            "wall": "west",
+            "offset": 2.0,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "main_bedroom",
+            "wall": "south",
+            "offset": 0.15,
+            "width": 1.0,
+            "type": "pocket",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "main_closet",
+            "wall": "north",
+            "offset": 0.4,
+            "type": "pocket",
+            "to": "main_bedroom",
+            "status": "proposed"
+          },
+          {
+            "room": "main_closet",
+            "wall": "east",
+            "offset": 2.8,
+            "type": "pocket",
+            "to": "main_bath",
+            "status": "proposed"
+          },
+          {
+            "room": "main_bath",
+            "wall": "north",
+            "offset": 0.8,
+            "width": 1.0,
+            "type": "pocket",
+            "to": "main_bedroom",
+            "note": "straight from the bed to the bath at night",
+            "status": "proposed"
+          }
+        ]
+      },
+      "windows": {
+        "glass": {
+          "value": "laminated solar-control glass, dark bronze marine-grade aluminium frames, insect and dust screens",
+          "status": "proposed"
+        },
+        "list": [
+          {
+            "room": "living_room",
+            "wall": "north",
+            "at_x": 1.6,
+            "width": 5.0,
+            "height": 5.9,
+            "sill": 0.0,
+            "type": "slider_wall",
+            "to": "rear_deck",
+            "note": "double height: sliding below, top panes open for stack ventilation",
+            "status": "proposed"
+          },
+          {
+            "room": "living_room",
+            "wall": "east",
+            "at_y": 7.2,
+            "width": 3.7,
+            "height": 2.5,
+            "sill": 3.4,
+            "type": "window",
+            "note": "high glass in the double height, above the kitchen's roof: morning light; top panes open",
+            "status": "proposed"
+          },
+          {
+            "room": "kitchen",
+            "wall": "north",
+            "offset": 0.3,
+            "width": 2.4,
+            "height": 2.4,
+            "sill": 0.0,
+            "type": "slider",
+            "to": "rear_deck",
+            "note": "wide glass doors onto the deck",
+            "status": "proposed"
+          },
+          {
+            "room": "pantry",
+            "wall": "south",
+            "offset": 0.4,
+            "width": 1.0,
+            "height": 0.5,
+            "sill": 1.7,
+            "type": "frosted_strip",
+            "status": "proposed"
+          },
+          {
+            "room": "laundry",
+            "wall": "south",
+            "offset": 0.5,
+            "width": 1.2,
+            "height": 0.5,
+            "sill": 1.7,
+            "type": "frosted_strip",
+            "status": "proposed"
+          },
+          {
+            "room": "guest_wc",
+            "wall": "south",
+            "offset": 0.2,
+            "width": 0.8,
+            "height": 0.5,
+            "sill": 1.7,
+            "type": "frosted_strip",
+            "status": "proposed"
+          },
+          {
+            "room": "office",
+            "wall": "south",
+            "offset": 0.4,
+            "width": 2.4,
+            "height": 2.5,
+            "sill": 0.0,
+            "type": "slider",
+            "screen": "composite_slats",
+            "status": "proposed"
+          },
+          {
+            "room": "main_bedroom",
+            "wall": "north",
+            "offset": 1.7,
+            "width": 2.8,
+            "height": 2.5,
+            "sill": 0.0,
+            "type": "slider",
+            "to": "rear_deck",
+            "status": "proposed"
+          }
+        ],
+        "mechanical_extract": {
+          "value": [
+            "main_bath",
+            "guest_wc",
+            "pantry",
+            "laundry"
+          ],
+          "status": "proposed"
+        }
+      },
+      "finishes": {
+        "value": {
+          "value": "light stone-look porcelain in the living areas, kitchen, dining and baths; wood-look porcelain in the bedrooms, closets, offices and the den; smooth warm-white lime plaster",
+          "status": "proposed"
+        },
+        "floor_private": {
+          "value": "wood-look porcelain",
+          "rooms": [
+            "main_bedroom",
+            "main_closet",
+            "office",
+            "owner_bedroom",
+            "owner_closet",
+            "bedroom_3",
+            "bedroom_4",
+            "brother_entry",
+            "brother_bedroom",
+            "brother_closet",
+            "office_1",
+            "office_2",
+            "entertainment"
+          ],
+          "status": "proposed"
+        }
+      },
+      "cooling": {
+        "ceiling_fans": {
+          "value": [
+            "living_room",
+            "kitchen",
+            "dining",
+            "main_bedroom",
+            "office"
+          ],
+          "status": "proposed"
+        },
+        "split_ac": {
+          "value": [
+            "main_bedroom",
+            "office"
+          ],
+          "outdoor_units": "roof",
+          "status": "proposed"
+        }
+      },
+      "stairs": [
+        {
+          "id": "main_stair",
+          "type": {
+            "value": "straight, open, along the west party wall inside the living room; the basement flight runs directly below the upper one",
+            "status": "proposed"
+          },
+          "flight_width": {
+            "value": 1.2,
+            "status": "proposed"
+          },
+          "tread": {
+            "value": 0.28,
+            "status": "proposed"
+          },
+          "rises": {
+            "value": "south",
+            "status": "proposed"
+          },
+          "flight": {
+            "value": "up: 18 risers of 0.178, 17 treads of 0.28 (4.76 m); down: 17 risers of 0.176, from y 5.70 to the foot at y 10.18 in the basement",
+            "status": "proposed"
+          },
+          "box_interior": {
+            "value": {
+              "x": [
+                0.2,
+                1.4
+              ],
+              "y": [
+                5.7,
+                10.46
+              ]
+            },
+            "status": "proposed"
+          },
+          "in_room": {
+            "value": "living_room",
+            "status": "proposed"
+          },
+          "open_side_guard": {
+            "value": {
+              "height": 1.0,
+              "style": "solid, kid-safe"
+            },
+            "status": "proposed"
+          },
+          "basement_flight_gate": {
+            "value": "self-closing gate at the top of the basement flight, by the entry",
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "guest_stair",
+          "type": {
+            "value": "outdoor, straight, along the east boundary, from its own street gate to the upper landing",
+            "status": "proposed"
+          },
+          "box": {
+            "value": {
+              "x": [
+                16.12,
+                17.32
+              ],
+              "y": [
+                -1.3,
+                3.46
+              ]
+            },
+            "status": "proposed"
+          },
+          "rises": {
+            "value": "north",
+            "status": "proposed"
+          },
+          "tread": {
+            "value": 0.28,
+            "status": "proposed"
+          },
+          "goes_to_level": {
+            "value": 1,
+            "status": "proposed"
+          },
+          "purpose": {
+            "value": "guests reach the roof lounge without entering the house",
+            "status": "settled"
+          }
+        }
+      ],
+      "screens": [
+        {
+          "id": "base_low",
+          "kind": "basalt",
+          "from": [
+            6.8,
+            -0.03
+          ],
+          "to": [
+            13.12,
+            -0.03
+          ],
+          "z0": -0.15,
+          "z1": 1.66,
+          "status": "proposed"
+        },
+        {
+          "id": "base_pier_1",
+          "kind": "basalt",
+          "from": [
+            6.8,
+            -0.03
+          ],
+          "to": [
+            7.36,
+            -0.03
+          ],
+          "z0": 1.66,
+          "z1": 2.24,
+          "status": "proposed"
+        },
+        {
+          "id": "base_pier_2",
+          "kind": "basalt",
+          "from": [
+            8.44,
+            -0.03
+          ],
+          "to": [
+            9.38,
+            -0.03
+          ],
+          "z0": 1.66,
+          "z1": 2.24,
+          "status": "proposed"
+        },
+        {
+          "id": "base_pier_3",
+          "kind": "basalt",
+          "from": [
+            10.66,
+            -0.03
+          ],
+          "to": [
+            11.56,
+            -0.03
+          ],
+          "z0": 1.66,
+          "z1": 2.24,
+          "status": "proposed"
+        },
+        {
+          "id": "base_pier_4",
+          "kind": "basalt",
+          "from": [
+            12.44,
+            -0.03
+          ],
+          "to": [
+            13.12,
+            -0.03
+          ],
+          "z0": 1.66,
+          "z1": 2.24,
+          "status": "proposed"
+        },
+        {
+          "id": "base_top",
+          "kind": "basalt",
+          "from": [
+            6.8,
+            -0.03
+          ],
+          "to": [
+            13.12,
+            -0.03
+          ],
+          "z0": 2.24,
+          "z1": 3.0,
+          "status": "proposed"
+        },
+        {
+          "id": "base_office_head",
+          "kind": "basalt",
+          "from": [
+            13.12,
+            -0.03
+          ],
+          "to": [
+            15.56,
+            -0.03
+          ],
+          "z0": 2.54,
+          "z1": 3.0,
+          "status": "proposed"
+        },
+        {
+          "id": "base_office_pier",
+          "kind": "basalt",
+          "from": [
+            15.56,
+            -0.03
+          ],
+          "to": [
+            16.12,
+            -0.03
+          ],
+          "z0": -0.15,
+          "z1": 3.0,
+          "status": "proposed"
+        },
+        {
+          "id": "carport_back_1",
+          "kind": "basalt",
+          "from": [
+            0.0,
+            4.27
+          ],
+          "to": [
+            4.56,
+            4.27
+          ],
+          "z0": -0.15,
+          "z1": 3.0,
+          "status": "proposed"
+        },
+        {
+          "id": "carport_back_2",
+          "kind": "basalt",
+          "from": [
+            5.64,
+            4.27
+          ],
+          "to": [
+            6.8,
+            4.27
+          ],
+          "z0": -0.15,
+          "z1": 3.0,
+          "status": "proposed"
+        },
+        {
+          "id": "carport_door_head",
+          "kind": "basalt",
+          "from": [
+            4.56,
+            4.27
+          ],
+          "to": [
+            5.64,
+            4.27
+          ],
+          "z0": 2.44,
+          "z1": 3.0,
+          "status": "proposed"
+        },
+        {
+          "id": "carport_side",
+          "kind": "basalt",
+          "from": [
+            6.77,
+            -0.0
+          ],
+          "to": [
+            6.77,
+            4.3
+          ],
+          "z0": -0.15,
+          "z1": 3.0,
+          "status": "proposed"
+        }
+      ],
+      "outdoor": [
+        {
+          "id": "rear_garden",
+          "from": [
+            0.0,
+            11.32
+          ],
+          "to": [
+            17.32,
+            15.82
+          ],
+          "note": "lawn across the whole back (2026-11-25: no sunken garden)",
+          "status": "proposed"
+        },
+        {
+          "id": "rear_deck",
+          "from": [
+            0.0,
+            11.32
+          ],
+          "to": [
+            17.32,
+            13.32
+          ],
+          "depth": {
+            "value": 2.0,
+            "status": "proposed"
+          },
+          "level": 0.15,
+          "step_free": true,
+          "pergola": {
+            "post_spacing": 3.5
+          },
+          "note": "full width, level with the floor; teak-tone pergola",
+          "status": "proposed"
+        },
+        {
+          "id": "fruit_planter",
+          "type": "planter",
+          "box": [
+            0.4,
+            14.4,
+            16.92,
+            15.6
+          ],
+          "height": 0.75,
+          "trees": [
+            "mango",
+            "banana",
+            "mango",
+            "banana",
+            "mango"
+          ],
+          "note": "one long deep basalt planter along the back boundary wall; greywater drip",
+          "status": "proposed"
+        },
+        {
+          "id": "front_planter",
+          "type": "planter",
+          "box": [
+            7.2,
+            -1.2,
+            15.8,
+            -0.6
+          ],
+          "height": 0.4,
+          "note": "low shrubs along the street",
+          "status": "proposed"
+        }
+      ],
+      "source": "docs/designs/design-4/floors/00-main.md"
+    },
+    {
+      "level": 1,
+      "ffl_above_street": {
+        "value": 3.35,
+        "status": "proposed"
+      },
+      "floor_to_floor": {
+        "value": 3.2,
+        "status": "proposed"
+      },
+      "ceiling_height": {
+        "value": 2.7,
+        "status": "proposed"
+      },
+      "open_to_below": {
+        "value": {
+          "x": [
+            0.2,
+            6.8
+          ],
+          "y": [
+            5.7,
+            11.12
+          ]
+        },
+        "status": "proposed"
+      },
+      "floor_openings": {
+        "value": [
+          {
+            "x": [
+              16.12,
+              17.32
+            ],
+            "y": [
+              -1.5,
+              3.46
+            ]
+          }
+        ],
+        "status": "proposed"
+      },
+      "wings": {
+        "owner": {
+          "value": "owner_bedroom + owner_closet + owner_bath behind one lockable door off the gallery; his office is in the basement",
+          "occupant": "owner",
+          "status": "proposed"
+        },
+        "brother": {
+          "value": "brother_entry + brother_bedroom + brother_closet + brother_bath; his office is in the basement",
+          "occupant": "brother",
+          "status": "proposed"
+        }
+      },
+      "away_mode": {
+        "value": "keypad lock (codes for family and cleaners), remote water shut-off for the wing, dehumidifier schedule, own split AC left off, lockable slat screens",
+        "status": "proposed"
+      },
+      "rooms": [
+        {
+          "id": "owner_bedroom",
+          "name": "Owner's bedroom (lockable wing)",
+          "faces": "street",
+          "origin": {
+            "value": [
+              0.2,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              3.6,
+              4.1
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "owner_closet",
+          "name": "Owner's dressing room (wardrobes, desk by the window)",
+          "faces": "street",
+          "origin": {
+            "value": [
+              3.92,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.88,
+              2.1
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "owner_bath",
+          "name": "Owner's bath",
+          "origin": {
+            "value": [
+              3.92,
+              2.42
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.88,
+              1.88
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "bedroom_3",
+          "name": "Bedroom 3 (a child's room later)",
+          "faces": "street",
+          "origin": {
+            "value": [
+              7.0,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              4.2,
+              2.62
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "shared_bath",
+          "name": "Shared bath (bedrooms 3 and 4, guests)",
+          "origin": {
+            "value": [
+              7.0,
+              2.94
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              3.12,
+              1.44
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "bedroom_4",
+          "name": "Bedroom 4 (guests)",
+          "faces": "street",
+          "origin": {
+            "value": [
+              11.4,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              3.0,
+              4.18
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "storage",
+          "name": "Storage and linen (shelving, linen cupboard, lockable cabinet)",
+          "origin": {
+            "value": [
+              14.52,
+              0.2
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.4,
+              4.18
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "brother_entry",
+          "name": "Brother's entry (the bedroom door)",
+          "origin": {
+            "value": [
+              11.4,
+              5.82
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.0,
+              2.06
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "brother_closet",
+          "name": "Brother's walk-in closet",
+          "origin": {
+            "value": [
+              12.52,
+              5.82
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.5,
+              2.06
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "brother_bath",
+          "name": "Brother's bath",
+          "origin": {
+            "value": [
+              14.14,
+              5.82
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.78,
+              2.06
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "brother_bedroom",
+          "name": "Brother's bedroom",
+          "faces": "garden",
+          "origin": {
+            "value": [
+              11.4,
+              8.0
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              4.52,
+              3.12
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "hall",
+          "name": "Gallery, nook and hall",
+          "polygon": {
+            "value": "remainder of x 0.20-15.92, y 2.94-6.80",
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "guest_stair",
+          "name": "Outdoor stair and upper landing",
+          "outdoor": true,
+          "origin": {
+            "value": [
+              16.12,
+              -1.5
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.2,
+              12.82
+            ],
+            "status": "proposed"
+          }
+        }
+      ],
+      "overhangs": {
+        "value": [
+          {
+            "x": [
+              7.0,
+              11.2
+            ],
+            "y": [
+              7.0,
+              11.32
+            ]
+          }
+        ],
+        "status": "proposed"
+      },
+      "drains_through_ceiling_below": {
+        "value": [
+          "owner_bath",
+          "shared_bath"
+        ],
+        "status": "proposed"
+      },
+      "gallery_guard": {
+        "value": {
+          "along": "the gallery and the nook, over the living room",
+          "height": 1.1,
+          "style": "solid, kid-safe, wood top rail"
+        },
+        "status": "proposed"
+      },
+      "balconies": {
+        "depth": {
+          "value": 1.44,
+          "status": "proposed"
+        },
+        "sides": {
+          "value": [
+            "front"
+          ],
+          "status": "proposed"
+        },
+        "front": {
+          "value": {
+            "x": [
+              0.0,
+              15.92
+            ],
+            "y": [
+              -1.44,
+              0.0
+            ]
+          },
+          "status": "proposed"
+        },
+        "guard": {
+          "value": "solid, not glass, kid-safe",
+          "status": "settled"
+        },
+        "guard_height": {
+          "value": 1.3,
+          "status": "settled"
+        },
+        "planters": {
+          "value": [
+            [
+              3.4,
+              -0.5,
+              3.9,
+              -0.1
+            ],
+            [
+              6.9,
+              -0.5,
+              7.5,
+              -0.1
+            ],
+            [
+              11.0,
+              -0.5,
+              11.6,
+              -0.1
+            ],
+            [
+              14.8,
+              -0.5,
+              15.7,
+              -0.1
+            ]
+          ],
+          "status": "proposed"
+        }
+      },
+      "screens": [
+        {
+          "id": "loggia_slats",
+          "from": [
+            0.12,
+            -1.47
+          ],
+          "to": [
+            15.8,
+            -1.47
+          ],
+          "z0": 0.0,
+          "z1": 3.0,
+          "note": "fixed in front of the solid guard, sliding panels above it",
+          "status": "proposed"
+        },
+        {
+          "id": "loggia_end_west",
+          "kind": "wall",
+          "depth": 0.2,
+          "from": [
+            0.1,
+            -1.5
+          ],
+          "to": [
+            0.1,
+            0.0
+          ],
+          "z0": 0.0,
+          "z1": 3.0,
+          "note": "rendered fin closing the loggia frame on the boundary",
+          "status": "proposed"
+        },
+        {
+          "id": "loggia_end_east",
+          "kind": "wall",
+          "depth": 0.2,
+          "from": [
+            16.02,
+            -1.5
+          ],
+          "to": [
+            16.02,
+            0.0
+          ],
+          "z0": 0.0,
+          "z1": 3.0,
+          "note": "rendered fin between the loggia and the outdoor stair",
+          "status": "proposed"
+        }
+      ],
+      "doors": {
+        "defaults": {
+          "height": 2.4,
+          "width": 0.9,
+          "style": "flush, hidden frame, wall colour",
+          "status": "proposed"
+        },
+        "list": [
+          {
+            "room": "owner_bedroom",
+            "wall": "north",
+            "offset": 2.4,
+            "width": 1.0,
+            "type": "apartment_entry",
+            "to": "hall",
+            "note": "the owner's wing door: solid, keypad lock",
+            "status": "proposed"
+          },
+          {
+            "room": "owner_bedroom",
+            "wall": "east",
+            "offset": 0.6,
+            "type": "pocket",
+            "to": "owner_closet",
+            "status": "proposed"
+          },
+          {
+            "room": "owner_bedroom",
+            "wall": "east",
+            "offset": 2.8,
+            "type": "pocket",
+            "to": "owner_bath",
+            "status": "proposed"
+          },
+          {
+            "room": "bedroom_3",
+            "wall": "north",
+            "offset": 3.28,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "note": "moved right: reached by a short passage beside the shared bath",
+            "status": "proposed"
+          },
+          {
+            "room": "shared_bath",
+            "wall": "north",
+            "offset": 1.4,
+            "type": "pocket",
+            "to": "hall",
+            "note": "straight off the hall",
+            "status": "proposed"
+          },
+          {
+            "room": "bedroom_4",
+            "wall": "north",
+            "offset": 0.3,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "storage",
+            "wall": "north",
+            "offset": 0.25,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "brother_entry",
+            "wall": "south",
+            "offset": 0.05,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "note": "the bedroom door",
+            "status": "proposed"
+          },
+          {
+            "room": "brother_entry",
+            "wall": "north",
+            "offset": 0.0,
+            "width": 1.0,
+            "height": 2.7,
+            "type": "opening",
+            "to": "brother_bedroom",
+            "status": "proposed"
+          },
+          {
+            "room": "brother_closet",
+            "wall": "west",
+            "offset": 0.6,
+            "type": "pocket",
+            "to": "brother_entry",
+            "status": "proposed"
+          },
+          {
+            "room": "brother_bath",
+            "wall": "north",
+            "offset": 0.1,
+            "type": "pocket",
+            "to": "brother_bedroom",
+            "status": "proposed"
+          },
+          {
+            "room": "hall",
+            "wall": "east",
+            "offset": 1.66,
+            "width": 1.0,
+            "type": "glass_door",
+            "to": "guest_stair",
+            "note": "lockable; the family's way to the roof terrace",
+            "status": "proposed"
+          }
+        ]
+      },
+      "windows": {
+        "front_back": {
+          "value": "floor-to-ceiling sliders onto the loggia; slat panels outside",
+          "status": "proposed"
+        },
+        "list": [
+          {
+            "room": "owner_bedroom",
+            "wall": "south",
+            "offset": 0.6,
+            "width": 2.4,
+            "height": 2.5,
+            "sill": 0.0,
+            "type": "slider",
+            "to": "balcony_front",
+            "status": "proposed"
+          },
+          {
+            "room": "owner_closet",
+            "wall": "south",
+            "offset": 0.44,
+            "width": 2.0,
+            "height": 2.5,
+            "sill": 0.0,
+            "type": "slider",
+            "to": "balcony_front",
+            "status": "proposed"
+          },
+          {
+            "room": "bedroom_3",
+            "wall": "south",
+            "offset": 0.8,
+            "width": 2.6,
+            "height": 2.5,
+            "sill": 0.0,
+            "type": "slider",
+            "to": "balcony_front",
+            "status": "proposed"
+          },
+          {
+            "room": "bedroom_4",
+            "wall": "south",
+            "offset": 0.4,
+            "width": 2.2,
+            "height": 2.5,
+            "sill": 0.0,
+            "type": "slider",
+            "to": "balcony_front",
+            "status": "proposed"
+          },
+          {
+            "room": "storage",
+            "wall": "south",
+            "offset": 0.3,
+            "width": 0.8,
+            "height": 0.5,
+            "sill": 1.7,
+            "type": "frosted_strip",
+            "status": "proposed"
+          },
+          {
+            "room": "brother_bedroom",
+            "wall": "north",
+            "offset": 0.9,
+            "width": 2.6,
+            "height": 2.5,
+            "sill": 0.0,
+            "type": "slider",
+            "guard": "french_1.30",
+            "to": "rear_deck",
+            "note": "French balcony guard over the deck",
+            "status": "proposed"
+          },
+          {
+            "room": "brother_bedroom",
+            "wall": "west",
+            "offset": 0.5,
+            "width": 2.0,
+            "height": 1.6,
+            "sill": 0.9,
+            "type": "window",
+            "note": "over the kitchen's flat roof",
+            "status": "proposed"
+          },
+          {
+            "room": "hall",
+            "wall": "north",
+            "at_x": 9.0,
+            "width": 2.0,
+            "height": 1.4,
+            "sill": 0.9,
+            "type": "window",
+            "note": "the nook's window, over the kitchen's flat roof to the garden; the wall beside it carries the console and mirror",
+            "status": "proposed"
+          }
+        ],
+        "mechanical_extract": {
+          "value": [
+            "owner_bath",
+            "shared_bath",
+            "brother_bath"
+          ],
+          "status": "proposed"
+        }
+      },
+      "cooling": {
+        "ceiling_fans": {
+          "value": [
+            "owner_bedroom",
+            "bedroom_3",
+            "bedroom_4",
+            "brother_bedroom"
+          ],
+          "status": "proposed"
+        },
+        "split_ac": {
+          "value": [
+            "owner_bedroom",
+            "bedroom_3",
+            "bedroom_4",
+            "brother_bedroom"
+          ],
+          "outdoor_units": "roof",
+          "status": "proposed"
+        }
+      },
+      "stairs": [
+        {
+          "id": "main_stair",
+          "arrives": {
+            "value": "gallery at y 5.70, x 0.20-1.40",
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "guest_stair_upper",
+          "type": {
+            "value": "outdoor, straight, continuing along the east boundary from the upper landing to the roof terrace",
+            "status": "proposed"
+          },
+          "box": {
+            "value": {
+              "x": [
+                16.12,
+                17.32
+              ],
+              "y": [
+                5.86,
+                10.62
+              ]
+            },
+            "status": "proposed"
+          },
+          "rises": {
+            "value": "north",
+            "status": "proposed"
+          },
+          "tread": {
+            "value": 0.28,
+            "status": "proposed"
+          },
+          "goes_to_level": {
+            "value": 2,
+            "status": "proposed"
+          },
+          "landing": {
+            "value": {
+              "x": [
+                16.12,
+                17.32
+              ],
+              "y": [
+                3.46,
+                5.86
+              ]
+            },
+            "status": "proposed"
+          }
+        }
+      ],
+      "source": "docs/designs/design-4/floors/01-upper.md"
+    },
+    {
+      "level": 2,
+      "ffl_above_street": {
+        "value": 6.55,
+        "status": "proposed"
+      },
+      "floor_to_floor": {
+        "value": 3.0,
+        "status": "proposed"
+      },
+      "ceiling_height": {
+        "value": 2.7,
+        "status": "proposed"
+      },
+      "floor_openings": {
+        "value": [
+          {
+            "x": [
+              16.12,
+              17.32
+            ],
+            "y": [
+              5.86,
+              10.62
+            ]
+          }
+        ],
+        "status": "proposed"
+      },
+      "sloped_part": {
+        "area": {
+          "value": {
+            "x": [
+              0.0,
+              6.88
+            ],
+            "y": [
+              5.7,
+              11.32
+            ]
+          },
+          "status": "proposed"
+        },
+        "form": {
+          "value": "single slope falling toward the garden (~16°)",
+          "status": "proposed"
+        },
+        "falls_to": {
+          "value": "north",
+          "status": "proposed"
+        },
+        "rise": {
+          "value": 1.6,
+          "status": "proposed"
+        },
+        "gutter": {
+          "value": "along the back edge over the deck; downpipe to the fruit-tree planter",
+          "status": "proposed"
+        }
+      },
+      "rooms": [
+        {
+          "id": "roof_garden",
+          "name": "Roof garden (planter beds, loungers)",
+          "outdoor": true,
+          "origin": {
+            "value": [
+              0.0,
+              0.0
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              7.0,
+              2.6
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "lounge_store",
+          "name": "Lounge store (bar fridge, ice, cushions, grill tools; serving hatch)",
+          "origin": {
+            "value": [
+              0.2,
+              2.8
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              4.2,
+              2.7
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "lounge_wc",
+          "name": "Lounge WC (for guests)",
+          "origin": {
+            "value": [
+              4.52,
+              2.8
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.28,
+              2.7
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "roof_terrace",
+          "name": "Sun terrace",
+          "outdoor": true,
+          "origin": {
+            "value": [
+              7.0,
+              0.0
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              4.2,
+              6.8
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "bbq_lounge",
+          "name": "BBQ lounge (under the solar canopy)",
+          "origin": {
+            "value": [
+              11.2,
+              0.0
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              6.12,
+              11.32
+            ],
+            "status": "proposed"
+          }
+        }
+      ],
+      "overhangs": {
+        "value": [
+          {
+            "x": [
+              0.0,
+              17.32
+            ],
+            "y": [
+              -1.5,
+              0.0
+            ]
+          }
+        ],
+        "status": "proposed"
+      },
+      "bbq_lounge": {
+        "cover": {
+          "value": "solar canopy: 30 panels on a teak-tone slatted frame, 3.00 m up, on six posts standing on the roof slab",
+          "status": "proposed"
+        },
+        "guard": {
+          "value": "solid, not glass, kid-safe",
+          "status": "settled"
+        },
+        "guard_height": {
+          "value": 1.3,
+          "status": "settled"
+        },
+        "pergola_height": {
+          "value": 3.0,
+          "status": "proposed"
+        },
+        "columns": {
+          "value": [
+            [
+              11.2,
+              0.0,
+              11.4,
+              0.2
+            ],
+            [
+              17.12,
+              0.0,
+              17.32,
+              0.2
+            ],
+            [
+              11.2,
+              5.56,
+              11.4,
+              5.76
+            ],
+            [
+              17.12,
+              5.56,
+              17.32,
+              5.76
+            ],
+            [
+              11.2,
+              11.12,
+              11.4,
+              11.32
+            ],
+            [
+              17.12,
+              11.12,
+              17.32,
+              11.32
+            ]
+          ],
+          "status": "proposed"
+        },
+        "columns_to_ground": {
+          "value": false,
+          "status": "proposed"
+        },
+        "access": {
+          "value": "the outdoor stair arrives at its north end; the sun terrace and the roof garden open off its west side",
+          "status": "proposed"
+        },
+        "kit": {
+          "value": "built-in counter with a sink along the east guard; weatherproof cupboard; space for a portable grill; power and lighting under the canopy; roof tap with a hose and a telescopic brush for the panels",
+          "status": "proposed"
+        }
+      },
+      "fixtures": [
+        {
+          "type": "bbq_counter",
+          "from": [
+            16.6,
+            0.4
+          ],
+          "to": [
+            17.2,
+            3.4
+          ],
+          "sink": true,
+          "note": "along the east boundary guard",
+          "status": "proposed"
+        },
+        {
+          "type": "bbq_cupboard",
+          "from": [
+            16.6,
+            3.5
+          ],
+          "to": [
+            17.2,
+            4.4
+          ],
+          "note": "weatherproof: cushions and grill tools",
+          "status": "proposed"
+        }
+      ],
+      "doors": {
+        "defaults": {
+          "height": 2.4,
+          "width": 0.9,
+          "style": "flush, hidden frame, wall colour",
+          "status": "proposed"
+        },
+        "list": [
+          {
+            "room": "lounge_store",
+            "wall": "south",
+            "offset": 0.3,
+            "type": "hinged",
+            "swing": "out",
+            "to": "roof_garden",
+            "status": "proposed"
+          },
+          {
+            "room": "lounge_wc",
+            "wall": "east",
+            "offset": 0.9,
+            "type": "hinged",
+            "swing": "out",
+            "to": "roof_terrace",
+            "status": "proposed"
+          }
+        ]
+      },
+      "windows": {
+        "list": [
+          {
+            "room": "lounge_store",
+            "wall": "south",
+            "offset": 1.6,
+            "width": 2.2,
+            "height": 1.1,
+            "sill": 0.9,
+            "type": "window",
+            "to": "roof_garden",
+            "note": "serving hatch onto the roof garden",
+            "status": "proposed"
+          },
+          {
+            "room": "lounge_wc",
+            "wall": "south",
+            "offset": 0.7,
+            "width": 0.8,
+            "height": 0.5,
+            "sill": 1.7,
+            "type": "frosted_strip",
+            "status": "proposed"
+          }
+        ],
+        "mechanical_extract": {
+          "value": [
+            "lounge_wc"
+          ],
+          "status": "proposed"
+        }
+      },
+      "outdoor": [
+        {
+          "id": "garden_bed_west",
+          "type": "planter",
+          "box": [
+            1.0,
+            1.0,
+            3.2,
+            1.6
+          ],
+          "height": 0.6,
+          "note": "herbs and bougainvillea, 1.0 m back from the guards; greywater drip",
+          "status": "proposed"
+        },
+        {
+          "id": "garden_bed_east",
+          "type": "planter",
+          "box": [
+            3.8,
+            1.0,
+            6.0,
+            1.6
+          ],
+          "height": 0.6,
+          "note": "low shrubs; greywater drip",
+          "status": "proposed"
+        },
+        {
+          "id": "terrace_planter",
+          "type": "planter",
+          "box": [
+            7.4,
+            5.2,
+            10.8,
+            5.8
+          ],
+          "height": 0.6,
+          "note": "planter bench 1.0 m back from the north guard",
+          "status": "proposed"
+        },
+        {
+          "id": "lounge_planter",
+          "type": "planter",
+          "box": [
+            11.6,
+            9.6,
+            15.6,
+            10.2
+          ],
+          "height": 0.6,
+          "note": "1.0 m back from the garden guard; herbs and bougainvillea",
+          "status": "proposed"
+        }
+      ],
+      "source": "docs/designs/design-4/floors/02-terrace.md"
+    },
+    {
+      "level": "roof",
+      "name": "roof",
+      "roof_level_above_street": {
+        "value": 9.55,
+        "status": "proposed"
+      },
+      "use": {
+        "value": "service: tanks, solar water heating, AC units, Starlink; the panels are on the canopy",
+        "status": "proposed"
+      },
+      "access": {
+        "value": "fixed ladder with a lockable hatch cover from the sun terrace",
+        "status": "proposed"
+      },
+      "flat_parts": {
+        "value": "x 0.00-7.00 for y 2.60-5.70 (over the pavilion)",
+        "status": "proposed"
+      },
+      "parapet": {
+        "height": {
+          "value": 1.4,
+          "status": "proposed"
+        },
+        "style": {
+          "value": "solid, rendered to match the façade; hides the tanks and AC units from the street",
+          "status": "proposed"
+        }
+      },
+      "solar": {
+        "panels": {
+          "value": "30 on the BBQ lounge's solar canopy; none on the pavilion roof",
+          "status": "proposed"
+        },
+        "mounting": {
+          "value": "flat (0°) on the canopy frame; works whichever way north is",
+          "status": "proposed"
+        },
+        "pergola": {
+          "value": "solar canopy over the BBQ lounge: panels form its roof",
+          "status": "proposed"
+        },
+        "pergola_zone": {
+          "value": {
+            "x": [
+              11.3,
+              17.22
+            ],
+            "y": [
+              0.1,
+              11.22
+            ]
+          },
+          "status": "proposed"
+        },
+        "pergola_count": {
+          "value": 30,
+          "status": "proposed"
+        },
+        "orientation": {
+          "value": null,
+          "status": "open"
+        }
+      },
+      "water_tanks": {
+        "volumes_l": {
+          "value": [
+            2000,
+            2000
+          ],
+          "status": "proposed"
+        },
+        "position": {
+          "value": "pavilion roof, west half",
+          "status": "proposed"
+        },
+        "booster_pump": {
+          "value": "small lockable pump box beside the tanks",
+          "status": "proposed"
+        },
+        "centers": {
+          "value": [
+            [
+              1.3,
+              4.15
+            ],
+            [
+              3.0,
+              4.15
+            ]
+          ],
+          "status": "proposed"
+        }
+      },
+      "hot_water": {
+        "system": {
+          "value": "solar water heating: 2 collectors + 300 L tank, electric backup; gravity-fed",
+          "status": "proposed"
+        },
+        "collectors": {
+          "value": [
+            [
+              4.1,
+              3.1,
+              5.1,
+              5.1
+            ],
+            [
+              5.3,
+              3.1,
+              6.3,
+              5.1
+            ]
+          ],
+          "status": "proposed"
+        },
+        "tank": {
+          "value": {
+            "box": [
+              4.45,
+              5.15,
+              5.95,
+              5.45
+            ],
+            "litres": 300
+          },
+          "status": "proposed"
+        }
+      },
+      "maintenance": {
+        "roof_tap": {
+          "value": "in the BBQ lounge, fed from the tanks, with a hose and a telescopic brush for the canopy panels",
+          "status": "proposed"
+        },
+        "canopy_walkway": {
+          "value": "fixed ladder at the north-east post and a grating walkway between rows 3 and 4",
+          "status": "proposed"
+        }
+      },
+      "ac_outdoor_units": {
+        "value": "two multi-split units (basement + main floor; upper floor) behind the tanks, hidden by the parapet; condensate to the planters",
+        "status": "proposed"
+      },
+      "ac_boxes": {
+        "value": [
+          [
+            0.6,
+            5.0,
+            1.5,
+            5.4
+          ],
+          [
+            2.2,
+            5.0,
+            3.1,
+            5.4
+          ]
+        ],
+        "status": "proposed"
+      },
+      "starlink": {
+        "dishes": {
+          "value": 1,
+          "status": "proposed"
+        },
+        "position": {
+          "value": "short mast on the pavilion roof; room for a second",
+          "status": "proposed"
+        },
+        "masts": {
+          "value": [
+            [
+              3.9,
+              5.2
+            ]
+          ],
+          "status": "proposed"
+        },
+        "router": {
+          "value": "upper-floor gallery, with a mesh point in the basement hall",
+          "status": "proposed"
+        }
+      },
+      "insulation": {
+        "value": "rigid insulation + white reflective waterproof membrane (cool roof)",
+        "status": "proposed"
+      },
+      "rainwater": {
+        "value": "first-flush filter -> greywater tank + planters",
+        "status": "proposed"
+      },
+      "source": "docs/designs/design-4/floors/03-roof.md"
+    }
+  ],
+  "staging": {
+    "-1": [
+      {
+        "room": "entertainment",
+        "type": "tv_unit",
+        "box": [
+          6.35,
+          7.6,
+          6.8,
+          10.6
+        ],
+        "facing": "west",
+        "note": "3 m projector screen on the east wall"
+      },
+      {
+        "room": "entertainment",
+        "type": "sofa",
+        "box": [
+          2.6,
+          7.9,
+          3.5,
+          10.3
+        ],
+        "facing": "east",
+        "size": "sofa bed",
+        "note": "doubles as a guest bed"
+      },
+      {
+        "room": "entertainment",
+        "type": "rug",
+        "box": [
+          3.7,
+          8.0,
+          5.8,
+          10.0
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "entertainment",
+        "type": "coffee_table",
+        "box": [
+          4.3,
+          8.6,
+          5.1,
+          9.4
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "entertainment",
+        "type": "armchair",
+        "box": [
+          3.7,
+          6.9,
+          4.5,
+          7.7
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "entertainment",
+        "type": "kitchenette",
+        "box": [
+          2.4,
+          4.5,
+          4.4,
+          5.1
+        ],
+        "facing": "north",
+        "note": "snack bar: sink + bar fridge"
+      },
+      {
+        "room": "entertainment",
+        "type": "plant",
+        "box": [
+          6.3,
+          10.65,
+          6.7,
+          11.05
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "flex_room",
+        "type": "rug",
+        "box": [
+          8.8,
+          8.8,
+          10.8,
+          10.4
+        ],
+        "facing": "north",
+        "note": "exercise mats / play rug"
+      },
+      {
+        "room": "flex_room",
+        "type": "shelving",
+        "box": [
+          7.0,
+          9.2,
+          7.45,
+          11.12
+        ],
+        "facing": "east",
+        "note": "weights, toys"
+      },
+      {
+        "room": "flex_room",
+        "type": "armchair",
+        "box": [
+          7.6,
+          10.2,
+          8.4,
+          11.0
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office_1",
+        "type": "desk",
+        "box": [
+          13.6,
+          9.0,
+          14.2,
+          10.6
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "office_1",
+        "type": "chair",
+        "box": [
+          13.0,
+          9.55,
+          13.45,
+          10.0
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office_1",
+        "type": "bookshelf",
+        "box": [
+          11.4,
+          8.8,
+          11.75,
+          10.6
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office_2",
+        "type": "desk",
+        "box": [
+          16.52,
+          9.0,
+          17.12,
+          10.6
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "office_2",
+        "type": "chair",
+        "box": [
+          15.92,
+          9.55,
+          16.37,
+          10.0
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office_2",
+        "type": "bookshelf",
+        "box": [
+          14.32,
+          8.8,
+          14.67,
+          10.6
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office_2",
+        "type": "plant",
+        "box": [
+          16.6,
+          8.1,
+          17.0,
+          8.5
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "storage",
+        "type": "shelving",
+        "box": [
+          7.0,
+          3.6,
+          7.45,
+          6.0
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "storage",
+        "type": "shelving",
+        "box": [
+          7.6,
+          5.75,
+          8.9,
+          6.2
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "storage",
+        "type": "cupboard",
+        "box": [
+          7.6,
+          3.42,
+          8.6,
+          3.9
+        ],
+        "facing": "north",
+        "note": "lockable cabinet"
+      },
+      {
+        "room": "cellar",
+        "type": "shelving",
+        "box": [
+          11.4,
+          5.75,
+          14.2,
+          6.2
+        ],
+        "facing": "south",
+        "note": "drinks"
+      },
+      {
+        "room": "basement_bath",
+        "type": "shower",
+        "box": [
+          14.32,
+          3.42,
+          15.52,
+          4.62
+        ],
+        "facing": "east",
+        "glass": "north"
+      },
+      {
+        "room": "basement_bath",
+        "type": "toilet",
+        "box": [
+          16.42,
+          3.42,
+          16.82,
+          4.12
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "basement_bath",
+        "type": "vanity",
+        "box": [
+          14.32,
+          4.8,
+          14.82,
+          5.6
+        ],
+        "facing": "east",
+        "basins": 1
+      },
+      {
+        "room": "pump_room",
+        "type": "tank",
+        "box": [
+          7.0,
+          0.2,
+          8.4,
+          1.1
+        ],
+        "facing": "north",
+        "note": "1500 L greywater tank + filter"
+      },
+      {
+        "room": "pump_room",
+        "type": "pump",
+        "box": [
+          8.8,
+          0.2,
+          9.2,
+          0.6
+        ],
+        "facing": "north",
+        "note": "main pump + booster over the cistern hatch"
+      },
+      {
+        "room": "pump_room",
+        "type": "shelving",
+        "box": [
+          10.75,
+          0.2,
+          11.2,
+          1.8
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "store",
+        "type": "shelving",
+        "box": [
+          11.4,
+          0.2,
+          11.85,
+          2.2
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "battery_room",
+        "type": "battery_rack",
+        "box": [
+          13.2,
+          0.2,
+          15.2,
+          0.75
+        ],
+        "facing": "north",
+        "note": "24 h backup; a dry room above"
+      },
+      {
+        "room": "battery_room",
+        "type": "panel",
+        "box": [
+          15.67,
+          0.8,
+          15.92,
+          2.4
+        ],
+        "facing": "west",
+        "note": "inverter + main electrical panel"
+      }
+    ],
+    "0": [
+      {
+        "room": "living_room",
+        "type": "console",
+        "box": [
+          2.0,
+          4.5,
+          3.4,
+          4.85
+        ],
+        "facing": "north",
+        "note": "shoe bench by the front door, under the gallery"
+      },
+      {
+        "room": "living_room",
+        "type": "rug",
+        "box": [
+          1.6,
+          7.4,
+          4.6,
+          10.2
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "living_room",
+        "type": "sofa",
+        "box": [
+          1.8,
+          7.6,
+          4.2,
+          8.5
+        ],
+        "facing": "north",
+        "size": "3-seat",
+        "note": "facing the garden"
+      },
+      {
+        "room": "living_room",
+        "type": "coffee_table",
+        "box": [
+          2.6,
+          8.9,
+          3.4,
+          9.7
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "living_room",
+        "type": "armchair",
+        "box": [
+          4.3,
+          7.6,
+          5.1,
+          8.4
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "living_room",
+        "type": "tv_unit",
+        "box": [
+          2.0,
+          10.4,
+          4.0,
+          10.85
+        ],
+        "facing": "south",
+        "note": "freestanding low unit by the garden glass"
+      },
+      {
+        "room": "living_room",
+        "type": "plant",
+        "box": [
+          4.4,
+          10.5,
+          4.8,
+          10.9
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "living_room",
+        "type": "armchair",
+        "box": [
+          4.8,
+          9.0,
+          5.6,
+          9.8
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "kitchen",
+        "type": "fridge",
+        "box": [
+          10.6,
+          7.0,
+          11.2,
+          7.7
+        ],
+        "facing": "west",
+        "note": "in the tall units (spec)"
+      },
+      {
+        "room": "kitchen",
+        "type": "cooktop",
+        "box": [
+          10.6,
+          9.6,
+          11.2,
+          10.2
+        ],
+        "facing": "west",
+        "hood": true,
+        "note": "hood ducted up through the flat roof (spec)"
+      },
+      {
+        "room": "kitchen",
+        "type": "sink",
+        "box": [
+          8.5,
+          8.8,
+          9.3,
+          9.4
+        ],
+        "facing": "west",
+        "note": "in the island (spec)"
+      },
+      {
+        "room": "kitchen",
+        "type": "stool",
+        "box": [
+          7.85,
+          8.3,
+          8.25,
+          8.7
+        ],
+        "facing": "east",
+        "note": "at the island"
+      },
+      {
+        "room": "kitchen",
+        "type": "stool",
+        "box": [
+          7.85,
+          8.9,
+          8.25,
+          9.3
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "kitchen",
+        "type": "stool",
+        "box": [
+          7.85,
+          9.5,
+          8.25,
+          9.9
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "dining",
+        "type": "plant",
+        "box": [
+          10.7,
+          6.3,
+          11.1,
+          6.7
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "guest_wc",
+        "type": "toilet",
+        "box": [
+          11.45,
+          0.2,
+          11.85,
+          0.9
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "guest_wc",
+        "type": "basin",
+        "box": [
+          12.15,
+          0.3,
+          12.6,
+          0.75
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "office",
+        "type": "desk",
+        "box": [
+          15.32,
+          0.6,
+          15.92,
+          2.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "office",
+        "type": "chair",
+        "box": [
+          14.7,
+          1.05,
+          15.15,
+          1.5
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office",
+        "type": "bookshelf",
+        "box": [
+          12.72,
+          0.3,
+          13.07,
+          1.9
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "office",
+        "type": "armchair",
+        "box": [
+          13.9,
+          2.3,
+          14.7,
+          3.1
+        ],
+        "facing": "south",
+        "note": "reading chair (hobby room)"
+      },
+      {
+        "room": "main_closet",
+        "type": "wardrobe",
+        "box": [
+          12.72,
+          3.42,
+          13.32,
+          6.85
+        ],
+        "facing": "east",
+        "note": "walk-in closet"
+      },
+      {
+        "room": "main_closet",
+        "type": "console",
+        "box": [
+          13.95,
+          3.6,
+          14.48,
+          5.6
+        ],
+        "facing": "west",
+        "note": "drawers and a bench"
+      },
+      {
+        "room": "main_bath",
+        "type": "shower",
+        "box": [
+          15.62,
+          3.66,
+          17.12,
+          5.16
+        ],
+        "facing": "north",
+        "glass": "west",
+        "note": "curbless walk-in (accessible)"
+      },
+      {
+        "room": "main_bath",
+        "type": "vanity",
+        "box": [
+          16.57,
+          5.3,
+          17.12,
+          6.85
+        ],
+        "facing": "west",
+        "basins": 2
+      },
+      {
+        "room": "main_bath",
+        "type": "toilet",
+        "box": [
+          14.6,
+          4.2,
+          15.3,
+          4.6
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "bed",
+        "box": [
+          15.12,
+          8.62,
+          17.12,
+          10.42
+        ],
+        "facing": "west",
+        "size": "king 1.80 x 2.00"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "nightstand",
+        "box": [
+          16.67,
+          8.12,
+          17.12,
+          8.57
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "nightstand",
+        "box": [
+          16.67,
+          10.47,
+          17.12,
+          10.92
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "rug",
+        "box": [
+          13.2,
+          8.4,
+          15.4,
+          10.6
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "main_bedroom",
+        "type": "armchair",
+        "box": [
+          12.0,
+          10.2,
+          12.8,
+          11.0
+        ],
+        "facing": "east"
+      }
+    ],
+    "0_outdoor": [
+      {
+        "room": "carport",
+        "type": "car",
+        "box": [
+          0.95,
+          -1.2,
+          2.95,
+          3.8
+        ],
+        "facing": "north",
+        "z": -0.15,
+        "note": "car A; 0.95 m to the boundary for the driver's door"
+      },
+      {
+        "room": "carport",
+        "type": "car",
+        "box": [
+          4.1,
+          -1.2,
+          6.1,
+          3.8
+        ],
+        "facing": "north",
+        "z": -0.15,
+        "note": "car B; 1.15 m between the cars, no column"
+      },
+      {
+        "room": "rear_deck",
+        "type": "outdoor_table",
+        "box": [
+          3.0,
+          11.9,
+          4.6,
+          12.7
+        ],
+        "facing": "south",
+        "seats": 6
+      },
+      {
+        "room": "rear_deck",
+        "type": "outdoor_table",
+        "box": [
+          9.9,
+          11.7,
+          10.7,
+          12.5
+        ],
+        "facing": "south",
+        "seats": 2,
+        "note": "beside the kitchen's glass doors"
+      },
+      {
+        "room": "rear_deck",
+        "type": "outdoor_sofa",
+        "box": [
+          12.5,
+          12.4,
+          14.9,
+          13.2
+        ],
+        "facing": "south",
+        "note": "the parents' corner of the deck, outside their bedroom"
+      }
+    ],
+    "1": [
+      {
+        "room": "owner_bedroom",
+        "type": "bed",
+        "box": [
+          0.2,
+          1.4,
+          2.2,
+          3.0
+        ],
+        "facing": "east",
+        "size": "queen 1.60 x 2.00"
+      },
+      {
+        "room": "owner_bedroom",
+        "type": "nightstand",
+        "box": [
+          0.2,
+          0.9,
+          0.6,
+          1.35
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "owner_bedroom",
+        "type": "nightstand",
+        "box": [
+          0.2,
+          3.05,
+          0.6,
+          3.5
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "owner_bedroom",
+        "type": "rug",
+        "box": [
+          1.4,
+          1.2,
+          3.2,
+          3.2
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "owner_closet",
+        "type": "wardrobe",
+        "box": [
+          6.25,
+          0.2,
+          6.8,
+          2.3
+        ],
+        "facing": "west",
+        "note": "built-in to the ceiling; locks while he is away"
+      },
+      {
+        "room": "owner_closet",
+        "type": "wardrobe",
+        "box": [
+          4.52,
+          1.75,
+          6.15,
+          2.3
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "owner_closet",
+        "type": "console",
+        "box": [
+          4.55,
+          0.3,
+          5.6,
+          0.7
+        ],
+        "facing": "north",
+        "note": "small desk by the window"
+      },
+      {
+        "room": "owner_bath",
+        "type": "vanity",
+        "box": [
+          4.5,
+          2.42,
+          5.5,
+          2.92
+        ],
+        "facing": "north",
+        "basins": 1
+      },
+      {
+        "room": "owner_bath",
+        "type": "toilet",
+        "box": [
+          6.1,
+          2.5,
+          6.8,
+          2.9
+        ],
+        "facing": "west",
+        "note": "wall-hung (easy to clean)"
+      },
+      {
+        "room": "owner_bath",
+        "type": "shower",
+        "box": [
+          5.6,
+          3.1,
+          6.8,
+          4.3
+        ],
+        "facing": "west",
+        "glass": "south",
+        "note": "curbless"
+      },
+      {
+        "room": "bedroom_3",
+        "type": "bed",
+        "box": [
+          7.0,
+          0.75,
+          9.0,
+          2.15
+        ],
+        "facing": "east",
+        "size": "double 1.40 x 2.00"
+      },
+      {
+        "room": "bedroom_3",
+        "type": "nightstand",
+        "box": [
+          7.0,
+          0.25,
+          7.45,
+          0.7
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "bedroom_3",
+        "type": "wardrobe",
+        "box": [
+          10.6,
+          0.2,
+          11.2,
+          1.8
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "shared_bath",
+        "type": "shower",
+        "box": [
+          7.0,
+          2.94,
+          7.9,
+          4.38
+        ],
+        "facing": "east",
+        "glass": "east"
+      },
+      {
+        "room": "shared_bath",
+        "type": "toilet",
+        "box": [
+          8.3,
+          2.94,
+          9.0,
+          3.34
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "shared_bath",
+        "type": "vanity",
+        "box": [
+          9.1,
+          2.94,
+          10.12,
+          3.44
+        ],
+        "facing": "north",
+        "basins": 2
+      },
+      {
+        "room": "bedroom_4",
+        "type": "bed",
+        "box": [
+          12.4,
+          1.0,
+          14.4,
+          2.4
+        ],
+        "facing": "west",
+        "size": "double 1.40 x 2.00",
+        "note": "guest room"
+      },
+      {
+        "room": "bedroom_4",
+        "type": "nightstand",
+        "box": [
+          13.95,
+          0.5,
+          14.4,
+          0.95
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "bedroom_4",
+        "type": "desk",
+        "box": [
+          11.4,
+          0.6,
+          12.0,
+          1.8
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "bedroom_4",
+        "type": "chair",
+        "box": [
+          12.05,
+          2.6,
+          12.5,
+          3.05
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "bedroom_4",
+        "type": "wardrobe",
+        "box": [
+          12.8,
+          3.78,
+          14.4,
+          4.38
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "storage",
+        "type": "shelving",
+        "box": [
+          15.32,
+          0.4,
+          15.92,
+          3.4
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "storage",
+        "type": "cupboard",
+        "box": [
+          14.52,
+          0.2,
+          15.1,
+          1.4
+        ],
+        "facing": "east",
+        "note": "lockable cabinet (the owner's things while he is away)"
+      },
+      {
+        "room": "storage",
+        "type": "cupboard",
+        "box": [
+          14.52,
+          1.5,
+          15.1,
+          2.9
+        ],
+        "facing": "east",
+        "note": "linen"
+      },
+      {
+        "room": "brother_closet",
+        "type": "wardrobe",
+        "box": [
+          13.42,
+          5.82,
+          14.02,
+          7.88
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "brother_closet",
+        "type": "wardrobe",
+        "box": [
+          12.52,
+          7.38,
+          13.42,
+          7.88
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "brother_bath",
+        "type": "shower",
+        "box": [
+          14.92,
+          5.82,
+          15.92,
+          7.02
+        ],
+        "facing": "north",
+        "glass": "west"
+      },
+      {
+        "room": "brother_bath",
+        "type": "vanity",
+        "box": [
+          14.14,
+          5.82,
+          14.84,
+          6.32
+        ],
+        "facing": "north",
+        "basins": 1
+      },
+      {
+        "room": "brother_bath",
+        "type": "toilet",
+        "box": [
+          15.22,
+          7.2,
+          15.92,
+          7.6
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "brother_bedroom",
+        "type": "bed",
+        "box": [
+          13.92,
+          8.9,
+          15.92,
+          10.5
+        ],
+        "facing": "west",
+        "size": "queen 1.60 x 2.00"
+      },
+      {
+        "room": "brother_bedroom",
+        "type": "nightstand",
+        "box": [
+          15.47,
+          8.4,
+          15.92,
+          8.85
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "brother_bedroom",
+        "type": "nightstand",
+        "box": [
+          15.47,
+          10.55,
+          15.92,
+          11.0
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "brother_bedroom",
+        "type": "tv_unit",
+        "box": [
+          11.4,
+          8.8,
+          11.85,
+          10.6
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "brother_bedroom",
+        "type": "armchair",
+        "box": [
+          12.2,
+          10.2,
+          13.0,
+          11.0
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "brother_bedroom",
+        "type": "rug",
+        "box": [
+          12.4,
+          8.8,
+          14.2,
+          10.6
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "hall",
+        "type": "hall_console",
+        "box": [
+          7.2,
+          6.38,
+          8.8,
+          6.8
+        ],
+        "facing": "south",
+        "note": "long console table with a mirror above it (art: true swaps the mirror for a framed canvas)"
+      },
+      {
+        "room": "hall",
+        "type": "plant",
+        "box": [
+          10.75,
+          6.35,
+          11.15,
+          6.75
+        ],
+        "facing": "south",
+        "note": "by the window onto the kintal"
+      }
+    ],
+    "1_outdoor": [
+      {
+        "room": "balcony_front",
+        "type": "outdoor_table",
+        "box": [
+          1.6,
+          -1.2,
+          2.3,
+          -0.5
+        ],
+        "facing": "east",
+        "seats": 2,
+        "note": "coffee on the loggia; a chair each side, along the loggia"
+      }
+    ],
+    "2": [
+      {
+        "room": "roof_garden",
+        "type": "outdoor_sofa",
+        "box": [
+          1.8,
+          0.2,
+          3.2,
+          0.8
+        ],
+        "facing": "north",
+        "note": "sun loungers"
+      },
+      {
+        "room": "roof_garden",
+        "type": "outdoor_sofa",
+        "box": [
+          3.8,
+          0.2,
+          5.2,
+          0.8
+        ],
+        "facing": "north",
+        "note": "sun loungers"
+      },
+      {
+        "room": "roof_garden",
+        "type": "outdoor_table",
+        "box": [
+          4.4,
+          1.85,
+          5.2,
+          2.45
+        ],
+        "facing": "north",
+        "seats": 2,
+        "note": "by the serving hatch"
+      },
+      {
+        "room": "lounge_store",
+        "type": "kitchenette",
+        "box": [
+          0.2,
+          4.9,
+          2.4,
+          5.5
+        ],
+        "facing": "south",
+        "note": "bar: fridge, ice maker, sink"
+      },
+      {
+        "room": "lounge_store",
+        "type": "shelving",
+        "box": [
+          3.95,
+          3.4,
+          4.4,
+          5.5
+        ],
+        "facing": "west",
+        "note": "cushions and grill tools"
+      },
+      {
+        "room": "lounge_wc",
+        "type": "toilet",
+        "box": [
+          6.1,
+          4.9,
+          6.8,
+          5.3
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "lounge_wc",
+        "type": "basin",
+        "box": [
+          4.52,
+          4.6,
+          4.97,
+          5.05
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "roof_terrace",
+        "type": "outdoor_sofa",
+        "box": [
+          7.4,
+          0.6,
+          9.8,
+          1.4
+        ],
+        "facing": "north",
+        "note": "sun loungers"
+      },
+      {
+        "room": "roof_terrace",
+        "type": "outdoor_table",
+        "box": [
+          8.4,
+          2.6,
+          9.6,
+          3.4
+        ],
+        "facing": "south",
+        "seats": 4
+      },
+      {
+        "room": "roof_terrace",
+        "type": "plant",
+        "box": [
+          10.6,
+          0.4,
+          11.0,
+          0.8
+        ],
+        "facing": "west"
+      },
+      {
+        "room": "bbq_lounge",
+        "type": "outdoor_table",
+        "box": [
+          12.6,
+          3.8,
+          15.0,
+          4.8
+        ],
+        "facing": "south",
+        "seats": 10,
+        "note": "long table for 10 under the canopy"
+      },
+      {
+        "room": "bbq_lounge",
+        "type": "outdoor_sofa",
+        "box": [
+          12.0,
+          7.4,
+          14.4,
+          8.2
+        ],
+        "facing": "north",
+        "note": "facing the garden"
+      },
+      {
+        "room": "bbq_lounge",
+        "type": "outdoor_sofa",
+        "box": [
+          12.0,
+          8.6,
+          12.8,
+          9.4
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "bbq_lounge",
+        "type": "grill",
+        "box": [
+          16.62,
+          4.6,
+          17.2,
+          5.2
+        ],
+        "facing": "west",
+        "note": "portable (spec), beside the counter"
+      },
+      {
+        "room": "bbq_lounge",
+        "type": "plant",
+        "box": [
+          11.5,
+          0.4,
+          11.9,
+          0.8
+        ],
+        "facing": "east"
+      },
+      {
+        "room": "bbq_lounge",
+        "type": "plant",
+        "box": [
+          15.6,
+          0.4,
+          16.0,
+          0.8
+        ],
+        "facing": "north"
+      }
+    ]
+  }
+}

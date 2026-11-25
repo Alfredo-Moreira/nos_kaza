@@ -57,6 +57,20 @@ function pot(x: number, y: number, z: number, r: number, h: number) {
   return metreUVs(g);
 }
 
+/** Open-air rooms on a level below the street (a sunken garden): the garden surface leaves them open. */
+function sunkenGardens(design: Design): Box[] {
+  const out: Box[] = [];
+  for (const l of design.house.levels) {
+    const e = elevation(l);
+    if (e === undefined || e >= 0) continue;
+    for (const r of l.rooms ?? []) {
+      const box = val(r.outdoor as never) === true ? roomBox(r) : undefined;
+      if (box) out.push(box);
+    }
+  }
+  return out;
+}
+
 function build(design: Design, model: LevelModel): Built {
   const { structure, rampChannel, grid: g } = design;
   const b: Built = { paved: [], balcony: [], lawn: [], planters: [], boxes: [], plinth: [], teak: [], bronze: [], soil: [], water: [], rails: [], pots: [], indicative: [], plants: emptyParts() };
@@ -129,8 +143,12 @@ function build(design: Design, model: LevelModel): Built {
     if (x0 !== undefined && x1 !== undefined && depth !== undefined) {
       const box: Box = [x0, depth, x1, depth + deckDepth];
       b.paved.push({ box, z0: -0.14, z1: 0 });
-      // garden surface: the garage roof between the house and the back wall
-      b.lawn.push({ box: [wall, depth, eastEdge, lotBack - wall], z0: -structure.slab, z1: -0.08 });
+      // garden surface: the garage roof between the house and the back wall, open over any
+      // sunken garden dug below it
+      const garden: Box = [wall, depth, eastEdge, lotBack - wall];
+      const sunken = sunkenGardens(design);
+      const lawn = sunken.length ? g.greedy(g.minus(g.box(garden), g.union(...sunken.map((s) => g.box(s))))).map((r) => r.box) : [garden];
+      for (const box of lawn) b.lawn.push({ box, z0: -structure.slab, z1: -0.08 });
       if (deck.pergola) {
         // posts on the outer edge (two, or one every `post_spacing`), a beam on them, a ledger on
         // the house wall, teak-tone slats across

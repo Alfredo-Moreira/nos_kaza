@@ -65,6 +65,8 @@ export const GALLERY: Record<string, GalleryEntry[]> = {
     { type: "bookshelf", size: [1.7, 0.35] },
     { type: "armchair", size: [0.8, 0.8] },
     { type: "console", size: [1.5, 0.35] },
+    { type: "hall_console", size: [1.6, 0.4], label: "hall console + mirror" },
+    { type: "hall_console", size: [1.6, 0.4], label: "hall console + art", extra: { art: true } },
   ],
   laundry: [
     { type: "washer_dryer", size: [0.6, 0.56] },

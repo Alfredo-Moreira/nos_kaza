@@ -61,6 +61,10 @@
     "design-3": {
       "summary": "Un kaza di família na volta di un kintal: andar prinsipal sen degrau, un parti di donu ki ta fitxa ku txabi i un spasu di xurasku na terasu, dibaxu di painel solar",
       "summarySource": "A family house around a garden courtyard: a step-free main floor, a lockable owner's wing and a rooftop lounge under a solar canopy"
+    },
+    "design-4": {
+      "summary": "Planta di Kintal sen kintal, riba di un kavi kompletu: un sala grandi ku kuzinha i sala di kumi djuntu, jardin na tudu largura di kaza i terasu pa spasu di fésta",
+      "summarySource": "Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces"
     }
   },
   "plan": {
@@ -160,7 +164,14 @@
     "brother_office": "Skritóriu di irmon",
     "lounge_wc": "WC di terasu",
     "roof_terrace": "Terasu di sol",
-    "sloped_roof": "Tétu inklinadu (sala)"
+    "sloped_roof": "Tétu inklinadu (sala)",
+    "basement_bath": "Kasa di banhu di kavi",
+    "cellar": "Adéga",
+    "owner_closet": "Kuartu di ropa di donu",
+    "lounge_store": "Dispensa di terasu",
+    "roof_garden": "Jardin di terasu",
+    "dining": "Sala di kumi",
+    "living_room": "Sala"
   },
   "landing": {
     "title": "Es é kes prujétu pa nôs kaza",

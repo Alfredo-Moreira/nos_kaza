@@ -126,6 +126,13 @@ Implemented in `src/geometry/raster.ts` and `src/geometry/levelModel.ts` as a **
   - **Kitchen fixtures** may say which way they face (`facing`), for floors without `living` / `kitchen` zones.
   - **Dev-only screenshot camera:** `?cam=x,y,z&look=x,y,z` in spec coordinates (z up) places the 3D camera in `npm run dev` (ignored in production builds). `route.ts` keeps the opening query string (`initialSearch`), because the viewer rewrites the URL.
 
+- **Added for design-4** (generic and opt-in):
+  - **Sunken garden:** an open-air room on a level below the street (`outdoor: true` on level −1). It is floor only, like any open-air room. Its retaining walls are that level's `screens` (`kind: basalt`, `depth: 0.20`, from its floor up to the ground). The guards above the ground are level-0 screens (`kind: wall`). The level-0 lawn leaves every sunken garden open (`sunkenGardens()` in `elements/Outdoor.tsx`).
+  - **Outdoor stair guards:** a solid screen (`basalt` or `wall`) counts as a wall when `Terraces` finds an outdoor stair's open side, so a stair along a retaining wall gets its guard on the other side.
+  - **`label_at: [x, y]`** on a room or zone puts its name there, in 3D and 2D. Use it for a "remainder of" zone whose centre falls inside another room.
+  - **High glass in a double-height room:** a window whose `sill` is at or above its level's wall height is skipped on that level. It is drawn only on the level above, with `sill − floor_to_floor` as its sill (`tallFromBelow`). Example: Ribera's living-room glass above the single-height kitchen's roof.
+  - **`hall_console`** (staging type): a slim hall table with a wall mirror above it, or a framed canvas when the item has `art: true`. The mirror and the art are `high` parts, so they hide while a floor is cut down.
+
 ### 6c. Site walls and gates (all designs)
 
 The overview's `site_walls` block (`src/geometry/siteWalls.ts`, drawn by `elements/SiteWalls.tsx` and on the level-0 plan):

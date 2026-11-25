@@ -6,7 +6,7 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { levelOverhangs, type LevelModel } from "../../geometry/levelModel";
+import { levelOverhangs, levelScreens, type LevelModel } from "../../geometry/levelModel";
 import { RES } from "../../geometry/raster";
 import { type Side, xyBox } from "../../spec/design";
 import { useDesign } from "../../spec/DesignContext";
@@ -205,6 +205,11 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
 
     // Outdoor stairs from this level: to the level the spec names, or else up to the roof.
     const roof = design.findLevel("roof");
+    // solid screens (a sunken garden's retaining wall, a fin) count as walls when finding a stair's open side
+    const solid: Box[] = levelScreens(model.level).filter((s) => s.kind !== "slats").map((s) => {
+      const [c0, c1] = [s.line - s.depth / 2, s.line + s.depth / 2];
+      return s.axis === "x" ? [s.a0, c0, s.a1, c1] : [c0, s.a0, c1, s.a1];
+    });
     for (const s of model.level.stairs ?? []) {
       const box = xyBox(s.box);
       const rises = val<Side>(s.rises as any);
@@ -212,7 +217,7 @@ export function Terraces({ model, mats, review }: { model: LevelModel; mats: Mat
       const target = to !== undefined ? design.findLevel(to) : roof;
       const targetElev = target ? elevation(target) : undefined;
       if (!box || !rises || targetElev === undefined) continue;
-      const guardAt = openSide(box, rises, model.plan); // the side away from the house wall
+      const guardAt = openSide(box, rises, [...model.plan, ...solid]); // the side away from the house wall
       const f = flightGeometry({ box, rises, tread: val<number>(s.tread as any) ?? 0.28, rise: targetElev - model.elev, guardAt, guardH: 1.0 });
       treads = treads.concat(f.treads);
       if (f.guard) guardGeos.push(f.guard);

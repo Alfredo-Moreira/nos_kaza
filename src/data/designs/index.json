@@ -42,6 +42,20 @@
         "bathrooms": 4,
         "toilets": 2
       }
+    },
+    {
+      "id": "design-4",
+      "name": "Ribera",
+      "summary": "Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces",
+      "stage": "ready",
+      "exported": true,
+      "errors": 0,
+      "counts": {
+        "levels": 4,
+        "bedrooms": 5,
+        "bathrooms": 5,
+        "toilets": 2
+      }
     }
   ]
 }

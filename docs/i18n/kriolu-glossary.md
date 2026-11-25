@@ -121,6 +121,13 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Lounge WC (Design 3; draft) | WC di terasu | *WC di xurasku* | Medium | PC (*terasu*) |
 | Sun terrace (Design 3; draft) | Terasu di sol | *terasu abertu* | Medium | PC (*sol*, *terasu*) |
 | Sloping roof (living room) (Design 3; draft) | Tétu inklinadu (sala) | *tétu di rampa* | Low | PC (*tétu*); *inklinadu* from Portuguese *inclinado*, not found written |
+| Living room (Design 4; draft) | Sala | | High | PC (*sala*) |
+| Dining room (Design 4; draft) | Sala di kumi | *sala di jantar* | Low | PC (*sala*, *kumi*); the phrase is ours |
+| Shower room (basement) (Design 4; draft) | Kasa di banhu di kavi | | Low | PC; see *kavi* |
+| Cellar (Design 4; draft) | Adéga | *kuartinhu di bebida* | Low | Portuguese *adega* in ALUPEC; not found written |
+| Owner's dressing room (Design 4; draft) | Kuartu di ropa di donu | | Low | as the brother's walk-in closet; see *donu* |
+| Lounge store (Design 4; draft) | Dispensa di terasu | | Low | as *dispensa di xurasku* |
+| Roof garden (Design 4; draft) | Jardin di terasu | | Low | PC (*jardin*, *terasu*) |
 
 ## On the plans
 
@@ -193,8 +200,9 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Kada Un: Warm modern house with one apartment per floor off a shared stair, a garage underneath and a garden at the back | Kaza modérnu i sabi, ku un apartamentu pa kada andar, tudu ligadu pa un skada kumun, garaji na baxu i jardin na tras | Medium ("warm" is rendered *sabi*, pleasant) |
 | Morabeza: One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge | Un kaza pa tudu família djuntu: lugar di karu na ladu, kuartu na andar di riba, sala ku tétu altu i un spasu di xurasku | Medium ("vaulted" is rendered *ku tétu altu*, with a high ceiling) |
 | Kintal (Design 3; draft): A family house around a garden courtyard: a step-free main floor, a lockable owner's wing and a rooftop lounge under a solar canopy | Un kaza di família na volta di un kintal: andar prinsipal sen degrau, un parti di donu ki ta fitxa ku txabi i un spasu di xurasku na terasu, dibaxu di painel solar | Low ("step-free" is rendered *sen degrau*, without a step; "owner's wing that locks with a key" is *parti di donu ki ta fitxa ku txabi*; *degrau* not found written) |
+| Ribera (Design 4; draft): Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces | Planta di Kintal sen kintal, riba di un kavi kompletu: un sala grandi ku kuzinha i sala di kumi djuntu, jardin na tudu largura di kaza i terasu pa spasu di fésta | Low ("Kintal's plan without the courtyard" is *planta di Kintal sen kintal*; "one big living, kitchen and dining space" is *un sala grandi ku kuzinha i sala di kumi djuntu*, a big room with the kitchen and the dining room together; "the roof given over to terraces" is *terasu pa spasu di fésta*, terraces as party space) |
 
-The design names *Kada Un* and *Morabeza* are already Kriolu and stay as they are. Place names keep their official spelling (*Cidadela*, *Praia*).
+The design names *Kada Un*, *Morabeza*, *Kintal* and *Ribera* are already Kriolu (the last two are drafts) and stay as they are. Place names keep their official spelling (*Cidadela*, *Praia*).
 
 ## How the text addresses the reader
 

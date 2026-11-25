@@ -35,7 +35,10 @@ export function specFixtureItems(level: Level): StagingItem[] {
     }
     if (f.type === "dining_table" && f.center && f.size) {
       const [cx, cy] = f.center, [w, d] = f.size;
-      out.push({ room: "living_kitchen", type: "dining_table", box: [cx - w / 2, cy - d / 2, cx + w / 2, cy + d / 2], facing: "south", seats: Number(f.seats ?? 4) });
+      // a table running north-south (size [short, long]) faces east, so its chairs line its long sides
+      const given = (f as { facing?: unknown }).facing;
+      const facing: StagingItem["facing"] = given === "north" || given === "south" || given === "east" || given === "west" ? given : d > w ? "east" : "south";
+      out.push({ room: "living_kitchen", type: "dining_table", box: [cx - w / 2, cy - d / 2, cx + w / 2, cy + d / 2], facing, seats: Number(f.seats ?? 4) });
     }
   }
   return out;

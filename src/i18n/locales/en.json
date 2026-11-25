@@ -150,7 +150,14 @@
     "brother_office": "Brother's office",
     "lounge_wc": "Lounge WC",
     "roof_terrace": "Sun terrace",
-    "sloped_roof": "Sloping roof (living room)"
+    "sloped_roof": "Sloping roof (living room)",
+    "basement_bath": "Shower room",
+    "cellar": "Cellar",
+    "owner_closet": "Owner's dressing room",
+    "lounge_store": "Lounge store",
+    "roof_garden": "Roof garden",
+    "dining": "Dining room",
+    "living_room": "Living room"
   },
   "landing": {
     "title": "Here are the designs for our house",

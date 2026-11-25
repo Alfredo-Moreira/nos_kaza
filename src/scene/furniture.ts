@@ -584,6 +584,25 @@ export function modelParts(item: StagingItem, W: number, D: number, index: numbe
         ...[-0.4, -0.12, 0.2].filter((x) => Math.abs(x) < W / 2 - 0.15).flatMap((x, i) => [rbox(0.1, 0.07, 0.26, x, 0.14, 0, i % 2 ? "leather" : "white", 0.03), rbox(0.1, 0.07, 0.26, x + 0.12, 0.14, 0, i % 2 ? "leather" : "white", 0.03)]),
         ...smallPlant(W / 2 - 0.15, 0.465, 0, 1),
       ];
+    case "hall_console": {
+      // a slim oak hall table on black frame legs, a vase and books on it, and above it on the wall
+      // a mirror in a thin black frame, or a framed canvas in the brand's earth tones (`art: true`)
+      const parts: Part[] = [
+        rbox(W, 0.03, D, 0, 0.8, 0, "oak", 0.006),
+        box(W - 0.12, 0.02, D - 0.06, 0, 0.22, 0, "oak"),
+        ...smallPlant(W / 2 - 0.2, 0.83, 0, 1.3),
+        ...bookStack(-W / 2 + 0.25, 0.83, 0, 3, index),
+      ];
+      for (const x of [-W / 2 + 0.04, W / 2 - 0.04]) parts.push(box(0.025, 0.8, 0.025, x, 0, back + 0.04, "black"), box(0.025, 0.8, 0.025, x, 0, front - 0.04, "black"), box(0.025, 0.025, D - 0.08, x, 0.2, 0, "black"));
+      const fw = Math.min(W - 0.2, 1.2);
+      if (item.art) {
+        parts.push(box(fw, 0.9, 0.03, 0, 1.3, back + 0.015, "black", { high: true }), box(fw - 0.06, 0.84, 0.01, 0, 1.33, back + 0.035, "greige", { high: true }));
+        parts.push(box(fw * 0.32, 0.5, 0.005, -fw * 0.16, 1.45, back + 0.043, "ochre", { high: true }), box(fw * 0.22, 0.34, 0.005, fw * 0.16, 1.57, back + 0.043, "terracotta", { high: true }), box(fw * 0.5, 0.06, 0.005, 0.02, 1.39, back + 0.044, "indigo", { high: true }));
+      } else {
+        parts.push(box(fw + 0.04, 0.94, 0.02, 0, 1.28, back + 0.01, "black", { high: true }), rbox(fw, 0.9, 0.012, 0, 1.3, back + 0.024, "mirror", 0.004, { high: true }));
+      }
+      return parts;
+    }
     case "desk": {
       const parts: Part[] = [rbox(W, 0.03, D, 0, 0.72, 0, "oak", 0.008)];
       for (const x of [-W / 2 + 0.06, W / 2 - 0.06]) {

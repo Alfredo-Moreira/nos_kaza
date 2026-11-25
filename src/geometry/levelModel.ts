@@ -18,6 +18,8 @@ export interface RoomInfo {
   kind?: "stair" | "void" | "builtin"; // the stair box, an "open to below" void, or a built-in cupboard
   box?: Box; // rectangular rooms
   region?: Box; // "remainder of ..." zones such as the open living area
+  /** Where the room's name goes (`label_at`), for a zone whose centre falls in another room. */
+  labelAt?: [number, number];
   walled: boolean;
   outdoor: boolean;
   /** Marked `outdoor: true` in the spec (a courtyard, a roof terrace, an outdoor stair landing):
@@ -77,6 +79,7 @@ function roomInfo(room: Room): RoomInfo {
     id: room.id,
     box: roomBox(room),
     region,
+    labelAt: val(room.label_at as never),
     walled: !UNWALLED.test(room.id) && !room.polygon && !openAir,
     outdoor: OUTDOOR.has(room.id) || openAir,
     openAir: openAir || undefined,
@@ -108,7 +111,8 @@ function stairTops(design: Design, level: Level): Array<{ box: Box; axis: "x" | 
 }
 
 /** Windows on the level below that rise past its floor-to-floor height (a double-height room's
- * glass): they continue on this level from its floor, on the same wall line. */
+ * glass): they continue on this level, on the same wall line. Glass that starts above the level
+ * below's walls (high glass in a double-height room) is drawn only here. */
 function tallFromBelow(design: Design, level: Level): Array<[Opening, boolean, Box]> {
   if (typeof level.level !== "number") return [];
   const below = design.house.levels
@@ -122,7 +126,8 @@ function tallFromBelow(design: Design, level: Level): Array<[Opening, boolean, B
     const room = below.rooms?.find((r) => r.id === o.room);
     const box = room ? roomBox(room) : undefined;
     if (isOpen(o) || head <= f2f + 0.01 || !box) continue;
-    out.push([{ ...o, sill: 0, height: Math.round((head - f2f) * 100) / 100 }, false, box]);
+    const sill = Math.max(0, Math.round(((o.sill ?? 0) - f2f) * 100) / 100);
+    out.push([{ ...o, sill, height: Math.round((head - f2f - sill) * 100) / 100 }, false, box]);
   }
   return out;
 }
@@ -212,6 +217,8 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
   ];
   for (const [o, isDoor, given] of all) {
     if (isOpen(o)) continue;
+    // high glass that starts above this level's walls belongs to the level above (tallFromBelow)
+    if (!isDoor && !given && (o.sill ?? 0) >= wallH - 0.01) continue;
     const room = rooms.find((r) => r.id === o.room);
     const box = given ?? room?.box ?? room?.region;
     if (!box) continue;
