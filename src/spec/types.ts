@@ -55,6 +55,8 @@ export interface Outdoor {
   id: string;
   from?: XY;
   to?: XY;
+  guard?: string; // e.g. "1.30 m vertical bronze"
+  guard_edges?: Array<"south" | "north" | "west" | "east">; // which edges of from/to carry it
   status?: Status;
   [extra: string]: unknown;
 }

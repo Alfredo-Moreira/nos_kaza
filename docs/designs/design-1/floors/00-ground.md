@@ -32,9 +32,9 @@ Available area: interior 13.42 × 10.92 m (x 0.20 → 13.62, y 0.20 → 11.12) �
 
 **Layout principle**: garden side = office + hobby room + living/dining/kitchen. Street side = both bedroom suites + entry. Middle (no daylight) = bathrooms, closets, laundry, circulation.
 
-**Front entry**: **5 steps** of 0.18 m run sideways along the façade, with **handrails on both sides**, up to a **1.50 × 1.50 m landing** at the **1.00 m wood-look front door**. Everything is in outdoor slip-resistant sand-stone porcelain and sheltered by the first-floor balcony above. One pedestrian gate in the street wall serves both these steps and the walkway to the stairwell.
+**Front entry**: **5 steps** of 0.18 m run sideways along the façade, with **handrails on both sides**, up to a **1.50 × 1.30 m landing** at the **1.00 m wood-look front door**. Everything is in outdoor slip-resistant sand-stone porcelain and sheltered by the first-floor balcony above. **Two pedestrian gates** in the street wall: one at the foot of these steps, one onto the walkway to the stairwell. The landing's east edge stands 0.90 m above that walkway, so it gets the same **1.30 m child-safe bronze guard** as the balconies.
 
-_Update 2026-11-25, proposed by Claude and pending the family: the street wall is now drawn just inside the lot (0.20 m thick), so the landing and the steps start at its inner face. The landing is 1.50 × 1.30 m, and the wall is its guard on the street side. The landing fills the front strip between the steps and the walkway, so the walls-and-gates proposal in `00-overview.md` uses **two** pedestrian gates: one at the foot of these steps, and one onto the walkway._
+_Update 2026-11-25: the street wall is drawn just inside the lot (0.20 m thick), so the landing and the steps start at its inner face. The landing is 1.50 × 1.30 m, and the wall is its guard on the street side. The landing fills the front strip between the steps and the walkway, so there are **two** pedestrian gates (settled 2026-11-25, replacing the single shared gate of 2026-11-23), and a 1.30 m guard on the landing's east edge (settled 2026-11-25)._
 
 ## Doors, windows, finishes, cooling
 
@@ -148,7 +148,7 @@ stairs:
 outdoor:
   - { id: rear_garden, private: true, depth: { value: 4.50, status: settled } }
   - { id: front_steps, risers: 5, riser: 0.18, tread: 0.28, width: 1.10, direction: "sideways along façade", from: [8.38, -1.30], to: [9.50, -0.20], handrails: both, status: proposed }   # 2026-11-25: starts at the street wall's inner face (was y -1.40 to -0.30)
-  - { id: front_landing, from: [9.50, -1.30], to: [11.00, 0.00], level: 0.90, status: proposed }   # 2026-11-25: starts at the street wall's inner face, 1.30 deep (was from y -1.50)
+  - { id: front_landing, from: [9.50, -1.30], to: [11.00, 0.00], level: 0.90, guard: "1.30 m vertical bronze", guard_edges: [east], status: proposed }   # 2026-11-25: starts at the street wall's inner face, 1.30 deep (was from y -1.50); east guard settled (0.90 m drop to the stairwell walkway)
   - { id: rear_deck, level: 0.90, step_free: true, pergola: true, potted_plants: true, depth: { value: 2.00, status: settled }, width: { value: "living-room width (~7.50)", status: settled } }
   - { id: tree_planters, size: "1.20 wide x 1.20 soil, ~13 m along the back wall + block behind the hobby room", raised_above_deck: 0.60, irrigation: greywater_drip, status: settled }
   - { id: fruit_trees, where: "long deep planters (~1.20 m soil) along the back wall and behind the hobby room, over the garage; shrub planters behind the deck; passion fruit on walls", status: settled }

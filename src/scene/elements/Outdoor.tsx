@@ -84,10 +84,18 @@ function build(design: Design, model: LevelModel): Built {
     for (const r of g.greedy(ring)) b.plinth.push({ box: r.box, z0: rel(0), z1: 0.0 });
   }
 
-  // Front landing and the steps up to it, with a handrail on both sides.
+  // Front landing and the steps up to it, with a handrail on both sides, and a guard on the
+  // landing's open edges where it stands above the ground beside it.
   const landing = items.get("front_landing");
   if (landing?.from && landing.to) {
-    b.paved.push({ box: [landing.from[0], landing.from[1], landing.to[0], landing.to[1]], z0: rel(0), z1: rel(Number(landing.level ?? model.elev)) });
+    const [x0, y0] = landing.from, [x1, y1] = landing.to;
+    const top = rel(Number(landing.level ?? model.elev));
+    b.paved.push({ box: [x0, y0, x1, y1], z0: rel(0), z1: top });
+    const h = num(landing.guard) ?? 1.3;
+    for (const side of landing.guard_edges ?? []) {
+      if (side === "east" || side === "west") b.bronze.push(...guardBars("y", side === "east" ? x1 - 0.03 : x0 + 0.03, y0, y1, top, h, guardBar, gap));
+      else b.bronze.push(...guardBars("x", side === "north" ? y1 - 0.03 : y0 + 0.03, x0, x1, top, h, guardBar, gap));
+    }
   }
   const steps = items.get("front_steps");
   if (steps?.from && steps.to) {

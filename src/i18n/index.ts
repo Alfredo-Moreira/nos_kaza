@@ -4,7 +4,7 @@
 //
 // The language the site opens in (detect.ts): ?lng=<code> in the URL, else the one chosen
 // before in the language menu (localStorage), else the browser's first language we have
-// (kea or pt-CV -> Kriolu), else English. <html lang> always follows the current language.
+// (kea or any Portuguese -> Kriolu), else English. <html lang> always follows the current language.
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { pickLanguage, siteLanguage } from "./detect";

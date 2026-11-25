@@ -405,6 +405,11 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
       {outdoor.filter((o) => o.from && o.to).map((o) => (
         <R f={f} key={o.id} b={[o.from![0], o.from![1], o.to![0], o.to![1]]} className={/garden|planter/.test(o.id) ? "p-garden" : "p-outdoor"} />
       ))}
+      {outdoor.flatMap((o) => (o.from && o.to ? (o.guard_edges ?? []).map((side) => {
+        const [x0, y0] = o.from!, [x1, y1] = o.to!;
+        const [ax, ay, bx, by] = side === "east" ? [x1, y0, x1, y1] : side === "west" ? [x0, y0, x0, y1] : side === "north" ? [x0, y1, x1, y1] : [x0, y0, x1, y0];
+        return <line key={`og-${o.id}-${side}`} className="p-guard" x1={px(ax)} y1={py(ay)} x2={px(bx)} y2={py(by)} />;
+      }) : []))}
       {balconies.map((b, i) => <R f={f} key={`b${i}`} b={b} className="p-balcony" />)}
       {levelOverhangs(level.level).map((b, i) => <R f={f} key={`oh${i}`} b={b} className="p-slope" />)}
       {slope && <R f={f} b={slope.box} className="p-slope" />}

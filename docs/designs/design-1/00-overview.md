@@ -46,7 +46,7 @@ The parents want greenery and **small fruit trees (bananas, mango, etc.) around 
 
 ## Walls and gates
 
-_Proposed by Claude on 2026-11-25, pending the family. This answers open question 14. Every value below is `proposed`._
+_Proposed by Claude on 2026-11-25. This answers open question 14. The two pedestrian gates are settled (2026-11-25); everything else below is `proposed`, and the heights are to be confirmed with the Câmara._
 
 - **Street wall: 2.00 m**, with a dark basalt base, off-white render above and a slim bronze coping. It matches the house's basalt plinth and render, so the wall reads as part of the house, not a separate fortress.
   - About a third of the frontage is warm teak-tone slatted gates, which let light and air through and break the wall up.
@@ -64,7 +64,7 @@ _Proposed by Claude on 2026-11-25, pending the family. This answers open questio
     - The slats let an exiting driver glimpse the pavement. The convex mirror and the motion-sensor light (already decided) go on the gate posts.
   - **Parents' gate, x 7.20 to 8.30 (1.10 m):** at the foot of the front steps, leaving a level spot to turn before the first step at x 8.38. It leads only to the parents' front door.
   - **Shared gate, x 11.00 to 12.00 (1.00 m):** for the brother, me and visitors. It opens onto the walkway between the front landing and the ramp, straight to the stairwell's street door, so nobody passes the parents' door.
-  - **Why two pedestrian gates:** the ground-floor notes say one pedestrian gate serves both the steps and the walkway. But the front landing (+0.90) fills the whole front strip between them, so a single gate can't reach both. One gate would mean redesigning the front steps and landing.
+  - **Why two pedestrian gates:** the ground-floor notes say one pedestrian gate serves both the steps and the walkway. But the front landing (+0.90) fills the whole front strip between them, so a single gate can't reach both. One gate would mean redesigning the front steps and landing, so the family kept two (2026-11-25).
 - **Kids and safety:**
   - Both pedestrian gates open inward (never over the pavement), with a hydraulic closer and a self-latching lock. The inside handle sits at about 1.50 m, out of small children's reach.
   - The slats are vertical with gaps under 0.09 m, so they can't be climbed or squeezed through.
@@ -106,7 +106,7 @@ site:
   street_side: { value: south, status: settled }         # plan convention: street at the bottom
   neighbours: { value: [east, west, north], status: settled }
   street_traffic: { value: quiet, status: settled }
-site_walls:   # proposed by Claude 2026-11-25, pending the family (open question 14); heights are above the street
+site_walls:   # proposed by Claude 2026-11-25 (open question 14); pedestrian gates settled 2026-11-25; heights are above the street
   street: { value: { height: 2.00, style: "dark basalt base, off-white render above, bronze coping", base_height: 0.90 }, status: proposed }   # base lines up with the house's 0.90 m basalt plinth   # 1.10 m above the front landing (+0.90), so it is the landing's street-side guard
   boundary: { value: { height: 2.70, style: "off-white render both faces, passion fruit on wires on the garden side" }, status: proposed }   # 1.80 m above the raised garden and deck (+0.90)
   thickness: { value: 0.20, status: proposed }
@@ -114,8 +114,8 @@ site_walls:   # proposed by Claude 2026-11-25, pending the family (open question
   piers: { value: [{ id: meter_pier, side: south, from: 6.60, to: 7.20, height: 2.00, style: "basalt; electricity and water meter niches" }, { id: intercom_pier, side: south, from: 12.00, to: 12.40, height: 2.00, style: "basalt; intercom with camera, three letterboxes, house number" }], status: proposed }
   gates:
     value:
-      - { id: parents_gate, side: south, from: 7.20, to: 8.30, height: 2.00, type: swing, hinge: west, swing: in, style: "teak-tone composite slats in a dark bronze frame; opens inward, self-closing, latch out of children's reach", status: proposed }   # at the foot of the front steps (first riser x 8.38)
-      - { id: shared_gate, side: south, from: 11.00, to: 12.00, height: 2.00, type: swing, hinge: west, swing: in, style: "teak-tone composite slats in a dark bronze frame; opens inward, self-closing, intercom release", status: proposed }   # onto the walkway to the stairwell, beside the front landing
+      - { id: parents_gate, side: south, from: 7.20, to: 8.30, height: 2.00, type: swing, hinge: west, swing: in, style: "teak-tone composite slats in a dark bronze frame; opens inward, self-closing, latch out of children's reach", status: settled }   # at the foot of the front steps (first riser x 8.38)
+      - { id: shared_gate, side: south, from: 11.00, to: 12.00, height: 2.00, type: swing, hinge: west, swing: in, style: "teak-tone composite slats in a dark bronze frame; opens inward, self-closing, intercom release", status: settled }   # onto the walkway to the stairwell, beside the front landing
       - { id: car_gate, side: south, from: 13.82, to: 17.12, height: 2.00, type: sliding, parks: [12.00, 13.82], style: "teak-tone composite slats in a dark bronze frame; telescopic (two leaves), automatic", status: proposed }   # ramp width less the east boundary wall; leaves park behind the wall
     status: proposed
 footprint:

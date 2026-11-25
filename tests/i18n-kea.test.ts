@@ -94,13 +94,15 @@ test("design-1 keeps its own Kriolu level labels", () => {
   for (const key of Object.keys(en.designs["design-1"].levels)) assert.ok(kea.designs["design-1"].levels[key], key);
 });
 
-test("the site opens in Kriolu for kea or pt-CV browsers, otherwise English", () => {
+test("the site opens in Kriolu for kea or Portuguese browsers, otherwise English", () => {
   const codes = ["en", "kea"];
   const pick = (inputs: Parameters<typeof pickLanguage>[0]) => pickLanguage(inputs, codes, "en");
   assert.equal(pick({ browser: ["kea"] }), "kea");
   assert.equal(pick({ browser: ["kea-CV", "en"] }), "kea");
   assert.equal(pick({ browser: ["pt-CV"] }), "kea");
-  assert.equal(pick({ browser: ["pt-PT", "pt"] }), "en");
+  assert.equal(pick({ browser: ["pt-PT", "pt"] }), "kea");
+  assert.equal(pick({ browser: ["pt"] }), "kea");
+  assert.equal(pick({ browser: ["pt-BR"] }), "kea");
   assert.equal(pick({ browser: ["fr-FR"] }), "en");
   assert.equal(pick({ browser: ["en-US", "pt-CV"] }), "en", "the browser's first language wins");
   assert.equal(pick({ browser: [] }), "en");

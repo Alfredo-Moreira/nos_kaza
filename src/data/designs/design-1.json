@@ -148,7 +148,7 @@
             "hinge": "west",
             "swing": "in",
             "style": "teak-tone composite slats in a dark bronze frame; opens inward, self-closing, latch out of children's reach",
-            "status": "proposed"
+            "status": "settled"
           },
           {
             "id": "shared_gate",
@@ -160,7 +160,7 @@
             "hinge": "west",
             "swing": "in",
             "style": "teak-tone composite slats in a dark bronze frame; opens inward, self-closing, intercom release",
-            "status": "proposed"
+            "status": "settled"
           },
           {
             "id": "car_gate",
@@ -860,6 +860,26 @@
           }
         }
       ],
+      "doors": {
+        "defaults": {
+          "height": 2.1,
+          "width": 0.9,
+          "style": "painted steel, self-closing",
+          "status": "proposed"
+        },
+        "list": [
+          {
+            "room": "walkway",
+            "wall": "east",
+            "offset": 0.8,
+            "type": "fire_door",
+            "swing": "out",
+            "to": "shared_stair",
+            "note": "garage to stairwell: fire-rated, self-closing, keypad lock; opens onto the stair's bottom landing, under the parents' stair door",
+            "status": "proposed"
+          }
+        ]
+      },
       "stairs": [
         {
           "id": "shared_stair",
@@ -1670,6 +1690,10 @@
             0.0
           ],
           "level": 0.9,
+          "guard": "1.30 m vertical bronze",
+          "guard_edges": [
+            "east"
+          ],
           "status": "proposed"
         },
         {

@@ -242,7 +242,7 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
     for (let k = 0; k < profile.length; k++) if (cutMask[k] && wallMask[k]) profile[k] = index;
     const t = o.type ?? "";
     openings.push({
-      kind: GLASS_TYPES.test(t) ? "glass" : /entry/.test(t) ? "entry" : t === "hinged" ? "door" : "void",
+      kind: GLASS_TYPES.test(t) ? "glass" : /entry/.test(t) ? "entry" : t === "hinged" || t === "fire_door" ? "door" : "void",
       axis, line, outward, thick, a0, a1, sill, head,
       guard: typeof o.guard === "string",
       frosted: /frosted/.test(t),

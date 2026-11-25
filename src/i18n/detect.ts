@@ -11,16 +11,16 @@ export interface LanguageInputs {
 }
 
 /**
- * Maps a browser language tag to a site language: Kriolu for `kea` (any region) and for
- * Portuguese as written in Cabo Verde (`pt-CV`), English for any `en`. Anything else
- * (including plain `pt`) is not ours.
+ * Maps a browser language tag to a site language: Kriolu for `kea` and for any Portuguese
+ * (`pt`, `pt-CV`, `pt-PT`...: in Cabo Verde phones are usually set to Portuguese, the family
+ * decided 2026-11-25), English for any `en`. Anything else is not ours.
  */
 export function siteLanguage(tag: string, supported: readonly string[]): string | undefined {
   const t = tag.trim().toLowerCase().replace(/_/g, "-");
   const exact = supported.find((code) => code.toLowerCase() === t);
   if (exact) return exact;
-  if (t === "pt-cv" && supported.includes("kea")) return "kea";
   const base = t.split("-")[0];
+  if (base === "pt" && supported.includes("kea")) return "kea";
   return supported.find((code) => code.toLowerCase() === base);
 }
 
