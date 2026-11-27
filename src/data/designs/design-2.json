@@ -5,7 +5,8 @@
     "id": "design-2",
     "name": "Morabeza",
     "summary": "One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge",
-    "stage": "ready"
+    "stage": "ready",
+    "group": "family"
   },
   "overview": {
     "design": {
@@ -20,6 +21,10 @@
       },
       "stage": {
         "value": "ready",
+        "status": "settled"
+      },
+      "group": {
+        "value": "family",
         "status": "settled"
       }
     },

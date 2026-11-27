@@ -144,6 +144,18 @@ class ValidateTests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn("runs past the wall end", out)
 
+    def test_door_may_sit_on_the_shared_stair_where_the_stair_is(self):
+        stair = "stairs:\n  - { id: shared_stair, box_interior: { value: { x: [0.2, 2.7], y: [0.2, 5.4] }, status: proposed } }\n"
+        door = "doors:\n  list:\n    - { room: shared_stair, wall: south, offset: 0.6, width: 1.0, sill: 1.3, height: 2.2, type: front_entry, to: street, status: proposed }\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            make_design(tmp, {"-1-basement.md": floor(-1, [("storage", 2.9, 0.2, 3, 3, "settled")], stair + door)})
+            code, out = run_validate(tmp)
+            self.assertNotIn("unknown room 'shared_stair'", out)
+        with tempfile.TemporaryDirectory() as tmp:  # no stair on this level: still unknown
+            make_design(tmp, {"00-ground.md": floor(0, [("bed", 0.2, 0.2, 4, 3.8, "settled")], door)})
+            code, out = run_validate(tmp)
+            self.assertIn("unknown room 'shared_stair'", out)
+
     def test_unstacked_wet_room_warns(self):
         with tempfile.TemporaryDirectory() as tmp:
             make_design(tmp, {
@@ -300,7 +312,7 @@ class ExportTests(unittest.TestCase):
             self.assertEqual([lvl["level"] for lvl in data["levels"]], [-1, 1, "roof"])
             self.assertEqual(data["levels"][0]["rooms"][0]["size"]["status"], "proposed")
             self.assertEqual(data["levels"][0]["source"], "docs/designs/design-1/floors/-1-basement.md")
-            self.assertEqual(data["design"], {"id": "design-1", "name": "Design 1", "summary": "A test house", "stage": "ready"})
+            self.assertEqual(data["design"], {"id": "design-1", "name": "Design 1", "summary": "A test house", "stage": "ready", "group": "family"})
 
     def test_export_is_deterministic(self):
         with tempfile.TemporaryDirectory() as tmp:

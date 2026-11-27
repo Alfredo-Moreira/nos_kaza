@@ -55,6 +55,20 @@
         "2": "Second · my home",
         "roof": "Roof"
       }
+    },
+    "design-7": {
+      "levels": {
+        "2": "Offices · roof terrace"
+      }
+    },
+    "design-5": {
+      "levels": {
+        "-1": "Garage",
+        "0": "Ground · brother",
+        "1": "First · my home",
+        "2": "Roof terrace",
+        "roof": "Roof"
+      }
     }
   },
   "plan": {
@@ -161,12 +175,32 @@
     "lounge_store": "Lounge store",
     "roof_garden": "Roof garden",
     "dining": "Dining room",
-    "living_room": "Living room"
+    "living_room": "Living room",
+    "owner_living": "Family room (owner)",
+    "owner_hall": "Entry (owner)",
+    "kids_bedroom": "Kids' room",
+    "brother_wc": "Brother's WC",
+    "bbq_corner": "Barbecue corner",
+    "bath_2": "Shower room",
+    "owner_entry": "Owner's wing entry",
+    "front_vault": "Front vault (bedrooms)",
+    "back_vault": "Back vault (living room and offices)"
   },
   "landing": {
     "title": "Here are the designs for our house",
     "intro": "Nôs Kaza means “our house” in Cape Verdean Creole. We are planning it for our lot in Cidadela, Praia. Open a design to walk around it in 3D, or to read its floor plans one floor at a time.",
     "designsHeading": "The designs",
+    "groups": {
+      "label": "Who the house is for",
+      "family": {
+        "tab": "The whole family",
+        "about": "One house for all of us on our lot in Cidadela, Praia: Mom and Dad, my brother, and my family when we visit."
+      },
+      "brothers": {
+        "tab": "Me and broski",
+        "about": "Another option: a smaller house just for the two brothers, on a plot of about 200 m² still to be found. My brother lives there all year, and my family comes on vacation."
+      }
+    },
     "none": "There are no designs yet. They appear here once the family starts describing one.",
     "open": "Open {{name}}",
     "openHint": "In 3D and floor by floor",

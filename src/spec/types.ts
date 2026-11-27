@@ -81,11 +81,15 @@ export interface Level {
 export type Stage = "draft" | "ready";
 
 /** The overview's `design` block, as plain values (export_spec.py). */
+/** Who a design is for, and so which tab of the landing page lists it. */
+export type DesignGroup = "family" | "brothers";
+
 export interface DesignMeta {
   id: string;
   name: string | null;
   summary: string | null;
   stage: Stage;
+  group: DesignGroup;
 }
 
 /** One design's exported spec: src/data/designs/<id>.json. */

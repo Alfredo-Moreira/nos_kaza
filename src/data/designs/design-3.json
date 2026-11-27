@@ -5,7 +5,8 @@
     "id": "design-3",
     "name": "Kintal",
     "summary": "A family house around a garden courtyard: a step-free main floor, a lockable owner's wing and a rooftop lounge under a solar canopy",
-    "stage": "ready"
+    "stage": "ready",
+    "group": "family"
   },
   "overview": {
     "design": {
@@ -20,6 +21,10 @@
       },
       "stage": {
         "value": "ready",
+        "status": "settled"
+      },
+      "group": {
+        "value": "family",
         "status": "settled"
       }
     },

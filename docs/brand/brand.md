@@ -83,26 +83,9 @@ _Added 2026-11-25 at the owner's request: the family is **Ramos Moreira**. Propo
 The house is *Nôs Kaza*, "our house"; the family name says whose. It signs the brand without changing the logo: the mark stays the same everywhere, and the name sits with it as an endorsement.
 
 - **The signature line:** under the wordmark, starting where its first letter starts (the tile is 22.45% of the lockup's width), in Atkinson Hyperlegible Next 700, muted ink, sentence case: *The Ramos Moreira family* in English, *Família Ramos Moreira* in Kriolu (`brand.family` in the locale files; the name itself is `brand.familyName`, the same in every language). It is never wider than the logo; a longer translation wraps.
-- **Where it appears:** the landing page's header, and the family's opening (below). The viewer keeps the plain logo, where space is for the house.
+- **Where it appears:** the landing page's header, and in the opening, where it signs the lockup as it is built ("The opening" under Motion). The viewer keeps the plain logo, where space is for the house.
 - **Never:** the family name inside the tile or under the roof of the ô, or in a typeface other than the brand's; never all caps.
 - **Print** (gate plaque, letterhead), later: the lockup with the signature line set in Atkinson and converted to outlines, with clear space of one roof height as for the logo.
-
-### The family's opening (signature moment)
-
-The first time the landing page opens in a visit, before the page shows, a basalt screen builds the family's name the way the house will be built, under its own sun roof. It is the house's idea told with the family: walls on the ground, a roof over all of us.
-
-| Time | Element | From → to | Ease |
-|---|---|---|---|
-| 0.10–0.80 s | the ground line (muted lime, as wide as the name and its eaves) | drawn out from the middle (clip) | `power3.out` |
-| 0.30–1.44 s | the letters of *Ramos Moreira* (Archivo 800, lime), stagger 0.045 s, 0.6 s each | rise out of the ground line (clipped at it), like walls | `power4.out` |
-| 1.15–1.70 s | the sun roof over the name: a low gable with plumb-cut eaves, drawn like the logo's roof | y −60, opacity 0 → y 0, opacity 1 (opaque by 45%) | `power3.out` |
-| 1.40–2.00 s | the place line under the ground: *Our house in Cidadela, Praia* (`app.tagline`) | y +12, opacity 0 → settled | `power4.out` |
-| 2.30–3.05 s | the whole screen | lifts away like a curtain (y −100%) while the landing page's own opening starts under it | `power2.inOut` |
-
-- **Play rules:** once per visit (a session flag), only on the landing page, before its own opening (which waits for the curtain to lift). The basalt screen holds until the fonts and the cards' plans are in (at most 1.5 s), so the name is built without a stutter; the times in the table count from then. The first key, press, wheel or touch lifts the curtain at once; a second one ends it. The page under it never scrolls while it is up. The exact timeline lives in `src/landing/FamilyIntro.tsx` (`FAMILY_INTRO`).
-- **Reduced motion:** it never shows; the landing page appears at once, as before.
-- **Colours:** basalt ground (the `brand-dark` band), lime letters (13.52:1), the sun roof as a fill, muted lime ground line and place line (7.46:1).
-- **Dev only:** `?intro=replay` plays it again in `npm run dev`; `?intro=1.5` holds it at 1.5 s, for screenshots.
 
 ## Colour
 
@@ -204,26 +187,35 @@ Things arrive the way the house will be built: they rise from the ground and set
 | `--brand-dur-base` | 280 ms | | Panels, menus, tooltips |
 | `--brand-dur-slow` | 600 ms | | 3D ↔ 2D, isolate a floor |
 | `--brand-dur-camera` | 1200 ms | | Camera moves |
-| `--brand-dur-intro` | 3300 ms | | Landing opening, total (logo, headline, plans drawn, sun roof last) |
-| `--brand-dur-family` | 3050 ms | | The family's opening before it (name built, roof lands, the curtain lifts) |
+| `--brand-dur-opening` | about 2750 ms | | The opening in front of the landing page: built (1650), held (400), handed off (700) |
 
 Never use `back`, `elastic` or `bounce` easings, and never rotate, scale up from zero, or flash.
 
-### Logo intro (signature moment)
+### The opening (signature moment)
 
-Targets in `Logo.tsx`: `.nk-tile` (the whole tile), `.nk-tile-roof`, `.nk-letter[data-index="0..6"]` (n, o, s, k, a, z, a), `.nk-roof` (the wordmark's roof). Their positioning transforms live on parent groups, so these elements are free to animate. Units are SVG user units in the wordmark (x-height = 100); the tile's children are in tile units (tile = 240).
+_Revised 2026-11-25 at the owner's request: the animation runs in front of the landing page and then becomes it; **the landing page itself never animates**._
 
-| Time | Element | From → to | Ease |
-|---|---|---|---|
-| 0.00–0.50 s | `.nk-tile` | y +60, opacity 0 → y 0, opacity 1 | `power4.out` |
-| 0.15–0.95 s | `.nk-letter`, stagger 0.05 s left to right, 0.5 s each | y +170 → 0, **clipped at the baseline** (clip rect from y −420 to y +3 on `.nk-word`), so letters grow out of the ground like walls | `power4.out` |
-| 2.75–3.30 s | `.nk-roof` and `.nk-tile-roof` together, 0.55 s, after the plans are drawn (revised 2026-11-24) | y −70, opacity 0 → y 0, opacity 1 (opacity is full by 45%) | `power3.out` |
-| 1.40 s | | Everything still. No loop, no idle animation. | |
+When the site is first loaded on the landing page, the brand is built on a basalt screen in front of it, and then hands itself to the page: the finished lockup moves into its place in the header while the basalt fades away. When it lands, the landing page is simply there, still and complete.
 
-- **Play rules (revised 2026-11-24, owner's request):** play on every open of the landing page as one ~3.3 s sequence: logo walls rise, headline line by line, each design's plan drawn like an architect's sketch, then the sun roof lands. Skip to the end on any click, key, scroll or touch; never block interaction. The exact timeline lives in `src/landing/entrance.ts`.
-- **Optional hand-off:** if the intro is a full-screen overlay, the logo then moves into the header slot (FLIP) over 0.6 s with `power2.inOut`.
-- **Reduced motion** (`prefers-reduced-motion: reduce`): no transforms. Show the final state at once, or at most fade the whole logo in over 200 ms.
-- `board.html` contains a working CSS version of this timeline (the hero and "Play it again").
+Targets in `Logo.tsx`: `.nk-tile`, `.nk-letter[data-index="0..6"]` (n, o, s, k, a, z, a), `.nk-roof` and `.nk-tile-roof`. The letters are clipped at the baseline (`ground`), so they grow out of it like walls.
+
+| Element | Role | Starts | Duration | Motion | Ease |
+|---|---|---|---|---|---|
+| The tile | Support | 0 ms | 500 ms | rises a quarter of its height, fades in | settle (`--brand-ease-settle`) |
+| The letters | Lead | 120 ms, then 70, 60, 55, 50, 45, 40 ms apart (the gaps shrink) | 550 ms each | grow out of the ground (from 105% of their own height below it) | settle |
+| Both roofs | Lead, second beat | 850 ms | 500 ms | land from 60% of their height above, opaque by 45% | roof landing `cubic-bezier(0.25, 1, 0.5, 1)` |
+| The family line | Support | 1150 ms | 500 ms | rises 0.4 em, fades in | settle |
+| Hold | | 1650 ms | 400 ms | nothing moves | |
+| The lockup → the header's | Carry | 2050 ms | 700 ms | moves and scales onto the header's lockup (FLIP), taking the page's colours | move (`--brand-ease-move`) |
+| The basalt screen | Together with the lockup | 2050 ms | 700 ms | fades out | move |
+| The landing page | Static | | | never animates | |
+
+- **Play rules:** once per page load, only when the site opens on the landing page (coming back from a design shows the page at once). The first key, press, wheel or touch skips to the hand-off; a second one ends it. The page under it doesn't scroll while it plays. The hand-off starts from the build's real end (the family line's `animationend`), not a separate clock.
+- **Built in CSS** (keyframes and transitions on `transform` and `opacity`, in `landing.css`), not GSAP or Motion: it plays while the page loads behind it, and the compositor keeps CSS motion smooth while the main thread is busy (the vetted `animation-performance` and `animate` skills). The cards' plans are computed only once the build is over, during the hold and the hand-off.
+- **Reduced motion** (`prefers-reduced-motion: reduce`): no opening; the landing page appears at once.
+- **Never:** bounce, rotate, scale up from zero, or flash. Nothing loops; nothing moves after it lands.
+- **Dev only:** `?intro=replay` plays it whatever the motion setting; `?intro=<ms>` holds the build at that moment (for screenshots); a time past the build plays the hand-off.
+- `board.html` still shows the earlier CSS version of the logo build (its "Play it again"); the build is the same, without the hand-off.
 
 ### Interface and 3D
 

@@ -9,7 +9,7 @@
 ## published on the NAS itself.
 services:
   nos-kaza:
-    image: 192.168.4.29:5000/nos-kaza:v0.2.0
+    image: 192.168.4.29:5000/nos-kaza:v0.3.0
     platform: linux/arm64
     container_name: nos-kaza
     restart: unless-stopped

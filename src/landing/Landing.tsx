@@ -1,23 +1,24 @@
 // The landing page: what Nôs Kaza is, and one drawing sheet per design. Written for the
 // owner's parents first: large type, plain words, big targets, works on a phone.
-// Styled only through the --brand-* custom properties (landing.css).
-import gsap from "gsap";
-import { Fragment, useLayoutEffect, useRef, useState } from "react";
+// Styled only through the --brand-* custom properties (landing.css). It never animates: when the
+// site is first loaded here, the opening (Opening.tsx) plays in front of it and becomes it.
+import { type KeyboardEvent, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { designName, designSummary } from "../i18n/labels";
 import { designHref, linkClick, openDesign } from "../route";
 import { designIndex } from "../spec/designs";
-import type { DesignIndexEntry } from "../spec/types";
+import type { DesignGroup, DesignIndexEntry } from "../spec/types";
 import { LanguageSelect } from "../ui/LanguageSelect";
 import { BrandMark } from "./BrandMark";
-import { EntranceContext, type EntranceHandle, INTRO, sketch } from "./entrance";
-import { FamilyIntro, familyIntroDue } from "./FamilyIntro";
+import { Opening, openingDue, PlansGate } from "./Opening";
 import { PlanThumb } from "./PlanThumb";
 import "./landing.css";
 
 export interface Notice {
   kind: "draft" | "unknown" | "failed";
   name: string;
+  /** The design it is about, when it exists: the page opens on that design's tab. */
+  id?: string;
 }
 
 /** What a card can do: be opened in 3D + 2D, be opened in 2D only, or not be opened yet. */
@@ -36,7 +37,7 @@ function Counts({ counts }: { counts: NonNullable<DesignIndexEntry["counts"]> })
   );
 }
 
-function DesignSheet({ entry, order }: { entry: DesignIndexEntry; order: number }) {
+function DesignSheet({ entry }: { entry: DesignIndexEntry }) {
   const { t } = useTranslation();
   const name = designName(t, entry);
   const summary = designSummary(t, entry);
@@ -48,7 +49,7 @@ function DesignSheet({ entry, order }: { entry: DesignIndexEntry; order: number 
         {m === "closed" ? (
           <p className="sheet-plan-status sheet-plan-draft">{t("landing.beingDesigned")}</p>
         ) : (
-          <PlanThumb id={entry.id} name={name} order={order} />
+          <PlanThumb id={entry.id} name={name} />
         )}
       </div>
       {/* Title block: stacked cells, like the corner of an architect's drawing sheet */}
@@ -73,194 +74,91 @@ function DesignSheet({ entry, order }: { entry: DesignIndexEntry; order: number 
   );
 }
 
-/**
- * The headline as words that React owns, so the opening can raise it line by line without
- * rewriting its text (SplitText's revert would swap out the text node React updates when the
- * language changes). Screen readers get the sentence once, from the hidden copy. Words break
- * at ordinary spaces only, so a translation can keep words together with a no-break space.
- */
-function Headline({ text }: { text: string }) {
-  const words = text.split(/[^\S\u00A0\u202F]+/).filter(Boolean);
+/** The landing page's tabs, one per group of designs (the overview's design.group). */
+const GROUPS: DesignGroup[] = ["family", "brothers"];
+const groupOf = (id: string | null | undefined): DesignGroup | undefined => designIndex.find((d) => d.id === id)?.group;
+// The tab stays chosen while the site is open (coming back from a design), and the page can be
+// opened on one: ?group=brothers. A notice about a design opens the tab that design is in.
+let chosen: DesignGroup | undefined;
+function firstGroup(notice?: Notice): DesignGroup {
+  const fromUrl = new URLSearchParams(window.location.search).get("group");
+  if (notice?.id && groupOf(notice.id)) return groupOf(notice.id)!;
+  if (GROUPS.includes(fromUrl as DesignGroup)) return fromUrl as DesignGroup;
+  return chosen ?? "family";
+}
+
+/** The tabs, as an ARIA tab list: arrow keys, Home and End move between them, Tab enters the panel. */
+function GroupTabs({ group, onChange }: { group: DesignGroup; onChange: (g: DesignGroup) => void }) {
+  const { t } = useTranslation();
+  const tabs = useRef<Array<HTMLButtonElement | null>>([]);
+  const move = (e: KeyboardEvent) => {
+    const i = GROUPS.indexOf(group);
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: GROUPS.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const g = GROUPS[(next + GROUPS.length) % GROUPS.length];
+    onChange(g);
+    tabs.current[GROUPS.indexOf(g)]?.focus();
+  };
   return (
-    <h1 className="landing-title">
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">
-        {words.map((word, i) => (
-          <Fragment key={i}>
-            {i > 0 && " "}
-            <span className="landing-word"><span>{word}</span></span>
-          </Fragment>
-        ))}
-      </span>
-    </h1>
+    <div className="landing-tabs" role="tablist" aria-label={t("landing.groups.label")} onKeyDown={move}>
+      {GROUPS.map((g, i) => {
+        const count = designIndex.filter((d) => d.group === g).length;
+        return (
+          <button
+            key={g}
+            ref={(el) => { tabs.current[i] = el; }}
+            type="button"
+            role="tab"
+            id={`tab-${g}`}
+            aria-selected={g === group}
+            aria-controls="designs-panel"
+            tabIndex={g === group ? 0 : -1}
+            className="landing-tab"
+            onClick={() => onChange(g)}
+          >
+            <span>{t(`landing.groups.${g}.tab`)}</span>
+            <span className="landing-tab-count">{count}</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
-/** While a headline word rises, it is clipped at its line's ground (with room for accents and descenders). */
-const WORD_MASK = "inset(-0.4em -0.25em -0.25em -0.25em)";
-const SKIP_INPUTS = ["keydown", "pointerdown", "wheel", "touchstart", "scroll"] as const;
-
 export function Landing({ notice }: { notice?: Notice }) {
   const { t } = useTranslation();
-  const root = useRef<HTMLDivElement>(null);
-  const entrance = useRef<EntranceHandle | null>(null);
-  // The family's opening (FamilyIntro) plays first, once per visit; this page's own opening
-  // waits under its curtain until it lifts.
-  const [introDue] = useState(familyIntroDue);
-  const reveal = useRef<() => void>(() => {});
-  // ...and it waits for the cards' plans too, which are computed on the main thread.
-  const [plansIn] = useState(() => {
-    let resolve = () => {};
-    const promise = new Promise<void>((r) => { resolve = r; });
-    return { promise, resolve };
-  });
-
-  // The opening (entrance.ts), every time the page opens. Before the first paint it hides what
-  // it will bring in; it starts on a frame once the fonts and the plans are in (at most
-  // INTRO.maxWait), so their loading cannot stutter it, and reverts itself when it ends, so the
-  // page is left exactly as its CSS draws it. Any key, press, scroll or touch ends it at once.
-  // Plans below the fold are drawn instead when they are scrolled into view.
-  useLayoutEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    let started = false; // matchMedia re-runs on a preference change: never replay
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", (context) => {
-      if (started) return;
-      started = true;
-      const q = gsap.utils.selector(el);
-      const vh = window.innerHeight;
-      const inView = (n: Element) => { const r = n.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; };
-      const belowFold = (n: Element) => n.getBoundingClientRect().top >= vh;
-      const logo = q(".landing-bar .nk-logo");
-      const titleParts = q(".sheet-about > *, .sheet-counts, .sheet-action").filter(inView);
-      const family = q(".landing-family");
-
-      const tl = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
-      // Until it starts, what it brings in is hidden (opacity only, so nothing stops being clickable).
-      const hold = gsap.set([...logo, ...family, ...q(".landing-title, .landing-intro"), ...titleParts], { opacity: 0 });
-      let phase: "waiting" | "playing" | "done" = "waiting";
-      const sketched = new WeakSet<Element>();
-      const observers: IntersectionObserver[] = [];
-
-      // A plan below the fold is drawn when it is scrolled into view, on its own.
-      const drawOnArrival = (card: Element) => {
-        const anim = sketch(card).pause();
-        const io = new IntersectionObserver((entries) => {
-          if (!entries.some((e) => e.isIntersecting)) return;
-          io.disconnect();
-          anim.eventCallback("onComplete", () => anim.revert()).play();
-        }, { rootMargin: "0px 0px -12% 0px" });
-        io.observe(card);
-        observers.push(io);
-      };
-
-      let plansDue = designIndex.filter((d) => mode(d) !== "closed").length;
-      const planIn = () => { plansDue -= 1; if (plansDue <= 0) plansIn.resolve(); };
-      if (plansDue <= 0) plansIn.resolve();
-      let fontsIn = false;
-      let frame = 0;
-      // Under the family's curtain, nothing starts (not even the INTRO.maxWait timer) until it lifts.
-      let revealed = !introDue;
-      let wait = 0;
-      const arm = () => { wait = window.setTimeout(() => begin(), INTRO.maxWait * 1000); };
-      const ready = () => revealed && fontsIn && plansDue <= 0 && begin();
-      if (revealed) arm();
-      reveal.current = () => context.add(() => {
-        if (context.isReverted || revealed) return;
-        revealed = true;
-        arm();
-        ready();
-      });
-      void document.fonts?.ready.then(() => { fontsIn = true; ready(); });
-
-      entrance.current = {
-        plan: (card, order) => context.add(() => {
-          if (context.isReverted || sketched.has(card)) return;
-          sketched.add(card);
-          planIn();
-          if (belowFold(card)) drawOnArrival(card);
-          else if (phase !== "done" && inView(card)) {
-            tl.add(sketch(card), Math.max(INTRO.plans.at + order * INTRO.plans.stagger, tl.time()));
-          }
-          ready();
-        }),
-        settled: () => { planIn(); ready(); },
-      };
-
-      function begin() {
-        if (frame || phase !== "waiting") return;
-        window.clearTimeout(wait);
-        frame = requestAnimationFrame(() => context.add(() => {
-          if (context.isReverted || phase !== "waiting") return;
-          phase = "playing";
-          hold.revert();
-          const { tile, letters, family: signature, headline, lead, titles, roof } = INTRO;
-          const roofs = q(".landing-bar .nk-roof, .landing-bar .nk-tile-roof");
-          // The headline's lines, measured now that the fonts are in.
-          const words = q(".landing-word");
-          const tops = words.map((w) => (w as HTMLElement).offsetTop);
-          const lines = [...new Set(tops)].sort((a, b) => a - b);
-          tl.from(q(".landing-bar .nk-tile"), { y: tile.rise, opacity: 0, duration: tile.dur }, tile.at)
-            // The letters grow out of the ground (the logo's clip) like walls, left to right.
-            .from(q(".landing-bar .nk-letter"), { y: letters.rise, duration: letters.dur, stagger: letters.stagger }, letters.at)
-            // The family's name signs the lockup once its walls are up.
-            .from(family, { y: signature.rise, opacity: 0, duration: signature.dur }, signature.at)
-            .fromTo(words, { clipPath: WORD_MASK }, { clipPath: WORD_MASK, duration: 0 }, 0)
-            .from(words.map((w) => w.firstElementChild), {
-              yPercent: headline.rise, duration: headline.dur,
-              stagger: (i: number) => lines.indexOf(tops[i]) * headline.line,
-            }, headline.at)
-            .from(q(".landing-intro"), { y: lead.rise, opacity: 0, duration: lead.dur }, lead.at)
-            // Last, the roofs land (fully opaque by 45% of the way down): the house is finished.
-            .from(roofs, { y: -roof.drop, duration: roof.dur, ease: "power3.out" }, roof.at)
-            .from(roofs, { opacity: 0, duration: roof.dur * roof.opaqueBy, ease: "power3.out" }, roof.at)
-            .eventCallback("onComplete", finish);
-          // Title blocks already in view (a tall screen) settle once their plans are drawn.
-          if (titleParts.length) tl.from(titleParts, { y: titles.rise, opacity: 0, duration: titles.dur, stagger: titles.stagger }, titles.at);
-          tl.play();
-        }));
-      }
-
-      // The end, played out or skipped: back to the page exactly as its CSS draws it.
-      function finish() {
-        if (phase === "done") return;
-        phase = "done";
-        for (const type of SKIP_INPUTS) window.removeEventListener(type, finish, true);
-        window.clearTimeout(wait);
-        cancelAnimationFrame(frame);
-        hold.revert();
-        tl.revert();
-      }
-      for (const type of SKIP_INPUTS) window.addEventListener(type, finish, { capture: true, passive: true });
-
-      return () => {
-        finish();
-        for (const io of observers) io.disconnect();
-        entrance.current = null;
-        reveal.current = () => {};
-      };
-    }, el);
-    return () => mm.revert();
-    // introDue is fixed for the page's life (useState), like the opening itself
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const [group, setGroup] = useState<DesignGroup>(() => firstGroup(notice));
+  const choose = (g: DesignGroup) => {
+    chosen = g;
+    setGroup(g);
+    // keep the tab in the address, so the page can be shared or reloaded on it
+    const url = new URL(window.location.href);
+    if (g === "family") url.searchParams.delete("group");
+    else url.searchParams.set("group", g);
+    window.history.replaceState(window.history.state, "", url);
+  };
+  const designs = designIndex.filter((d) => d.group === group);
+  // The opening, the first time the site is loaded here; the page under it stays still. Its
+  // plans are computed once the opening has finished building (they would stall the build).
+  const [opening, setOpening] = useState(openingDue);
+  const [plansOpen, setPlansOpen] = useState(!opening);
 
   return (
-    <EntranceContext.Provider value={entrance}>
-      {introDue && <FamilyIntro onReveal={() => reveal.current()} plansIn={plansIn.promise} />}
-      <div className="landing" ref={root}>
+    <PlansGate.Provider value={plansOpen}>
+      {opening && <Opening onBuilt={() => setPlansOpen(true)} onDone={() => setOpening(false)} />}
+      <div className={`landing${opening ? " landing--opening" : ""}`}>
         <header className="landing-bar">
           {/* The lockup signed with the family's name (brand.md "The family name") */}
           <div className="landing-brand">
-            <BrandMark ground />
+            <BrandMark />
             <p className="landing-family">{t("brand.family", { name: t("brand.familyName") })}</p>
           </div>
           <LanguageSelect className="landing-lang" />
         </header>
         <main>
           <section className="landing-hero">
-            <Headline text={t("landing.title")} />
+            <h1 className="landing-title">{t("landing.title")}</h1>
             <p className="landing-intro">{t("landing.intro")}</p>
           </section>
           {notice && (
@@ -268,19 +166,23 @@ export function Landing({ notice }: { notice?: Notice }) {
           )}
           <section className="landing-designs" aria-labelledby="designs-heading">
             <h2 id="designs-heading" className="sr-only">{t("landing.designsHeading")}</h2>
-            {designIndex.length === 0 ? (
-              <p className="landing-empty">{t("landing.none")}</p>
-            ) : (
-              <div className="sheets">
-                {designIndex.map((entry, i) => <DesignSheet key={entry.id} entry={entry} order={i} />)}
-              </div>
-            )}
+            <GroupTabs group={group} onChange={choose} />
+            <div id="designs-panel" role="tabpanel" aria-labelledby={`tab-${group}`} className="landing-panel">
+              <p className="landing-group-about">{t(`landing.groups.${group}.about`)}</p>
+              {designs.length === 0 ? (
+                <p className="landing-empty">{t("landing.none")}</p>
+              ) : (
+                <div className="sheets">
+                  {designs.map((entry) => <DesignSheet key={entry.id} entry={entry} />)}
+                </div>
+              )}
+            </div>
           </section>
         </main>
         <footer className="landing-foot">
           <p>{t("landing.footer")}</p>
         </footer>
       </div>
-    </EntranceContext.Provider>
+    </PlansGate.Provider>
   );
 }

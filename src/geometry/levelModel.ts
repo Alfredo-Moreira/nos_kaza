@@ -70,6 +70,9 @@ export interface LevelModel {
   openings: Opening3D[];
   guards: GuardLine[];
   shell: Mask;
+  /** Where a door from the level below rises through this floor's slab edge (`doorsFromBelow`):
+   * the slab and the raised floor's stone base are left open there. */
+  slabCuts: Box[];
 }
 
 function roomInfo(room: Room): RoomInfo {
@@ -124,10 +127,36 @@ function tallFromBelow(design: Design, level: Level): Array<[Opening, boolean, B
   for (const o of below.windows?.list ?? []) {
     const head = (o.sill ?? 0) + (o.height ?? 0);
     const room = below.rooms?.find((r) => r.id === o.room);
-    const box = room ? roomBox(room) : undefined;
+    // the shared stair is not in a level's room list; its box is the design's stair (as in doorsFromBelow)
+    const box = room ? roomBox(room) : o.room === (design.stairSpec?.id ?? "shared_stair") ? design.stair : undefined;
     if (isOpen(o) || head <= f2f + 0.01 || !box) continue;
     const sill = Math.max(0, Math.round(((o.sill ?? 0) - f2f) * 100) / 100);
     out.push([{ ...o, sill, height: Math.round((head - f2f - sill) * 100) / 100 }, false, box]);
+  }
+  return out;
+}
+
+/** Doors on the level below that stand on a landing above its floor (`sill`, e.g. a stair's street
+ * door on its half landing) and rise past its floor-to-floor height. Here they are a plain cut from
+ * this floor up to their head, through the slab edge; the level below draws the whole leaf. */
+function doorsFromBelow(design: Design, level: Level): Array<[Opening, boolean, Box]> {
+  if (typeof level.level !== "number") return [];
+  const below = design.house.levels
+    .filter((l) => typeof l.level === "number" && (l.level as number) < (level.level as number))
+    .sort((a, b) => (b.level as number) - (a.level as number))[0];
+  if (!below) return [];
+  const f2f = val<number>(below.floor_to_floor) ?? 3.2;
+  const defaultH = below.doors?.defaults?.height ?? 2.1;
+  const out: Array<[Opening, boolean, Box]> = [];
+  for (const o of below.doors?.list ?? []) {
+    const sill = o.sill ?? 0;
+    const top = sill + (o.height ?? defaultH);
+    if (isOpen(o) || sill <= 0 || top <= f2f + 0.01) continue;
+    const room = below.rooms?.find((r) => r.id === o.room);
+    // the shared stair is not in a level's room list; its box is the design's stair
+    const box = room ? roomBox(room) : o.room === (design.stairSpec?.id ?? "shared_stair") ? design.stair : undefined;
+    if (!box) continue;
+    out.push([{ ...o, type: "opening", sill: 0, height: Math.round((top - f2f) * 100) / 100 }, true, box]);
   }
   return out;
 }
@@ -205,10 +234,13 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
   const profile = new Uint8Array(wallMask);
   const openings: Opening3D[] = [];
   const doorDefaults = level.doors?.defaults ?? {};
+  const through = doorsFromBelow(design, level);
+  const slabCuts: Box[] = [];
   const all: Array<[Opening, boolean, Box?]> = [
     ...(level.doors?.list ?? []).map((o): [Opening, boolean] => [o, true]),
     ...(level.windows?.list ?? []).map((o): [Opening, boolean] => [o, false]),
     ...tallFromBelow(design, level),
+    ...through,
     // each built-in opens across its whole front
     ...builtIns.map((b): [Opening, boolean] => [
       { room: b.id, wall: b.opens, offset: 0, width: b.opens === "north" || b.opens === "south" ? b.box[2] - b.box[0] : b.box[3] - b.box[1], height: 2.1, type: "cupboard" } as Opening,
@@ -228,9 +260,12 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
     const outward: 1 | -1 = o.wall === "north" || o.wall === "east" ? 1 : -1;
     const a0 = axis === "x" ? o.at_x ?? box[0] + (o.offset ?? 0) : o.at_y ?? box[1] + (o.offset ?? 0);
     const a1 = a0 + width;
-    const sill = isDoor ? 0 : o.sill ?? 0;
-    // glass taller than this floor (a double-height room) stops here and carries on above
-    const head = Math.min(isDoor ? o.height ?? doorDefaults.height ?? 2.1 : sill + (o.height ?? 1.2), wallH);
+    // a door may stand on a landing above this floor (`sill`); other doors start at the floor
+    const sill = o.sill ?? 0;
+    const top = sill + (o.height ?? (isDoor ? doorDefaults.height ?? 2.1 : 1.2));
+    // glass taller than this floor (a double-height room) stops here and carries on above; a door
+    // on a landing keeps its whole height (its leaf is drawn here) and the level above cuts the rest
+    const head = isDoor && sill > 0 ? top : Math.min(top, wallH);
     // measure the wall thickness at the middle of the opening
     let n = 0;
     const mid = (a0 + a1) / 2;
@@ -247,6 +282,7 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
       : [Math.min(line, line + outward * 0.26), a0, Math.max(line, line + outward * 0.26), a1];
     const cutMask = g.box(cut);
     for (let k = 0; k < profile.length; k++) if (cutMask[k] && wallMask[k]) profile[k] = index;
+    if (through.some(([d]) => d === o)) slabCuts.push(cut);
     const t = o.type ?? "";
     openings.push({
       kind: GLASS_TYPES.test(t) ? "glass" : /entry/.test(t) ? "entry" : t === "hinged" || t === "fire_door" ? "door" : "void",
@@ -277,6 +313,7 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
     slabMask = g.minus(slabMask, hole);
   }
   for (const b of voids) slabMask = g.minus(slabMask, g.box(b));
+  for (const b of slabCuts) slabMask = g.minus(slabMask, g.box(b));
   const slab = g.greedy(slabMask).map((r) => r.box);
 
   // 5. Guards: wherever a void's edge meets floor, except the edge where a stair arrives.
@@ -305,7 +342,7 @@ export function buildLevel(design: Design, level: Level, lowestStairLevel: numbe
     }
   }
 
-  return { key: levelKey(level), level, elev, wallH, rooms, slab, walls, plan, openings, guards, shell };
+  return { key: levelKey(level), level, elev, wallH, rooms, slab, walls, plan, openings, guards, shell, slabCuts };
 }
 
 /** A sloped part of the roof (e.g. over a double-height room): its plan box, the side it
@@ -315,6 +352,17 @@ export interface SlopedRoof {
   fallsTo: Side;
   rise: number;
   proposed: boolean;
+  /** Entries of the `sloped_parts` list (opt-in options below); the single `sloped_part` has none. */
+  id?: string;
+  listed?: boolean;
+  /** `infill: walls`: the slab covers exactly `area`, and every wall of the floor below that stands
+   * under the slope rises to meet it (party walls become gables, partitions reach the ceiling). */
+  fitWalls?: boolean;
+  /** `clerestory: { sill }`: the face at the high edge is glazed, from `sill` above the flat roof up
+   * to the sloped slab's underside. */
+  clerestory?: { sill: number };
+  /** `solar: { count, rows, margin }`: panels laid flush on the slope, in rows from its low edge. */
+  solar?: { count: number; rows: number; margin: number };
 }
 
 /** A level's `sloped_part` (area, falls_to, rise), if it has one. On the roof it is the roof's
@@ -325,6 +373,40 @@ export function slopedPart(level: Level): SlopedRoof | undefined {
   const box = xyBox(spec?.area);
   if (!box) return undefined;
   return { box, fallsTo: val<Side>(spec.falls_to) ?? "north", rise: val<number>(spec.rise) ?? 1.5, proposed: status(spec.rise) === "proposed" };
+}
+
+/** Every sloped part of a level: the single `sloped_part` (drawn exactly as before) plus each
+ * entry of the `sloped_parts` list, with its opt-in options (`infill`, `clerestory`, `solar`). */
+export function slopedParts(level: Level): SlopedRoof[] {
+  const out: SlopedRoof[] = [];
+  const single = slopedPart(level);
+  if (single) out.push(single);
+  const raw = val<unknown>((level as Record<string, any>).sloped_parts);
+  if (!Array.isArray(raw)) return out;
+  for (const [i, spec] of (raw as Array<Record<string, any>>).entries()) {
+    const box = xyBox(spec?.area);
+    if (!box || isOpen(spec as never)) continue;
+    const clerestory = val<{ sill?: number } | boolean>(spec.clerestory);
+    const solar = val<{ count?: number; rows?: number; margin?: number }>(spec.solar);
+    out.push({
+      box,
+      fallsTo: val<Side>(spec.falls_to) ?? "north",
+      rise: val<number>(spec.rise) ?? 1.5,
+      proposed: [spec.area, spec.rise, spec.falls_to].some((f) => status(f) === "proposed"),
+      id: typeof spec.id === "string" ? spec.id : `sloped_${i}`,
+      listed: true,
+      fitWalls: val<string>(spec.infill) === "walls",
+      clerestory: clerestory ? { sill: typeof clerestory === "object" ? clerestory.sill ?? 0.15 : 0.15 } : undefined,
+      solar: solar && (solar.count ?? 0) > 0 ? { count: solar.count!, rows: Math.max(1, solar.rows ?? 1), margin: solar.margin ?? 0.3 } : undefined,
+    });
+  }
+  return out;
+}
+
+/** The face at a sloped part's high edge: a strip one exterior wall thick, just outside the area. */
+export function highFace(s: SlopedRoof, ext: number): Box {
+  const [x0, y0, x1, y1] = s.box;
+  return { north: [x0, y0 - ext, x1, y0], south: [x0, y1, x1, y1 + ext], east: [x0 - ext, y0, x0, y1], west: [x1, y0, x1 + ext, y1] }[s.fallsTo] as Box;
 }
 
 /** An outdoor stair that climbs from the top floor's terrace onto the roof. */
@@ -342,13 +424,18 @@ export function buildRoof(design: Design, level: Level, top: LevelModel) {
   // the roof covers the top floor's indoor shell, not its open-air terraces
   let covered = top.shell;
   for (const r of top.rooms) if (r.outdoor && r.box) covered = g.minus(covered, g.box(r.box));
-  const sloped = slopedPart(level);
+  const slopes = slopedParts(level);
+  const sloped = slopes[0];
   const roofStairSpec = (top.level.stairs ?? []).find((s) => xyBox(s.box) && val(s.rises as any));
   const roofStair: RoofStair | undefined = roofStairSpec
     ? { box: xyBox(roofStairSpec.box)!, rises: val<Side>(roofStairSpec.rises as any)!, tread: val<number>(roofStairSpec.tread as any) ?? 0.28 }
     : undefined;
   let ring = g.minus(covered, g.erode(covered, cells(structure.exterior)));
-  if (sloped) ring = g.minus(ring, g.box(sloped.box));
+  for (const sp of slopes) {
+    ring = g.minus(ring, g.box(sp.box));
+    // a listed part that fits the walls stands its high face on the wall line: no parapet there
+    if (sp.fitWalls) ring = g.minus(ring, g.box(highFace(sp, structure.exterior)));
+  }
   if (roofStair) {
     // a gap in the parapet where the outdoor stair arrives (its top end)
     const [x0, y0, x1, y1] = roofStair.box, d = 1.0, e = 0.4;
@@ -361,7 +448,8 @@ export function buildRoof(design: Design, level: Level, top: LevelModel) {
   const stairH = val<number>(stairRoom.height as any) ?? 2.4;
   let stairWalls: WallPiece[] = [];
   const doors: Opening3D[] = [];
-  let slabMask = sloped ? g.minus(covered, g.box(sloped.box)) : covered;
+  let slabMask = covered;
+  for (const sp of slopes) slabMask = g.minus(slabMask, g.box(sp.box));
   if (stair && level.stair_top_room) {
     const inner = g.box(stair);
     const outer = g.dilate(inner, cells(structure.exterior));
@@ -398,6 +486,10 @@ export function buildRoof(design: Design, level: Level, top: LevelModel) {
     slab: g.greedy(slabMask).map((r) => r.box),
     stair: level.stair_top_room ? stair : undefined,
     sloped,
+    /** Every sloped part (the single `sloped_part` first, then the `sloped_parts` list). */
+    slopes,
+    /** The top floor's full-height wall pieces, which `infill: walls` parts raise to the slope. */
+    topWalls: top.walls.filter((w) => Math.abs(w.z1 - top.wallH) < 0.01),
     roofStair,
     stairWalls,
     doors,

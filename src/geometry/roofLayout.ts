@@ -5,7 +5,7 @@
 // "indicative". Shared by the 3D roof and the 2D roof plan so they always match.
 import { type Design, xyBox } from "../spec/design";
 import { type Box, val } from "../spec/read";
-import type { RoofModel } from "./levelModel";
+import type { RoofModel, SlopedRoof } from "./levelModel";
 
 /** Portrait solar panel (about 450 W): width along x, depth before tilt, tilt, raise. */
 export const PANEL = { w: 1.13, d: 1.76, tilt: (12 * Math.PI) / 180, raise: 0.3, path: 0.6 };
@@ -112,6 +112,54 @@ export function canopyPanels(roofSpec: Record<string, any> | undefined): Box[] {
   for (let y = zone[1]; y + PANEL.d <= zone[3] + 1e-6 && out.length < count; y += PANEL.d + 0.04) {
     for (let x = zone[0]; x + PANEL.w <= zone[2] + 1e-6 && out.length < count; x += PANEL.w + 0.04) {
       out.push([x, y, x + PANEL.w, y + PANEL.d]);
+    }
+  }
+  return out;
+}
+
+/** Where a slope's top surface is at plan point (x, y), as a fraction of its rise: 0 along the
+ * low edge, 1 along the high edge. Shared by the sloped slab, its wall infill and its panels. */
+export function slopeFraction(s: SlopedRoof, x: number, y: number): number {
+  const [x0, y0, x1, y1] = s.box;
+  const t = s.fallsTo === "north" ? (y1 - y) / (y1 - y0) : s.fallsTo === "south" ? (y - y0) / (y1 - y0) : s.fallsTo === "east" ? (x1 - x) / (x1 - x0) : (x - x0) / (x1 - x0);
+  return Math.min(1, Math.max(0, t));
+}
+
+export interface SlopePanel {
+  box: Box; // plan footprint
+  cx: number;
+  cy: number;
+  z: number; // the slope's top surface at the panel's centre, above the flat roof
+}
+
+/** Panels laid flush on a sloped part (its `solar: { count, rows, margin }`): portrait panels in
+ * rows across the fall, from `margin` above the low edge, each row centred. Plan footprints are
+ * the panels' projections, so the 2D roof plan and the 3D roof show the same panels. */
+export function slopePanels(s: SlopedRoof): SlopePanel[] {
+  if (!s.solar) return [];
+  const [x0, y0, x1, y1] = s.box;
+  const alongY = s.fallsTo === "north" || s.fallsTo === "south";
+  const depth = alongY ? y1 - y0 : x1 - x0;
+  const run = PANEL.d * Math.cos(Math.atan2(s.rise, depth)); // a panel's length in plan
+  const { count, rows, margin } = s.solar;
+  const per = Math.ceil(count / rows);
+  const [a0, a1] = alongY ? [x0, x1] : [y0, y1]; // across the fall
+  // the low edge, and the direction that climbs the slope
+  const low = { north: y1, south: y0, east: x1, west: x0 }[s.fallsTo];
+  const up = s.fallsTo === "south" || s.fallsTo === "west" ? 1 : -1;
+  const out: SlopePanel[] = [];
+  for (let r = 0; r < rows; r++) {
+    const n = Math.min(per, count - r * per);
+    if (n <= 0) break;
+    const width = n * PANEL.w + (n - 1) * 0.02;
+    const start = (a0 + a1) / 2 - width / 2;
+    const near = low + up * (margin + r * (run + 0.05)), far = near + up * run;
+    const [f0, f1] = [Math.min(near, far), Math.max(near, far)];
+    for (let k = 0; k < n; k++) {
+      const c0 = start + k * (PANEL.w + 0.02), c1 = c0 + PANEL.w;
+      const box: Box = alongY ? [c0, f0, c1, f1] : [f0, c0, f1, c1];
+      const cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2;
+      out.push({ box, cx, cy, z: slopeFraction(s, cx, cy) * s.rise });
     }
   }
   return out;

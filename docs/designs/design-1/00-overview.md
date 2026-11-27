@@ -95,6 +95,7 @@ design:
   name: { value: "Kada Un", status: settled }   # Kriolu; chosen 2026-11-24
   summary: { value: "Warm modern house with one apartment per floor off a shared stair, a garage underneath and a garden at the back", status: proposed }
   stage: { value: ready, status: settled }   # draft = still being described; ready = fully specified
+  group: { value: family, status: settled }   # the landing page's tab: family (the parents' lot) or brothers (the two brothers' own plot)
 site:
   location: { value: "Cidadela, Praia, Santiago, Cape Verde", status: settled }
   lot_size: { value: [17.32, 17.32], status: settled }   # [x, y] meters, ~300 m²

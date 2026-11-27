@@ -2,8 +2,8 @@
 // view, so walls, rooms and openings always match. Street at the bottom.
 // LevelDrawing is the bare drawing; the landing page's design cards reuse it.
 import { useTranslation } from "react-i18next";
-import { houseModel, levelOverhangs, levelScreens, type LevelModel, type Opening3D, slopedPart } from "../geometry/levelModel";
-import { canopyPanels, roofLayout } from "../geometry/roofLayout";
+import { houseModel, levelOverhangs, levelScreens, type LevelModel, type Opening3D, type SlopedRoof, slopedParts } from "../geometry/levelModel";
+import { canopyPanels, roofLayout, slopePanels } from "../geometry/roofLayout";
 import { siteWalls } from "../geometry/siteWalls";
 import { formatNumber } from "../i18n/labels";
 import type { StagingItem } from "../scene/furniture";
@@ -40,6 +40,44 @@ function openingLine(f: Frame, o: Opening3D) {
     : <line className={cls} x1={px(c)} x2={px(c)} y1={py(o.a0)} y2={py(o.a1)} />;
 }
 
+/** A sloped part in plan: a light hatched area with lines down its fall, its flush panels, and its
+ * name (a listed part's `rooms.<id>`, else `rooms.sloped_roof`) with the panel count. */
+function SlopePlan({ f, slope, labels }: { f: Frame; slope: SlopedRoof; labels: boolean }) {
+  const { t } = useTranslation();
+  const { px, py } = f;
+  const [x0, y0, x1, y1] = slope.box;
+  const alongY = slope.fallsTo === "north" || slope.fallsTo === "south";
+  const lines: number[] = [];
+  for (let a = 0.6; a < (alongY ? x1 - x0 : y1 - y0); a += 0.6) lines.push(a);
+  const panels = slopePanels(slope);
+  // the name goes in the widest strip the panels leave free along the fall (else the middle)
+  let [lx, ly] = [(x0 + x1) / 2, (y0 + y1) / 2];
+  if (panels.length) {
+    const [a0, a1] = alongY ? [y0, y1] : [x0, x1];
+    const p0 = Math.min(...panels.map((p) => (alongY ? p.box[1] : p.box[0]))), p1 = Math.max(...panels.map((p) => (alongY ? p.box[3] : p.box[2])));
+    const [below, above] = [p0 - a0, a1 - p1];
+    if (Math.max(below, above) >= 1.0) {
+      const at = below > above ? (a0 + p0) / 2 : (p1 + a1) / 2;
+      if (alongY) ly = at; else lx = at;
+    }
+  }
+  const cx = px(lx), cy = py(ly);
+  return (
+    <g>
+      <R f={f} b={slope.box} className="p-slope" />
+      {lines.map((a, i) => (alongY
+        ? <line key={`sl${i}`} className="p-slope-line" x1={px(x0 + a)} x2={px(x0 + a)} y1={py(y0)} y2={py(y1)} />
+        : <line key={`sl${i}`} className="p-slope-line" x1={px(x0)} x2={px(x1)} y1={py(y0 + a)} y2={py(y0 + a)} />))}
+      {panels.map((p, i) => <R f={f} key={`sp${i}`} b={p.box} className="p-solar" />)}
+      {labels && (
+        <g className="p-label">
+          <text x={cx} y={cy - (panels.length ? 10 : -4)} textAnchor="middle">{t(slope.listed && slope.id ? `rooms.${slope.id}` : "rooms.sloped_roof")}</text>
+          {panels.length > 0 && <text className="p-dim" x={cx} y={cy + 8} textAnchor="middle">{t("plan.roof.solar", { count: panels.length })}</text>}
+        </g>
+      )}
+    </g>
+  );
+}
 function RoofPlan({ review, levelName }: { review: boolean; levelName: string }) {
   const { t, i18n } = useTranslation();
   const design = useDesign();
@@ -49,8 +87,10 @@ function RoofPlan({ review, levelName }: { review: boolean; levelName: string })
   if (!roof) return null;
   const layout = roofLayout(design, roof);
   // when every panel is on a solar canopy (no flat-roof panel zones), the roof plan shows the
-  // canopy's panels, so it still says where the power comes from
-  const canopy = layout.solarZones.length ? [] : canopyPanels(roof.level as Record<string, any>);
+  // canopy's panels, so it still says where the power comes from; a roof with both shows them
+  // too when its spec asks (`solar.canopy_on_roof_plan: true`, design-7)
+  const roofSolar = (roof.level as Record<string, any>).solar;
+  const canopy = layout.solarZones.length && val<boolean>(roofSolar?.canopy_on_roof_plan) !== true ? [] : canopyPanels(roof.level as Record<string, any>);
   const volumes = Object.values(val<Record<string, number>>((roof.level as any).water_tanks?.volumes_l) ?? {});
   const label = (b: [number, number, number, number], text: string, dy = 0) => (
     <text x={px((b[0] + b[2]) / 2)} y={py((b[1] + b[3]) / 2) + dy} textAnchor="middle">{text}</text>
@@ -60,6 +100,7 @@ function RoofPlan({ review, levelName }: { review: boolean; levelName: string })
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("plan.aria", { level: levelName })}>
         <rect className="p-lot" x={px(LX)} y={py(LY + LD)} width={LW * S} height={LD * S} />
         {roof.slab.map((b, i) => <R f={f} key={`s${i}`} b={b} className="p-slab" />)}
+        {roof.slopes.filter((sp) => sp.listed).map((sp, i) => <SlopePlan key={`rs${i}`} f={f} slope={sp} labels />)}
         {layout.panels.map((p, i) => <R f={f} key={`p${i}`} b={p.box} className="p-solar" />)}
         {canopy.map((b, i) => <R f={f} key={`cp${i}`} b={b} className="p-solar" />)}
         {layout.enclosure && <R f={f} b={layout.enclosure} className="p-louvre" />}
@@ -390,7 +431,8 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
   const stairLevels = design.house.levels.filter((l) => l.stairs?.length && typeof l.level === "number").map((l) => l.level as number);
   const topStair = level.level.level === Math.max(...stairLevels);
   // a sloping roof of the floor below, seen from this level's terraces, with fall lines
-  const slope = slopedPart(level.level);
+  const slopes = slopedParts(level.level);
+  const slope = slopes.find((sp) => !sp.listed); // the single `sloped_part`, drawn as before
   const slopeLines: number[] = [];
   if (slope) for (let a = 0.6; a < (slope.fallsTo === "north" || slope.fallsTo === "south" ? slope.box[2] - slope.box[0] : slope.box[3] - slope.box[1]); a += 0.6) slopeLines.push(a);
   // planters the spec places with a box, and slat screens and gates
@@ -413,6 +455,7 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
       {balconies.map((b, i) => <R f={f} key={`b${i}`} b={b} className="p-balcony" />)}
       {levelOverhangs(level.level).map((b, i) => <R f={f} key={`oh${i}`} b={b} className="p-slope" />)}
       {slope && <R f={f} b={slope.box} className="p-slope" />}
+      {slopes.filter((sp) => sp.listed).map((sp, i) => <SlopePlan key={`ls${i}`} f={f} slope={sp} labels={labels} />)}
       {slope && slopeLines.map((a, i) => (slope.fallsTo === "north" || slope.fallsTo === "south"
         ? <line key={`sl${i}`} className="p-slope-line" x1={px(slope.box[0] + a)} x2={px(slope.box[0] + a)} y1={py(slope.box[1])} y2={py(slope.box[3])} />
         : <line key={`sl${i}`} className="p-slope-line" x1={px(slope.box[0])} x2={px(slope.box[2])} y1={py(slope.box[1] + a)} y2={py(slope.box[1] + a)} />))}

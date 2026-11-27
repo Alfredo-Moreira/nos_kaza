@@ -27,6 +27,7 @@ from pathlib import Path
 from spec_lib import (
     DESIGN_ID,
     EXPORTED_STAGES,
+    GROUPS,
     STAGES,
     design_dir,
     design_ids,
@@ -188,6 +189,8 @@ def check_floor(name, data, errors, lot, stair):
             if overlaps(boxes[a], boxes[b]):
                 errors.append(f"{name}: rooms '{a}' and '{b}' overlap")
     known = {r.get("id") for r in data.get("rooms") or [] if isinstance(r, dict)}
+    if "shared_stair" in boxes:
+        known.add("shared_stair")  # a level the stair crosses: an opening may sit on the stair's own walls (its street door)
     for kind in ("doors", "windows"):
         for item in (data.get(kind) or {}).get("list", []):
             room = item.get("room")
@@ -249,6 +252,9 @@ def check_design_block(design_id, overview, errors, warnings):
         errors.append(f"00-overview.md: design.id '{block.get('id')}' does not match the folder name '{design_id}'")
     if value(block.get("stage")) not in STAGES:
         errors.append(f"00-overview.md: design.stage must be one of {', '.join(STAGES)}; treated as a draft")
+    group = value(block.get("group"))
+    if group is not None and group not in GROUPS:
+        errors.append(f"00-overview.md: design.group must be one of {', '.join(GROUPS)} (the landing page's tabs)")
     for key in ("name", "summary"):
         if not value(block.get(key)):
             warnings.append(f"00-overview.md: design.{key} is missing; the landing page cannot show it")

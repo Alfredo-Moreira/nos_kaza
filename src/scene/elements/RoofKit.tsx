@@ -7,6 +7,7 @@ import * as THREE from "three";
 import type { RoofModel } from "../../geometry/levelModel";
 import { PANEL, roofLayout } from "../../geometry/roofLayout";
 import { useDesign } from "../../spec/DesignContext";
+import { val } from "../../spec/read";
 import { mergeSolids, mergeSolidsTopSplit, metreUVs, type Solid } from "../boxes";
 import { type Materials, visual } from "../style";
 import { mergeAll } from "./Outdoor";
@@ -87,6 +88,19 @@ export function RoofKit({ roof, mats, review }: { roof: RoofModel; mats: Materia
         const d = new THREE.BoxGeometry(0.51, 0.035, 0.3);
         d.rotateX(-Math.PI / 3.2);
         d.translate(m.x, top + 0.98, -m.y);
+        dishes.push(metreUVs(d));
+      }
+    }
+    // a roof with no stair-top room may still give its Starlink masts a height (`starlink.mast_height`):
+    // they then stand on the flat roof itself
+    const mastH = val<number>((roof.level as Record<string, any>).starlink?.mast_height);
+    if (!stair && mastH) {
+      for (const m of layout.masts) {
+        hardware.push({ box: [m.x - 0.025, m.y - 0.025, m.x + 0.025, m.y + 0.025], z0: 0, z1: mastH });
+        hardware.push({ box: [m.x - 0.15, m.y - 0.15, m.x + 0.15, m.y + 0.15], z0: 0, z1: 0.04 });
+        const d = new THREE.BoxGeometry(0.51, 0.035, 0.3);
+        d.rotateX(-Math.PI / 3.2);
+        d.translate(m.x, mastH + 0.08, -m.y);
         dishes.push(metreUVs(d));
       }
     }

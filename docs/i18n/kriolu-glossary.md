@@ -54,6 +54,8 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Ground · Mom & Dad | Rés-di-txon · Mamá ku Papá | *Mai ku Pai* | Medium | PC (*mai*, *pai*, *papá*) |
 | First · brother + BBQ | Primeru andar · irmon + xurasku | *armun* (sibling) | Medium | PC |
 | Second · my home | Sugundu andar · nha kaza | | High | PC, Wikt |
+| Ground · brother (Design 5; draft) | Rés-di-txon · irmon | | Medium | as Design 1's level labels |
+| First · my home (Design 5; draft) | Primeru andar · nha kaza | | High | as Design 1's level labels |
 
 ## Rooms
 
@@ -112,12 +114,12 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Kitchen (Design 3; draft) | Kuzinha | | High | PC |
 | Kintal (courtyard) (Design 3; draft) | Kintal | *kintalinhu*, *pátiu* | Medium | Portuguese *quintal* in ALUPEC; also the design's proposed name |
 | Owner's bedroom (Design 3; draft) | Kuartu di donu | *kuartu di dónu*, *nha kuartu* | Low | Portuguese *dono* said the Kriolu way; not found written |
-| Owner's office (Design 3; draft) | Skritóriu di donu | | Low | PC (*skritóriu*); see *donu* |
+| Owner's office (Designs 3 and 6; draft) | Skritóriu di donu | | Low | PC (*skritóriu*); see *donu* |
 | Owner's bath (Design 3; draft) | Kasa di banhu di donu | | Low | PC; see *donu* |
 | Brother's bedroom (Design 3; draft) | Kuartu di irmon | *kuartu di armun* | Medium | PC (*irmon*, as in Design 1's level label) |
 | Brother's walk-in closet (Design 3; draft) | Kuartu di ropa di irmon | | Medium | PC |
 | Brother's bath (Design 3; draft) | Kasa di banhu di irmon | | Medium | PC |
-| Brother's office (Design 3; draft) | Skritóriu di irmon | | Medium | PC |
+| Brother's office (Designs 3 and 6; draft) | Skritóriu di irmon | | Medium | PC |
 | Lounge WC (Design 3; draft) | WC di terasu | *WC di xurasku* | Medium | PC (*terasu*) |
 | Sun terrace (Design 3; draft) | Terasu di sol | *terasu abertu* | Medium | PC (*sol*, *terasu*) |
 | Sloping roof (living room) (Design 3; draft) | Tétu inklinadu (sala) | *tétu di rampa* | Low | PC (*tétu*); *inklinadu* from Portuguese *inclinado*, not found written |
@@ -128,6 +130,28 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Owner's dressing room (Design 4; draft) | Kuartu di ropa di donu | | Low | as the brother's walk-in closet; see *donu* |
 | Lounge store (Design 4; draft) | Dispensa di terasu | | Low | as *dispensa di xurasku* |
 | Roof garden (Design 4; draft) | Jardin di terasu | | Low | PC (*jardin*, *terasu*) |
+| Family room (owner) (Design 7; draft) | Sala di donu | *sala di familia di donu* | Low | PC (*sala*); see *donu* |
+| Entry (owner) (Design 7; draft) | Entrada di donu | | Low | PC (*entrada*, as Foyer); see *donu* |
+| Kids' room (Designs 5, 6 and 7; draft) | Kuartu di mininu | *kuartu di mininus* (only if the kids are already known), *kuartu di kriansa* | Medium | PC (*mininu* = child); no -s after a general noun. One name for every design (the key is shared) |
+| Barbecue corner (Design 7; draft) | Kantu di xurasku | *spasu di xurasku* | Low | PC (*kantu* = corner); see BBQ |
+| Brother's WC (Design 7; draft) | WC di irmon | *kasa di banhu di irmon* | Medium | PC (*irmon*); *WC* as on Portuguese signs |
+| Djuntu (Design 7's proposed name: "together"; kept for the 2026-11-26 shared house) | Djuntu | *Txon ku Séu* ("ground and sky"), *Tres Andar* ("three floors"), *Kaza Djuntu* | Medium | Portuguese *junto* in ALUPEC (*dj*); name for Mom and Dad to confirm. *Txon ku Séu* and *Tres Andar* are our phrases (Low) |
+| Design 7 summary (redesigned 2026-11-26): "One shared house on three floors: living on the garden, bedrooms upstairs, both offices on top beside a roof terrace under the solar panels, and two cars one behind the other in a closed garage" | Un kaza djuntu di tres andar: sala ki ta abri pa jardin, kuartu na andar di riba, dôs skritóriu na últimu andar na ladu di un terasu dibaxu di painel solar, i dôs karu un tras di otu na un garaji fitxadu | | Low | "living on the garden" is *sala ki ta abri pa jardin* (a living room that opens onto the garden); "on top" is *na últimu andar* (on the last floor); "one behind the other" is *un tras di otu*; "closed garage" is *garaji fitxadu*; *fitxadu* and *últimu* not found written. Replaces "Two homes around one yard…" |
+| Offices · roof terrace (Design 7, level 2; draft) | Skritóriu · terasu di riba | *Skritóriu ku terasu* | Medium | PC (*skritóriu*); *terasu di riba* as Roof terrace |
+| Shower room (Design 5; draft) | Kasa di duxi | *kasa di banhu 2*, *kasa di banhu pikenu* | Low | Portuguese *duche* in ALUPEC; not found written |
+| Owner's wing entry (Design 6 until 2026-11-26; no design uses it now) | Entrada di donu | | Low | as the brother's entry; see *donu* |
+| Front vault (bedrooms) (Design 6; draft) | Tétu altu di frenti (kuartu) | *tétu inklinadu di frenti* | Low | PC (*tétu*, *altu*, *frenti*); "vaulted" rendered as *tétu altu*, as in Morabeza's summary |
+| Back vault (living room and offices) (Design 6; draft) | Tétu altu di tras (sala i skritóriu) | *tétu inklinadu di tras* | Low | PC (*tétu*, *tras*, *skritóriu*); as above |
+
+## The landing page's tabs (2026-11-25)
+
+| English | Kriolu | Confidence | Note |
+|---|---|---|---|
+| Who the house is for (tab list, for screen readers) | Pa kenha ki kaza é | Medium | PC (*pa kenha*) |
+| The whole family | Tudu família | High | |
+| Me and broski | Mi ku nha irmon | Low | "broski" is English slang; *mi ku nha irmon* is "me and my brother". The family may prefer a nickname |
+| One house for all of us on our lot in Cidadela, Praia… | Un kaza pa nos tudu na nos tirénu na Cidadela, Praia… | Low | *tirénu* (Portuguese *terreno*, a plot) not found written |
+| Another option: a smaller house just for the two brothers… | Otu ideia: un kaza más pikenu só pa kes dôs irmon… | Low | *más ô ménus* (about), *atxa* (find), *féria* (vacation) |
 
 ## The family name
 
@@ -207,8 +231,12 @@ Also worth a look: *lingua* (or *linga*, which the Kriolu MediaWiki uses), *rola
 | Morabeza: One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge | Un kaza pa tudu família djuntu: lugar di karu na ladu, kuartu na andar di riba, sala ku tétu altu i un spasu di xurasku | Medium ("vaulted" is rendered *ku tétu altu*, with a high ceiling) |
 | Kintal (Design 3; draft): A family house around a garden courtyard: a step-free main floor, a lockable owner's wing and a rooftop lounge under a solar canopy | Un kaza di família na volta di un kintal: andar prinsipal sen degrau, un parti di donu ki ta fitxa ku txabi i un spasu di xurasku na terasu, dibaxu di painel solar | Low ("step-free" is rendered *sen degrau*, without a step; "owner's wing that locks with a key" is *parti di donu ki ta fitxa ku txabi*; *degrau* not found written) |
 | Ribera (Design 4; draft): Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces | Planta di Kintal sen kintal, riba di un kavi kompletu: un sala grandi ku kuzinha i sala di kumi djuntu, jardin na tudu largura di kaza i terasu pa spasu di fésta | Low ("Kintal's plan without the courtyard" is *planta di Kintal sen kintal*; "one big living, kitchen and dining space" is *un sala grandi ku kuzinha i sala di kumi djuntu*, a big room with the kitchen and the dining room together; "the roof given over to terraces" is *terasu pa spasu di fésta*, terraces as party space) |
+| Riba ku Baxu (Design 5; draft): Two homes stacked off one shared stair: my brother's below with the garden, my lock-up holiday home above, a two-car garage underground and a roof terrace under the solar panels | Dôs kaza, un riba di otu, ku un skada kumun: kel di nha irmon na baxu ku jardin, nha kaza di féria ki ta fitxa na riba, garaji pa dôs karu dibaxu di txon i un terasu dibaxu di painel solar | Low ("stacked" is *un riba di otu*, one on top of the other; "lock-up" is *ki ta fitxa*, that locks, as for Kintal; "underground" is *dibaxu di txon*, under the ground) |
+| Dôs Aza (Design 6; draft; new summary 2026-11-26): One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, and two cars in front | Un kaza djuntu dibaxu di dôs tétu altu: un sala altu i dôs skritóriu ki ta odja jardin, kuartu ku tétu altu ki ta odja rua, i dôs karu na frenti | Low ("on the garden" is rendered *ki ta odja jardin*, that looks at the garden, and "on the street" *ki ta odja rua*, that looks at the street; *skritóriu* as Office) |
 
 The design names *Kada Un*, *Morabeza*, *Kintal* and *Ribera* are already Kriolu (the last two are drafts) and stay as they are. Place names keep their official spelling (*Cidadela*, *Praia*).
+The design names *Kada Un*, *Morabeza*, *Kintal*, *Ribera* and *Riba ku Baxu* ("above and below") are already Kriolu (the last three are drafts) and stay as they are. Place names keep their official spelling (*Cidadela*, *Praia*).
+The design names *Kada Un*, *Morabeza*, *Kintal*, *Ribera* and *Dôs Aza* are already Kriolu (the last three are drafts) and stay as they are. *Dôs Aza* means "two wings" (Portuguese *duas asas*); *aza* for a wing is our ALUPEC spelling and is not confirmed (Low). Place names keep their official spelling (*Cidadela*, *Praia*).
 
 ## How the text addresses the reader
 

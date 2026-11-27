@@ -14,7 +14,7 @@ body:has(.landing) { background: var(--brand-bg); }
 .landing main { flex: 1; }
 .landing :focus-visible { outline: 3px solid var(--brand-focus); outline-offset: 3px; }
 
-/* Header: the logo (BrandMark), large enough here for its intro to read */
+/* Header: the logo (BrandMark), where the opening's lockup lands */
 .landing-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: clamp(20px, 3vw, 32px) 0; }
 .brand-mark { display: block; color: var(--brand-ink); }
 .landing-bar .nk-logo { display: block; height: clamp(2.75rem, 1.9rem + 2.6vw, 4rem); width: auto; overflow: hidden; }
@@ -40,9 +40,6 @@ body:has(.landing) { background: var(--brand-bg); }
   font-stretch: var(--brand-display-stretch);
   letter-spacing: -0.01em; text-wrap: balance;
 }
-/* Each word is its own box so the opening can raise it out of its line (Landing.tsx). Inline
-   blocks break, align and measure exactly like the plain text, so nothing moves when it ends. */
-.landing-word, .landing-word > span { display: inline-block; }
 .landing-intro { margin: 0.9em 0 0; max-width: 34rem; font-size: 1.375rem; line-height: 1.5; text-wrap: pretty; }
 
 .landing-notice {
@@ -50,8 +47,29 @@ body:has(.landing) { background: var(--brand-bg); }
   background: var(--brand-surface); border: 2px solid var(--brand-ink); border-left-width: 8px; border-radius: var(--brand-radius-panel);
 }
 
+/* Tabs: which designs, by who the house is for (design.group). Large targets for the parents;
+   switching is instant, like the rest of the page. */
+.landing-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
+.landing-tab {
+  display: inline-flex; align-items: center; gap: 12px; min-height: var(--brand-tap); padding: 10px 20px;
+  font: 700 1.125rem/1.2 var(--brand-font-body); color: var(--brand-ink); background: var(--brand-surface);
+  border: 2px solid var(--brand-ink); border-radius: var(--brand-radius-control); cursor: pointer;
+}
+.landing-tab[aria-selected="true"] { background: var(--brand-ink); color: var(--brand-bg); }
+.landing-tab-count {
+  min-width: 1.75rem; padding: 4px 8px; border-radius: 999px; text-align: center;
+  font: 800 1rem/1 var(--brand-font-display); font-stretch: var(--brand-display-stretch); font-variant-numeric: tabular-nums;
+  background: var(--brand-line); color: var(--brand-ink);
+}
+.landing-tab[aria-selected="true"] .landing-tab-count { background: var(--brand-accent); color: var(--brand-on-accent); }
+@media (hover: hover) and (pointer: fine) {
+  .landing-tab[aria-selected="false"]:hover { background: color-mix(in srgb, var(--brand-line) 45%, var(--brand-surface)); }
+}
+.landing-group-about { margin: 0 0 clamp(20px, 3vw, 32px); max-width: 44rem; color: var(--brand-ink-muted); text-wrap: pretty; }
+
 /* Designs: one drawing sheet each, plan on top and an architect's title block below */
-.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: clamp(24px, 3.5vw, 40px); align-items: start; }
+/* auto-fill: a tab with a single design keeps a card's width instead of stretching it across the page */
+.sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); gap: clamp(24px, 3.5vw, 40px); align-items: start; }
 .sheet { display: flex; flex-direction: column; background: var(--brand-surface); border: 2px solid var(--brand-ink); border-radius: var(--brand-radius-panel); }
 /* The whole sheet opens the design through its one button (a stretched link: one tab stop). */
 .sheet-full, .sheet-plans { position: relative; }
@@ -59,7 +77,8 @@ body:has(.landing) { background: var(--brand-bg); }
 .sheet-full:hover, .sheet-plans:hover { outline: 2px solid var(--brand-ink); outline-offset: 3px; }
 
 .sheet-plan { padding: clamp(14px, 2.4vw, 26px); }
-.sheet-plan-drawing svg { display: block; width: 100%; height: auto; }
+/* a deep plot (10 x 20 m) would draw twice as tall as wide: cap it, and the plan scales to fit, centred */
+.sheet-plan-drawing svg { display: block; width: 100%; height: auto; max-height: min(40rem, 75vh); }
 .sheet-plan-status {
   display: grid; place-items: center; margin: 0; aspect-ratio: 1;
   color: var(--brand-ink-muted); font-size: 1.125rem;
@@ -133,26 +152,49 @@ body:has(.landing) { background: var(--brand-bg); }
   .landing-bar .lang-draft { grid-column: 1 / -1; max-width: none; text-align: left; }
 }
 
-/* The family's opening (FamilyIntro.tsx): a basalt screen over the page until it lifts away.
-   The name is built under a sun roof and on a ground line, both as wide as the name. */
-.family-intro {
+/* The opening (Opening.tsx, brand.md "The opening"): the brand is built on a basalt screen in
+   front of the page, then the lockup moves onto the header's and the basalt fades. Keyframes on
+   transform and opacity only; times follow the opening's timeline (Opening.tsx OPENING). The
+   header's own lockup is hidden until the opening's lands on it. */
+.landing--opening .landing-bar .landing-brand { visibility: hidden; }
+.opening {
   position: fixed; inset: 0; z-index: 100; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center;
-  padding: max(16px, env(safe-area-inset-left)); overflow: hidden;
-  background: var(--brand-bg); color: var(--brand-ink);
-  will-change: transform; /* its own layer: lifting it never repaints the page beneath */
+  padding: max(16px, env(safe-area-inset-left));
 }
-.family-lockup { display: inline-grid; justify-items: center; max-width: 100%; }
-.family-roof { display: block; width: 104%; height: auto; margin-bottom: 0.15em; fill: var(--brand-sun); overflow: visible; }
-.family-name {
-  margin: 0; text-align: center; text-wrap: balance;
-  font: 800 clamp(2.75rem, 9vw, 7.5rem)/1 var(--brand-font-display); font-stretch: var(--brand-display-stretch);
-  letter-spacing: -0.01em;
+.opening-bg { position: absolute; inset: 0; background: var(--brand-bg); }
+.opening .opening-lockup {
+  position: relative; display: block; width: min(86vw, 44rem); max-width: none; color: var(--brand-ink); transform-origin: 0 0;
 }
-.family-word, .family-letter { display: inline-block; }
-/* the ground sits just under the letters' baseline (0.1em above the bottom of the name's line);
-   the letters rise out of it (FamilyIntro's clip uses the same 0.1em) */
-.family-ground { width: 108%; height: clamp(4px, 0.5vw, 7px); font-size: clamp(2.75rem, 9vw, 7.5rem); margin-top: -0.1em; background: var(--brand-ink-muted); }
-.family-place { margin: clamp(14px, 2vw, 24px) 0 0; text-align: center; font: 400 clamp(1.125rem, 1rem + 0.6vw, 1.5rem)/1.4 var(--brand-font-body); color: var(--brand-ink-muted); }
+.opening .opening-lockup .nk-logo { display: block; width: 100%; height: auto; overflow: visible; }
+.opening .landing-family { font-size: var(--opening-family-size, 2rem); }
+
+/* The build: the block rises, the walls (letters) grow out of the ground left to right with
+   shrinking gaps, both roofs land, then the family signs it. */
+.opening :is(.nk-tile, .nk-letter, .nk-roof, .nk-tile-roof) { transform-box: fill-box; }
+.opening .nk-tile { --d: 0ms; animation: opening-block 500ms var(--brand-ease-settle) both; }
+.opening .nk-letter { animation: opening-wall 550ms var(--brand-ease-settle) both; }
+.opening .nk-letter[data-index="0"] { --d: 120ms; }
+.opening .nk-letter[data-index="1"] { --d: 190ms; }
+.opening .nk-letter[data-index="2"] { --d: 250ms; }
+.opening .nk-letter[data-index="3"] { --d: 305ms; }
+.opening .nk-letter[data-index="4"] { --d: 355ms; }
+.opening .nk-letter[data-index="5"] { --d: 400ms; }
+.opening .nk-letter[data-index="6"] { --d: 440ms; }
+.opening :is(.nk-roof, .nk-tile-roof) { --d: 850ms; animation: opening-roof 500ms cubic-bezier(0.25, 1, 0.5, 1) both; }
+.opening .landing-family { --d: 1150ms; animation: opening-sign 500ms var(--brand-ease-settle) both; }
+.opening :is(.nk-tile, .nk-letter, .nk-roof, .nk-tile-roof, .landing-family) { animation-delay: calc(var(--d) - var(--opening-hold, 0ms)); }
+.opening:is(.is-waiting, .is-held) * { animation-play-state: paused; }
+.opening.is-skipped * { animation: none; }
+@keyframes opening-block { from { transform: translateY(25%); opacity: 0; } }
+@keyframes opening-wall { from { transform: translateY(105%); } }
+@keyframes opening-roof { from { transform: translateY(-60%); opacity: 0; } 45% { opacity: 1; } }
+@keyframes opening-sign { from { transform: translateY(0.4em); opacity: 0; } }
+
+/* The hand-off: the lockup moves and scales onto the header's (an inline transform measured in
+   Opening.tsx), taking the page's colours as the basalt fades, all in one move. */
+.opening.is-handoff .opening-bg { opacity: 0; transition: opacity 700ms var(--brand-ease-move); }
+.opening.is-handoff .opening-lockup { transition: transform 700ms var(--brand-ease-move), color 700ms var(--brand-ease-move); }
+.opening.is-handoff .opening-lockup :is(path, .landing-family) { transition: fill 700ms var(--brand-ease-move), color 700ms var(--brand-ease-move); }
 
 @media (prefers-reduced-motion: reduce) {
   .sheet-open { transition: none; }

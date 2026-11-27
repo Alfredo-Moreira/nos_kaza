@@ -161,6 +161,7 @@ function HouseContent({ selected, review, buildKey, furniture }: Omit<Props, "li
           <Level
             model={l}
             next={model.levels[i + 1] ?? model.roof}
+            below={model.levels[i - 1]}
             mats={mats}
             review={review}
             labels={selected === l.key}

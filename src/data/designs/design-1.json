@@ -5,7 +5,8 @@
     "id": "design-1",
     "name": "Kada Un",
     "summary": "Warm modern house with one apartment per floor off a shared stair, a garage underneath and a garden at the back",
-    "stage": "ready"
+    "stage": "ready",
+    "group": "family"
   },
   "overview": {
     "design": {
@@ -20,6 +21,10 @@
       },
       "stage": {
         "value": "ready",
+        "status": "settled"
+      },
+      "group": {
+        "value": "family",
         "status": "settled"
       }
     },

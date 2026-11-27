@@ -26,7 +26,10 @@ docs/research/       background research shared by every design
     name: { value: "Design 2", status: proposed }
     summary: { value: "One plain line that says what makes this design different", status: proposed }
     stage: { value: draft, status: settled }       # draft = still being described; plan = 2D only; ready = 2D + 3D
+    group: { value: family, status: settled }      # family = the whole family on the parents' lot; brothers = the two brothers on their own plot
   ```
+
+- **Group** says which tab of the landing page lists the design: `family` (the house for the whole family on the parents' lot in Cidadela, the default) or `brothers` (the scenario where the two brothers build on a plot of their own: the brother living there all year, the owner's family on vacation).
 
 - **Stage** says how far the website takes the design:
 

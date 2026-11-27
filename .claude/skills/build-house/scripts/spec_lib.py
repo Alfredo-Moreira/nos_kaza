@@ -10,6 +10,8 @@ DESIGN_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 # draft: index only, no geometry. plan: geometry exported, the site shows 2D plans only.
 # ready: everything (3D and 2D).
 STAGES = ("draft", "plan", "ready")
+# Who a design is for: the whole family (the parents' lot) or the two brothers on their own plot.
+GROUPS = ("family", "brothers")
 EXPORTED_STAGES = ("plan", "ready")
 # Render order of levels; "roof" sorts last.
 LEVEL_ORDER = {"roof": 99}
@@ -86,11 +88,13 @@ def design_meta(design_id, overview):
     block = block if isinstance(block, dict) else {}
     stage = value(block.get("stage"))
     name, summary = value(block.get("name")), value(block.get("summary"))
+    group = value(block.get("group"))
     return {
         "id": design_id,
         "name": name if isinstance(name, str) and name.strip() else None,
         "summary": summary if isinstance(summary, str) and summary.strip() else None,
         "stage": stage if stage in STAGES else "draft",
+        "group": group if group in GROUPS else "family",
     }
 
 

@@ -6,6 +6,7 @@
       "name": "Kada Un",
       "summary": "Warm modern house with one apartment per floor off a shared stair, a garage underneath and a garden at the back",
       "stage": "ready",
+      "group": "family",
       "exported": true,
       "errors": 0,
       "counts": {
@@ -20,6 +21,7 @@
       "name": "Morabeza",
       "summary": "One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge",
       "stage": "ready",
+      "group": "family",
       "exported": true,
       "errors": 0,
       "counts": {
@@ -34,6 +36,7 @@
       "name": "Kintal",
       "summary": "A family house around a garden courtyard: a step-free main floor, a lockable owner's wing and a rooftop lounge under a solar canopy",
       "stage": "ready",
+      "group": "family",
       "exported": true,
       "errors": 0,
       "counts": {
@@ -48,12 +51,58 @@
       "name": "Ribera",
       "summary": "Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces",
       "stage": "ready",
+      "group": "family",
       "exported": true,
       "errors": 0,
       "counts": {
         "levels": 4,
         "bedrooms": 5,
         "bathrooms": 5,
+        "toilets": 2
+      }
+    },
+    {
+      "id": "design-5",
+      "name": "Riba ku Baxu",
+      "summary": "Two homes stacked off one shared stair: my brother's below with the garden, my lock-up holiday home above, a two-car garage underground and a roof terrace under the solar panels",
+      "stage": "ready",
+      "group": "brothers",
+      "exported": true,
+      "errors": 0,
+      "counts": {
+        "levels": 4,
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "toilets": 0
+      }
+    },
+    {
+      "id": "design-6",
+      "name": "Dôs Aza",
+      "summary": "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, and two cars in front",
+      "stage": "ready",
+      "group": "brothers",
+      "exported": true,
+      "errors": 0,
+      "counts": {
+        "levels": 2,
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "toilets": 1
+      }
+    },
+    {
+      "id": "design-7",
+      "name": "Djuntu",
+      "summary": "One shared house on three floors: living on the garden, bedrooms upstairs, both offices on top beside a roof terrace under the solar panels, and two cars one behind the other in a closed garage",
+      "stage": "ready",
+      "group": "brothers",
+      "exported": true,
+      "errors": 0,
+      "counts": {
+        "levels": 3,
+        "bedrooms": 4,
+        "bathrooms": 3,
         "toilets": 2
       }
     }

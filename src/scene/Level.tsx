@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { type LevelModel, type Opening3D, slopedPart } from "../geometry/levelModel";
+import { type LevelModel, type Opening3D, slopedParts } from "../geometry/levelModel";
 import { useDesign } from "../spec/DesignContext";
 import { type Box, roomBox, status } from "../spec/read";
 import { specFixtureItems, stagingItems, woodFloorRooms } from "../spec/staging";
@@ -9,7 +9,7 @@ import { Furniture } from "./elements/Furniture";
 import { Openings } from "./elements/Openings";
 import { Outdoor } from "./elements/Outdoor";
 import { Screens } from "./elements/Screens";
-import { SlopedPart } from "./elements/SlopedRoof";
+import { FittedSlopes, SlopedPart } from "./elements/SlopedRoof";
 import { Stair } from "./elements/Stair";
 import { StraightStair } from "./elements/StraightStair";
 import { Terraces } from "./elements/Terraces";
@@ -20,6 +20,8 @@ import type { Level as LevelSpec } from "../spec/types";
 interface Props {
   model: LevelModel;
   next?: { elev: number; level?: LevelSpec };
+  /** The level below, whose walls rise to meet this level's `sloped_parts` with `infill: walls`. */
+  below?: LevelModel;
   mats: Materials;
   review: boolean;
   labels: boolean;
@@ -34,7 +36,7 @@ function paneBox(o: Opening3D, depth: number): Box {
   return o.axis === "x" ? [o.a0, c - depth / 2, o.a1, c + depth / 2] : [c - depth / 2, o.a0, c + depth / 2, o.a1];
 }
 
-export function Level({ model, next, mats, review, labels, furniture }: Props) {
+export function Level({ model, next, below, mats, review, labels, furniture }: Props) {
   const { t } = useTranslation();
   const design = useDesign();
   const { structure } = design;
@@ -73,7 +75,9 @@ export function Level({ model, next, mats, review, labels, furniture }: Props) {
   );
   const labelled = model.rooms.filter((r) => !r.kind && r.id !== "shared_stair" && (r.box || r.region));
   // the sloping roof of the level below, beside this level's terraces (not cut down with the walls)
-  const slope = useMemo(() => slopedPart(model.level), [model]);
+  const slopes = useMemo(() => slopedParts(model.level), [model]);
+  const legacy = slopes.find((s) => !s.listed);
+  const belowWalls = useMemo(() => (below ? below.walls.filter((w) => Math.abs(w.z1 - below.wallH) < 0.01) : []), [below]);
   // the stair continues up only if the level above has it too (or the roof has a stair-top room)
   const stairUp = !!next && (!!next.level?.stairs?.length || !!next.level?.stair_top_room);
   const roomLabels = useMemo<RoomLabel[]>(
@@ -106,7 +110,8 @@ export function Level({ model, next, mats, review, labels, furniture }: Props) {
         <Outdoor model={model} mats={mats} review={review} />
         <Terraces model={model} mats={mats} review={review} />
       </group>
-      {slope && <SlopedPart slope={slope} mats={mats} review={review} />}
+      {legacy && <SlopedPart slope={legacy} mats={mats} review={review} />}
+      {slopes.some((s) => s.listed) && <FittedSlopes slopes={slopes} walls={belowWalls} mats={mats} review={review} />}
       {review && geo.review && <mesh geometry={geo.review} material={mats.review} renderOrder={10} />}
       {labels && <RoomLabels labels={roomLabels} />}
     </group>

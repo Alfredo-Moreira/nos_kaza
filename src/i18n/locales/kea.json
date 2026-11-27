@@ -69,6 +69,28 @@
     "design-4": {
       "summary": "Planta di Kintal sen kintal, riba di un kavi kompletu: un sala grandi ku kuzinha i sala di kumi djuntu, jardin na tudu largura di kaza i terasu pa spasu di fésta",
       "summarySource": "Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces"
+    },
+    "design-7": {
+      "summary": "Un kaza djuntu di tres andar: sala ki ta abri pa jardin, kuartu na andar di riba, dôs skritóriu na últimu andar na ladu di un terasu dibaxu di painel solar, i dôs karu un tras di otu na un garaji fitxadu",
+      "summarySource": "One shared house on three floors: living on the garden, bedrooms upstairs, both offices on top beside a roof terrace under the solar panels, and two cars one behind the other in a closed garage",
+      "levels": {
+        "2": "Skritóriu · terasu di riba"
+      }
+    },
+    "design-5": {
+      "summary": "Dôs kaza, un riba di otu, ku un skada kumun: kel di nha irmon na baxu ku jardin, nha kaza di féria ki ta fitxa na riba, garaji pa dôs karu dibaxu di txon i un terasu dibaxu di painel solar",
+      "summarySource": "Two homes stacked off one shared stair: my brother's below with the garden, my lock-up holiday home above, a two-car garage underground and a roof terrace under the solar panels",
+      "levels": {
+        "-1": "Garaji",
+        "0": "Rés-di-txon · irmon",
+        "1": "Primeru andar · nha kaza",
+        "2": "Terasu di riba",
+        "roof": "Terasu"
+      }
+    },
+    "design-6": {
+      "summary": "Un kaza djuntu dibaxu di dôs tétu altu: un sala altu i dôs skritóriu ki ta odja jardin, kuartu ku tétu altu ki ta odja rua, i dôs karu na frenti",
+      "summarySource": "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, and two cars in front"
     }
   },
   "plan": {
@@ -175,12 +197,32 @@
     "lounge_store": "Dispensa di terasu",
     "roof_garden": "Jardin di terasu",
     "dining": "Sala di kumi",
-    "living_room": "Sala"
+    "living_room": "Sala",
+    "owner_living": "Sala di donu",
+    "owner_hall": "Entrada di donu",
+    "kids_bedroom": "Kuartu di mininu",
+    "brother_wc": "WC di irmon",
+    "bbq_corner": "Kantu di xurasku",
+    "bath_2": "Kasa di duxi",
+    "owner_entry": "Entrada di donu",
+    "front_vault": "Tétu altu di frenti (kuartu)",
+    "back_vault": "Tétu altu di tras (sala i skritóriu)"
   },
   "landing": {
     "title": "Es é kes prujétu pa nôs kaza",
     "intro": "Nôs Kaza é kaza ki nu kre fazi na nôs lóti na Cidadela, Praia. Abri un prujétu pa odja kaza na 3D, di tudu ladu, o pa le si planta, andar pa andar.",
     "designsHeading": "Kes prujétu",
+    "groups": {
+      "label": "Pa kenha ki kaza é",
+      "family": {
+        "tab": "Tudu família",
+        "about": "Un kaza pa nos tudu na nos tirénu na Cidadela, Praia: Mamá ku Papá, nha irmon, i nha família óras ki nu ta ben."
+      },
+      "brothers": {
+        "tab": "Mi ku nha irmon",
+        "about": "Otu ideia: un kaza más pikenu só pa kes dôs irmon, na un tirénu di más ô ménus 200 m² ki inda nu ten ki atxa. Nha irmon ta mora la tudu anu, i nha família ta ben na féria."
+      }
+    },
     "none": "Inda ka ten prujétu. Es ta parsi li kantu família kumesa ta diskrebi un.",
     "open": "Abri {{name}}",
     "openHint": "Na 3D i andar pa andar",

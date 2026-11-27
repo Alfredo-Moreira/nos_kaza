@@ -126,6 +126,7 @@ design:
   name: { value: "Ribera", status: proposed }   # Kriolu for ribeira, a green valley; spelling and the name itself for the family (open question 1)
   summary: { value: "Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces", status: proposed }
   stage: { value: ready, status: settled }   # draft = still being described; plan = 2D only; ready = 2D + 3D
+  group: { value: family, status: settled }   # the landing page's tab: family (the parents' lot) or brothers (the two brothers' own plot)
 site:
   location: { value: "Cidadela, Praia, Santiago, Cape Verde", status: settled }
   lot_size: { value: [17.32, 17.32], status: settled }

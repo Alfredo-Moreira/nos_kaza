@@ -98,6 +98,7 @@ design:
   name: { value: "Kintal", status: proposed }   # Kriolu for the family yard; spelling for the parents to confirm (open question 1)
   summary: { value: "A family house around a garden courtyard: a step-free main floor, a lockable owner's wing and a rooftop lounge under a solar canopy", status: proposed }
   stage: { value: ready, status: settled }   # draft = still being described; plan = 2D only; ready = 2D + 3D
+  group: { value: family, status: settled }   # the landing page's tab: family (the parents' lot) or brothers (the two brothers' own plot)
 site:
   location: { value: "Cidadela, Praia, Santiago, Cape Verde", status: settled }
   lot_size: { value: [17.32, 17.32], status: settled }

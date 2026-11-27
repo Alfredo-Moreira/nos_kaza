@@ -5,7 +5,8 @@
     "id": "design-4",
     "name": "Ribera",
     "summary": "Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces",
-    "stage": "ready"
+    "stage": "ready",
+    "group": "family"
   },
   "overview": {
     "design": {
@@ -20,6 +21,10 @@
       },
       "stage": {
         "value": "ready",
+        "status": "settled"
+      },
+      "group": {
+        "value": "family",
         "status": "settled"
       }
     },

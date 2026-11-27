@@ -95,6 +95,11 @@ function build(design: Design, model: LevelModel): Built {
     let ring = g.minus(g.dilate(model.shell, 2), model.shell);
     const keep = g.box([design.lot.box[0], design.lot.box[1], design.lot.box[2], (depth ?? lotBack) - 0.02]);
     ring = g.minus(ring, g.minus(g.box([-99, -99, 99, 99]), keep));
+    // open where a door from the level below rises past this floor (a stair's street door)
+    for (const cut of model.slabCuts) ring = g.minus(ring, g.box(cut));
+    // and never across the ramp where the floor spans over it: the ramp runs on below, so there is
+    // no ground for the base to stand on (a base along the ramp's side, on its wall, stays)
+    if (rampChannel) ring = g.minus(ring, g.box([rampChannel[0] + 0.06, rampChannel[1], rampChannel[2] - 0.06, rampChannel[3]]));
     for (const r of g.greedy(ring)) b.plinth.push({ box: r.box, z0: rel(0), z1: 0.0 });
   }
 
@@ -144,8 +149,12 @@ function build(design: Design, model: LevelModel): Built {
       const box: Box = [x0, depth, x1, depth + deckDepth];
       b.paved.push({ box, z0: -0.14, z1: 0 });
       // garden surface: the garage roof between the house and the back wall, open over any
-      // sunken garden dug below it
-      const garden: Box = [wall, depth, eastEdge, lotBack - wall];
+      // sunken garden dug below it. A garden the spec draws (`rear_garden` from/to) runs where it
+      // says, inside the lot walls, even past the ramp when the ramp ends under the house.
+      const drawn = items.get("rear_garden");
+      const garden: Box = drawn?.from && drawn.to
+        ? [Math.max(drawn.from[0], design.lot.box[0] + wall), Math.max(drawn.from[1], depth), Math.min(drawn.to[0], design.lot.box[2] - wall), Math.min(drawn.to[1], lotBack - wall)]
+        : [wall, depth, eastEdge, lotBack - wall];
       const sunken = sunkenGardens(design);
       const lawn = sunken.length ? g.greedy(g.minus(g.box(garden), g.union(...sunken.map((s) => g.box(s))))).map((r) => r.box) : [garden];
       for (const box of lawn) b.lawn.push({ box, z0: -structure.slab, z1: -0.08 });

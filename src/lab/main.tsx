@@ -17,6 +17,7 @@ import { houseModel } from "../geometry/levelModel";
 import { buildFurniture, Furniture } from "../scene/elements/Furniture";
 import { Ramp } from "../scene/elements/Ramp";
 import { RoofKit } from "../scene/elements/RoofKit";
+import { SlopedRoof } from "../scene/elements/SlopedRoof";
 import { Site } from "../scene/elements/Site";
 import type { StagingItem } from "../scene/furniture";
 import { Level } from "../scene/Level";
@@ -150,12 +151,13 @@ function Floors({ design, cutKey, uptoKey, furniture, review, parts }: { design:
       {parts.has("ramp") && <Ramp mats={mats} />}
       {model.levels.map((l, i) => (i <= (upto < 0 ? model.levels.length - 1 : upto) ? (
         <group key={l.key} ref={(g) => { refs.current[l.key] = g; }} position={[0, l.elev, 0]}>
-          <Level model={l} next={model.levels[i + 1] ?? model.roof} mats={mats} review={review} labels={false} furniture={furniture} />
+          <Level model={l} next={model.levels[i + 1] ?? model.roof} below={model.levels[i - 1]} mats={mats} review={review} labels={false} furniture={furniture} />
         </group>
       ) : null))}
       {showRoof && model.roof && (
         <group position={[0, model.roof.elev, 0]}>
           <RoofKit roof={model.roof} mats={mats} review={review} />
+          <SlopedRoof roof={model.roof} mats={mats} review={review} />
         </group>
       )}
     </group>

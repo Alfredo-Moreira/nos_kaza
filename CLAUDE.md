@@ -37,6 +37,10 @@ Rules:
   - From CloudAI-X/threejs-skills (three.js r186, R3F 9.8 / React 19, drei 10.7): `threejs-react-three-fiber`, `threejs-geometry`, `threejs-materials`, `threejs-textures`, `threejs-lighting`, `threejs-postprocessing`, `threejs-interaction`, `threejs-performance`.
   - Official GSAP skills from greensock/gsap-skills (aed9cfd): `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-react` (useGSAP, cleanup), `gsap-plugins`, `gsap-performance`, `gsap-utils`. These replaced the community `gsap-scrolltrigger` copy.
 - Landing page design: `frontend-design` (anthropics/skills, Apache-2.0, vetted 2026-11-23).
+- Animation craft (vetted 2026-11-25, MIT, each folder keeps its LICENSE):
+  - From emilkowalski/skill (64eb3de), Emil Kowalski's animation philosophy: `emil-design-eng`, `animate`, `choreograph`, `animation-performance`, `review-animations`, `remove-animations`.
+  - Motion (formerly Framer Motion) from secondsky/claude-skills (14966c3): `motion`. Only the guidance, references and templates are installed, not its setup scripts.
+  - Use: CSS animations for motion that plays while the page is busy loading (the landing page's opening); Motion for springs, gestures, exit and shared-layout animations; GSAP for the 3D viewer's build-up timeline.
 - Branding (rampstackco/claude-skills, MIT, vetted 2026-11-23): `brand-ideation` (mood and direction), `brand-identity` (logo, colour, type, imagery, motion system), `logo-design` (logo variants with specs).
 
 ## Site v1 decisions (2026-11-23)

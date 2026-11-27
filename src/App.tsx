@@ -23,7 +23,7 @@ function DesignRoute({ id }: { id: string }) {
     );
     return () => { alive = false; };
   }, [id]);
-  if (state.failed) return <Landing notice={{ kind: "failed", name: designName(t, findEntry(id) ?? { id, name: null }) }} />;
+  if (state.failed) return <Landing notice={{ kind: "failed", name: designName(t, findEntry(id) ?? { id, name: null }), id }} />;
   if (!state.design) return <div className="loading app-loading">{t("app.loading")}</div>;
   return <Viewer design={state.design} />;
 }
@@ -41,7 +41,7 @@ export default function App() {
   let notice: Notice | undefined;
   if (id) {
     const entry = findEntry(id);
-    notice = entry ? { kind: "draft", name: designName(t, entry) } : { kind: "unknown", name: id };
+    notice = entry ? { kind: "draft", name: designName(t, entry), id } : { kind: "unknown", name: id };
   }
   return <Landing notice={notice} />;
 }

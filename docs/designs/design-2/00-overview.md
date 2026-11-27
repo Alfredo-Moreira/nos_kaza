@@ -97,6 +97,7 @@ design:
   name: { value: "Morabeza", status: settled }   # Kriolu; chosen 2026-11-24
   summary: { value: "One shared family house: parking along the side, bedrooms upstairs, vaulted living spaces and a BBQ lounge", status: proposed }
   stage: { value: ready, status: settled }   # draft = still being described; plan = 2D only; ready = 2D + 3D
+  group: { value: family, status: settled }   # the landing page's tab: family (the parents' lot) or brothers (the two brothers' own plot)
 site:
   same_lot_as: { value: design-1, status: settled }
   location: { value: "Cidadela, Praia, Santiago, Cape Verde", status: settled }
