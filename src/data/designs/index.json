@@ -79,13 +79,13 @@
     {
       "id": "design-6",
       "name": "Dôs Aza",
-      "summary": "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, and two cars in front",
+      "summary": "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, a basement for the services, and two cars in front",
       "stage": "ready",
       "group": "brothers",
       "exported": true,
       "errors": 0,
       "counts": {
-        "levels": 2,
+        "levels": 3,
         "bedrooms": 3,
         "bathrooms": 2,
         "toilets": 1
@@ -94,13 +94,13 @@
     {
       "id": "design-7",
       "name": "Djuntu",
-      "summary": "One shared house on three floors: living on the garden, bedrooms upstairs, both offices on top beside a roof terrace under the solar panels, and two cars one behind the other in a closed garage",
+      "summary": "One shared house on three floors over a basement: living on the garden, bedrooms upstairs, both offices on top beside a roof terrace under the solar panels, and two cars one behind the other in a closed garage",
       "stage": "ready",
       "group": "brothers",
       "exported": true,
       "errors": 0,
       "counts": {
-        "levels": 3,
+        "levels": 4,
         "bedrooms": 4,
         "bathrooms": 3,
         "toilets": 2

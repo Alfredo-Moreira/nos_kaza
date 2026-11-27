@@ -4,7 +4,7 @@
   "design": {
     "id": "design-6",
     "name": "Dôs Aza",
-    "summary": "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, and two cars in front",
+    "summary": "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, a basement for the services, and two cars in front",
     "stage": "ready",
     "group": "brothers"
   },
@@ -16,7 +16,7 @@
         "status": "proposed"
       },
       "summary": {
-        "value": "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, and two cars in front",
+        "value": "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, a basement for the services, and two cars in front",
         "status": "proposed"
       },
       "stage": {
@@ -111,7 +111,7 @@
         "status": "proposed"
       },
       "gross_area_m2": {
-        "value": 212,
+        "value": 304,
         "status": "proposed"
       },
       "height": {
@@ -153,7 +153,11 @@
         "status": "proposed"
       },
       "basement": {
-        "value": false,
+        "value": true,
+        "status": "settled"
+      },
+      "basement_extent": {
+        "value": "under the house from the dining room back (10.00 x 9.20 m), not under the carport, where the cistern is buried",
         "status": "proposed"
       }
     },
@@ -172,6 +176,13 @@
       }
     },
     "floors": [
+      {
+        "level": -1,
+        "name": "basement",
+        "occupant": "shared: services, storage, the den and the gym",
+        "file": "floors/-1-basement.md",
+        "status": "proposed"
+      },
       {
         "level": 0,
         "name": "ground",
@@ -203,6 +214,19 @@
         "value": "the brother all year (a partner and a child later); the owner, his wife and up to two children a few weeks a year; occasional guests; the parents don't live here",
         "status": "settled"
       },
+      "basement_rooms": {
+        "value": [
+          "entertainment",
+          "flex_room",
+          "laundry",
+          "storage",
+          "store",
+          "pump_room",
+          "battery_room",
+          "hall"
+        ],
+        "status": "proposed"
+      },
       "ground_floor_rooms": {
         "value": [
           "living_room_double_height",
@@ -210,10 +234,9 @@
           "kitchen",
           "hall",
           "foyer",
+          "store",
           "guest_wc",
-          "pantry",
-          "utility",
-          "battery_room"
+          "pantry"
         ],
         "status": "proposed"
       },
@@ -225,7 +248,6 @@
           "owner_office",
           "brother_office",
           "shared_bath",
-          "storage",
           "hall"
         ],
         "status": "proposed"
@@ -243,7 +265,7 @@
         "status": "settled"
       },
       "owner_store": {
-        "value": "a store off the hall that locks, for the owner's family's things while they are away",
+        "value": "a store that locks in the basement (2.40 x 2.88 m), for the owner's family's things while they are away; their bedroom wardrobe locks too",
         "status": "proposed"
       },
       "brother_suite": {
@@ -271,7 +293,7 @@
         "status": "proposed"
       },
       "laundry": {
-        "value": "ground floor, in the utility room with the cistern pump",
+        "value": "in the basement, with a chute from the upstairs linen cupboard",
         "status": "proposed"
       },
       "garden": {
@@ -411,7 +433,7 @@
         "status": "proposed"
       },
       "cistern": {
-        "value": "buried under the carport, filled by the water truck from the street; its pump is in the utility room next to it",
+        "value": "buried under the carport, filled by the water truck from the street; its pump is in the basement pump room, about 2 m away",
         "status": "proposed"
       },
       "rooftop_tanks_l": {
@@ -426,7 +448,7 @@
         "status": "proposed"
       },
       "greywater": {
-        "value": "showers, basins and the washing machine -> ~200 L surge tank under the deck -> daily drip to the garden planters; the kitchen goes to the sewer",
+        "value": "showers, basins and the washing machine -> greywater tank in the basement pump room -> pumped daily to the drip lines of the garden planters; the kitchen goes to the sewer",
         "status": "settled"
       },
       "rainwater": {
@@ -440,7 +462,7 @@
         "status": "proposed"
       },
       "batteries": {
-        "value": "24 h backup: about 15 kWh of lithium batteries in the ground-floor battery room, a dry room with only bedrooms above it",
+        "value": "24 h backup: about 15 kWh of lithium batteries in a dry room: the basement battery room, under the ground-floor hall, on a raised plinth",
         "status": "settled"
       },
       "hot_water": {
@@ -490,6 +512,350 @@
     }
   },
   "levels": [
+    {
+      "level": -1,
+      "ffl_above_street": {
+        "value": -2.85,
+        "status": "proposed"
+      },
+      "floor_to_floor": {
+        "value": 3.0,
+        "status": "proposed"
+      },
+      "ceiling_height": {
+        "value": 2.7,
+        "status": "proposed"
+      },
+      "extent": {
+        "value": "under the house from the dining room back (y 4.30-13.50), not under the carport, the front foyer or the porch",
+        "status": "proposed"
+      },
+      "purpose": {
+        "value": "the rooms that need no daylight (services, laundry, storage) plus a den and a gym, so the floors above are only for living, sleeping and working",
+        "status": "settled"
+      },
+      "finish": {
+        "value": "finished floor throughout: porcelain tile, warm-white walls; the den and the gym with acoustic ceilings",
+        "status": "proposed"
+      },
+      "rooms": [
+        {
+          "id": "entertainment",
+          "name": "Den (films, the children's playroom during visits)",
+          "origin": {
+            "value": [
+              0.2,
+              7.5
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              5.2,
+              5.8
+            ],
+            "status": "proposed"
+          },
+          "label_at": [
+            3.4,
+            8.4
+          ]
+        },
+        {
+          "id": "flex_room",
+          "name": "Gym (the brother's, all year)",
+          "origin": {
+            "value": [
+              5.52,
+              10.42
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              4.28,
+              2.88
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry (washer, dryer, sink, ironing; the chute from the linen cupboard)",
+          "origin": {
+            "value": [
+              7.32,
+              7.5
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.48,
+              2.8
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "storage",
+          "name": "Store that locks (the owner's family's things while they are away)",
+          "origin": {
+            "value": [
+              0.2,
+              4.5
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.4,
+              2.88
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "store",
+          "name": "House store (pantry overflow, drinks, tools, beach chairs)",
+          "origin": {
+            "value": [
+              2.72,
+              4.5
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.68,
+              2.88
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "pump_room",
+          "name": "Pump room (cistern pump, booster, greywater tank, sump pump)",
+          "origin": {
+            "value": [
+              5.52,
+              4.5
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              2.32,
+              1.78
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "battery_room",
+          "name": "Battery room (batteries, inverter, main panel; dry, nothing wet above)",
+          "origin": {
+            "value": [
+              7.96,
+              4.5
+            ],
+            "status": "proposed"
+          },
+          "size": {
+            "value": [
+              1.84,
+              2.88
+            ],
+            "status": "proposed"
+          }
+        },
+        {
+          "id": "hall",
+          "name": "Hall",
+          "polygon": {
+            "value": "remainder of x 5.52-9.80, y 4.50-10.30",
+            "status": "proposed"
+          },
+          "label_at": [
+            6.36,
+            8.9
+          ]
+        }
+      ],
+      "den": {
+        "screen": {
+          "value": {
+            "wall": "north",
+            "width": 2.4,
+            "type": "projector screen"
+          },
+          "status": "proposed"
+        },
+        "windows": {
+          "value": false,
+          "status": "proposed"
+        }
+      },
+      "laundry": {
+        "chute": {
+          "value": "a 0.40 m stainless chute from the upstairs linen cupboard, down the back of the kitchen's tall units, into a basket in the laundry",
+          "status": "proposed"
+        },
+        "drying": {
+          "value": "a heat-pump dryer; clothes can also go up to the deck's lines",
+          "status": "proposed"
+        }
+      },
+      "services": {
+        "battery_room_under_dry_room": {
+          "value": true,
+          "status": "proposed"
+        },
+        "battery_plinth": {
+          "value": 0.3,
+          "status": "proposed"
+        },
+        "waterproofing": {
+          "value": "external tanking on all basement walls",
+          "status": "proposed"
+        },
+        "sump_pump": {
+          "value": "perimeter drain to a sump in the pump room",
+          "status": "proposed"
+        },
+        "ventilation": {
+          "value": "mechanical ventilation with dehumidification, whole floor",
+          "status": "proposed"
+        },
+        "greywater": {
+          "value": "the laundry, showers and basins drain to the greywater tank in the pump room, which pumps to the garden's drip lines",
+          "status": "proposed"
+        },
+        "egress": {
+          "value": "one way out, by the main stair",
+          "status": "proposed"
+        }
+      },
+      "doors": {
+        "defaults": {
+          "height": 2.1,
+          "width": 0.9,
+          "style": "flush, hidden frame, wall colour",
+          "status": "proposed"
+        },
+        "list": [
+          {
+            "room": "entertainment",
+            "wall": "east",
+            "offset": 1.7,
+            "width": 1.0,
+            "type": "pocket",
+            "to": "hall",
+            "note": "sliding, keeps the den dark for films",
+            "status": "proposed"
+          },
+          {
+            "room": "storage",
+            "wall": "north",
+            "offset": 1.4,
+            "width": 0.8,
+            "type": "hinged",
+            "swing": "in",
+            "to": "entertainment",
+            "note": "locks",
+            "status": "proposed"
+          },
+          {
+            "room": "store",
+            "wall": "north",
+            "offset": 1.2,
+            "type": "hinged",
+            "swing": "in",
+            "to": "entertainment",
+            "status": "proposed"
+          },
+          {
+            "room": "flex_room",
+            "wall": "south",
+            "offset": 0.3,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "laundry",
+            "wall": "west",
+            "offset": 0.4,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "pump_room",
+            "wall": "north",
+            "offset": 0.3,
+            "type": "hinged",
+            "swing": "in",
+            "to": "hall",
+            "status": "proposed"
+          },
+          {
+            "room": "battery_room",
+            "wall": "west",
+            "offset": 1.9,
+            "type": "fire_door",
+            "swing": "out",
+            "to": "hall",
+            "note": "fire-rated, self-closing",
+            "status": "proposed"
+          }
+        ]
+      },
+      "windows": {
+        "list": [],
+        "mechanical_extract": {
+          "value": [
+            "laundry",
+            "pump_room",
+            "battery_room"
+          ],
+          "status": "proposed"
+        }
+      },
+      "cooling": {
+        "ceiling_fans": {
+          "value": [
+            "entertainment",
+            "flex_room"
+          ],
+          "status": "proposed"
+        },
+        "split_ac": {
+          "value": [
+            "entertainment",
+            "flex_room"
+          ],
+          "outdoor_units": "valley_roof",
+          "status": "proposed"
+        }
+      },
+      "stairs": [
+        {
+          "id": "main_stair",
+          "arrives": {
+            "value": "the basement flight, directly under the flight that goes up: 17 risers of 0.176, 16 treads of 0.28 (4.48 m); top at y 7.50 off the dining room, foot at y 11.98, x 0.20-1.40",
+            "status": "proposed"
+          },
+          "in_room": {
+            "value": "entertainment",
+            "status": "proposed"
+          }
+        }
+      ],
+      "source": "docs/designs/design-6/floors/-1-basement.md"
+    },
     {
       "level": 0,
       "ffl_above_street": {
@@ -650,43 +1016,25 @@
         },
         {
           "id": "foyer",
-          "name": "Foyer (front door from the porch)",
+          "name": "Foyer (front door from the porch, side door from the carport)",
           "origin": {
             "value": [
-              7.96,
+              6.2,
               1.52
             ],
             "status": "proposed"
           },
           "size": {
             "value": [
-              1.84,
+              3.6,
               2.78
             ],
             "status": "proposed"
           }
         },
         {
-          "id": "utility",
-          "name": "Utility room (laundry, cistern pump)",
-          "origin": {
-            "value": [
-              6.2,
-              2.02
-            ],
-            "status": "proposed"
-          },
-          "size": {
-            "value": [
-              1.64,
-              2.28
-            ],
-            "status": "proposed"
-          }
-        },
-        {
-          "id": "battery_room",
-          "name": "Battery room (batteries, inverter, main panel; dry, nothing wet above)",
+          "id": "store",
+          "name": "Closet (coats, shoes, beach bags)",
           "origin": {
             "value": [
               6.2,
@@ -696,8 +1044,8 @@
           },
           "size": {
             "value": [
-              1.64,
-              1.7
+              1.72,
+              1.2
             ],
             "status": "proposed"
           }
@@ -796,6 +1144,12 @@
           "status": "proposed"
         }
       ],
+      "drains_through_ceiling_below": {
+        "value": [
+          "guest_wc"
+        ],
+        "status": "proposed"
+      },
       "doors": {
         "defaults": {
           "height": 2.4,
@@ -807,7 +1161,7 @@
           {
             "room": "foyer",
             "wall": "south",
-            "offset": 0.4,
+            "offset": 2.16,
             "width": 1.0,
             "type": "front_entry",
             "to": "porch",
@@ -816,8 +1170,18 @@
           },
           {
             "room": "foyer",
+            "wall": "west",
+            "offset": 1.6,
+            "width": 0.9,
+            "type": "side_entry",
+            "to": "carport",
+            "note": "from the carport, under cover; smart lock",
+            "status": "proposed"
+          },
+          {
+            "room": "foyer",
             "wall": "north",
-            "offset": 0.0,
+            "offset": 1.76,
             "width": 1.84,
             "height": 2.7,
             "type": "opening",
@@ -825,21 +1189,12 @@
             "status": "proposed"
           },
           {
-            "room": "utility",
-            "wall": "east",
-            "offset": 0.6,
-            "type": "pocket",
-            "to": "foyer",
-            "status": "proposed"
-          },
-          {
-            "room": "battery_room",
+            "room": "store",
             "wall": "north",
             "offset": 0.4,
-            "type": "fire_door",
-            "swing": "out",
-            "to": "utility",
-            "note": "fire-rated, self-closing",
+            "width": 0.9,
+            "type": "pocket",
+            "to": "foyer",
             "status": "proposed"
           },
           {
@@ -934,36 +1289,12 @@
             "type": "kitchen_window",
             "note": "over the sink",
             "status": "proposed"
-          },
-          {
-            "room": "utility",
-            "wall": "west",
-            "offset": 0.6,
-            "width": 0.8,
-            "height": 0.5,
-            "sill": 1.8,
-            "type": "frosted_strip",
-            "note": "high window onto the carport",
-            "status": "proposed"
-          },
-          {
-            "room": "battery_room",
-            "wall": "east",
-            "offset": 0.1,
-            "width": 0.6,
-            "height": 0.4,
-            "sill": 1.9,
-            "type": "frosted_strip",
-            "note": "louvred vent to the porch",
-            "status": "proposed"
           }
         ],
         "mechanical_extract": {
           "value": [
             "guest_wc",
-            "pantry",
-            "utility",
-            "battery_room"
+            "pantry"
           ],
           "status": "proposed"
         }
@@ -1026,6 +1357,14 @@
             "value": "18 risers of 0.178, 17 treads of 0.28 (4.76 m): foot at y 12.26, top at y 7.50",
             "status": "proposed"
           },
+          "down_flight": {
+            "value": "to the basement, directly below the up flight: 17 risers of 0.176, top at y 7.50 off the dining room, foot at y 11.98",
+            "status": "proposed"
+          },
+          "basement_flight_guard": {
+            "value": "solid, kid-safe; a child gate at the top, by the dining room",
+            "status": "proposed"
+          },
           "box_interior": {
             "value": {
               "x": [
@@ -1073,6 +1412,10 @@
           "value": "lockable hatch in the carport floor between the two cars; the lid is built for car loads",
           "status": "proposed"
         },
+        "pump": {
+          "value": "in the basement pump room, about 2 m from the tank",
+          "status": "proposed"
+        },
         "fill": {
           "value": "a pipe from the lockable fill point in the street plinth, for the water truck",
           "status": "proposed"
@@ -1104,40 +1447,26 @@
           ],
           "to": [
             5.97,
-            2.62
+            3.12
           ],
           "z0": -0.15,
           "z1": 3.0,
           "status": "proposed"
         },
         {
-          "id": "carport_side_vent_low",
+          "id": "carport_side_door_head",
           "kind": "basalt",
           "from": [
             5.97,
-            2.62
+            3.12
           ],
           "to": [
             5.97,
-            3.42
+            4.02
           ],
-          "z0": -0.15,
-          "z1": 1.8,
-          "status": "proposed"
-        },
-        {
-          "id": "carport_side_vent_high",
-          "kind": "basalt",
-          "from": [
-            5.97,
-            2.62
-          ],
-          "to": [
-            5.97,
-            3.42
-          ],
-          "z0": 2.3,
+          "z0": 2.4,
           "z1": 3.0,
+          "note": "over the side door to the foyer",
           "status": "proposed"
         },
         {
@@ -1145,7 +1474,7 @@
           "kind": "basalt",
           "from": [
             5.97,
-            3.42
+            4.02
           ],
           "to": [
             5.97,
@@ -1168,7 +1497,7 @@
           ],
           "z0": -0.15,
           "z1": 3.0,
-          "note": "the battery room's street wall",
+          "note": "the closet's street wall",
           "status": "proposed"
         },
         {
@@ -1281,7 +1610,7 @@
             -0.25
           ],
           "height": 0.45,
-          "note": "bougainvillea in front of the battery room, behind the street wall",
+          "note": "bougainvillea in front of the closet, behind the street wall",
           "status": "proposed"
         }
       ],
@@ -1323,7 +1652,11 @@
         "status": "proposed"
       },
       "lockable_store": {
-        "value": "the store off the hall locks: the owner's family's luggage, beach things, toys and the clothes they leave behind stay there while they are away",
+        "value": "in the basement since 2026-11-26 (floors/-1-basement.md): the owner's family's luggage, beach things, toys and the clothes they leave behind stay there while they are away; their wardrobe up here locks too",
+        "status": "proposed"
+      },
+      "reading_corner": {
+        "value": "where the upstairs store was: low bookshelves and a reading chair, open to the hall outside the kids' room",
         "status": "proposed"
       },
       "house_security": {
@@ -1401,24 +1734,6 @@
           "size": {
             "value": [
               2.28,
-              1.86
-            ],
-            "status": "proposed"
-          }
-        },
-        {
-          "id": "storage",
-          "name": "Store that locks (the owner's family's things while they are away)",
-          "origin": {
-            "value": [
-              4.92,
-              4.42
-            ],
-            "status": "proposed"
-          },
-          "size": {
-            "value": [
-              1.48,
               1.86
             ],
             "status": "proposed"
@@ -1526,6 +1841,10 @@
         ],
         "status": "proposed"
       },
+      "laundry_chute": {
+        "value": "a hatch in the linen cupboard into a 0.40 m chute down the back of the kitchen's tall units to the basement laundry",
+        "status": "proposed"
+      },
       "drains_through_ceiling_below": {
         "value": [
           "shared_bath"
@@ -1590,16 +1909,6 @@
             "width": 0.8,
             "type": "pocket",
             "to": "hall",
-            "status": "proposed"
-          },
-          {
-            "room": "storage",
-            "wall": "west",
-            "offset": 0.4,
-            "width": 0.8,
-            "type": "pocket",
-            "to": "hall",
-            "note": "locks",
             "status": "proposed"
           },
           {
@@ -2045,6 +2354,235 @@
     }
   ],
   "staging": {
+    "-1": [
+      {
+        "room": "entertainment",
+        "type": "tv_unit",
+        "box": [
+          2.2,
+          12.85,
+          4.6,
+          13.3
+        ],
+        "facing": "south",
+        "note": "projector screen above a low unit on the end wall"
+      },
+      {
+        "room": "entertainment",
+        "type": "sofa",
+        "box": [
+          2.0,
+          9.6,
+          4.8,
+          10.5
+        ],
+        "facing": "north",
+        "size": "4-seat sofa bed",
+        "note": "for films, and a spare bed when both families are home"
+      },
+      {
+        "room": "entertainment",
+        "type": "rug",
+        "box": [
+          2.0,
+          10.6,
+          4.8,
+          12.4
+        ],
+        "facing": "north",
+        "note": "the children's play rug"
+      },
+      {
+        "room": "entertainment",
+        "type": "coffee_table",
+        "box": [
+          3.0,
+          11.0,
+          3.8,
+          11.6
+        ],
+        "facing": "north"
+      },
+      {
+        "room": "entertainment",
+        "type": "plant",
+        "box": [
+          4.85,
+          12.8,
+          5.25,
+          13.2
+        ],
+        "facing": "south"
+      },
+      {
+        "room": "flex_room",
+        "type": "rug",
+        "box": [
+          7.0,
+          11.2,
+          9.2,
+          12.9
+        ],
+        "facing": "north",
+        "note": "exercise mats"
+      },
+      {
+        "room": "flex_room",
+        "type": "shelving",
+        "box": [
+          9.35,
+          10.6,
+          9.8,
+          12.8
+        ],
+        "facing": "west",
+        "note": "weights rack"
+      },
+      {
+        "room": "laundry",
+        "type": "washer_dryer",
+        "box": [
+          9.2,
+          9.1,
+          9.8,
+          9.7
+        ],
+        "facing": "west",
+        "note": "washer"
+      },
+      {
+        "room": "laundry",
+        "type": "washer_dryer",
+        "box": [
+          9.2,
+          9.7,
+          9.8,
+          10.3
+        ],
+        "facing": "west",
+        "note": "heat-pump dryer"
+      },
+      {
+        "room": "laundry",
+        "type": "utility_counter",
+        "box": [
+          7.32,
+          9.7,
+          9.1,
+          10.3
+        ],
+        "facing": "south",
+        "note": "sink and ironing counter"
+      },
+      {
+        "room": "laundry",
+        "type": "cupboard",
+        "box": [
+          9.3,
+          7.5,
+          9.8,
+          8.2
+        ],
+        "facing": "west",
+        "note": "the basket under the chute from the linen cupboard"
+      },
+      {
+        "room": "storage",
+        "type": "shelving",
+        "box": [
+          0.2,
+          4.5,
+          0.65,
+          7.38
+        ],
+        "facing": "east",
+        "note": "suitcases, beach things, toys"
+      },
+      {
+        "room": "storage",
+        "type": "shelving",
+        "box": [
+          0.7,
+          4.5,
+          2.6,
+          4.95
+        ],
+        "facing": "north",
+        "note": "clothes left behind, in boxes"
+      },
+      {
+        "room": "store",
+        "type": "shelving",
+        "box": [
+          2.72,
+          4.5,
+          5.4,
+          4.95
+        ],
+        "facing": "north",
+        "note": "pantry overflow, drinks"
+      },
+      {
+        "room": "store",
+        "type": "shelving",
+        "box": [
+          4.95,
+          5.1,
+          5.4,
+          6.4
+        ],
+        "facing": "west",
+        "note": "tools, beach chairs"
+      },
+      {
+        "room": "pump_room",
+        "type": "pump",
+        "box": [
+          5.52,
+          4.5,
+          5.92,
+          4.9
+        ],
+        "facing": "north",
+        "note": "cistern pump + booster; the tank is 2 m away, under the carport"
+      },
+      {
+        "room": "pump_room",
+        "type": "tank",
+        "box": [
+          6.84,
+          4.5,
+          7.84,
+          5.4
+        ],
+        "facing": "north",
+        "note": "greywater tank + filter, with its pump to the garden"
+      },
+      {
+        "room": "battery_room",
+        "type": "battery_rack",
+        "box": [
+          8.1,
+          4.5,
+          9.8,
+          5.0
+        ],
+        "facing": "north",
+        "note": "about 15 kWh, on a 0.30 m plinth; the ground-floor hall is above (dry)"
+      },
+      {
+        "room": "battery_room",
+        "type": "panel",
+        "box": [
+          9.55,
+          5.4,
+          9.8,
+          6.4
+        ],
+        "facing": "west",
+        "note": "inverter + main electrical panel"
+      }
+    ],
     "0": [
       {
         "room": "living_room",
@@ -2278,63 +2816,28 @@
         "facing": "north"
       },
       {
-        "room": "utility",
-        "type": "washer_dryer",
-        "box": [
-          7.24,
-          3.7,
-          7.84,
-          4.3
-        ],
-        "facing": "west"
-      },
-      {
-        "room": "utility",
-        "type": "utility_counter",
-        "box": [
-          6.2,
-          3.4,
-          6.8,
-          4.3
-        ],
-        "facing": "east",
-        "note": "laundry sink"
-      },
-      {
-        "room": "utility",
-        "type": "pump",
-        "box": [
-          6.2,
-          2.02,
-          6.6,
-          2.42
-        ],
-        "facing": "east",
-        "note": "cistern pump; the tank is under the carport next door"
-      },
-      {
-        "room": "battery_room",
-        "type": "battery_rack",
+        "room": "store",
+        "type": "shelving",
         "box": [
           6.2,
           0.2,
-          7.84,
-          0.7
+          7.92,
+          0.6
         ],
         "facing": "north",
-        "note": "about 15 kWh, 24 h backup; only bedrooms above"
+        "note": "coats, shoes, beach bags"
       },
       {
-        "room": "battery_room",
-        "type": "panel",
+        "room": "foyer",
+        "type": "plant",
         "box": [
-          6.2,
-          1.0,
-          6.45,
-          1.8
+          7.6,
+          1.62,
+          8.0,
+          2.02
         ],
-        "facing": "east",
-        "note": "inverter + main electrical panel"
+        "facing": "north",
+        "note": "beside the closet door"
       }
     ],
     "0_outdoor": [
@@ -2624,27 +3127,39 @@
         "basins": 1
       },
       {
-        "room": "storage",
-        "type": "shelving",
+        "room": "hall",
+        "type": "bookshelf",
         "box": [
-          5.95,
-          4.42,
+          5.97,
+          4.5,
           6.4,
-          6.28
+          6.2
         ],
         "facing": "west",
-        "note": "suitcases, beach things, toys"
+        "note": "the reading corner, where the store was: low shelves for the children"
       },
       {
-        "room": "storage",
-        "type": "shelving",
+        "room": "hall",
+        "type": "armchair",
         "box": [
-          4.92,
-          5.83,
+          5.0,
+          4.5,
           5.8,
-          6.28
+          5.3
         ],
-        "facing": "south"
+        "facing": "north",
+        "note": "reading chair"
+      },
+      {
+        "room": "hall",
+        "type": "rug",
+        "box": [
+          4.95,
+          5.35,
+          5.9,
+          6.2
+        ],
+        "facing": "north"
       },
       {
         "room": "brother_bath",

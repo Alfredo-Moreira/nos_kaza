@@ -7,19 +7,46 @@ Furnished on 2026-11-26:
   - the sofa group in the tall part of the living room, facing the garden, with a low TV unit by the glass;
   - the table for 8 under the gallery (a spec fixture) and a sideboard on the carport wall;
   - stools at the island, the fridge and cooktop on the right-hand wall, the sink under the garden window;
-  - the washer, the sink and the cistern pump in the utility room; the batteries and the main panel in the battery room;
+  - a shoe bench in the wide foyer and shelves in the closet for coats, shoes and beach bags (2026-11-26, where the utility and battery rooms were);
   - two cars in the carport.
 - **Upper floor** (re-furnished 2026-11-26 for the new plan):
   - the owner's bedroom and the kids' room (two single beds), the shared bath with its tub, and the store's shelves;
   - the brother's bedroom with a built-in wardrobe, and his bath;
   - the two offices: in each, a desk against the side wall by the window, an office chair, a tall bookshelf on the opposite wall and a plant;
-  - a console on the gallery and a shared bookshelf with the printer on the offices' landing.
+  - a console on the gallery and a shared bookshelf with the printer on the offices' landing;
+  - the reading corner where the store was: a low bookshelf, a reading chair and a rug (2026-11-26).
+- **Basement** (furnished 2026-11-26):
+  - the den: a projector screen over a low unit on the end wall, a big sofa (a sofa bed) facing it, a rug and a coffee table, clear of the stair's foot;
+  - the gym: exercise mats and a weights rack;
+  - the laundry: washer and dryer, a sink and ironing counter, and the basket under the chute;
+  - shelves in the store that locks and the house store;
+  - the pumps and the greywater tank in the pump room; the batteries on their plinth and the main panel in the battery room.
 - **Garden:** a table for 6 across the west end of the deck, a sofa under the kitchen window facing the trees, and the grill at the deck's edge by the kitchen door (moved 2026-11-26 so the chairs stay clear of the glass and the pergola posts).
 
 Edit freely.
 
 ```yaml
 staging:
+  "-1":
+    - { room: entertainment, type: tv_unit, box: [2.20, 12.85, 4.60, 13.30], facing: south, note: "projector screen above a low unit on the end wall" }
+    - { room: entertainment, type: sofa, box: [2.00, 9.60, 4.80, 10.50], facing: north, size: "4-seat sofa bed", note: "for films, and a spare bed when both families are home" }
+    - { room: entertainment, type: rug, box: [2.00, 10.60, 4.80, 12.40], facing: north, note: "the children's play rug" }
+    - { room: entertainment, type: coffee_table, box: [3.00, 11.00, 3.80, 11.60], facing: north }
+    - { room: entertainment, type: plant, box: [4.85, 12.80, 5.25, 13.20], facing: south }
+    - { room: flex_room, type: rug, box: [7.00, 11.20, 9.20, 12.90], facing: north, note: "exercise mats" }
+    - { room: flex_room, type: shelving, box: [9.35, 10.60, 9.80, 12.80], facing: west, note: "weights rack" }
+    - { room: laundry, type: washer_dryer, box: [9.20, 9.10, 9.80, 9.70], facing: west, note: "washer" }
+    - { room: laundry, type: washer_dryer, box: [9.20, 9.70, 9.80, 10.30], facing: west, note: "heat-pump dryer" }
+    - { room: laundry, type: utility_counter, box: [7.32, 9.70, 9.10, 10.30], facing: south, note: "sink and ironing counter" }
+    - { room: laundry, type: cupboard, box: [9.30, 7.50, 9.80, 8.20], facing: west, note: "the basket under the chute from the linen cupboard" }
+    - { room: storage, type: shelving, box: [0.20, 4.50, 0.65, 7.38], facing: east, note: "suitcases, beach things, toys" }
+    - { room: storage, type: shelving, box: [0.70, 4.50, 2.60, 4.95], facing: north, note: "clothes left behind, in boxes" }
+    - { room: store, type: shelving, box: [2.72, 4.50, 5.40, 4.95], facing: north, note: "pantry overflow, drinks" }
+    - { room: store, type: shelving, box: [4.95, 5.10, 5.40, 6.40], facing: west, note: "tools, beach chairs" }
+    - { room: pump_room, type: pump, box: [5.52, 4.50, 5.92, 4.90], facing: north, note: "cistern pump + booster; the tank is 2 m away, under the carport" }
+    - { room: pump_room, type: tank, box: [6.84, 4.50, 7.84, 5.40], facing: north, note: "greywater tank + filter, with its pump to the garden" }
+    - { room: battery_room, type: battery_rack, box: [8.10, 4.50, 9.80, 5.00], facing: north, note: "about 15 kWh, on a 0.30 m plinth; the ground-floor hall is above (dry)" }
+    - { room: battery_room, type: panel, box: [9.55, 5.40, 9.80, 6.40], facing: west, note: "inverter + main electrical panel" }
   "0":
     - { room: living_room, type: rug, box: [1.70, 8.40, 4.70, 11.40], facing: north }
     - { room: living_room, type: sofa, box: [1.70, 8.50, 4.10, 9.40], facing: north, size: "3-seat", note: "facing the garden, under the vault" }
@@ -41,11 +68,8 @@ staging:
     - { room: guest_wc, type: basin, box: [7.30, 4.50, 7.75, 4.95], facing: north }
     - { room: pantry, type: shelving, box: [7.39, 6.02, 7.84, 7.38], facing: west }
     - { room: pantry, type: shelving, box: [6.52, 6.02, 7.30, 6.40], facing: north }
-    - { room: utility, type: washer_dryer, box: [7.24, 3.70, 7.84, 4.30], facing: west }
-    - { room: utility, type: utility_counter, box: [6.20, 3.40, 6.80, 4.30], facing: east, note: "laundry sink" }
-    - { room: utility, type: pump, box: [6.20, 2.02, 6.60, 2.42], facing: east, note: "cistern pump; the tank is under the carport next door" }
-    - { room: battery_room, type: battery_rack, box: [6.20, 0.20, 7.84, 0.70], facing: north, note: "about 15 kWh, 24 h backup; only bedrooms above" }
-    - { room: battery_room, type: panel, box: [6.20, 1.00, 6.45, 1.80], facing: east, note: "inverter + main electrical panel" }
+    - { room: store, type: shelving, box: [6.20, 0.20, 7.92, 0.60], facing: north, note: "coats, shoes, beach bags" }
+    - { room: foyer, type: plant, box: [7.60, 1.62, 8.00, 2.02], facing: north, note: "beside the closet door" }
   "0_outdoor":
     - { room: carport, type: car, box: [0.80, -1.10, 2.70, 3.80], facing: north, z: -0.15, note: "car A; 0.60 m to the party wall for the driver's door" }
     - { room: carport, type: car, box: [3.60, -1.10, 5.50, 3.80], facing: north, z: -0.15, note: "car B; 0.90 m between the cars, no column" }
@@ -72,8 +96,9 @@ staging:
     - { room: shared_bath, type: bathtub, box: [0.20, 4.42, 1.90, 5.12], facing: north, note: "with a shower over it, for the children" }
     - { room: shared_bath, type: toilet, box: [0.20, 5.40, 0.90, 5.80], facing: east, note: "wall-hung (easy to clean)" }
     - { room: shared_bath, type: vanity, box: [1.00, 5.80, 1.90, 6.28], facing: south, basins: 1 }
-    - { room: storage, type: shelving, box: [5.95, 4.42, 6.40, 6.28], facing: west, note: "suitcases, beach things, toys" }
-    - { room: storage, type: shelving, box: [4.92, 5.83, 5.80, 6.28], facing: south }
+    - { room: hall, type: bookshelf, box: [5.97, 4.50, 6.40, 6.20], facing: west, note: "the reading corner, where the store was: low shelves for the children" }
+    - { room: hall, type: armchair, box: [5.00, 4.50, 5.80, 5.30], facing: north, note: "reading chair" }
+    - { room: hall, type: rug, box: [4.95, 5.35, 5.90, 6.20], facing: north }
     - { room: brother_bath, type: shower, box: [6.52, 4.42, 7.42, 5.62], facing: east, glass: east, note: "curbless" }
     - { room: brother_bath, type: toilet, box: [6.52, 5.76, 7.22, 6.16], facing: east }
     - { room: brother_bath, type: vanity, box: [7.50, 5.80, 8.40, 6.28], facing: south, basins: 1 }

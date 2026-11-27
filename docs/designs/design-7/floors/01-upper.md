@@ -1,6 +1,6 @@
 # Floor 1 — Upper floor (all the bedrooms)
 
-_Redesigned 2026-11-26 (Design 7). Every value is `proposed`. "Upper floor" is the floor directly above the ground floor (US "second floor")._
+_Redesigned 2026-11-26 (Design 7). Revised the same day: the store that locks moved to the new basement, and the hall opened up into a homework nook. Every value is `proposed`. "Upper floor" is the floor directly above the ground floor (US "second floor")._
 
 ## Description
 
@@ -11,7 +11,7 @@ All four bedrooms are on this floor, off one hall: both families sleep side by s
   - **The kids' room** (3.40 × 3.62 m), two single beds and a desk.
   - Both open onto the **loggia** with wide sliding doors. The loggia is 1.40 m deep, behind a solid 1.30 m kid-safe guard and a teak-tone slat veil from its floor to its roof. It shades the street glass whichever way the street faces, covers the front door and the front of the garage below, and is where we have breakfast.
 - **In the middle (no daylight needed):**
-  - the **lockable store** for our family's things while we are away (clothes, the children's toys, beach gear, a suitcase), across the hall from our door;
+  - the **homework nook**, where the lockable store was: a built-in desk and shelves open to the hall, lit from the stair. Our family's things while we are away now go in the **store that locks in the basement**, which is bigger;
   - a **linen cupboard**;
   - the **shared bath**, with a bathtub for the children, behind the stair, for the kids' room, bedroom 2 and guests;
   - my brother's **bath** and **walk-in closet**, entered from his bedroom.
@@ -24,7 +24,7 @@ All four bedrooms are on this floor, off one hall: both families sleep side by s
 ## Rooms
 
 - **Street side:** our bedroom 3.56 × 3.62 m; kids' room 3.40 × 3.62 m; loggia 7.08 × 1.40 m.
-- **Middle:** our shower room 2.48 × 2.48 m; store 1.82 × 1.72 m (locks); linen 1.22 × 2.36 m; shared bath 2.40 × 3.38 m; brother's bath 2.48 × 2.40 m; brother's walk-in closet 1.82 × 1.84 m; hall about 13 m².
+- **Middle:** our shower room 2.48 × 2.48 m; homework nook 1.82 × 1.72 m (open to the hall); linen 1.22 × 2.36 m; shared bath 2.40 × 3.38 m; brother's bath 2.48 × 2.40 m; brother's walk-in closet 1.82 × 1.84 m; hall about 13 m².
 - **Garden side:** brother's bedroom 5.40 × 3.14 m; bedroom 2 4.08 × 3.14 m.
 
 ## Sketch
@@ -40,9 +40,9 @@ Facing the house from the street; distances on the right are from the house fron
 │ BROTHER'S   │ WALK-IN│  hall        │             │
 │ BATH        │ CLOSET ├──────┐       │  SHARED     │   7.62
 ├─────────────┼────────┤LINEN │ hall  ◄  BATH       │
-│ OUR SHOWER  │ STORE  │      │       │  (tub)      │
-│ ROOM        │ (locks)│      │       │             │   5.26
-│             ├──[d]───┴──────┴───────┼─────────────┤   5.44
+│ OUR SHOWER  │HOMEWORK│      │       │  (tub)      │
+│ ROOM        │ NOOK   │      │       │             │   5.26
+│             │ (open)  ──────┴───────┼─────────────┤   5.44
 │             │   hall                ◄ landing     │   3.94
 ├────[d]──────┴[d]──┬──[d]────────────┤             │
 │  OUR BEDROOM      │  KIDS' ROOM     │  STAIR (U)  │
@@ -60,7 +60,6 @@ rooms:   # origin = interior SW corner, size = [width_x, depth_y]
   - { id: owner_bedroom, name: "Owner's bedroom (onto the loggia)", faces: street, origin: { value: [0.20, 0.20], status: proposed }, size: { value: [3.56, 3.62], status: proposed } }
   - { id: kids_bedroom, name: "Kids' room (owner's children; onto the loggia)", faces: street, origin: { value: [3.88, 0.20], status: proposed }, size: { value: [3.40, 3.62], status: proposed } }
   - { id: owner_bath, name: "Owner's shower room (en suite)", origin: { value: [0.20, 3.94], status: proposed }, size: { value: [2.48, 2.48], status: proposed } }
-  - { id: store, name: "Lockable store (the owner's family's things while they are away)", origin: { value: [2.80, 5.26], status: proposed }, size: { value: [1.82, 1.72], status: proposed } }
   - { id: linen, name: Linen cupboard, origin: { value: [4.74, 5.26], status: proposed }, size: { value: [1.22, 2.36], status: proposed } }
   - { id: shared_bath, name: "Shared bath (tub; kids' room, bedroom 2, guests)", origin: { value: [7.40, 5.56], status: proposed }, size: { value: [2.40, 3.38], status: proposed } }
   - { id: brother_bath, name: Brother's bath, origin: { value: [0.20, 6.54], status: proposed }, size: { value: [2.48, 2.40], status: proposed } }
@@ -68,6 +67,7 @@ rooms:   # origin = interior SW corner, size = [width_x, depth_y]
   - { id: hall, name: "Hall (lit from the stair)", polygon: { value: "remainder of x 2.80-7.28, y 3.94-8.94", status: proposed }, label_at: [5.20, 4.54] }
   - { id: brother_bedroom, name: Brother's bedroom, faces: garden, origin: { value: [0.20, 9.06], status: proposed }, size: { value: [5.40, 3.14], status: proposed } }
   - { id: bedroom_2, name: "Bedroom 2 (the brother's child's room later; guest room or study for now)", faces: garden, origin: { value: [5.72, 9.06], status: proposed }, size: { value: [4.08, 3.14], status: proposed } }
+homework_nook: { value: "where the lockable store was (x 2.80-4.62, y 5.26-6.98): a built-in desk for two children and shelves, open to the hall; the store moved to the basement on 2026-11-26", status: proposed }
 drains_through_ceiling_below: { value: [owner_bath, brother_bath, shared_bath], status: proposed }   # the two baths over the garage drain in its ceiling (dry, easy to reach); the shared bath sits over the kitchen
 doors:   # wall = side of the named room; offset from that wall's west/south end (README)
   defaults: { height: 2.40, width: 0.90, style: "flush, hidden frame, wall colour", status: proposed }
@@ -76,7 +76,6 @@ doors:   # wall = side of the named room; offset from that wall's west/south end
     - { room: owner_bedroom, wall: north, offset: 2.70, width: 0.80, type: hinged, swing: in, to: hall, status: proposed }
     - { room: kids_bedroom, wall: north, offset: 1.00, width: 0.80, type: hinged, swing: in, to: hall, status: proposed }
     - { room: owner_bath, wall: south, offset: 1.40, width: 0.70, type: pocket, to: owner_bedroom, status: proposed }
-    - { room: store, wall: south, offset: 0.50, width: 0.80, type: hinged, swing: in, to: hall, note: "locks with a key; shelves on the side walls", status: proposed }
     - { room: linen, wall: east, offset: 0.70, width: 0.80, type: pocket, to: hall, status: proposed }
     - { room: shared_bath, wall: west, offset: 0.40, width: 0.80, type: pocket, to: hall, status: proposed }
     - { room: brother_bath, wall: north, offset: 1.30, width: 0.70, type: pocket, to: brother_bedroom, status: proposed }
@@ -90,7 +89,7 @@ windows:
     - { room: brother_bedroom, wall: north, offset: 0.80, width: 3.20, height: 2.40, sill: 0.00, type: slider, guard: french_1.30, to: garden, note: "over the deck's pergola", status: proposed }
     - { room: bedroom_2, wall: north, offset: 0.60, width: 2.40, height: 2.40, sill: 0.00, type: slider, guard: french_1.30, to: garden, status: proposed }
     - { room: shared_stair, wall: south, offset: 0.40, width: 1.60, height: 1.40, sill: 2.50, type: window, screen: composite_slats, note: "the second half landing's window; it rises past this floor's slab edge", status: proposed }
-  mechanical_extract: { value: [owner_bath, shared_bath, brother_bath, store, linen, brother_closet], status: proposed }
+  mechanical_extract: { value: [owner_bath, shared_bath, brother_bath, linen, brother_closet], status: proposed }
 cooling:
   ceiling_fans: { value: [owner_bedroom, kids_bedroom, brother_bedroom, bedroom_2], status: proposed }
   split_ac: { value: [owner_bedroom, kids_bedroom, brother_bedroom, bedroom_2], outdoor_units: roof, status: proposed }   # the owner's two rooms on their own outdoor unit, off while they are away

@@ -71,8 +71,8 @@
       "summarySource": "Kintal's plan without the courtyard, over a finished basement: one big living, kitchen and dining space, a full-width garden and the roof given over to terraces"
     },
     "design-7": {
-      "summary": "Un kaza djuntu di tres andar: sala ki ta abri pa jardin, kuartu na andar di riba, dôs skritóriu na últimu andar na ladu di un terasu dibaxu di painel solar, i dôs karu un tras di otu na un garaji fitxadu",
-      "summarySource": "One shared house on three floors: living on the garden, bedrooms upstairs, both offices on top beside a roof terrace under the solar panels, and two cars one behind the other in a closed garage",
+      "summary": "Un kaza djuntu di tres andar riba di un kavi: sala ki ta abri pa jardin, kuartu na andar di riba, dôs skritóriu na últimu andar na ladu di un terasu dibaxu di painel solar, i dôs karu un tras di otu na un garaji fitxadu",
+      "summarySource": "One shared house on three floors over a basement: living on the garden, bedrooms upstairs, both offices on top beside a roof terrace under the solar panels, and two cars one behind the other in a closed garage",
       "levels": {
         "2": "Skritóriu · terasu di riba"
       }
@@ -89,8 +89,8 @@
       }
     },
     "design-6": {
-      "summary": "Un kaza djuntu dibaxu di dôs tétu altu: un sala altu i dôs skritóriu ki ta odja jardin, kuartu ku tétu altu ki ta odja rua, i dôs karu na frenti",
-      "summarySource": "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, and two cars in front"
+      "summary": "Un kaza djuntu dibaxu di dôs tétu altu: un sala altu i dôs skritóriu ki ta odja jardin, kuartu ku tétu altu ki ta odja rua, un kavi pa servisu, i dôs karu na frenti",
+      "summarySource": "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, a basement for the services, and two cars in front"
     }
   },
   "plan": {

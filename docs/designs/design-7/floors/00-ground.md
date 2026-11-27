@@ -1,30 +1,29 @@
 # Floor 0 — Ground floor (living, kitchen, dining; the garage)
 
-_Redesigned 2026-11-26 (Design 7). Every value is `proposed`._
+_Redesigned 2026-11-26 (Design 7). Revised the same day: the utility room and the battery room moved to the new basement, and a foyer took their place. Every value is `proposed`._
 
 ## Description
 
 The ground floor sits 0.15 m above the street. The front court and the garage floor rise gently to it, so there is no step.
 
-- **Arrival on foot:** through the **pedestrian gate**, straight across the covered front court (the loggia above is its roof) to the **front door**, wood-look with a frosted insert, in a dark basalt wall. The **hall** runs straight back along the stair to the living floor.
-- **Arrival by car:** the telescopic slat gate opens onto the **garage**, along the west party wall: my brother's car at the gate, ours behind it. A fire door at the side leads into the **utility room** and on to the hall, so shopping and beach bags go straight in.
+- **Arrival on foot:** through the **pedestrian gate**, straight across the covered front court (the loggia above is its roof) to the **front door**, wood-look with a frosted insert, in a dark basalt wall. The **hall** runs straight back along the stair to the living floor, and opens wide on its left onto the **foyer**.
+- **Arrival by car:** the telescopic slat gate opens onto the **garage**, along the west party wall: my brother's car at the gate, ours behind it. A fire door at the side leads straight into the foyer, so shopping and beach bags go straight in.
+- **The foyer** (2.36 × 3.62 m), where the utility and battery rooms used to be: a window on the street behind slats, a shoe bench by the garage door and a coat cupboard. It and the hall read as one wide entrance.
 - **Off the hall:**
-  - the **utility room**: the pump over the cistern, the greywater tank, the water filter, a sink, garden tools;
-  - the **battery room**, entered only through the utility room: 20 kWh of batteries, the inverter and the main board, a fire door, vents to the street front, a bedroom above and nothing wet;
   - the **guest WC**;
-  - the **stair**: its landing opens straight onto the hall, 1.50 m wide.
+  - the **stair**: its landing opens straight onto the hall, 1.50 m wide. It now also goes **down to the basement**, where the pumps, the batteries and the storage are.
 - **The living floor (one open room, 6.6 m from the stair to the garden glass):**
   - **Kitchen** in the middle, against the east party wall: a run on the stair's back wall (sink, dishwasher, drawers), a run on the party wall (tall oven, cooktop under a hood ducted to the roof, fridge-freezer), and an **island** with three stools facing the garden. A **walk-in pantry** beside it.
   - **Dining** at the garden glass: a table for 8.
   - **Living room** on the garden, wrapping round the end of the garage: a sofa facing the TV on the party wall, and a quiet corner behind the garage for reading.
   - **Wide sliding glass** onto a 2.00 m **deck under a teak-tone pergola**, level with the floor, then the lawn, a **mango tree** for shade, and a bed of **bananas** along the west wall on greywater drip.
-- **Water:** the 15 m³ cistern is buried under the front of the garage. The water truck fills it from the street plinth, and the pump is in the utility room right beside it.
+- **Water:** the 15 m³ cistern is buried under the front of the garage. The water truck fills it from the street plinth, and the pump is in the basement pump room right beside it.
 
 ## Rooms
 
-- **Hall** 1.20 × 5.24 m; **utility** 2.36 × 1.80 m; **battery room** 2.36 × 1.70 m; **guest WC** 2.36 × 1.50 m; **pantry** 1.50 × 2.30 m.
+- **Hall** 1.20 × 5.24 m, open to the **foyer** 2.36 × 3.62 m; **guest WC** 2.36 × 1.50 m; **pantry** 1.50 × 2.30 m.
 - **Kitchen** about 4.58 × 3.30 m (open); **dining** about 4.58 × 3.34 m (open); **living room** about 5.02 × 3.15 m plus the passage to the kitchen (open). The open room is about 50 m².
-- **Stair** 2.40 × 5.24 m (a closed U-stair).
+- **Stair** 2.40 × 5.24 m (a closed U-stair, from the basement to the top floor).
 - **Garage** 3.20 × 10.15 m (two cars in tandem), at street level.
 
 ## Sketch
@@ -44,11 +43,11 @@ Facing the house from the street; distances on the right are from the house fron
 │   car B      ├──────┴─┬─────┬─────────────┴sink───┤   5.56
 │              │GUEST WC│  H  │                     │
 │              ├────────┤  A  ◄ landing             │   3.94
-│              │UTILITY ◄  L  │                     │
-│   car A      ◄(fire)  │  L  │   STAIR (U)         │
-│              ├─[fire]─┤     │                     │   1.90
-│              │BATTERY │     │                     │
-└──────────────┴────────┴─▲───┴─────────────────────┘   0.00
+│              │ FOYER     L  │                     │
+│   car A      ◄(fire)     L  │   STAIR (U)         │
+│              │ (open to     │   up and down       │
+│              │  the hall)   │                     │
+└──────────────┴═window═──▲───┴─────────────────────┘   0.00
    car gate ░░░░░░░    ▒pier▒  gate      ▒planter▒      −1.50
 ```
 
@@ -62,8 +61,7 @@ accessibility:
   door_clear_width: { value: 0.90, status: proposed }
 rooms:   # origin = interior SW corner, size = [width_x, depth_y]
   - { id: hall, name: "Hall (front door to the living floor; the stair's landing opens onto it)", origin: { value: [6.08, 0.20], status: proposed }, size: { value: [1.20, 5.24], status: proposed } }
-  - { id: battery_room, name: "Battery room (batteries, inverter, main board; dry, nothing wet above)", origin: { value: [3.60, 0.20], status: proposed }, size: { value: [2.36, 1.70], status: proposed } }
-  - { id: utility, name: "Utility (cistern pump, greywater tank, water filter, sink, garden tools)", origin: { value: [3.60, 2.02], status: proposed }, size: { value: [2.36, 1.80], status: proposed } }
+  - { id: foyer, name: "Foyer (street window, door from the garage; open to the hall)", origin: { value: [3.60, 0.20], status: proposed }, size: { value: [2.36, 3.62], status: proposed } }   # took the utility and battery rooms' place (2026-11-26)
   - { id: guest_wc, name: Guest WC, origin: { value: [3.60, 3.94], status: proposed }, size: { value: [2.36, 1.50], status: proposed } }
   - { id: pantry, name: Walk-in pantry, origin: { value: [3.60, 5.56], status: proposed }, size: { value: [1.50, 2.30], status: proposed } }
   - { id: kitchen, name: "Kitchen (island facing the garden)", polygon: { value: "remainder of x 3.60-9.80, y 5.56-8.86", status: proposed }, label_at: [6.60, 6.70] }
@@ -83,9 +81,8 @@ doors:   # wall = side of the named room; offset from that wall's west/south end
   list:
     - { room: hall, wall: south, offset: 0.10, width: 1.00, type: front_entry, to: street, note: "the front door, in line with the pedestrian gate; frosted insert", status: proposed }
     - { room: shared_stair, wall: west, offset: 3.74, width: 1.50, height: 2.70, type: opening, to: hall, note: "the stair's landing opens onto the hall", status: proposed }
-    - { room: utility, wall: east, offset: 0.50, width: 0.80, type: pocket, to: hall, status: proposed }
-    - { room: utility, wall: west, offset: 0.90, width: 0.90, type: fire_door, swing: in, to: garage, note: "fire-rated, self-closing; from the cars into the house", status: proposed }
-    - { room: battery_room, wall: north, offset: 1.20, width: 0.80, type: fire_door, swing: in, to: utility, note: "fire-rated, self-closing; reached only through the utility room", status: proposed }
+    - { room: foyer, wall: east, offset: 0.30, width: 2.60, height: 2.70, type: opening, to: hall, note: "the foyer and the hall read as one wide entrance", status: proposed }
+    - { room: foyer, wall: west, offset: 1.60, width: 0.90, type: fire_door, swing: in, to: garage, note: "fire-rated, self-closing; from the cars into the house", status: proposed }
     - { room: guest_wc, wall: east, offset: 0.40, width: 0.80, type: pocket, to: hall, status: proposed }
     - { room: pantry, wall: east, offset: 0.30, width: 0.80, type: pocket, to: kitchen, status: proposed }
 windows:
@@ -94,9 +91,8 @@ windows:
     - { room: living_room, wall: north, at_x: 0.60, width: 4.20, height: 2.50, sill: 0.00, type: slider_wall, to: rear_deck, note: "the living room's sliding glass onto the deck", status: proposed }
     - { room: dining, wall: north, at_x: 5.60, width: 3.80, height: 2.50, sill: 0.00, type: slider_wall, to: rear_deck, status: proposed }
     - { room: shared_stair, wall: south, offset: 0.40, width: 1.60, height: 1.40, sill: 2.50, type: window, screen: composite_slats, note: "the first half landing's window (0.90 m above the landing); it rises past this floor's slab edge", status: proposed }
-    - { room: battery_room, wall: south, offset: 0.20, width: 0.80, height: 0.30, sill: 0.20, type: frosted_strip, note: "low louvred vent to the front court", status: proposed }
-    - { room: battery_room, wall: south, offset: 1.30, width: 0.80, height: 0.30, sill: 2.40, type: frosted_strip, note: "high louvred vent", status: proposed }
-  mechanical_extract: { value: [guest_wc, utility, pantry, battery_room], status: proposed }
+    - { room: foyer, wall: south, offset: 0.20, width: 1.80, height: 1.50, sill: 0.90, type: window, screen: composite_slats, note: "onto the covered front court, behind slats", status: proposed }
+  mechanical_extract: { value: [guest_wc, pantry], status: proposed }
 finishes:
   value: { value: "light stone-look porcelain on the ground floor and in the baths; wood-look porcelain in the bedrooms, closets and offices; smooth warm-white lime plaster", status: proposed }
   floor_private: { value: "wood-look porcelain", rooms: [owner_bedroom, kids_bedroom, brother_bedroom, brother_closet, bedroom_2, owner_office, brother_office], status: proposed }
@@ -105,7 +101,7 @@ cooling:
   split_ac: { value: [living_room], outdoor_units: roof, status: proposed }
 stairs:
   - id: shared_stair
-    type: { value: "U-shaped, closed core at the front along the east party wall: two 1.15 m flights and a half landing at the street end, ground -> upper -> top floor; an opening roof light over it", status: proposed }
+    type: { value: "U-shaped, closed core at the front along the east party wall: two 1.15 m flights and a half landing at the street end, basement -> ground -> upper -> top floor; an opening roof light over it", status: proposed }
     box_interior: { value: { x: [7.40, 9.80], y: [0.20, 5.44] }, status: proposed }   # landing at the north end (y 3.94-5.44) on every floor, open to the hall
     flight_width: { value: 1.15, status: proposed }
     flight: { value: "per floor: 2 x 9 risers of 0.178, treads of 0.28", status: proposed }
@@ -114,16 +110,13 @@ stairs:
 cistern:
   volume_m3: { value: 15, status: proposed }
   tank: { value: { box: [0.60, 0.00, 3.00, 4.00], depth: 1.56 }, status: proposed }   # 2.40 x 4.00 x 1.56 = ~15.0 m³, under car A
-  access: { value: "lockable hatch in the garage floor; the lid is built for car loads; fill inlet in the street plinth; pump in the utility room beside it", status: proposed }
+  access: { value: "lockable hatch in the garage floor; the lid is built for car loads; fill inlet in the street plinth; pump in the basement pump room beside it", status: proposed }
 screens:   # basalt cladding and the garage's side wall; z above this floor (the street and the garage floor are at -0.15)
   - { id: garage_porch_wall, kind: basalt, depth: 0.20, from: [3.50, -1.30], to: [3.50, 0.00], z0: -0.15, z1: 3.00, note: "closes the garage from the covered front court", status: proposed }
-  - { id: base_battery_1, kind: basalt, from: [3.40, -0.03], to: [3.80, -0.03], z0: -0.15, z1: 3.00, status: proposed }
-  - { id: base_battery_vent_low, kind: basalt, from: [3.80, -0.03], to: [4.60, -0.03], z0: -0.15, z1: 0.20, status: proposed }
-  - { id: base_battery_vent_low_top, kind: basalt, from: [3.80, -0.03], to: [4.60, -0.03], z0: 0.50, z1: 3.00, status: proposed }
-  - { id: base_battery_2, kind: basalt, from: [4.60, -0.03], to: [4.90, -0.03], z0: -0.15, z1: 3.00, status: proposed }
-  - { id: base_battery_vent_high, kind: basalt, from: [4.90, -0.03], to: [5.70, -0.03], z0: -0.15, z1: 2.40, status: proposed }
-  - { id: base_battery_vent_high_top, kind: basalt, from: [4.90, -0.03], to: [5.70, -0.03], z0: 2.70, z1: 3.00, status: proposed }
-  - { id: base_door_west, kind: basalt, from: [5.70, -0.03], to: [6.18, -0.03], z0: -0.15, z1: 3.00, status: proposed }
+  - { id: base_foyer_1, kind: basalt, from: [3.40, -0.03], to: [3.80, -0.03], z0: -0.15, z1: 3.00, status: proposed }
+  - { id: base_foyer_sill, kind: basalt, from: [3.80, -0.03], to: [5.60, -0.03], z0: -0.15, z1: 0.90, note: "under the foyer window", status: proposed }
+  - { id: base_foyer_head, kind: basalt, from: [3.80, -0.03], to: [5.60, -0.03], z0: 2.40, z1: 3.00, status: proposed }
+  - { id: base_door_west, kind: basalt, from: [5.60, -0.03], to: [6.18, -0.03], z0: -0.15, z1: 3.00, status: proposed }
   - { id: base_door_head, kind: basalt, from: [6.18, -0.03], to: [7.18, -0.03], z0: 2.40, z1: 3.00, status: proposed }
   - { id: base_stair_1, kind: basalt, from: [7.18, -0.03], to: [7.80, -0.03], z0: -0.15, z1: 3.00, status: proposed }
   - { id: base_stair_window, kind: basalt, from: [7.80, -0.03], to: [9.40, -0.03], z0: -0.15, z1: 2.50, status: proposed }

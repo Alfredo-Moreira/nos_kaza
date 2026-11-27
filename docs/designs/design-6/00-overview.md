@@ -1,6 +1,6 @@
 # Overview: Design 6 (Dôs Aza)
 
-_Proposed 2026-11-26 by Claude for the "Me and broski" scenario: the two brothers build their own house on a plot of about 200 m² that hasn't been found yet. **Every measurement here is `proposed`.** Only the family's settled needs, carried over from the other designs, and the owner's three decisions of 2026-11-26 (two offices, no courtyard, one shared house) are `settled`. The upper floor was re-planned the same day to follow those decisions. Items to decide are in `open-questions.md`._
+_Proposed 2026-11-26 by Claude for the "Me and broski" scenario: the two brothers build their own house on a plot of about 200 m² that hasn't been found yet. **Every measurement here is `proposed`.** Only the family's settled needs, carried over from the other designs, and the owner's three decisions of 2026-11-26 (two offices, no courtyard, one shared house) are `settled`. The upper floor was re-planned the same day to follow those decisions, and a basement was added the same day at the owner's request (floors/-1-basement.md). Items to decide are in `open-questions.md`._
 
 ## Idea
 
@@ -16,10 +16,12 @@ The roofs do three jobs:
 2. **Light.** The clerestory brings sky light deep into the rooms, high up, where it doesn't glare or overheat the floor. The double-height living room gets light from 0 to 8 m.
 3. **Power and water.** Each roof carries **14 solar panels laid flat on it** (28 in all). Whichever way the plot faces, one roof faces the sun; at Praia's latitude the other still works well. All the rain runs down both roofs into the valley, then through a filter to the garden.
 
+**A basement for everything that needs no window** (added 2026-11-26 at the owner's request). The laundry, the pumps, the batteries and the storage went down, with a den for films and the children and a gym for the brother. The ground floor gained a wide foyer with a door straight in from the carport, and the upstairs hall opened up where the store was. The floors above are only for living, sleeping and working.
+
 **One house, shared by two brothers.** There are no separate sections: every room opens off the shared hall, as in any family house.
 - **The brother** lives here all year: a vaulted bedroom with its own bath, and his office on the garden.
-- **The owner's family** (a couple and up to two children) comes on vacation: a bedroom and a kids' room next to each other, the shared bath, the owner's office next to his brother's, and **a store that locks** for their things while they are away.
-- **Shared:** everything else. The living room, the dining room, the kitchen and the garden downstairs; the gallery, the bath and the landing upstairs.
+- **The owner's family** (a couple and up to two children) comes on vacation: a bedroom and a kids' room next to each other, the shared bath, the owner's office next to his brother's, and **a store that locks** in the basement for their things while they are away.
+- **Shared:** everything else. The living room, the dining room, the kitchen and the garden; the gallery, the bath and the landing upstairs; the den, the gym and the laundry in the basement.
 
 **Name:** *Dôs Aza*, Kriolu for "two wings": the two roofs. A proposal for Mom and Dad to check (open question 1).
 
@@ -35,7 +37,7 @@ The roofs do three jobs:
 - **The owner's family (a few weeks a year):** upper floor, front left, over the carport. Their bedroom (3.40 × 4.10 m) and the kids' room (2.80 × 4.10 m) open off a short branch of the hall, beside the shared bath and the store that locks. **The owner's office** (2.08 × 4.10 m) is at the back, next to his brother's.
 - **The brother's future child:** there is no spare bedroom now. The proposal is that the kids' room becomes the cousins' room: the child sleeps there all year, and shares it with the owner's children during their visits (open question 4).
 - **Guests:** while the owner's family is away (most of the year), their bedroom and the kids' room, with the shared bath.
-- **Everyone:** the ground floor (living, dining, kitchen, guest WC) and the garden.
+- **Everyone:** the ground floor (living, dining, kitchen, guest WC) and the garden; the basement's den (films, the children's playroom during visits, a sofa bed when both families are home), gym and laundry.
 
 ## What is different from stacked apartments over a garage
 
@@ -46,7 +48,8 @@ The roofs do three jobs:
 | Air | each floor on its own, AC does the work | **one tall space from the floor to the clerestory**: warm air leaves at the top |
 | Work | an office in each home | **two offices side by side on the garden**, each with a door and a window |
 | The owner's absence | a closed apartment | **a store that locks**; the rest of the house stays in use |
-| Cars | a garage under the house | **two cars at street level** under the front of the house |
+| Cars | a garage under the house | **two cars at street level** under the front of the house, with a door straight into the foyer |
+| Basement | the garage, a ramp and the services | **no cars**: the services, the storage, a den and a gym, under the house only |
 | Roof | flat, crowded with tanks and panels | **panels laid on the two roofs**, tanks hidden in the valley between them |
 
 ## How each family need is met
@@ -57,12 +60,13 @@ The roofs do three jobs:
 | One shared house, no separate sections (2026-11-26) | No locked wing and no separate entry: the bedrooms open off the shared hall. The owner's family keeps a store that locks |
 | No courtyard open to the sky (2026-11-26) | None: light reaches the middle of the house through the clerestories and two bath skylights |
 | Solar panels, as many as fit | **28 panels** (about 12.6 kWp) laid on the two vaults, 14 on each |
-| 24 h battery backup in a dry room | About **15 kWh** in the ground-floor battery room, with only bedrooms above it |
+| 24 h battery backup in a dry room | About **15 kWh** in the basement battery room, under the ground-floor hall (nothing wet above), on a raised plinth behind a fire door |
 | Solar water heating | 2 collectors and a 300 L tank in the valley, with electric backup |
-| Buried cistern | **15 m³** under the carport, filled from the street |
+| Buried cistern | **15 m³** under the carport, filled from the street; its pump is in the basement pump room, about 2 m away |
 | Rooftop tanks and a booster pump | Two 1000 L tanks in the valley, with a small booster pump for the upstairs showers |
 | Roof tap for the panels | In the valley, with a hose and a telescopic brush |
-| Greywater and rain to the planters | Showers, basins and the washer to a tank under the deck, then drip lines to the planters; both vaults drain to the valley, then through a filter to the same tank |
+| Greywater and rain to the planters | Showers, basins and the basement washer to the greywater tank in the pump room, then pumped to the drip lines; both vaults drain to the valley, then through a filter to the same tank |
+| A basement (2026-11-26) | Under the house, not under the carport: the laundry (with a chute from upstairs), the pump room, the battery room, the store that locks, a house store, a den and a gym |
 | Starlink | One dish on a 1.80 m mast in the valley |
 | Split AC and ceiling fans | Fans in every bedroom, both offices and the living spaces; split AC in the three bedrooms, the two offices and the living room. Each room's unit is switched on its own |
 | Solid, kid-safe 1.30 m guards, never glass | French guards at 1.30 m on the upstairs sliders; a solid guard on the gallery and the landing |
@@ -72,13 +76,16 @@ The roofs do three jobs:
 
 ## Areas
 
-The re-plan of 2026-11-26 found the two offices inside the same house, so the area is unchanged.
+The re-plan of 2026-11-26 found the two offices inside the same house; the basement added the same day is the only growth.
 
 | | m² |
 |---|---|
+| Basement (under the house, not under the carport) | about 92 |
 | Ground floor (without the carport and the porch) | about 107 |
 | Upper floor (without the living room's double-height space) | about 105 |
-| **Total** | **about 212** (400 m² allowed by right) |
+| **Total** | **about 304** (about 212 above ground; 400 m² allowed by right) |
+
+A basement without a free façade doesn't count as a floor under the PDM, and may not count toward the 400 m² either; the architect confirms (open question 20).
 
 The house already covers its whole buildable footprint: the 5 m back garden is the minimum in front of bedroom and office windows, and the 1.50 m strip is kept at the front. More area could only come from a third floor, which would break the two vaults, or from flooring over the double-height living room.
 
@@ -98,17 +105,17 @@ Facing the house from the street; numbers on the right are metres from the house
 │ i   the back vault        │   the right wall │
 │ r                         │                  │
 ├───────────────────────────┴──┬────┬──────────┤   7.50
-│   DINING (under the gallery) │ WC │   HALL   │
-│   table for 8                ├────┤          │
+│ ↓ DINING (under the gallery) │ WC │   HALL   │
+│ stair down   table for 8     ├────┤          │
 │                              │PAN-│          │
 ├──────────────────────────────┤TRY │          │   4.30
-│                              ├────┴─┬────────┤
-│   CARPORT                    │UTILITY│ FOYER │
-│   2 cars, no column          ├───────┤       │
-│                              │BATTERY│ ▲door │
-└──────────────────────────────┴───────┴─porch─┘   0.00  house front
+│                              ├────┴──────────┤
+│   CARPORT                    ▶ FOYER         │
+│   2 cars, no column          ├──────┐        │
+│                              │CLOSET│ ▲door  │
+└──────────────────────────────┴──────┴─porch──┘   0.00  house front
   ░░░░░ car gate (slides right) ░░░ ▒planter  ped.gate     −1.50  street line
-        buried 15 m³ cistern under the carport
+        buried 15 m³ cistern under the carport; the basement is under the house behind it
 ```
 
 ## Walls and gates
@@ -117,7 +124,7 @@ _Proposed by Claude on 2026-11-26; every value in `site_walls` is `proposed`._
 
 - **Street wall, 1.85 m:** a 0.60 m dark basalt plinth with a teak-tone slat screen in a bronze frame on top. The slats are vertical, so there is no foothold, and you can't see in at a slant.
 - **Neighbour walls, 2.20 m:** off-white render on a 0.60 m basalt base, round the garden and along the front strip. Where the house stands on the boundary, its own party wall is the boundary.
-- **Car gate, 5.70 m:** telescopic and motorised. It slides right and parks behind the street wall in front of the battery room.
+- **Car gate, 5.70 m:** telescopic and motorised. It slides right and parks behind the street wall in front of the foyer's closet.
   - **Why sliding:** a gate may not swing out over the pavement, and there is no room to swing in over the cars.
   - **Safety:** photocells at two heights (one at a child's height) and a safety edge. It runs on the house battery in a power cut and has a manual release.
 - **Pedestrian gate, 1.00 m:** at the right-hand corner, straight in front of the porch and the front door. It is self-closing, with the latch at 1.50 m (out of children's reach), and opens from the intercom or a keypad.
@@ -128,7 +135,7 @@ _Proposed by Claude on 2026-11-26; every value in `site_walls` is `proposed`._
 design:
   id: design-6
   name: { value: "Dôs Aza", status: proposed }   # Kriolu "two wings": the two vaulted roofs; for Mom and Dad to check (open question 1)
-  summary: { value: "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, and two cars in front", status: proposed }
+  summary: { value: "One shared house under two vaulted roofs: a tall living room and two offices on the garden, vaulted bedrooms on the street, a basement for the services, and two cars in front", status: proposed }
   stage: { value: ready, status: settled }   # draft = still being described; plan = 2D only; ready = 2D + 3D
   group: { value: brothers, status: settled }   # the landing page's tab: the two brothers on their own plot
 site:
@@ -146,7 +153,7 @@ footprint:
   building_depth: { value: 13.50, status: proposed }
   rear_garden_depth: { value: 5.00, status: proposed }       # CTE art. 22 nº2: bedroom and living-room windows need 5 m to the back lot line
   coverage_m2: { value: 135, status: proposed }               # 67.5 % of the 200 m² lot (PDM allows up to 100 % on lots up to 200 m²)
-  gross_area_m2: { value: 212, status: proposed }             # ground ~107 (without the carport and porch) + upper ~105 (without the double-height void); 400 m² allowed by right
+  gross_area_m2: { value: 304, status: proposed }             # basement ~92 + ground ~107 (without the carport and porch) + upper ~105 (without the double-height void); 212 above ground; 400 m² allowed by right
   height: { value: "about 8.0 m at the street crest and 8.4 m at the garden crest; two floors, well inside the R/ch+3 reference height", status: proposed }
 structure:
   system: { value: "reinforced concrete frame, block infill; two 20 cm party walls; the two roofs are sloping concrete slabs", status: proposed }
@@ -157,31 +164,34 @@ structure:
   ceiling_clear: { value: 2.70, status: proposed }           # CTE art. 27; the vaulted rooms are higher everywhere
   main_floor_raise: { value: 0.15, status: proposed }        # the carport floor rises gently to it: no step
   carport_span: { value: "6.00 m deep beam in the upper floor's front wall, from the west party wall to the utility wall; no column between the cars", status: proposed }
-  basement: { value: false, status: proposed }               # only the buried cistern is dug
+  basement: { value: true, status: settled }                 # the owner's decision of 2026-11-26: the services and storage go down so the floors above are less crowded
+  basement_extent: { value: "under the house from the dining room back (10.00 x 9.20 m), not under the carport, where the cistern is buried", status: proposed }
 roof:
   type: { value: "two vaulted concrete roofs, each rising toward the outside of the house (the front one to the street, the back one to the garden), with a flat valley between them over the middle of the house", status: proposed }
   use: { value: "service only: 28 solar panels laid on the two vaults; tanks, solar water heater, AC units and Starlink in the valley", status: proposed }
   access: { value: "a lockable hatch with a folding ladder from the upstairs hall into the valley", status: proposed }
 floors:
+  - { level: -1, name: basement, occupant: "shared: services, storage, the den and the gym", file: floors/-1-basement.md, status: proposed }
   - { level: 0, name: ground, occupant: shared, file: floors/00-ground.md, status: proposed }
   - { level: 1, name: upper, occupant: "shared: bedrooms and the two offices", file: floors/01-upper.md, status: proposed }
   - { level: roof, name: roof, occupant: shared, file: floors/02-roof.md, status: proposed }
 program:
   units: { value: "one shared house: no separate apartments and no separate sections; every room opens off the shared hall", status: settled }   # the owner's decision of 2026-11-26 replaces "the owner's wing locks"
   people: { value: "the brother all year (a partner and a child later); the owner, his wife and up to two children a few weeks a year; occasional guests; the parents don't live here", status: settled }
-  ground_floor_rooms: { value: [living_room_double_height, dining, kitchen, hall, foyer, guest_wc, pantry, utility, battery_room], status: proposed }
-  upper_floor_rooms: { value: [owner_bedroom, kids_bedroom, brother_suite, owner_office, brother_office, shared_bath, storage, hall], status: proposed }
+  basement_rooms: { value: [entertainment, flex_room, laundry, storage, store, pump_room, battery_room, hall], status: proposed }   # den, gym, laundry, store that locks, house store, pumps, batteries
+  ground_floor_rooms: { value: [living_room_double_height, dining, kitchen, hall, foyer, store, guest_wc, pantry], status: proposed }   # store = the foyer's closet
+  upper_floor_rooms: { value: [owner_bedroom, kids_bedroom, brother_suite, owner_office, brother_office, shared_bath, hall], status: proposed }   # the hall has a reading corner where the store was
   offices: { value: "two home offices, one for the owner and one for his brother: closed rooms with a door (video calls), a window wherever possible, a desk and shelves", status: settled }   # the owner's decision of 2026-11-26
   office_layout: { value: "side by side on the garden under the back vault, 2.08 x 4.10 m each, off a landing at the end of the gallery", status: proposed }
   courtyard: { value: "none: no courtyard or kintal open to the sky in the middle of the house", status: settled }   # the owner's decision of 2026-11-26
-  owner_store: { value: "a store off the hall that locks, for the owner's family's things while they are away", status: proposed }
+  owner_store: { value: "a store that locks in the basement (2.40 x 2.88 m), for the owner's family's things while they are away; their bedroom wardrobe locks too", status: proposed }
   brother_suite: { value: "brother_entry + brother_bedroom (vaulted, on the street) + brother_bath; a built-in wardrobe", status: proposed }
   child_room: { value: "no spare bedroom: the kids' room becomes the cousins' room (the brother's child all year, shared with the owner's children during visits)", status: proposed }   # open question 4
   guests: { value: "the owner's family's bedroom and the kids' room while they are away", status: proposed }
   vaulted_ceilings: { value: "the living room (double height, 6.2 to 8.0 m), the two offices (3.5 to 4.8 m), the three bedrooms (3.0 to 4.4 m)", status: proposed }
   internal_stair: { value: "one open straight stair along the west party wall, inside the double-height living room", status: proposed }
   lift: { value: false, status: proposed }
-  laundry: { value: "ground floor, in the utility room with the cistern pump", status: proposed }
+  laundry: { value: "in the basement, with a chute from the upstairs linen cupboard", status: proposed }
   garden: { value: "a 2.00 m deck across the back under a pergola, a lawn, and a long planter of fruit trees along the back wall", status: proposed }
 parking:
   level: { value: ground, status: settled }
@@ -203,14 +213,14 @@ site_walls:   # proposed 2026-11-26 by Claude, pending the family: see "Walls an
     status: proposed
 water:
   cistern_volume_m3: { value: 15, status: proposed }        # 30 days for up to 5 people at 100 L a day (15 m³); about 3 weeks with all 7 when the owner's family visits
-  cistern: { value: "buried under the carport, filled by the water truck from the street; its pump is in the utility room next to it", status: proposed }
+  cistern: { value: "buried under the carport, filled by the water truck from the street; its pump is in the basement pump room, about 2 m away", status: proposed }
   rooftop_tanks_l: { value: [1000, 1000], status: proposed }   # 2 days for 7 people; refilled from the cistern
   booster_pump: { value: "small booster for the upstairs showers (the tanks sit only ~1 m above them)", status: proposed }
-  greywater: { value: "showers, basins and the washing machine -> ~200 L surge tank under the deck -> daily drip to the garden planters; the kitchen goes to the sewer", status: settled }
+  greywater: { value: "showers, basins and the washing machine -> greywater tank in the basement pump room -> pumped daily to the drip lines of the garden planters; the kitchen goes to the sewer", status: settled }
   rainwater: { value: "both vaults drain into the valley -> first-flush filter -> greywater tank and planters; overflow to the street drain", status: settled }
 energy:
   solar_panels: { value: "28 (about 12.6 kWp at 450 W), laid flat on the two vaults, 14 on each", status: proposed }   # the household needs ~20 in the muggy months; the rest covers visits, cloudy days and the battery
-  batteries: { value: "24 h backup: about 15 kWh of lithium batteries in the ground-floor battery room, a dry room with only bedrooms above it", status: settled }
+  batteries: { value: "24 h backup: about 15 kWh of lithium batteries in a dry room: the basement battery room, under the ground-floor hall, on a raised plinth", status: settled }
   hot_water: { value: "solar water heater in the valley: 2 collectors + 300 L tank, electric backup", status: settled }
   starlink: { value: "one dish on a short mast in the valley", status: settled }
   cooling: { value: "stack ventilation up the vaults to opening clerestories; ceiling fans; split AC in the bedrooms, the offices and the living room, each room switched on its own", status: settled }
