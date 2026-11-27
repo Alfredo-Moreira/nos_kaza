@@ -2,12 +2,14 @@ import { AdaptiveDpr, OrbitControls, PerformanceMonitor, Sky } from "@react-thre
 import { Canvas, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping } from "@react-three/postprocessing";
 import gsap from "gsap";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import * as THREE from "three";
 import type { Group } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { isolate, type LevelHandle, MOTION, playBuild, reducedMotion } from "../animation/buildSequence";
 import { houseModel } from "../geometry/levelModel";
+import { sunAt } from "../geometry/sun";
 import { initialSearch } from "../route";
 import type { Design } from "../spec/design";
 import { DesignProvider, useDesign } from "../spec/DesignContext";
@@ -17,23 +19,76 @@ import { SlopedRoof } from "./elements/SlopedRoof";
 import { Site } from "./elements/Site";
 import { SiteWalls } from "./elements/SiteWalls";
 import { Level } from "./Level";
+import { RoomLabels } from "./RoomLabels";
 import { makeMaterials } from "./style";
 
-export type LightPreset = "noon" | "sunset";
+/** The sun over Praia on the 15th of `month` (1-12) at `minutes` after midnight, Cape Verde time. */
+export interface SunSetting {
+  month: number;
+  minutes: number;
+}
 
 interface Props {
   design: Design;
   selected: string; // "all" or a level key
   review: boolean;
-  light: LightPreset;
+  sun: SunSetting;
+  /** The north arrow on the ground (while the sun panel is open). */
+  compass: boolean;
   buildKey: number;
   furniture: boolean;
+  /** Tapping a room of the opened floor picks it; the picked room is tinted. */
+  onRoom: (id: string) => void;
+  activeRoom?: string;
 }
 
-const LIGHT = {
-  noon: { sun: [12, 30, 10] as const, color: "#fff4e3", intensity: 2.8, sky: [0.3, 0.9, 0.2] as const, fog: "#dfe6ea", hemi: 0.55 },
-  sunset: { sun: [-26, 7, 14] as const, color: "#ffb278", intensity: 2.4, sky: [-0.9, 0.06, 0.4] as const, fog: "#f0d2bd", hemi: 0.35 },
-};
+const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const mix = (a: string, b: string, k: number) => `#${new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString()}`;
+
+/**
+ * The light of the real sun: its direction from sun.ts, turned by the design's true north,
+ * and its colour from how high it is: warm and soft near the horizon (the old "sunset"
+ * look), white and strong when high (the old "noon" look).
+ */
+function sunLight(design: Design, { month, minutes }: SunSetting) {
+  const { azimuth, altitude } = sunAt(month, minutes);
+  const a = ((azimuth + design.north.angle) * Math.PI) / 180; // clockwise from plan north
+  const h = (Math.max(altitude, 1) * Math.PI) / 180;
+  // plan (east, north, up) -> three (x, y, z) = (east, up, -north)
+  const dir: [number, number, number] = [Math.cos(h) * Math.sin(a), Math.sin(h), -Math.cos(h) * Math.cos(a)];
+  const k = smooth(4, 35, altitude);
+  return {
+    dir,
+    position: dir.map((v) => v * 40) as [number, number, number],
+    color: mix("#ffb278", "#fff4e3", k),
+    intensity: 2.3 + 0.5 * k,
+    hemi: 0.32 + 0.23 * k,
+    fog: mix("#f0d2bd", "#dfe6ea", k),
+    turbidity: 6 - 3 * k,
+    rayleigh: 2.5 - 1.7 * k,
+    env: 0.4 + 0.1 * k,
+  };
+}
+
+/** A flat arrow on the ground west of the lot, pointing to true north, with an "N" at its tip. */
+function Compass() {
+  const { t } = useTranslation();
+  const design = useDesign();
+  const geometry = useMemo(() => {
+    const s = new THREE.Shape();
+    s.moveTo(0, 1.6).lineTo(0.55, 0.3).lineTo(0.14, 0.45).lineTo(0.14, -1.2).lineTo(-0.14, -1.2).lineTo(-0.14, 0.45).lineTo(-0.55, 0.3).closePath();
+    return new THREE.ShapeGeometry(s);
+  }, []);
+  const material = useMemo(() => new THREE.MeshBasicMaterial({ color: "#24262a" }), []);
+  useEffect(() => () => { geometry.dispose(); material.dispose(); }, [geometry, material]);
+  const [lx, ly] = design.lot.origin;
+  return (
+    <group position={[lx - 2.6, -0.085, -(ly + 2.6)]} rotation-y={(-design.north.angle * Math.PI) / 180}>
+      <mesh geometry={geometry} material={material} rotation-x={-Math.PI / 2} />
+      <RoomLabels labels={[{ id: "north", text: t("sun.north"), at: [0, 0.3, -2.1] }]} />
+    </group>
+  );
+}
 
 // Portrait screens (phones) start further back so the whole house fits.
 const CAMERA_START: [number, number, number] =
@@ -54,7 +109,8 @@ function devCamera(): { cam: [number, number, number]; look: [number, number, nu
 const CAMERA = { position: CAMERA_START, fov: 40, near: 0.1, far: 400 };
 
 /** Image-based light from three's built-in RoomEnvironment (generated locally, nothing
- * downloaded), so mirrors, steel, glass and car paint reflect a soft studio instead of black. */
+ * downloaded), so mirrors, steel, glass and car paint reflect a soft studio instead of black.
+ * Made once; moving the sun only changes its intensity. */
 function RoomLight({ intensity }: { intensity: number }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
@@ -62,17 +118,22 @@ function RoomLight({ intensity }: { intensity: number }) {
     const pmrem = new THREE.PMREMGenerator(gl);
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = env;
-    scene.environmentIntensity = intensity;
     return () => {
       if (scene.environment === env) scene.environment = null;
       env.dispose();
       pmrem.dispose();
     };
-  }, [gl, scene, intensity]);
+  }, [gl, scene]);
+  useEffect(() => {
+    scene.environmentIntensity = intensity;
+  }, [scene, intensity]);
   return null;
 }
 
-function HouseContent({ selected, review, buildKey, furniture }: Omit<Props, "light" | "design">) {
+type ContentProps = Pick<Props, "selected" | "review" | "buildKey" | "furniture" | "compass" | "onRoom" | "activeRoom">;
+
+// Memoised: dragging the sun's time slider re-renders the lights, never the house.
+const HouseContent = memo(function HouseContent({ selected, review, buildKey, furniture, compass, onRoom, activeRoom }: ContentProps) {
   const mats = useMemo(makeMaterials, []);
   const design = useDesign();
   const model = houseModel(design);
@@ -166,6 +227,8 @@ function HouseContent({ selected, review, buildKey, furniture }: Omit<Props, "li
             review={review}
             labels={selected === l.key}
             furniture={furniture}
+            onRoom={onRoom}
+            activeRoom={selected === l.key ? activeRoom : undefined}
           />
         </group>
       ))}
@@ -175,13 +238,14 @@ function HouseContent({ selected, review, buildKey, furniture }: Omit<Props, "li
           <SlopedRoof roof={model.roof} mats={mats} review={review} />
         </group>
       )}
+      {compass && <Compass />}
     </group>
   );
-}
+});
 
-export function HouseScene({ design, selected, review, light, buildKey, furniture }: Props) {
+export function HouseScene({ design, selected, review, sun, compass, buildKey, furniture, onRoom, activeRoom }: Props) {
   const [quality, setQuality] = useState<"high" | "low">("high");
-  const preset = LIGHT[light];
+  const light = sunLight(design, sun);
   return (
     <Canvas
       shadows="percentage"
@@ -192,14 +256,14 @@ export function HouseScene({ design, selected, review, light, buildKey, furnitur
     >
       <PerformanceMonitor onDecline={() => setQuality("low")} />
       <AdaptiveDpr pixelated={false} />
-      <color attach="background" args={[preset.fog]} />
-      <fog attach="fog" args={[preset.fog, 60, 160]} />
-      <Sky distance={300} sunPosition={[...preset.sky]} turbidity={light === "sunset" ? 6 : 3} rayleigh={light === "sunset" ? 2.5 : 0.8} />
-      <hemisphereLight args={["#ffffff", "#b9a48a", preset.hemi]} />
+      <color attach="background" args={[light.fog]} />
+      <fog attach="fog" args={[light.fog, 60, 160]} />
+      <Sky distance={300} sunPosition={light.dir} turbidity={light.turbidity} rayleigh={light.rayleigh} />
+      <hemisphereLight args={["#ffffff", "#b9a48a", light.hemi]} />
       <directionalLight
-        position={[...preset.sun]}
-        color={preset.color}
-        intensity={preset.intensity}
+        position={light.position}
+        color={light.color}
+        intensity={light.intensity}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0004}
@@ -210,10 +274,13 @@ export function HouseScene({ design, selected, review, light, buildKey, furnitur
         shadow-camera-bottom={-18}
         shadow-camera-far={90}
       />
-      <RoomLight intensity={light === "sunset" ? 0.4 : 0.5} />
+      <RoomLight intensity={light.env} />
       {/* Re-provided inside the Canvas so the scene never depends on context bridging. */}
       <DesignProvider design={design}>
-        <HouseContent selected={selected} review={review} buildKey={buildKey} furniture={furniture} />
+        <HouseContent
+          selected={selected} review={review} buildKey={buildKey} furniture={furniture}
+          compass={compass} onRoom={onRoom} activeRoom={activeRoom}
+        />
       </DesignProvider>
       <OrbitControls makeDefault target={[0, 4, 0]} maxPolarAngle={Math.PI * 0.49} minDistance={6} maxDistance={70} enableDamping />
       <EffectComposer multisampling={0}>

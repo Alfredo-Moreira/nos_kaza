@@ -100,12 +100,26 @@ export interface House {
   staging?: Record<string, unknown[]>;
 }
 
-/** Room counts for the landing page cards, derived from room ids by export_spec.py. */
-export interface DesignCounts {
-  levels: number;
+/**
+ * Bedrooms, full bathrooms, half baths (separate WCs) and parking spaces, counted by
+ * export_spec.py from room ids (and the overview's parking.cars).
+ */
+export interface RoomTally {
   bedrooms: number;
   bathrooms: number;
   toilets: number;
+  parking: number;
+}
+
+/** Room counts for the whole house (landing page cards) and per floor (the viewer). */
+export interface DesignCounts extends RoomTally {
+  levels: number;
+  /**
+   * Every floor file, bottom to top; `level` is the site's level key ("-1", "0", "roof").
+   * `other_rooms`: the floor's other room ids worth naming (no passages, closets, technical
+   * rooms or parking bays), living spaces first, storage last.
+   */
+  floors: Array<RoomTally & { level: string; other_rooms: string[] }>;
 }
 
 /** One entry of src/data/designs/index.json. Only `exported` designs have a <id>.json. */

@@ -24,3 +24,8 @@
 .p-gate-arrowhead { fill: var(--plan-door); }
 .p-gate-swing line, .p-gate-swing path { fill: none; stroke: var(--plan-door); stroke-width: 1.4; }
 .p-gate-swing path { stroke-dasharray: 3 2; }
+/* Picking a room (viewer/RoomInfo.tsx): an invisible target over each room, and the picked one tinted sun. */
+.p-hit { fill: transparent; cursor: pointer; }
+.p-hit:hover { fill: color-mix(in srgb, var(--brand-sun) 12%, transparent); }
+.p-hit:focus-visible { outline: none; stroke: var(--brand-focus); stroke-width: 3; }
+.p-picked { fill: color-mix(in srgb, var(--brand-sun) 38%, transparent); stroke: var(--brand-accent-ink); stroke-width: 1.5; }

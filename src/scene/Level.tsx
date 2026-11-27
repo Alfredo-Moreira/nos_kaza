@@ -1,6 +1,9 @@
-import { useMemo } from "react";
+import type { ThreeEvent } from "@react-three/fiber";
+import { useEffect, useMemo } from "react";
+import { Plane, Vector3 } from "three";
 import { useTranslation } from "react-i18next";
 import { type LevelModel, type Opening3D, slopedParts } from "../geometry/levelModel";
+import { pickable, roomAt, roomShape } from "../geometry/roomShape";
 import { useDesign } from "../spec/DesignContext";
 import { type Box, roomBox, status } from "../spec/read";
 import { specFixtureItems, stagingItems, woodFloorRooms } from "../spec/staging";
@@ -26,7 +29,15 @@ interface Props {
   review: boolean;
   labels: boolean;
   furniture: boolean;
+  /** With the floor opened (`labels`): tapping a room or its name picks it. */
+  onRoom?: (id: string) => void;
+  /** The picked room, tinted on the floor. */
+  activeRoom?: string;
 }
+
+/** A tap moves the pointer less than this (px); more is a drag that turns the model. */
+const TAP = 6;
+const UP = new Vector3(0, 1, 0);
 
 /** Thin floor overlays (UVs in metres, so one tiled texture fits every room). */
 const floorOverlay = (boxes: Box[]) => mergeSolids(boxes.map((box) => ({ box, z0: 0, z1: 0.006 })));
@@ -36,7 +47,7 @@ function paneBox(o: Opening3D, depth: number): Box {
   return o.axis === "x" ? [o.a0, c - depth / 2, o.a1, c + depth / 2] : [c - depth / 2, o.a0, c + depth / 2, o.a1];
 }
 
-export function Level({ model, next, below, mats, review, labels, furniture }: Props) {
+export function Level({ model, next, below, mats, review, labels, furniture, onRoom, activeRoom }: Props) {
   const { t } = useTranslation();
   const design = useDesign();
   const { structure } = design;
@@ -73,7 +84,33 @@ export function Level({ model, next, below, mats, review, labels, furniture }: P
     () => [...specFixtureItems(model.level), ...(furniture ? stagingItems(design, model.level) : [])],
     [model, furniture, design],
   );
-  const labelled = model.rooms.filter((r) => !r.kind && r.id !== "shared_stair" && (r.box || r.region));
+  const labelled = model.rooms.filter(pickable);
+  const picking = labels && !!onRoom;
+  const active = useMemo(() => {
+    const shape = picking && activeRoom ? roomShape(design, model, activeRoom) : undefined;
+    return shape ? mergeSolids(shape.boxes.map((box) => ({ box, z0: 0.008, z1: 0.03 }))) : null;
+  }, [picking, activeRoom, design, model]);
+  useEffect(() => () => active?.dispose(), [active]);
+  // A tap on the opened floor picks a room: the one under the tapped surface when it faces up
+  // (a floor, a bed, a counter), else the one whose floor lies under the pointer, past the side
+  // of a cut wall or a cupboard (the room the person is looking into).
+  const tap = (e: ThreeEvent<MouseEvent>) => {
+    if (e.delta > TAP) return;
+    e.stopPropagation();
+    const group = e.eventObject;
+    const at = (p: Vector3) => {
+      const local = group.worldToLocal(p.clone());
+      return roomAt(design, model, local.x, -local.z); // three (x, y, z) -> plan (x, -z)
+    };
+    const facesUp = !!e.face && e.face.normal.clone().transformDirection(e.object.matrixWorld).y > 0.7;
+    let id = facesUp ? at(e.point) : undefined;
+    if (!id) {
+      const floor = new Plane(UP, -group.getWorldPosition(new Vector3()).y);
+      const p = e.ray.intersectPlane(floor, new Vector3());
+      if (p) id = at(p);
+    }
+    if (id) onRoom?.(id);
+  };
   // the sloping roof of the level below, beside this level's terraces (not cut down with the walls)
   const slopes = useMemo(() => slopedParts(model.level), [model]);
   const legacy = slopes.find((s) => !s.listed);
@@ -92,7 +129,7 @@ export function Level({ model, next, below, mats, review, labels, furniture }: P
   );
 
   return (
-    <group>
+    <group onClick={picking ? tap : undefined}>
       {geo.slab && <mesh name="slab" geometry={geo.slab} material={slabMats} receiveShadow castShadow />}
       <group name="walls">
         {geo.walls && <mesh geometry={geo.walls} material={wallMat} castShadow receiveShadow />}
@@ -113,7 +150,8 @@ export function Level({ model, next, below, mats, review, labels, furniture }: P
       {legacy && <SlopedPart slope={legacy} mats={mats} review={review} />}
       {slopes.some((s) => s.listed) && <FittedSlopes slopes={slopes} walls={belowWalls} mats={mats} review={review} />}
       {review && geo.review && <mesh geometry={geo.review} material={mats.review} renderOrder={10} />}
-      {labels && <RoomLabels labels={roomLabels} />}
+      {active && <mesh geometry={active} material={mats.picked} renderOrder={9} />}
+      {labels && <RoomLabels labels={roomLabels} onPick={onRoom} active={activeRoom} />}
     </group>
   );
 }

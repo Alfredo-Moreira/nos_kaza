@@ -27,6 +27,7 @@ export const palette = {
   street: "#ffffff",
   sidewalk: "#ffffff",
   review: "#b23a7c", // Review-mode highlight (brand bougainvillea), not a house material
+  picked: "#f2ae2f", // the room whose card is open (brand sun), not a house material
 };
 
 export const visual = {
@@ -92,6 +93,7 @@ export function makeMaterials() {
     doorPaint: std("#f3f0ea", { roughness: 0.5 }),
     garageFloor: std("#c9c6c0", { map: concreteTexture(), roughness: 0.45, envMapIntensity: 1.2 }),
     review: new THREE.MeshBasicMaterial({ color: palette.review, transparent: true, opacity: 0.45, depthWrite: false }),
+    picked: new THREE.MeshBasicMaterial({ color: palette.picked, transparent: true, opacity: 0.5, depthWrite: false }),
   };
 }
 

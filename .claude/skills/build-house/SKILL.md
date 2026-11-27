@@ -48,7 +48,7 @@ If the new concept's meaning is unclear from the spec text, ask. Don't interpret
 ## Files in this skill
 
 - `scripts/validate_spec.py [root] [--design <id>]`: per design: the `design` block, overlaps, lot bounds (from each design's own lot), openings vs wall length, yaml parse errors, wet-room stacking warnings, status counts. Exit 1 when a `plan`/`ready` design (or the one picked with `--design`) has errors.
-- `scripts/export_spec.py [root] [out_dir]`: each valid `plan`/`ready` design to `src/data/designs/<id>.json`, and `index.json` with every design's id, name, summary, stage, `exported` flag and room counts (deterministic, levels ordered bottom to top, `{value, status}` kept). Drafts and invalid designs are index-only; stale files are removed. Exit 1 when a `plan`/`ready` design was skipped.
+- `scripts/export_spec.py [root] [out_dir]`: each valid `plan`/`ready` design to `src/data/designs/<id>.json`, and `index.json` with every design's id, name, summary, stage, `exported` flag and room counts for the whole house and each floor (deterministic, levels ordered bottom to top, `{value, status}` kept). Drafts and invalid designs are index-only; stale files are removed. Exit 1 when a `plan`/`ready` design was skipped.
 - `scripts/spec_lib.py`: shared loading helpers.
 - `scripts/screenshot.sh`: headless Chrome screenshot + console errors (fallback for verification).
 - `references/architecture.md`: site layout and rendering rules. **Read before writing site code.**

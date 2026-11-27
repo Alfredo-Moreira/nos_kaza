@@ -119,6 +119,7 @@ body:has(.landing) { background: var(--brand-bg); }
 .sheet-counts li { display: flex; align-items: baseline; gap: 10px; padding: 12px clamp(14px, 2.6vw, 28px); border-bottom: 1px solid var(--brand-line); }
 .sheet-counts li:nth-child(odd) { border-right: 1px solid var(--brand-line); }
 .sheet-counts li:nth-last-child(-n + 2):nth-child(odd), .sheet-counts li:last-child { border-bottom: 0; }
+.sheet-counts li:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; } /* an odd count spans the row */
 .sheet-count-n { font: 800 1.75rem/1 var(--brand-font-display); font-stretch: var(--brand-display-stretch); font-variant-numeric: tabular-nums; }
 
 .sheet-action { padding: clamp(18px, 2.6vw, 28px); border-top: 1px solid var(--brand-ink); }

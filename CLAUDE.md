@@ -46,6 +46,6 @@ Rules:
 ## Site v1 decisions (2026-11-23)
 
 - The first `build-house` run scaffolds the site; later runs only update it.
-- v1 = full 3D house (all levels, walls with real openings, slabs, stairs, ramp, balconies, pergola, roof kit), orbit controls, isolate-a-floor, a 2D plan toggle, a build-up animation (garage, then each floor, then the roof), and post-processing (soft shadows, AO, a sunset light preset).
+- v1 = full 3D house (all levels, walls with real openings, slabs, stairs, ramp, balconies, pergola, roof kit), orbit controls, isolate-a-floor, a 2D plan toggle, a build-up animation (garage, then each floor, then the roof), and post-processing (soft shadows, AO). The two light presets were later replaced by the real sun over Praia (month and time of day, 2026-11-27).
 - `proposed` values render normally, with a **Review mode** switch that highlights them. `open` values are skipped.
 - Testing stays light: tests for the bundled scripts plus one end-to-end spec-change test.

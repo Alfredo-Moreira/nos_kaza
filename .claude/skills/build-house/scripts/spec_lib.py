@@ -15,10 +15,20 @@ GROUPS = ("family", "brothers")
 EXPORTED_STAGES = ("plan", "ready")
 # Render order of levels; "roof" sorts last.
 LEVEL_ORDER = {"roof": 99}
-# Room ids the landing page counts (docs/designs/README.md, "Room ids").
+# Room ids the site counts (docs/designs/README.md, "Room ids").
 BEDROOM = re.compile(r"^(.*_)?bedroom(_\d+)?$")
 BATHROOM = re.compile(r"(^|_)bath($|_)")
 TOILET = re.compile(r"(^|_)wc($|_)")
+PARKING = re.compile(r"^parking(_\d+)?$")  # one bay each
+# Rooms the viewer does not name beside the counts: passages, closets, technical rooms,
+# parking bays (counted instead) and plan markers. Every other room is named: living spaces
+# first, storage last.
+UNLISTED = re.compile(
+    r"(^|_)(hall|foyer|entry|stair|aisle|walkway|landing|closet|linen|pump_room|battery_room|cistern"
+    r"|parking|open_to_below|vault|sloped_roof)($|_)"
+)
+LIVING = re.compile(r"(^|_)(living|kitchen|dining)($|_)")
+STORAGE = re.compile(r"(^|_)(storage|store|bikes)($|_)")
 
 
 def _natural(text):
@@ -149,19 +159,70 @@ def floor_names(overview):
     return names
 
 
-def room_counts(levels, overview=None):
-    """Counts for the landing page, from room ids (see docs/designs/README.md).
-    Levels are the numbered floor files, not counting a roof (by `level: roof` or by its
-    name in the overview's floors list)."""
-    ids = [r.get("id") for data in levels for r in (data.get("rooms") or []) if isinstance(r, dict)]
-    ids = [i for i in ids if isinstance(i, str)]
-    names = floor_names(overview)
-    numbered = [d.get("level") for d in levels if isinstance(d.get("level"), int) and not isinstance(d.get("level"), bool)]
+def room_ids(data):
+    return [r["id"] for r in (data.get("rooms") or []) if isinstance(r, dict) and isinstance(r.get("id"), str)]
+
+
+def tally(ids, cars=0):
+    """Bedrooms, full bathrooms, half baths (separate WCs) and parking spaces among some room
+    ids, plus `cars` parked outside the rooms (the overview's parking block)."""
     return {
-        "levels": sum(1 for level in numbered if names.get(level) != "roof"),
         "bedrooms": sum(1 for i in ids if BEDROOM.match(i)),
         "bathrooms": sum(1 for i in ids if BATHROOM.search(i)),
         "toilets": sum(1 for i in ids if TOILET.search(i) and not BATHROOM.search(i)),
+        "parking": sum(1 for i in ids if PARKING.match(i)) + cars,
+    }
+
+
+def other_rooms(ids):
+    """The rooms worth naming beside the counts (not counted, not UNLISTED), each id once:
+    living spaces first, storage last, otherwise in spec order."""
+    counted = lambda i: BEDROOM.match(i) or BATHROOM.search(i) or TOILET.search(i)
+    named = dict.fromkeys(i for i in ids if not counted(i) and not UNLISTED.search(i))
+    return sorted(named, key=lambda i: 0 if LIVING.search(i) else 2 if STORAGE.search(i) else 1)
+
+
+def parked_cars(overview):
+    """Cars the overview's `parking` block holds on the lot (a carport or garage not drawn as
+    `parking_<n>` rooms), and the level key they're on: ("0", 2). `parking.level` is a floor
+    name from the floors list (or a level number; ground level when it names neither). Cars on
+    the street are not counted. None when there are no cars, or their number is still open."""
+    parking = (overview or {}).get("parking")
+    if not isinstance(parking, dict):
+        return None
+    field = parking.get("cars")
+    cars = value(field)
+    if not isinstance(cars, int) or isinstance(cars, bool) or cars <= 0:
+        return None
+    if isinstance(field, dict) and field.get("status") == "open":
+        return None
+    level = value(parking.get("level"))
+    if isinstance(level, str):
+        level = next((lvl for lvl, name in floor_names(overview).items() if name == level), 0)
+    return str(level if isinstance(level, int) and not isinstance(level, bool) else 0), cars
+
+
+def room_counts(levels, overview=None):
+    """Counts for the site, from room ids (see docs/designs/README.md): the whole house for
+    the landing page cards, and each floor (bottom to top, keyed like the site's levels:
+    "-1", "0", "roof") for the viewer, with the floor's other rooms named.
+    `levels` counts the numbered floor files, not a roof (by `level: roof` or by its name in
+    the overview's floors list)."""
+    names = floor_names(overview)
+    car_level, cars = parked_cars(overview) or (None, 0)
+    numbered = [d.get("level") for d in levels if isinstance(d.get("level"), int) and not isinstance(d.get("level"), bool)]
+    by_floor = {}
+    for data in sorted(levels, key=level_key):
+        level = data.get("level")
+        if isinstance(level, (int, str)) and not isinstance(level, bool):
+            by_floor.setdefault(str(level), []).extend(room_ids(data))
+    return {
+        "levels": sum(1 for level in numbered if names.get(level) != "roof"),
+        **tally([i for data in levels for i in room_ids(data)], cars),
+        "floors": [
+            {"level": key, **tally(ids, cars if key == car_level else 0), "other_rooms": other_rooms(ids)}
+            for key, ids in by_floor.items()
+        ],
     }
 
 

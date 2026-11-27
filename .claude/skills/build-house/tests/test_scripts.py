@@ -338,7 +338,13 @@ class ExportTests(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in out.glob("*.json")), ["design-1.json", "design-10.json", "design-2.json", "index.json"])
             index = load(out / "index.json")
             self.assertEqual([d["id"] for d in index["designs"]], ["design-1", "design-2", "design-10"])
-            self.assertEqual(index["designs"][0]["counts"], {"levels": 2, "bedrooms": 3, "bathrooms": 2, "toilets": 1})
+            counts = index["designs"][0]["counts"]
+            self.assertEqual({k: counts[k] for k in ("levels", "bedrooms", "bathrooms", "toilets")}, {"levels": 2, "bedrooms": 3, "bathrooms": 2, "toilets": 1})
+            self.assertEqual(counts["floors"], [
+                {"level": "0", "bedrooms": 2, "bathrooms": 2, "toilets": 1, "parking": 0, "other_rooms": []},
+                {"level": "1", "bedrooms": 1, "bathrooms": 0, "toilets": 0, "parking": 0, "other_rooms": []},
+                {"level": "roof", "bedrooms": 0, "bathrooms": 0, "toilets": 0, "parking": 0, "other_rooms": []},
+            ])
             self.assertEqual(index["designs"][0]["summary"], "A test house")
             self.assertTrue(all(d["exported"] for d in index["designs"]))
             self.assertFalse((Path(tmp) / "src" / "data" / "house.json").exists())
@@ -382,7 +388,56 @@ class ExportTests(unittest.TestCase):
                 "02-roof.md": "```yaml\nlevel: 2\n```\n",
             }, overview_text=overview(extra=floors_list))
             _, entries = export_spec.export(tmp)
-            self.assertEqual(entries[0]["counts"], {"levels": 2, "bedrooms": 1, "bathrooms": 0, "toilets": 0})
+            counts = entries[0]["counts"]
+            self.assertEqual({k: counts[k] for k in ("levels", "bedrooms", "bathrooms", "toilets")}, {"levels": 2, "bedrooms": 1, "bathrooms": 0, "toilets": 0})
+            self.assertEqual([f["level"] for f in counts["floors"]], ["0", "1", "2"])
+
+    def test_floor_counts_run_bottom_to_top_and_add_up(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_design(tmp, {
+                "-1-basement.md": floor(-1, [("basement_wc", 0.2, 0.2, 2, 2, "settled")]),
+                "00-ground.md": floor(0, [("main_bedroom", 0.2, 0.2, 4, 3.8, "settled"), ("main_bath", 4.32, 0.2, 2, 2, "settled")]),
+                "01-first.md": floor(1, [("kids_bedroom", 0.2, 0.2, 4, 3.8, "settled"), ("shared_bath", 4.32, 0.2, 2, 2, "settled")]),
+            })
+            _, entries = export_spec.export(tmp)
+            counts = entries[0]["counts"]
+            self.assertEqual(counts["floors"], [
+                {"level": "-1", "bedrooms": 0, "bathrooms": 0, "toilets": 1, "parking": 0, "other_rooms": []},
+                {"level": "0", "bedrooms": 1, "bathrooms": 1, "toilets": 0, "parking": 0, "other_rooms": []},
+                {"level": "1", "bedrooms": 1, "bathrooms": 1, "toilets": 0, "parking": 0, "other_rooms": []},
+            ])
+            for kind in ("bedrooms", "bathrooms", "toilets"):
+                self.assertEqual(sum(f[kind] for f in counts["floors"]), counts[kind], kind)
+
+    def test_floor_names_its_other_rooms_living_spaces_first(self):
+        rooms = [
+            ("office", 0.2, 0.2, 3, 3, "settled"), ("hall", 3.32, 0.2, 1, 3, "settled"),
+            ("living_kitchen", 4.44, 0.2, 5, 3, "settled"), ("main_closet", 9.56, 0.2, 1, 1, "settled"),
+            ("pump_room", 0.2, 3.32, 2, 2, "settled"), ("parking_1", 2.32, 3.32, 2, 2, "settled"),
+            ("bbq_storage_a", 4.44, 3.32, 1, 1, "settled"), ("laundry", 5.56, 3.32, 2, 2, "settled"),
+            ("guest_wc", 7.68, 3.32, 1, 1, "settled"), ("main_bedroom", 8.8, 3.32, 3, 3, "settled"),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            make_design(tmp, {"00-ground.md": floor(0, rooms)})
+            _, entries = export_spec.export(tmp)
+            self.assertEqual(entries[0]["counts"]["floors"][0]["other_rooms"], ["living_kitchen", "office", "laundry", "bbq_storage_a"])
+
+    def test_parking_bays_and_the_overviews_cars_are_counted_where_they_park(self):
+        floors_list = "floors:\n  - { level: -1, name: basement }\n  - { level: 0, name: ground }\n"
+        carport = "parking:\n  level: { value: ground, status: settled }\n  cars: { value: 2, status: settled }\n  street_parking: { value: third car, status: settled }\n"
+        bays = floor(-1, [("parking_1", 0.2, 0.2, 2.5, 5, "settled"), ("parking_2", 2.82, 0.2, 2.5, 5, "settled"), ("storage", 5.44, 0.2, 2, 2, "settled")])
+        ground = floor(0, [("living_kitchen", 0.2, 0.2, 5, 4, "settled")])
+        with tempfile.TemporaryDirectory() as tmp:
+            make_design(tmp, {"-1-basement.md": bays, "00-ground.md": ground}, overview_text=overview(extra=floors_list + carport))
+            _, entries = export_spec.export(tmp)
+            counts = entries[0]["counts"]
+            self.assertEqual(counts["parking"], 4)
+            self.assertEqual([(f["level"], f["parking"], f["other_rooms"]) for f in counts["floors"]], [("-1", 2, ["storage"]), ("0", 2, ["living_kitchen"])])
+        open_cars = "parking:\n  cars: { value: 2, status: open }\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            make_design(tmp, {"00-ground.md": ground}, overview_text=overview(extra=open_cars))
+            _, entries = export_spec.export(tmp)
+            self.assertEqual(entries[0]["counts"]["parking"], 0)
 
     def test_partial_and_broken_draft_never_blocks_the_export(self):
         with tempfile.TemporaryDirectory() as tmp:

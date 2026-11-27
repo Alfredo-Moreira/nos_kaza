@@ -18,9 +18,6 @@
     "all": "Kaza interu",
     "build": "Labanta kaza",
     "review": "Kuza pa disidi",
-    "light": "Lus",
-    "noon": "Meiu-dia",
-    "sunset": "Fin di tardi",
     "language": "Lingua",
     "languageDraft": "Es Kriolu inda é un raskunhu: família sta ta kunfirma-l.",
     "hint": "Rasta pa bira · rola pa txiga pértu · skodji un andar pa odja dentu",
@@ -33,7 +30,9 @@
     "furniture": "Mobília",
     "allDesigns": "Tudu prujétu",
     "plansOnly": "Pa gósi, so planta. Modelu 3D ta ben dipôs.",
-    "level": "Andar {{level}}"
+    "level": "Andar {{level}}",
+    "sun": "Sol",
+    "hintRoom": "Rasta pa bira · rola pa txiga pértu · toka na un kuartu pa sabe más"
   },
   "levelNames": {
     "cistern": "Sistérna",
@@ -125,7 +124,58 @@
       "tanks_other": "{{count}} tanki × {{litres}} L",
       "ac_one": "+ {{count}} AC, ku grelha",
       "ac_other": "+ {{count}} AC, ku grelha"
+    },
+    "tapHint": "Toka na un kuartu pa odja se tamanhu i pa kuzé ki e ta sirbi."
+  },
+  "counts": {
+    "levels_one": "<n>{{count}}</n> andar",
+    "levels_other": "<n>{{count}}</n> andar",
+    "bedrooms_one": "<n>{{count}}</n> kuartu",
+    "bedrooms_other": "<n>{{count}}</n> kuartu",
+    "bathrooms_one": "<n>{{count}}</n> kasa di banhu",
+    "bathrooms_other": "<n>{{count}}</n> kasa di banhu",
+    "toilets_one": "<n>{{count}}</n> WC",
+    "toilets_other": "<n>{{count}}</n> WC",
+    "parking_one": "<n>{{count}}</n> lugar pa karu",
+    "parking_other": "<n>{{count}}</n> lugar pa karu",
+    "wholeHouse": "Na kaza interu",
+    "thisFloor": "Na es andar",
+    "none": "Es andar ka ten kuartu nen kasa di banhu.",
+    "also": "Tanbé:"
+  },
+  "sun": {
+    "title": "Sol na Praia",
+    "month": "Mes",
+    "time": "Ora di dia",
+    "where": "Sol sta na {{dir}}, {{alt}}° riba di orizonti.",
+    "day": "Nasimentu di sol {{rise}} · pôr-di-sol {{set}} (ora di Kabu Verdi)",
+    "northNote": "Inda ka sta kunfirmadu pa ki ladu lotu sta viradu, purisu ladu di sol na modelu inda pode muda.",
+    "north": "N",
+    "dir": {
+      "n": "norti",
+      "ne": "nordesti",
+      "e": "lesti",
+      "se": "sudesti",
+      "s": "sul",
+      "sw": "sudoesti",
+      "w": "oesti",
+      "nw": "noroesti"
     }
+  },
+  "roomInfo": {
+    "size": "{{width}} × {{depth}} m",
+    "area": "{{area}} m²",
+    "areaAbout": "más o menus {{area}} m²",
+    "faces": "Ta da pa {{places}}.",
+    "place": {
+      "garden": "jardin",
+      "street": "rua",
+      "courtyard": "kintal",
+      "terrace": "terasu",
+      "bbq_area_below": "terasu di xurasku na baxu"
+    },
+    "proposed": "Inda é un propósta: ningen inda ka kunfirma tamanhu i lugar.",
+    "settled": "Tamanhu i lugar dja sta disididu."
   },
   "rooms": {
     "storage": "Armazen",
@@ -235,16 +285,6 @@
     "planAria": "Planta di {{level}} di {{name}}",
     "planLoading": "Sta ta dizenha planta…",
     "planError": "Ka foi pusívi dizenha es planta.",
-    "counts": {
-      "levels_one": "<n>{{count}}</n> andar",
-      "levels_other": "<n>{{count}}</n> andar",
-      "bedrooms_one": "<n>{{count}}</n> kuartu",
-      "bedrooms_other": "<n>{{count}}</n> kuartu",
-      "bathrooms_one": "<n>{{count}}</n> kasa di banhu",
-      "bathrooms_other": "<n>{{count}}</n> kasa di banhu",
-      "toilets_one": "<n>{{count}}</n> WC a más",
-      "toilets_other": "<n>{{count}}</n> WC a más"
-    },
     "notice": {
       "draft": "Inda nu sta ta dizenha {{name}}, purisu inda ka ta abri. Li sta tudu prujétu.",
       "unknown": "Ka ten prujétu ku nómi “{{name}}”. Li sta tudu prujétu.",
