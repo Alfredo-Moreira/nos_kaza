@@ -25,12 +25,13 @@ export interface Notice {
 const mode = (d: DesignIndexEntry) => (!d.exported ? "closed" : d.stage === "ready" ? "full" : "plans");
 
 function Counts({ counts }: { counts: NonNullable<DesignIndexEntry["counts"]> }) {
-  const rows = (["levels", "bedrooms", "bathrooms", "toilets"] as const).filter((k) => k !== "toilets" || counts.toilets > 0);
+  // half baths and parking spaces only when the design has some
+  const rows = (["levels", "bedrooms", "bathrooms", "toilets", "parking"] as const).filter((k) => (k !== "toilets" && k !== "parking") || counts[k] > 0);
   return (
     <ul className="sheet-counts">
       {rows.map((k) => (
         <li key={k}>
-          <Trans i18nKey={`landing.counts.${k}`} count={counts[k]} components={{ n: <span className="sheet-count-n" /> }} />
+          <Trans i18nKey={`counts.${k}`} count={counts[k]} components={{ n: <span className="sheet-count-n" /> }} />
         </li>
       ))}
     </ul>

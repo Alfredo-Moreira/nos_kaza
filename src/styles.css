@@ -56,6 +56,7 @@ button, select, input { font: inherit; color: inherit; }
 /* Secondary actions: outlined in ink */
 .action, .back { background: transparent; border: 2px solid var(--brand-ink); color: var(--brand-ink); text-decoration: none; }
 .action:hover, .back:hover { background: color-mix(in srgb, var(--brand-ink) 8%, transparent); }
+.action[aria-pressed="true"] { background: var(--brand-ink); color: var(--brand-bg); }
 .back::before { content: ""; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-left: 2px; }
 .toggle { display: inline-flex; align-items: center; gap: 8px; min-height: var(--brand-tap); font-weight: 700; cursor: pointer; }
 .toggle input { width: 20px; height: 20px; margin: 0; accent-color: var(--brand-ink); }
@@ -88,6 +89,10 @@ button, select, input { font: inherit; color: inherit; }
   font: 700 var(--brand-text-sm)/1.2 var(--brand-font-body);
   box-shadow: 0 1px 3px rgb(36 38 42 / 0.18); pointer-events: none;
 }
+/* On an opened floor the names are buttons that open the room's card */
+.room-label--pick { border: 0; pointer-events: auto; cursor: pointer; }
+.room-label--pick:hover { background: var(--brand-plaster); box-shadow: 0 0 0 2px var(--brand-sun), 0 1px 3px rgb(36 38 42 / 0.18); }
+.room-label--pick[aria-pressed="true"] { background: var(--brand-sun); color: var(--brand-basalt); }
 
 /* The 2D plan: arrives with the brand's view-change move (3D <-> Plan) */
 .plan-stage {
@@ -141,12 +146,105 @@ button, select, input { font: inherit; color: inherit; }
 .p-label .p-dim { font: 500 10px var(--brand-font-mono); fill: var(--brand-ink-muted); }
 .p-street { font: 700 12px var(--brand-font-body); letter-spacing: 0.02em; fill: var(--brand-ink-muted); }
 
+/* Bedrooms and bathrooms (viewer/RoomCounts.tsx): a card over the 3D model (top left, the
+   Review panel takes the right), or a sheet above the plan. It folds away from its heading. */
+.rooms {
+  background: var(--brand-surface); color: var(--brand-ink);
+  border: 1px solid var(--brand-line); border-radius: var(--brand-radius-panel);
+  padding: 2px 18px 14px; font-size: var(--brand-text-sm); line-height: 1.4;
+}
+.rooms:not([open]) { padding-bottom: 2px; }
+.rooms summary {
+  display: flex; align-items: center; gap: 12px; min-height: var(--brand-tap); cursor: pointer; list-style: none;
+  font: 800 var(--brand-text-lg)/var(--brand-leading-heading) var(--brand-font-display); font-stretch: var(--brand-display-stretch);
+}
+.rooms summary::-webkit-details-marker { display: none; }
+.rooms summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin: 0 4px 4px auto;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+.rooms[open] summary::after { margin-bottom: -4px; transform: rotate(-135deg); }
+.rooms ul { list-style: none; margin: 0; padding: 0; }
+.rooms-total { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.rooms-total .rooms-n {
+  display: block; font: 800 var(--brand-text-2xl)/1 var(--brand-font-display);
+  font-stretch: var(--brand-display-stretch); font-variant-numeric: tabular-nums;
+}
+.rooms-floors { margin-top: 12px; border-top: 1px solid var(--brand-ink); }
+.rooms-floors > li { padding: 8px 0; border-bottom: 1px solid var(--brand-line); }
+.rooms-floors > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.rooms-floor { display: block; font-weight: 700; }
+.rooms-line { display: inline; color: var(--brand-ink-muted); }
+.rooms-line li { display: inline; white-space: nowrap; } /* "2 half baths" never splits */
+.rooms-line li + li::before { content: " · "; }
+.rooms-line .rooms-n { font-weight: 700; color: var(--brand-ink); }
+.rooms-other { margin: 2px 0 0; color: var(--brand-ink-muted); }
+.rooms-total + .rooms-other { margin-top: 10px; }
+.rooms-also { font-weight: 700; color: var(--brand-ink); }
+.rooms-none { margin: 0; color: var(--brand-ink-muted); }
+.rooms--float {
+  position: absolute; z-index: 25; top: 12px; left: max(12px, env(safe-area-inset-left));
+  width: min(340px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto;
+  box-shadow: 0 12px 28px -18px rgb(36 38 42 / 0.45);
+}
+.rooms--inline { max-width: 980px; margin: 0 auto 14px; }
+
+/* The stage's right-hand column: the Review panel, then a sheet (the tapped room's card,
+   viewer/RoomInfo.tsx, or the sun, viewer/SunPanel.tsx; one at a time). They stack, the
+   Review list giving way and scrolling. On narrow screens the column spans the stage:
+   Review at the top, the sheet at the bottom. */
+.stage-side {
+  position: absolute; z-index: 30; top: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+  right: max(12px, env(safe-area-inset-right)); width: min(400px, calc(100% - 24px));
+  display: flex; flex-direction: column; gap: 12px; pointer-events: none;
+}
+.stage-side > * { pointer-events: auto; min-height: 0; overflow: auto; }
+.stage-sheet {
+  flex: 0 0 auto; max-height: 62%;
+  background: var(--brand-surface); color: var(--brand-ink);
+  border: 1px solid var(--brand-line); border-top: 6px solid var(--brand-sun); border-radius: var(--brand-radius-panel);
+  padding: 4px 18px 16px; font-size: var(--brand-text-sm); line-height: 1.45;
+  box-shadow: 0 12px 28px -18px rgb(36 38 42 / 0.45);
+}
+.stage-sheet p { margin: 0 0 8px; }
+.stage-sheet p:last-child { margin-bottom: 0; }
+.stage-sheet-head { display: flex; align-items: center; gap: 12px; min-height: var(--brand-tap); }
+.stage-sheet-head h2 {
+  margin: 0; flex: 1; font: 800 var(--brand-text-lg)/var(--brand-leading-heading) var(--brand-font-display);
+  font-stretch: var(--brand-display-stretch);
+}
+.stage-sheet-close {
+  position: relative; flex: none; width: var(--brand-tap); height: var(--brand-tap); margin-right: -12px;
+  border: 0; border-radius: var(--brand-radius-control); background: transparent; cursor: pointer;
+}
+.stage-sheet-close::before, .stage-sheet-close::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.stage-sheet-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.stage-sheet-close:hover { background: color-mix(in srgb, var(--brand-ink) 8%, transparent); }
+.room-info-floor { color: var(--brand-ink-muted); font-weight: 700; }
+.room-info-size { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 800 var(--brand-text-lg)/1.2 var(--brand-font-display); font-stretch: var(--brand-display-stretch); }
+.room-info-status { color: var(--brand-ink-muted); }
+.room-info-status--proposed { color: var(--brand-review); font-weight: 700; }
+.sun-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin-bottom: 12px; }
+.sun-row label { display: grid; gap: 6px; font-weight: 700; }
+.sun-month select {
+  min-height: var(--brand-tap); padding: 0 12px; border-radius: var(--brand-radius-control);
+  border: 2px solid var(--brand-line-strong); background: var(--brand-surface);
+}
+.sun-time { flex: 1; min-width: 200px; }
+.sun-time output { font: 800 var(--brand-text-base)/1 var(--brand-font-display); font-variant-numeric: tabular-nums; margin-left: 6px; }
+.sun-time input { width: 100%; min-height: var(--brand-tap); margin: 0; accent-color: var(--brand-sun); }
+.sun-where { font-weight: 700; }
+.sun-day, .sun-note { color: var(--brand-ink-muted); }
+.sun-note { font-style: italic; }
+
 /* Review mode panel */
 .review {
-  position: absolute; top: 12px; right: max(12px, env(safe-area-inset-right)); width: min(380px, calc(100% - 24px)); max-height: calc(100% - 24px);
-  overflow: auto; background: var(--brand-surface); color: var(--brand-ink);
+  flex: 0 1 auto; background: var(--brand-surface); color: var(--brand-ink);
   border: 1px solid var(--brand-line); border-left: 6px solid var(--brand-review); border-radius: var(--brand-radius-panel);
-  padding: 16px 18px; z-index: 30; font-size: var(--brand-text-sm); line-height: 1.45;
+  padding: 16px 18px; font-size: var(--brand-text-sm); line-height: 1.45;
   box-shadow: 0 12px 28px -18px rgb(36 38 42 / 0.45);
 }
 .review h2 {
@@ -159,6 +257,17 @@ button, select, input { font: inherit; color: inherit; }
 .review-level { font-weight: 700; color: var(--brand-review); }
 .review code { font: 400 var(--brand-text-sm)/1.35 var(--brand-font-mono); overflow-wrap: anywhere; }
 .review-note { font-style: italic; }
+
+/* Too narrow for the room card and the Review panel side by side: the card drops to the
+   bottom (in place of the hint) while Review mode is on. */
+@media (max-width: 800px) {
+  .stage:has(.review) .rooms--float { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); max-height: 40%; }
+  .stage:has(.review) .hint { display: none; }
+  .stage-side { left: max(12px, env(safe-area-inset-left)); width: auto; }
+  .stage-sheet { margin-top: auto; max-height: 55%; }
+  /* the sheet at the bottom takes the room counts' and the hint's place */
+  .stage:has(.stage-sheet) .rooms--float, .stage:has(.stage-sheet) .hint { display: none; }
+}
 
 /* Phones: the design's name under the logo, and the floors in one row that scrolls
    sideways (the selected one is kept in view), so the house keeps most of the screen. */

@@ -4,6 +4,7 @@
 import { useTranslation } from "react-i18next";
 import { houseModel, levelOverhangs, levelScreens, type LevelModel, type Opening3D, type SlopedRoof, slopedParts } from "../geometry/levelModel";
 import { canopyPanels, roofLayout, slopePanels } from "../geometry/roofLayout";
+import { pickable, roomShape } from "../geometry/roomShape";
 import { siteWalls } from "../geometry/siteWalls";
 import { formatNumber } from "../i18n/labels";
 import type { StagingItem } from "../scene/furniture";
@@ -415,10 +416,14 @@ interface DrawingProps {
   className?: string;
   /** Crop to the lot (no margin for captions), for small previews. */
   crop?: boolean;
+  /** Rooms can be picked (clicked, tapped, or Enter on a focused room) to open their card. */
+  onRoom?: (id: string) => void;
+  /** The picked room, tinted. */
+  activeRoom?: string;
 }
 
 /** One level's plan as SVG: lot, slab, rooms, furniture, walls and openings. */
-export function LevelDrawing({ design, level, review, furniture, labels = true, label, className, crop = false }: DrawingProps) {
+export function LevelDrawing({ design, level, review, furniture, labels = true, label, className, crop = false, onRoom, activeRoom }: DrawingProps) {
   const { t, i18n } = useTranslation();
   const metres = (m: number) => formatNumber(m, i18n.language, 2);
   const f = frame(design);
@@ -438,6 +443,14 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
   // planters the spec places with a box, and slat screens and gates
   const planters = outdoor.filter((o) => (o as { type?: string }).type === "planter" && Array.isArray((o as { box?: Box }).box)).map((o) => (o as { box?: Box }).box!);
   const screens = levelScreens(level.level);
+  const active = activeRoom ? roomShape(design, level, activeRoom) : undefined;
+  // pick targets: the "remainder" zones first, so the rooms drawn inside them sit on top
+  const targets = onRoom ? level.rooms.filter(pickable).sort((a, b) => Number(!!a.box) - Number(!!b.box)) : [];
+  const pickKey = (id: string) => (e: React.KeyboardEvent) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    onRoom?.(id);
+  };
   return (
     <svg className={className} viewBox={crop ? `${M - 6} ${M - 6} ${LW * S + 12} ${LD * S + 12}` : `0 0 ${W} ${H}`} role="img" aria-label={label}>
       <rect className="p-lot" x={px(LX)} y={py(LY + LD)} width={LW * S} height={LD * S} />
@@ -460,6 +473,7 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
         ? <line key={`sl${i}`} className="p-slope-line" x1={px(slope.box[0] + a)} x2={px(slope.box[0] + a)} y1={py(slope.box[1])} y2={py(slope.box[3])} />
         : <line key={`sl${i}`} className="p-slope-line" x1={px(slope.box[0])} x2={px(slope.box[2])} y1={py(slope.box[1] + a)} y2={py(slope.box[1] + a)} />))}
       {labelled.map((r) => r.box && <R f={f} key={r.id} b={r.box} className={r.outdoor ? "p-outdoor" : r.kind === "void" ? "p-void" : "p-room"} />)}
+      {active?.boxes.map((b, i) => <R f={f} key={`pk${i}`} b={b} className="p-picked" />)}
       {stairRoom?.box && design.stairSpec?.open && (
         <StairTreads f={f} box={stairRoom.box} spec={design.stairSpec} down={topStair} label={t(topStair ? "plan.down" : "plan.up")} />
       )}
@@ -512,11 +526,30 @@ export function LevelDrawing({ design, level, review, furniture, labels = true, 
       })}
       {labels && <text className="p-street" x={W / 2} y={H - 8} textAnchor="middle">{t("plan.street")}</text>}
       {labels && <text className="p-street" x={W / 2} y={20} textAnchor="middle">{t("plan.garden")}</text>}
+      {targets.map((r) => {
+        const b = (r.box ?? r.region)!;
+        return (
+          <rect
+            key={`hit${r.id}`} className="p-hit" x={px(b[0])} y={py(b[3])} width={(b[2] - b[0]) * S} height={(b[3] - b[1]) * S}
+            role="button" tabIndex={0} aria-label={t(`rooms.${r.id}`)} aria-pressed={r.id === activeRoom}
+            onClick={() => onRoom?.(r.id)} onKeyDown={pickKey(r.id)}
+          />
+        );
+      })}
     </svg>
   );
 }
 
-export function PlanView({ levelKey, levelName, review, furniture }: { levelKey: string; levelName: string; review: boolean; furniture: boolean }) {
+interface PlanProps {
+  levelKey: string;
+  levelName: string;
+  review: boolean;
+  furniture: boolean;
+  onRoom?: (id: string) => void;
+  activeRoom?: string;
+}
+
+export function PlanView({ levelKey, levelName, review, furniture, onRoom, activeRoom }: PlanProps) {
   const { t } = useTranslation();
   const design = useDesign();
   const model = houseModel(design);
@@ -524,7 +557,10 @@ export function PlanView({ levelKey, levelName, review, furniture }: { levelKey:
   const level: LevelModel = model.levels.find((l) => l.key === levelKey) ?? model.levels.find((l) => l.key === "0") ?? model.levels[0];
   return (
     <div className="plan-wrap">
-      <LevelDrawing design={design} level={level} review={review} furniture={furniture} label={t("plan.aria", { level: levelName })} />
+      <LevelDrawing
+        design={design} level={level} review={review} furniture={furniture} label={t("plan.aria", { level: levelName })}
+        onRoom={onRoom} activeRoom={activeRoom}
+      />
       <ul className="plan-legend">
         <li><i className="sw sw-wall" />{t("plan.legend.wall")}</li>
         <li><i className="sw sw-glass" />{t("plan.legend.glass")}</li>
@@ -535,6 +571,7 @@ export function PlanView({ levelKey, levelName, review, furniture }: { levelKey:
         {level.key === "0" && siteWalls(design).gates.length > 0 && <li><i className="sw sw-gate" />{t("plan.legend.gate")}</li>}
         {review && <li><i className="sw sw-review" />{t("plan.legend.proposed")}</li>}
       </ul>
+      {onRoom && <p className="plan-note">{t("plan.tapHint")}</p>}
       <p className="plan-note">{t("plan.note")}</p>
     </div>
   );

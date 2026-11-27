@@ -18,9 +18,6 @@
     "all": "Whole house",
     "build": "Build it",
     "review": "Review mode",
-    "light": "Light",
-    "noon": "Noon",
-    "sunset": "Sunset",
     "language": "Language",
     "languageDraft": "This translation is a draft: the family is still checking it.",
     "hint": "Drag to turn · scroll to zoom · pick a floor to look inside",
@@ -33,7 +30,9 @@
     "furniture": "Furniture",
     "allDesigns": "All designs",
     "plansOnly": "Floor plans only for now. The 3D model comes later.",
-    "level": "Level {{level}}"
+    "level": "Level {{level}}",
+    "sun": "Sun",
+    "hintRoom": "Drag to turn · scroll to zoom · tap a room to learn about it"
   },
   "levelNames": {
     "cistern": "Cistern",
@@ -103,7 +102,58 @@
       "tanks_other": "{{count}} tanks × {{litres}} L",
       "ac_one": "+ {{count}} AC unit, louvre screen",
       "ac_other": "+ {{count}} AC units, louvre screen"
+    },
+    "tapHint": "Tap a room to see its size and what it is for."
+  },
+  "counts": {
+    "levels_one": "<n>{{count}}</n> level",
+    "levels_other": "<n>{{count}}</n> levels",
+    "bedrooms_one": "<n>{{count}}</n> bedroom",
+    "bedrooms_other": "<n>{{count}}</n> bedrooms",
+    "bathrooms_one": "<n>{{count}}</n> full bathroom",
+    "bathrooms_other": "<n>{{count}}</n> full bathrooms",
+    "toilets_one": "<n>{{count}}</n> half bath",
+    "toilets_other": "<n>{{count}}</n> half baths",
+    "parking_one": "<n>{{count}}</n> parking space",
+    "parking_other": "<n>{{count}}</n> parking spaces",
+    "wholeHouse": "In the whole house",
+    "thisFloor": "On this floor",
+    "none": "No bedrooms or bathrooms on this floor.",
+    "also": "Also:"
+  },
+  "sun": {
+    "title": "The sun over Praia",
+    "month": "Month",
+    "time": "Time of day",
+    "where": "The sun is in the {{dir}}, {{alt}}° above the horizon.",
+    "day": "Sunrise {{rise}} · sunset {{set}} (Cape Verde time)",
+    "northNote": "Which way the lot faces is not confirmed yet, so the sun's direction on the model may still change.",
+    "north": "N",
+    "dir": {
+      "n": "north",
+      "ne": "north-east",
+      "e": "east",
+      "se": "south-east",
+      "s": "south",
+      "sw": "south-west",
+      "w": "west",
+      "nw": "north-west"
     }
+  },
+  "roomInfo": {
+    "size": "{{width}} × {{depth}} m",
+    "area": "{{area}} m²",
+    "areaAbout": "about {{area}} m²",
+    "faces": "Looks onto {{places}}.",
+    "place": {
+      "garden": "the garden",
+      "street": "the street",
+      "courtyard": "the courtyard",
+      "terrace": "the terrace",
+      "bbq_area_below": "the BBQ terrace below"
+    },
+    "proposed": "Still proposed: nobody has confirmed its size and place yet.",
+    "settled": "Its size and place are decided."
   },
   "rooms": {
     "storage": "Storage",
@@ -213,16 +263,6 @@
     "planAria": "Floor plan of the {{level}} of {{name}}",
     "planLoading": "Drawing the plan…",
     "planError": "This plan could not be drawn.",
-    "counts": {
-      "levels_one": "<n>{{count}}</n> level",
-      "levels_other": "<n>{{count}}</n> levels",
-      "bedrooms_one": "<n>{{count}}</n> bedroom",
-      "bedrooms_other": "<n>{{count}}</n> bedrooms",
-      "bathrooms_one": "<n>{{count}}</n> bathroom",
-      "bathrooms_other": "<n>{{count}}</n> bathrooms",
-      "toilets_one": "<n>{{count}}</n> extra toilet",
-      "toilets_other": "<n>{{count}}</n> extra toilets"
-    },
     "notice": {
       "draft": "{{name}} is still being designed, so it can’t be opened yet. Here are all the designs.",
       "unknown": "There is no design called “{{name}}”. Here are all the designs.",

@@ -4,7 +4,7 @@
 // never share derived data, and caches can be keyed by the Design itself.
 import { Grid } from "../geometry/raster";
 import type { StagingItem } from "../scene/furniture";
-import { type Box, val } from "./read";
+import { type Box, status, val } from "./read";
 import type { DesignMeta, House, Level, MaybeField, XY } from "./types";
 
 export interface Design {
@@ -28,6 +28,9 @@ export interface Design {
   levelNames: Record<string, string>;
   /** draft designs are never loaded; plan = 2D plans only; ready = 3D and 2D. */
   has3d: boolean;
+  /** True north, in degrees clockwise from plan north (+y), from `site.north_angle`; `settled`
+   * is false while the spec only proposes it. The sun is placed from it (geometry/sun.ts). */
+  north: { angle: number; settled: boolean };
   /** Illustrative furniture per level key (and "<key>_outdoor"). */
   staging: Record<string, StagingItem[]>;
   grid: Grid;
@@ -125,6 +128,7 @@ export function createDesign(house: House): Design {
     buildingDepth: readDepth(overview),
     levelNames: readLevelNames(house),
     has3d: house.design.stage === "ready",
+    north: { angle: val<number>(overview.site?.north_angle) ?? 0, settled: status(overview.site?.north_angle) === "settled" },
     staging: (house.staging ?? {}) as Record<string, StagingItem[]>,
     grid: new Grid(lot.box),
     findLevel: (key) => house.levels.find((l) => l.level === key),

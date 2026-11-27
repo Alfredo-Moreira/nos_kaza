@@ -10,6 +10,7 @@
 //
 // Sizing and stacking match the drei settings they replace: centred, distanceFactor 14,
 // z-index from 20 (near) to 0 (far). The CSS for .room-label lives in styles.css.
+// With `onPick`, each label is a button that opens its room's card (viewer/RoomInfo.tsx).
 import { useFrame, useThree } from "@react-three/fiber";
 import { useLayoutEffect, useRef } from "react";
 import { type Group, type PerspectiveCamera, Vector3 } from "three";
@@ -28,28 +29,41 @@ const Z_FAR = 0;
 const world = new Vector3();
 const cam = new Vector3();
 
-export function RoomLabels({ labels }: { labels: RoomLabel[] }) {
+interface Props {
+  labels: RoomLabel[];
+  onPick?: (id: string) => void;
+  /** The room whose card is open: its label is marked pressed. */
+  active?: string;
+}
+
+export function RoomLabels({ labels, onPick, active }: Props) {
   const anchor = useRef<Group>(null);
   const gl = useThree((s) => s.gl);
-  const nodes = useRef<{ el: HTMLDivElement; local: Vector3 }[]>([]);
-  // Rebuild only when the labels themselves change (ids, names or places).
-  const key = JSON.stringify(labels);
+  const nodes = useRef<{ el: HTMLDivElement; local: Vector3; id: string; label: HTMLElement }[]>([]);
+  // Rebuild only when the labels themselves change (ids, names or places), or turn into buttons.
+  const key = JSON.stringify(labels) + (onPick ? "+pick" : "");
+  const pick = useRef(onPick);
+  pick.current = onPick;
 
   useLayoutEffect(() => {
     const host = gl.domElement.parentElement;
     if (!host) return;
     const layer = document.createElement("div");
     layer.style.cssText = "position:absolute;inset:0;pointer-events:none;overflow:hidden;";
-    nodes.current = labels.map(({ text, at }) => {
+    nodes.current = labels.map(({ id, text, at }) => {
       const el = document.createElement("div");
       el.style.cssText = "position:absolute;top:0;left:0;transform-origin:0 0;visibility:hidden;";
-      const span = document.createElement("span");
-      span.className = "room-label";
-      span.style.cssText = "display:inline-block;transform:translate(-50%,-50%);";
-      span.textContent = text;
-      el.appendChild(span);
+      const label = document.createElement(onPick ? "button" : "span");
+      label.className = onPick ? "room-label room-label--pick" : "room-label";
+      label.style.cssText = "display:inline-block;transform:translate(-50%,-50%);";
+      label.textContent = text;
+      if (label instanceof HTMLButtonElement) {
+        label.type = "button";
+        label.addEventListener("click", () => pick.current?.(id));
+      }
+      el.appendChild(label);
       layer.appendChild(el);
-      return { el, local: new Vector3(...at) };
+      return { el, local: new Vector3(...at), id, label };
     });
     host.appendChild(layer);
     return () => {
@@ -58,6 +72,10 @@ export function RoomLabels({ labels }: { labels: RoomLabel[] }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, gl]);
+
+  useLayoutEffect(() => {
+    for (const { id, label } of nodes.current) if (label instanceof HTMLButtonElement) label.setAttribute("aria-pressed", String(id === active));
+  }, [active, key]);
 
   useFrame(({ camera, size }) => {
     const group = anchor.current;

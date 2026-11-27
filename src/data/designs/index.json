@@ -13,7 +13,77 @@
         "levels": 5,
         "bedrooms": 7,
         "bathrooms": 7,
-        "toilets": 3
+        "toilets": 3,
+        "parking": 3,
+        "floors": [
+          {
+            "level": "-2",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": []
+          },
+          {
+            "level": "-1",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 3,
+            "other_rooms": [
+              "storage",
+              "bikes"
+            ]
+          },
+          {
+            "level": "0",
+            "bedrooms": 2,
+            "bathrooms": 2,
+            "toilets": 1,
+            "parking": 0,
+            "other_rooms": [
+              "living_kitchen",
+              "hobby",
+              "office",
+              "laundry"
+            ]
+          },
+          {
+            "level": "1",
+            "bedrooms": 2,
+            "bathrooms": 2,
+            "toilets": 2,
+            "parking": 0,
+            "other_rooms": [
+              "living_kitchen",
+              "laundry",
+              "office",
+              "bbq_area",
+              "bbq_storage_a",
+              "bbq_storage_b"
+            ]
+          },
+          {
+            "level": "2",
+            "bedrooms": 3,
+            "bathrooms": 3,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "living_kitchen",
+              "laundry",
+              "office"
+            ]
+          },
+          {
+            "level": "roof",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": []
+          }
+        ]
       }
     },
     {
@@ -28,7 +98,56 @@
         "levels": 3,
         "bedrooms": 5,
         "bathrooms": 4,
-        "toilets": 2
+        "toilets": 2,
+        "parking": 2,
+        "floors": [
+          {
+            "level": "-1",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 1,
+            "parking": 0,
+            "other_rooms": [
+              "office_1",
+              "office_2",
+              "entertainment",
+              "flex_room",
+              "store",
+              "storage"
+            ]
+          },
+          {
+            "level": "0",
+            "bedrooms": 1,
+            "bathrooms": 1,
+            "toilets": 1,
+            "parking": 2,
+            "other_rooms": [
+              "living_kitchen",
+              "office",
+              "laundry",
+              "pantry"
+            ]
+          },
+          {
+            "level": "1",
+            "bedrooms": 4,
+            "bathrooms": 3,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "bbq_lounge"
+            ]
+          },
+          {
+            "level": "roof",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": []
+          }
+        ]
       }
     },
     {
@@ -43,7 +162,58 @@
         "levels": 3,
         "bedrooms": 3,
         "bathrooms": 4,
-        "toilets": 2
+        "toilets": 2,
+        "parking": 2,
+        "floors": [
+          {
+            "level": "0",
+            "bedrooms": 1,
+            "bathrooms": 1,
+            "toilets": 1,
+            "parking": 2,
+            "other_rooms": [
+              "living",
+              "kitchen",
+              "pantry",
+              "utility",
+              "courtyard",
+              "office"
+            ]
+          },
+          {
+            "level": "1",
+            "bedrooms": 2,
+            "bathrooms": 3,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "owner_office",
+              "brother_office",
+              "flex_room",
+              "storage"
+            ]
+          },
+          {
+            "level": "2",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 1,
+            "parking": 0,
+            "other_rooms": [
+              "entertainment",
+              "roof_terrace",
+              "bbq_lounge"
+            ]
+          },
+          {
+            "level": "roof",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": []
+          }
+        ]
       }
     },
     {
@@ -58,7 +228,72 @@
         "levels": 4,
         "bedrooms": 5,
         "bathrooms": 5,
-        "toilets": 2
+        "toilets": 2,
+        "parking": 2,
+        "floors": [
+          {
+            "level": "-1",
+            "bedrooms": 0,
+            "bathrooms": 1,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "entertainment",
+              "flex_room",
+              "office_1",
+              "office_2",
+              "cellar",
+              "storage",
+              "store"
+            ]
+          },
+          {
+            "level": "0",
+            "bedrooms": 1,
+            "bathrooms": 1,
+            "toilets": 1,
+            "parking": 2,
+            "other_rooms": [
+              "living_room",
+              "kitchen",
+              "dining",
+              "pantry",
+              "laundry",
+              "office"
+            ]
+          },
+          {
+            "level": "1",
+            "bedrooms": 4,
+            "bathrooms": 3,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "storage"
+            ]
+          },
+          {
+            "level": "2",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 1,
+            "parking": 0,
+            "other_rooms": [
+              "roof_garden",
+              "roof_terrace",
+              "bbq_lounge",
+              "lounge_store"
+            ]
+          },
+          {
+            "level": "roof",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": []
+          }
+        ]
       }
     },
     {
@@ -73,7 +308,63 @@
         "levels": 4,
         "bedrooms": 4,
         "bathrooms": 4,
-        "toilets": 0
+        "toilets": 0,
+        "parking": 2,
+        "floors": [
+          {
+            "level": "-1",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 2,
+            "other_rooms": [
+              "storage"
+            ]
+          },
+          {
+            "level": "0",
+            "bedrooms": 2,
+            "bathrooms": 2,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "living_kitchen",
+              "laundry",
+              "brother_office"
+            ]
+          },
+          {
+            "level": "1",
+            "bedrooms": 2,
+            "bathrooms": 2,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "living_kitchen",
+              "laundry",
+              "owner_office"
+            ]
+          },
+          {
+            "level": "2",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "roof_terrace",
+              "bbq_lounge"
+            ]
+          },
+          {
+            "level": "roof",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": []
+          }
+        ]
       }
     },
     {
@@ -88,7 +379,57 @@
         "levels": 3,
         "bedrooms": 3,
         "bathrooms": 2,
-        "toilets": 1
+        "toilets": 1,
+        "parking": 2,
+        "floors": [
+          {
+            "level": "-1",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "entertainment",
+              "flex_room",
+              "laundry",
+              "storage",
+              "store"
+            ]
+          },
+          {
+            "level": "0",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 1,
+            "parking": 2,
+            "other_rooms": [
+              "living_room",
+              "dining",
+              "kitchen",
+              "pantry",
+              "store"
+            ]
+          },
+          {
+            "level": "1",
+            "bedrooms": 3,
+            "bathrooms": 2,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "owner_office",
+              "brother_office"
+            ]
+          },
+          {
+            "level": "roof",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": []
+          }
+        ]
       }
     },
     {
@@ -103,7 +444,65 @@
         "levels": 4,
         "bedrooms": 4,
         "bathrooms": 3,
-        "toilets": 2
+        "toilets": 2,
+        "parking": 2,
+        "floors": [
+          {
+            "level": "-1",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": [
+              "entertainment",
+              "storage",
+              "store"
+            ]
+          },
+          {
+            "level": "0",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 1,
+            "parking": 2,
+            "other_rooms": [
+              "kitchen",
+              "dining",
+              "living_room",
+              "pantry"
+            ]
+          },
+          {
+            "level": "1",
+            "bedrooms": 4,
+            "bathrooms": 3,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": []
+          },
+          {
+            "level": "2",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 1,
+            "parking": 0,
+            "other_rooms": [
+              "owner_office",
+              "brother_office",
+              "laundry",
+              "bbq_lounge",
+              "lounge_store"
+            ]
+          },
+          {
+            "level": "roof",
+            "bedrooms": 0,
+            "bathrooms": 0,
+            "toilets": 0,
+            "parking": 0,
+            "other_rooms": []
+          }
+        ]
       }
     }
   ]

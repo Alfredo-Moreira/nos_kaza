@@ -44,8 +44,17 @@ test("design-1 keeps its own level labels", () => {
   assert.equal(en.designs["design-1"].levels["0"], "Ground · Mom & Dad");
 });
 
-test("landing counts have singular and plural forms", () => {
-  for (const k of ["levels", "bedrooms", "bathrooms", "toilets"]) {
-    assert.ok(en.landing.counts[`${k}_one`] && en.landing.counts[`${k}_other`], k);
+test("room counts have singular and plural forms", () => {
+  for (const k of ["levels", "bedrooms", "bathrooms", "toilets", "parking"]) {
+    assert.ok(en.counts[`${k}_one`] && en.counts[`${k}_other`], k);
+  }
+});
+
+test("each design's floor counts add up to its whole-house counts", () => {
+  for (const d of index.designs.filter((d: any) => d.counts)) {
+    for (const k of ["bedrooms", "bathrooms", "toilets", "parking"]) {
+      const sum = d.counts.floors.reduce((n: number, f: any) => n + f[k], 0);
+      assert.equal(sum, d.counts[k], `${d.id}: ${k}`);
+    }
   }
 });
