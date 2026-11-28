@@ -109,6 +109,17 @@ export const plasterTexture = () => cached("plaster", () => {
   return finish("plaster", c);
 }, 2.4);
 
+/** Relief for the render (a bump map, not a colour): a fine sand float finish, with the
+ * trowel's broad, soft passes under it. Same 2.4 m tile as plasterTexture. */
+export const renderBumpTexture = () => cached("renderBump", () => {
+  const S = 512, passes = fbm(S, 5, 3, 14), sand = valueNoise(S, 256, 15), r = rng(16);
+  const { c } = paint(S, (_x, _y, i) => {
+    const v = 128 + (passes[i] - 0.5) * 50 + (sand[i] - 0.5) * 70 + (r() - 0.5) * 50;
+    return [v, v, v];
+  });
+  return finish("renderBump", c, { srgb: false });
+}, 2.4);
+
 /** Local basalt: an ashlar of dark, slightly vesicular stones with recessed joints. */
 export const basaltTexture = () => cached("basalt", () => {
   const S = 512, r = rng(21);
@@ -146,7 +157,7 @@ export const basaltTexture = () => cached("basalt", () => {
 export const stoneTileTexture = () => cached("stoneTile", () => {
   const S = 1024; // = 2.4 m
   const n = fbm(S, 6, 5, 31), veins = fbm(S, 3, 4, 32), r = rng(33);
-  const base = hex("#e7ddcd"), dark = hex("#cdbfa9");
+  const base = hex("#e6dfd4"), dark = hex("#cec4b4"); // a light, neutral sand (warmer read peach in the sun)
   const tile = (x: number, y: number) => Math.floor(x / (S / 2)) + Math.floor(y / (S / 4)) * 2;
   const tint = Array.from({ length: 8 }, () => (r() - 0.5) * 10);
   const { c } = paint(S, (x, y, i) => {
@@ -164,7 +175,8 @@ export const stoneTileTexture = () => cached("stoneTile", () => {
 export const woodPlankTexture = () => cached("woodPlank", () => {
   const S = 1024; // = 2.4 m: 12 planks across, 2 lengths along
   const grain = fbm(S, 8, 4, 41), r = rng(42);
-  const tones = ["#bd9166", "#c69c70", "#b0845a", "#caa57a", "#b88c60", "#c3966b"].map(hex);
+  // a light natural oak, as modern wood-look porcelain is: sandy to soft brown, never orange
+  const tones = ["#cbb79d", "#d3c1a8", "#bda88d", "#d8c7ae", "#c4ae93", "#ccb699"].map(hex);
   const plankH = S / 12, plankW = S / 2;
   const offsets = Array.from({ length: 12 }, () => Math.floor(r() * plankW));
   const tone = Array.from({ length: 48 }, () => Math.floor(r() * tones.length));
@@ -172,7 +184,7 @@ export const woodPlankTexture = () => cached("woodPlank", () => {
     const row = Math.floor(y / plankH);
     const xx = (x + offsets[row]) % S;
     const col = Math.floor(xx / plankW);
-    if (y % plankH < 2 || xx % plankW < 2) return [112, 84, 58];
+    if (y % plankH < 2 || xx % plankW < 2) return [118, 96, 74];
     const t = tones[tone[row * 4 + col]];
     // long grain streaks: stretch the noise along x
     const gi = (Math.floor(y * 1) % S) * S + Math.floor((xx * 0.12) % S);

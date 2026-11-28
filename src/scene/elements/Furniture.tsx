@@ -26,7 +26,8 @@ export function furnitureMaterials() {
     const leaf = leafMaterial();
     leafDepth = leaf.depth;
     materials = {
-      fabric: std({ map: fabricTexture(), roughness: 0.95 }),
+      // cloth: a soft sheen at grazing angles, like a woven cover catching the light
+      fabric: new THREE.MeshPhysicalMaterial({ vertexColors: true, map: fabricTexture(), roughness: 0.92, sheen: 0.7, sheenRoughness: 0.65, sheenColor: new THREE.Color("#fff6ea") }),
       wood: std({ map: woodGrainTexture(), roughness: 0.5 }),
       stone: std({ map: worktopTexture(), roughness: 0.22 }),
       matte: std({ roughness: 0.8 }),
@@ -36,8 +37,8 @@ export function furnitureMaterials() {
       chrome: std({ roughness: 0.14, metalness: 0.9, envMapIntensity: 1.6 }),
       paint: std({ roughness: 0.22, metalness: 0.55, envMapIntensity: 1.4 }),
       glass: new THREE.MeshPhysicalMaterial({ color: "#d6e6ec", roughness: 0.04, transparent: true, opacity: 0.22, envMapIntensity: 2, depthWrite: false }),
-      // a mirror mostly shows the bright room in front of it, not the black of an empty environment
-      mirror: std({ roughness: 0.12, metalness: 0.65, envMapIntensity: 1.8 }),
+      // a mirror: it reflects the sky dome (HouseScene), so it reads bright and cool, never as a grey panel
+      mirror: std({ roughness: 0.03, metalness: 1, envMapIntensity: 1.5 }),
       rug: std({ map: rugTexture(), roughness: 1 }),
       books: std({ map: booksTexture(), roughness: 0.75 }),
       hob: std({ map: hobTexture(), roughness: 0.12 }),

@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import {
   acTexture, asphaltTexture, basaltTexture, concreteTexture, grassTexture, groundTexture, leafAtlas, membraneTexture,
-  pavingTexture, plasterTexture, rampTexture, soilTexture, solarTexture, stoneTileTexture, woodGrainTexture,
+  pavingTexture, plasterTexture, rampTexture, renderBumpTexture, soilTexture, solarTexture, stoneTileTexture, woodGrainTexture,
   woodPlankTexture,
 } from "./textures";
 
@@ -28,6 +28,7 @@ export const palette = {
   sidewalk: "#ffffff",
   review: "#b23a7c", // Review-mode highlight (brand bougainvillea), not a house material
   picked: "#f2ae2f", // the room whose card is open (brand sun), not a house material
+  section: "#57524c", // the cut tops of an opened floor's walls, like the plan's ink walls; not a house material
 };
 
 export const visual = {
@@ -54,15 +55,20 @@ export function makeMaterials() {
   const std = (color: string, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
     new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, ...extra });
   const plaster = plasterTexture();
+  const relief = renderBumpTexture();
+  const tiles = stoneTileTexture(), planks = woodPlankTexture();
   const leaf = leafMaterial();
   return {
-    render: std(palette.render, { map: plaster, roughness: 0.92 }),
+    // a float-finished render: the sand grain catches low sun
+    render: std(palette.render, { map: plaster, bumpMap: relief, bumpScale: 0.6, roughness: 0.94 }),
     interior: std(palette.interior, { map: plaster, roughness: 0.9 }),
+    section: std(palette.section, { roughness: 0.9 }),
     basalt: std(palette.basalt, { map: basaltTexture(), bumpMap: basaltTexture(), bumpScale: 1.5, roughness: 0.9 }),
     concrete: std(palette.concrete, { map: concreteTexture(), roughness: 0.9 }),
     retaining: std("#c4c0b8", { map: concreteTexture(), roughness: 0.9, side: THREE.DoubleSide }),
-    floor: std(palette.floor, { map: stoneTileTexture(), roughness: 0.55 }),
-    woodFloor: std("#ffffff", { roughness: 0.5, map: woodPlankTexture() }),
+    // porcelain with a soft sheen that takes the sky; the joints sit a hair lower
+    floor: std(palette.floor, { map: tiles, bumpMap: tiles, bumpScale: 0.35, roughness: 0.38 }),
+    woodFloor: std("#ffffff", { map: planks, bumpMap: planks, bumpScale: 0.45, roughness: 0.46 }),
     teak: std(palette.teak, { roughness: 0.65, map: woodGrainTexture() }),
     bronze: std(palette.bronze, { roughness: 0.42, metalness: 0.65 }),
     glass: new THREE.MeshPhysicalMaterial({
@@ -93,7 +99,7 @@ export function makeMaterials() {
     doorPaint: std("#f3f0ea", { roughness: 0.5 }),
     garageFloor: std("#c9c6c0", { map: concreteTexture(), roughness: 0.45, envMapIntensity: 1.2 }),
     review: new THREE.MeshBasicMaterial({ color: palette.review, transparent: true, opacity: 0.45, depthWrite: false }),
-    picked: new THREE.MeshBasicMaterial({ color: palette.picked, transparent: true, opacity: 0.5, depthWrite: false }),
+    picked: new THREE.MeshBasicMaterial({ color: palette.picked, transparent: true, opacity: 0.38, depthWrite: false }),
   };
 }
 

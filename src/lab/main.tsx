@@ -7,6 +7,7 @@
 import { Environment, Lightformer, OrbitControls, Sky } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
 import { StrictMode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import * as THREE from "three";
@@ -217,9 +218,10 @@ function Lab() {
       {(mode === "gallery" || design) && <Ready />}
       <EffectComposer multisampling={0}>
         {q.get("ao") !== "0" ? <N8AO aoRadius={1.4} intensity={2.2} distanceFalloff={1} quality="medium" /> : <></>}
-        <Bloom luminanceThreshold={0.92} intensity={0.25} mipmapBlur />
+        {/* graded like the site (HouseScene): only real glints bloom, neutral tone mapping */}
+        <Bloom luminanceThreshold={2.4} luminanceSmoothing={0.4} intensity={0.3} mipmapBlur />
         <SMAA />
-        <ToneMapping />
+        <ToneMapping mode={ToneMappingMode.NEUTRAL} />
       </EffectComposer>
     </Canvas>
   );

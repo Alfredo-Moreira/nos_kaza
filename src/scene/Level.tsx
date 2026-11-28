@@ -71,7 +71,8 @@ export function Level({ model, next, below, mats, review, labels, furniture, onR
     return {
       // the slab's top takes the floor finish; its edges and underside the render
       slab: mergeSolidsTopSplit(model.slab.map((box) => ({ box, z0: -structure.slab, z1: 0 }))),
-      walls: mergeSolids(model.walls),
+      // the walls' upward faces apart, so an opened floor shows its cut like the plan (section colour)
+      walls: mergeSolidsTopSplit(model.walls),
       wood: floorOverlay(woodBoxes),
       basalt: mergeSolids(basalt),
       review: mergeSolids(reviewSolids),
@@ -79,6 +80,8 @@ export function Level({ model, next, below, mats, review, labels, furniture, onR
   }, [model, design, structure]);
 
   const wallMat = model.elev < 0 ? mats.concrete : mats.render;
+  // when the floor is cut open (`labels`), its walls' tops are the section; else they keep the wall finish (sills)
+  const wallMats = useMemo(() => [labels ? mats.section : wallMat, wallMat], [labels, mats, wallMat]);
   const slabMats = model.elev < 0 ? [mats.garageFloor, mats.concrete] : [mats.floor, mats.render];
   const items = useMemo(
     () => [...specFixtureItems(model.level), ...(furniture ? stagingItems(design, model.level) : [])],
@@ -132,7 +135,7 @@ export function Level({ model, next, below, mats, review, labels, furniture, onR
     <group onClick={picking ? tap : undefined}>
       {geo.slab && <mesh name="slab" geometry={geo.slab} material={slabMats} receiveShadow castShadow />}
       <group name="walls">
-        {geo.walls && <mesh geometry={geo.walls} material={wallMat} castShadow receiveShadow />}
+        {geo.walls && <mesh geometry={geo.walls} material={wallMats} castShadow receiveShadow />}
         {geo.basalt && <mesh geometry={geo.basalt} material={mats.basalt} receiveShadow />}
         <Openings model={model} mats={mats} />
         {/* slat screens are cut down with the walls when a floor is opened */}

@@ -408,15 +408,21 @@ export function modelParts(item: StagingItem, W: number, D: number, index: numbe
       ];
     case "wardrobe":
     case "cupboard": {
-      const h = item.type === "wardrobe" ? 2.3 : 2.1;
+      // a wardrobe: light oak doors on a white carcass, long black pulls; a cupboard: white lacquer, brass pulls
+      const robe = item.type === "wardrobe";
+      const h = robe ? 2.3 : 2.1;
+      const door: Finish = robe ? "oak" : "lacquer";
       const parts: Part[] = [box(W - 0.04, 0.08, D - 0.06, 0, 0, -0.03, "plinth"), box(W, h - 0.08, D - 0.02, 0, 0.08, -0.01, "lacquer")];
       const doors = Math.max(1, Math.round(W / 0.55)), dw = W / doors;
       for (let i = 0; i < doors; i++) {
         const x = -W / 2 + dw * (i + 0.5);
-        parts.push(rbox(dw - 0.006, h - 0.09, 0.022, x, 0.085, front - 0.011, "lacquer", 0.003));
+        parts.push(rbox(dw - 0.008, h - 0.1, 0.022, x, 0.09, front - 0.011, door, 0.003));
         const hx = x + (i % 2 ? -1 : 1) * (dw / 2 - 0.05);
-        parts.push(box(0.014, 0.42, 0.02, hx, 0.85, front + 0.01, "brass"));
+        parts.push(robe ? box(0.012, 0.9, 0.022, hx, 0.62, front + 0.011, "black") : box(0.014, 0.42, 0.02, hx, 0.85, front + 0.01, "brass"));
       }
+      // shadow gaps: dark behind the joints between the doors, not the white carcass
+      // (in front of the carcass face at front - 0.02, between the doors' sides)
+      for (let i = 1; i < doors; i++) parts.push(box(0.012, h - 0.1, 0.004, -W / 2 + dw * i, 0.09, front - 0.016, "blackMatte"));
       return parts;
     }
     case "tv_unit": {
