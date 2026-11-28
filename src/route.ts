@@ -24,7 +24,8 @@ export function useDesignParam(): string | null {
   return useSyncExternalStore(subscribe, snapshot, () => null);
 }
 
-export const designHref = (id: string) => `?design=${encodeURIComponent(id)}`;
+/** A design's address; `tour` opens it on its guided tour. */
+export const designHref = (id: string, tour = false) => `?design=${encodeURIComponent(id)}${tour ? "&tour=1" : ""}`;
 export const homeHref = () => window.location.pathname;
 
 function go(url: string) {
@@ -33,7 +34,7 @@ function go(url: string) {
   window.scrollTo(0, 0);
 }
 
-export const openDesign = (id: string) => go(designHref(id));
+export const openDesign = (id: string, tour = false) => go(designHref(id, tour));
 export const goHome = () => go(homeHref());
 
 /** For <a> elements: plain left clicks navigate in-app; modified clicks keep browser behaviour. */

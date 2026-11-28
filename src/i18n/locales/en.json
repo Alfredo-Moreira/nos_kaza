@@ -145,6 +145,7 @@
     "area": "{{area}} m²",
     "areaAbout": "about {{area}} m²",
     "faces": "Looks onto {{places}}.",
+    "and": "and",
     "place": {
       "garden": "the garden",
       "street": "the street",
@@ -154,6 +155,20 @@
     },
     "proposed": "Still proposed: nobody has confirmed its size and place yet.",
     "settled": "Its size and place are decided."
+  },
+  "tour": {
+    "start": "Tour",
+    "title": "Guided tour",
+    "step": "{{n}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "pause": "Pause",
+    "play": "Play",
+    "again": "Start again",
+    "end": "End the tour",
+    "intro": "A tour of the house, floor by floor and room by room. It moves on by itself: pause it at any time.",
+    "outroTitle": "That was {{name}}",
+    "outro": "Pick a floor at the top to look again, or tap any room to learn about it."
   },
   "rooms": {
     "storage": "Storage",
@@ -268,6 +283,7 @@
       "unknown": "There is no design called “{{name}}”. Here are all the designs.",
       "failed": "{{name}} could not be loaded. Check the connection and open it again."
     },
-    "footer": "Every drawing here is made from the family’s written description of the house, so it changes whenever a decision changes."
+    "footer": "Every drawing here is made from the family’s written description of the house, so it changes whenever a decision changes.",
+    "takeTour": "Take the tour"
   }
 }

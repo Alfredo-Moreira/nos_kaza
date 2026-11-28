@@ -174,9 +174,10 @@ button, select, input { font: inherit; color: inherit; }
 .rooms-floors > li { padding: 8px 0; border-bottom: 1px solid var(--brand-line); }
 .rooms-floors > li:last-child { border-bottom: 0; padding-bottom: 0; }
 .rooms-floor { display: block; font-weight: 700; }
-.rooms-line { display: inline; color: var(--brand-ink-muted); }
-.rooms-line li { display: inline; white-space: nowrap; } /* "2 half baths" never splits */
-.rooms-line li + li::before { content: " · "; }
+/* a line of counts wraps between its items, never inside one ("2 half baths") */
+.rooms-line { display: flex; flex-wrap: wrap; gap: 0 0.35em; margin: 0; padding: 0; list-style: none; color: var(--brand-ink-muted); }
+.rooms-line li { white-space: nowrap; }
+.rooms-line li + li::before { content: "· "; }
 .rooms-line .rooms-n { font-weight: 700; color: var(--brand-ink); }
 .rooms-other { margin: 2px 0 0; color: var(--brand-ink-muted); }
 .rooms-total + .rooms-other { margin-top: 10px; }
@@ -239,6 +240,26 @@ button, select, input { font: inherit; color: inherit; }
 .sun-where { font-weight: 700; }
 .sun-day, .sun-note { color: var(--brand-ink-muted); }
 .sun-note { font-style: italic; }
+
+/* The guided tour's panel (viewer/TourPanel.tsx): a bar that fills over each stop, where the
+   tour is, the stop's caption, and Back / Pause / Next. */
+/* the caption scrolls when it is long; the bar and the buttons stay in view */
+.stage-side > .tour-panel { display: flex; flex-direction: column; overflow: hidden; padding-top: 0; border-top: 1px solid var(--brand-line); }
+.tour-progress, .tour-panel .stage-sheet-head, .tour-controls { flex: none; }
+.tour-caption { flex: 0 1 auto; min-height: 0; overflow: auto; }
+.tour-progress { height: 6px; margin: 0 -18px; background: color-mix(in srgb, var(--brand-ink) 12%, transparent); overflow: hidden; }
+.tour-progress i { display: block; height: 100%; background: var(--brand-sun); transform: scaleX(0); transform-origin: left; }
+.tour-step { margin: 0; flex: 1; font-weight: 700; color: var(--brand-ink-muted); font-variant-numeric: tabular-nums; }
+.tour-caption h2 {
+  margin: 0 0 6px; font: 800 var(--brand-text-xl)/var(--brand-leading-heading) var(--brand-font-display);
+  font-stretch: var(--brand-display-stretch); text-wrap: balance;
+}
+.tour-caption .rooms-line { margin: 0 0 8px; font-size: var(--brand-text-base); }
+.tour-note { color: var(--brand-ink-muted); }
+.tour-controls { display: flex; gap: 8px; margin-top: 14px; }
+.tour-controls .action { flex: 1; padding: 0 10px; }
+.tour-controls .action:disabled { opacity: 0.4; cursor: default; }
+.tour-controls .tour-main { background: var(--brand-ink); color: var(--brand-bg); }
 
 /* Review mode panel */
 .review {

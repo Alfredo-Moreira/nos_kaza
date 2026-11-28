@@ -22,7 +22,8 @@
             "bathrooms": 0,
             "toilets": 0,
             "parking": 0,
-            "other_rooms": []
+            "other_rooms": [],
+            "tour": []
           },
           {
             "level": "-1",
@@ -33,7 +34,8 @@
             "other_rooms": [
               "storage",
               "bikes"
-            ]
+            ],
+            "tour": []
           },
           {
             "level": "0",
@@ -43,6 +45,16 @@
             "parking": 0,
             "other_rooms": [
               "living_kitchen",
+              "hobby",
+              "office",
+              "laundry"
+            ],
+            "tour": [
+              "living_kitchen",
+              "main_bedroom",
+              "main_bath",
+              "bedroom_2",
+              "bedroom_2_bath",
               "hobby",
               "office",
               "laundry"
@@ -61,6 +73,16 @@
               "bbq_area",
               "bbq_storage_a",
               "bbq_storage_b"
+            ],
+            "tour": [
+              "living_kitchen",
+              "main_bedroom",
+              "main_bath",
+              "bedroom_2",
+              "shared_bath",
+              "laundry",
+              "office",
+              "bbq_area"
             ]
           },
           {
@@ -73,6 +95,17 @@
               "living_kitchen",
               "laundry",
               "office"
+            ],
+            "tour": [
+              "living_kitchen",
+              "main_bedroom",
+              "main_bath",
+              "bedroom_2",
+              "shared_bath",
+              "laundry",
+              "office",
+              "suite_bedroom",
+              "suite_bath"
             ]
           },
           {
@@ -81,7 +114,8 @@
             "bathrooms": 0,
             "toilets": 0,
             "parking": 0,
-            "other_rooms": []
+            "other_rooms": [],
+            "tour": []
           }
         ]
       }
@@ -114,6 +148,12 @@
               "flex_room",
               "store",
               "storage"
+            ],
+            "tour": [
+              "office_1",
+              "office_2",
+              "entertainment",
+              "flex_room"
             ]
           },
           {
@@ -127,6 +167,14 @@
               "office",
               "laundry",
               "pantry"
+            ],
+            "tour": [
+              "living_kitchen",
+              "main_bedroom",
+              "main_bath",
+              "office",
+              "laundry",
+              "pantry"
             ]
           },
           {
@@ -137,6 +185,16 @@
             "parking": 0,
             "other_rooms": [
               "bbq_lounge"
+            ],
+            "tour": [
+              "bedroom_2",
+              "bedroom_2_bath",
+              "shared_bath",
+              "bedroom_3",
+              "bedroom_4",
+              "main_bedroom",
+              "main_bath",
+              "bbq_lounge"
             ]
           },
           {
@@ -145,7 +203,8 @@
             "bathrooms": 0,
             "toilets": 0,
             "parking": 0,
-            "other_rooms": []
+            "other_rooms": [],
+            "tour": []
           }
         ]
       }
@@ -178,6 +237,16 @@
               "utility",
               "courtyard",
               "office"
+            ],
+            "tour": [
+              "living",
+              "kitchen",
+              "pantry",
+              "utility",
+              "courtyard",
+              "office",
+              "main_bath",
+              "main_bedroom"
             ]
           },
           {
@@ -191,6 +260,16 @@
               "brother_office",
               "flex_room",
               "storage"
+            ],
+            "tour": [
+              "owner_bedroom",
+              "owner_office",
+              "owner_bath",
+              "brother_office",
+              "shared_bath",
+              "flex_room",
+              "brother_bath",
+              "brother_bedroom"
             ]
           },
           {
@@ -203,6 +282,11 @@
               "entertainment",
               "roof_terrace",
               "bbq_lounge"
+            ],
+            "tour": [
+              "entertainment",
+              "roof_terrace",
+              "bbq_lounge"
             ]
           },
           {
@@ -211,7 +295,8 @@
             "bathrooms": 0,
             "toilets": 0,
             "parking": 0,
-            "other_rooms": []
+            "other_rooms": [],
+            "tour": []
           }
         ]
       }
@@ -245,6 +330,14 @@
               "cellar",
               "storage",
               "store"
+            ],
+            "tour": [
+              "entertainment",
+              "flex_room",
+              "office_1",
+              "office_2",
+              "cellar",
+              "basement_bath"
             ]
           },
           {
@@ -260,6 +353,16 @@
               "pantry",
               "laundry",
               "office"
+            ],
+            "tour": [
+              "living_room",
+              "kitchen",
+              "dining",
+              "pantry",
+              "laundry",
+              "office",
+              "main_bath",
+              "main_bedroom"
             ]
           },
           {
@@ -270,6 +373,15 @@
             "parking": 0,
             "other_rooms": [
               "storage"
+            ],
+            "tour": [
+              "owner_bedroom",
+              "owner_bath",
+              "bedroom_3",
+              "shared_bath",
+              "bedroom_4",
+              "brother_bath",
+              "brother_bedroom"
             ]
           },
           {
@@ -283,6 +395,11 @@
               "roof_terrace",
               "bbq_lounge",
               "lounge_store"
+            ],
+            "tour": [
+              "roof_garden",
+              "roof_terrace",
+              "bbq_lounge"
             ]
           },
           {
@@ -291,7 +408,8 @@
             "bathrooms": 0,
             "toilets": 0,
             "parking": 0,
-            "other_rooms": []
+            "other_rooms": [],
+            "tour": []
           }
         ]
       }
@@ -319,7 +437,8 @@
             "parking": 2,
             "other_rooms": [
               "storage"
-            ]
+            ],
+            "tour": []
           },
           {
             "level": "0",
@@ -331,6 +450,15 @@
               "living_kitchen",
               "laundry",
               "brother_office"
+            ],
+            "tour": [
+              "living_kitchen",
+              "brother_bedroom",
+              "brother_bath",
+              "laundry",
+              "brother_office",
+              "bath_2",
+              "bedroom_2"
             ]
           },
           {
@@ -341,6 +469,15 @@
             "parking": 0,
             "other_rooms": [
               "living_kitchen",
+              "laundry",
+              "owner_office"
+            ],
+            "tour": [
+              "living_kitchen",
+              "kids_bedroom",
+              "owner_bedroom",
+              "shared_bath",
+              "owner_bath",
               "laundry",
               "owner_office"
             ]
@@ -354,6 +491,10 @@
             "other_rooms": [
               "roof_terrace",
               "bbq_lounge"
+            ],
+            "tour": [
+              "roof_terrace",
+              "bbq_lounge"
             ]
           },
           {
@@ -362,7 +503,8 @@
             "bathrooms": 0,
             "toilets": 0,
             "parking": 0,
-            "other_rooms": []
+            "other_rooms": [],
+            "tour": []
           }
         ]
       }
@@ -394,6 +536,11 @@
               "laundry",
               "storage",
               "store"
+            ],
+            "tour": [
+              "entertainment",
+              "flex_room",
+              "laundry"
             ]
           },
           {
@@ -408,6 +555,12 @@
               "kitchen",
               "pantry",
               "store"
+            ],
+            "tour": [
+              "living_room",
+              "dining",
+              "kitchen",
+              "pantry"
             ]
           },
           {
@@ -419,6 +572,15 @@
             "other_rooms": [
               "owner_office",
               "brother_office"
+            ],
+            "tour": [
+              "owner_bedroom",
+              "kids_bedroom",
+              "brother_bedroom",
+              "shared_bath",
+              "brother_bath",
+              "owner_office",
+              "brother_office"
             ]
           },
           {
@@ -427,7 +589,8 @@
             "bathrooms": 0,
             "toilets": 0,
             "parking": 0,
-            "other_rooms": []
+            "other_rooms": [],
+            "tour": []
           }
         ]
       }
@@ -457,6 +620,9 @@
               "entertainment",
               "storage",
               "store"
+            ],
+            "tour": [
+              "entertainment"
             ]
           },
           {
@@ -470,6 +636,12 @@
               "dining",
               "living_room",
               "pantry"
+            ],
+            "tour": [
+              "kitchen",
+              "dining",
+              "living_room",
+              "pantry"
             ]
           },
           {
@@ -478,7 +650,16 @@
             "bathrooms": 3,
             "toilets": 0,
             "parking": 0,
-            "other_rooms": []
+            "other_rooms": [],
+            "tour": [
+              "owner_bedroom",
+              "kids_bedroom",
+              "owner_bath",
+              "shared_bath",
+              "brother_bath",
+              "brother_bedroom",
+              "bedroom_2"
+            ]
           },
           {
             "level": "2",
@@ -492,6 +673,12 @@
               "laundry",
               "bbq_lounge",
               "lounge_store"
+            ],
+            "tour": [
+              "owner_office",
+              "brother_office",
+              "laundry",
+              "bbq_lounge"
             ]
           },
           {
@@ -500,7 +687,8 @@
             "bathrooms": 0,
             "toilets": 0,
             "parking": 0,
-            "other_rooms": []
+            "other_rooms": [],
+            "tour": []
           }
         ]
       }

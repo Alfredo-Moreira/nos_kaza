@@ -68,6 +68,11 @@ function DesignSheet({ entry }: { entry: DesignIndexEntry }) {
               <span>{t("landing.open", { name })}</span>
               <small>{t(m === "full" ? "landing.openHint" : "landing.openHintPlans")}</small>
             </a>
+            {m === "full" && (
+              <a className="sheet-tour" href={designHref(entry.id, true)} onClick={linkClick(() => openDesign(entry.id, true))}>
+                {t("landing.takeTour")}
+              </a>
+            )}
           </div>
         )}
       </div>
