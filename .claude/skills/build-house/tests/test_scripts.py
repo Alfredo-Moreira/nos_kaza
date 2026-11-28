@@ -341,9 +341,10 @@ class ExportTests(unittest.TestCase):
             counts = index["designs"][0]["counts"]
             self.assertEqual({k: counts[k] for k in ("levels", "bedrooms", "bathrooms", "toilets")}, {"levels": 2, "bedrooms": 3, "bathrooms": 2, "toilets": 1})
             self.assertEqual(counts["floors"], [
-                {"level": "0", "bedrooms": 2, "bathrooms": 2, "toilets": 1, "parking": 0, "other_rooms": []},
-                {"level": "1", "bedrooms": 1, "bathrooms": 0, "toilets": 0, "parking": 0, "other_rooms": []},
-                {"level": "roof", "bedrooms": 0, "bathrooms": 0, "toilets": 0, "parking": 0, "other_rooms": []},
+                {"level": "0", "bedrooms": 2, "bathrooms": 2, "toilets": 1, "parking": 0, "other_rooms": [],
+                 "tour": ["main_bedroom", "bedroom_2", "bedroom_2_bath", "main_bath"]},
+                {"level": "1", "bedrooms": 1, "bathrooms": 0, "toilets": 0, "parking": 0, "other_rooms": [], "tour": ["suite_bedroom"]},
+                {"level": "roof", "bedrooms": 0, "bathrooms": 0, "toilets": 0, "parking": 0, "other_rooms": [], "tour": []},
             ])
             self.assertEqual(index["designs"][0]["summary"], "A test house")
             self.assertTrue(all(d["exported"] for d in index["designs"]))
@@ -402,9 +403,9 @@ class ExportTests(unittest.TestCase):
             _, entries = export_spec.export(tmp)
             counts = entries[0]["counts"]
             self.assertEqual(counts["floors"], [
-                {"level": "-1", "bedrooms": 0, "bathrooms": 0, "toilets": 1, "parking": 0, "other_rooms": []},
-                {"level": "0", "bedrooms": 1, "bathrooms": 1, "toilets": 0, "parking": 0, "other_rooms": []},
-                {"level": "1", "bedrooms": 1, "bathrooms": 1, "toilets": 0, "parking": 0, "other_rooms": []},
+                {"level": "-1", "bedrooms": 0, "bathrooms": 0, "toilets": 1, "parking": 0, "other_rooms": [], "tour": []},
+                {"level": "0", "bedrooms": 1, "bathrooms": 1, "toilets": 0, "parking": 0, "other_rooms": [], "tour": ["main_bedroom", "main_bath"]},
+                {"level": "1", "bedrooms": 1, "bathrooms": 1, "toilets": 0, "parking": 0, "other_rooms": [], "tour": ["kids_bedroom", "shared_bath"]},
             ])
             for kind in ("bedrooms", "bathrooms", "toilets"):
                 self.assertEqual(sum(f[kind] for f in counts["floors"]), counts[kind], kind)
@@ -421,6 +422,8 @@ class ExportTests(unittest.TestCase):
             make_design(tmp, {"00-ground.md": floor(0, rooms)})
             _, entries = export_spec.export(tmp)
             self.assertEqual(entries[0]["counts"]["floors"][0]["other_rooms"], ["living_kitchen", "office", "laundry", "bbq_storage_a"])
+            # the tour skips half baths, storage, passages, closets and technical rooms
+            self.assertEqual(entries[0]["counts"]["floors"][0]["tour"], ["living_kitchen", "office", "laundry", "main_bedroom"])
 
     def test_parking_bays_and_the_overviews_cars_are_counted_where_they_park(self):
         floors_list = "floors:\n  - { level: -1, name: basement }\n  - { level: 0, name: ground }\n"

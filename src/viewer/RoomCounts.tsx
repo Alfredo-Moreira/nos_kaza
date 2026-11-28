@@ -14,7 +14,7 @@ const hasCounts = (tally: RoomTally) => KINDS.some((k) => tally[k] > 0);
 const hasAnything = (floor: Floor) => hasCounts(floor) || floor.other_rooms.length > 0;
 
 /** The kinds this floor (or house) has; a kind it has none of is left out. */
-function Tally({ tally, className }: { tally: RoomTally; className: string }) {
+export function Tally({ tally, className }: { tally: RoomTally; className: string }) {
   return (
     <ul className={className}>
       {KINDS.filter((k) => tally[k] > 0).map((k) => (
@@ -27,7 +27,7 @@ function Tally({ tally, className }: { tally: RoomTally; className: string }) {
 }
 
 /** The floor's other rooms by name; "Also:" only when counts come before them. */
-function OtherRooms({ floor }: { floor: Floor }) {
+export function OtherRooms({ floor }: { floor: Floor }) {
   const { t } = useTranslation();
   if (floor.other_rooms.length === 0) return null;
   return (

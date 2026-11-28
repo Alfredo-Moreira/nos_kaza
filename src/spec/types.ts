@@ -118,8 +118,10 @@ export interface DesignCounts extends RoomTally {
    * Every floor file, bottom to top; `level` is the site's level key ("-1", "0", "roof").
    * `other_rooms`: the floor's other room ids worth naming (no passages, closets, technical
    * rooms or parking bays), living spaces first, storage last.
+   * `tour`: the rooms the guided tour stops at (bedrooms, full bathrooms and the other named
+   * rooms, not half baths or storage), living spaces first.
    */
-  floors: Array<RoomTally & { level: string; other_rooms: string[] }>;
+  floors: Array<RoomTally & { level: string; other_rooms: string[]; tour: string[] }>;
 }
 
 /** One entry of src/data/designs/index.json. Only `exported` designs have a <id>.json. */

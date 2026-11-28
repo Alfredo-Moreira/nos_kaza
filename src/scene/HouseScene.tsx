@@ -12,6 +12,7 @@ import { houseModel } from "../geometry/levelModel";
 import { sunAt } from "../geometry/sun";
 import { initialSearch } from "../route";
 import type { Design } from "../spec/design";
+import type { Box } from "../spec/read";
 import { DesignProvider, useDesign } from "../spec/DesignContext";
 import { Ramp } from "./elements/Ramp";
 import { RoofKit } from "./elements/RoofKit";
@@ -40,6 +41,10 @@ interface Props {
   /** Tapping a room of the opened floor picks it; the picked room is tinted. */
   onRoom: (id: string) => void;
   activeRoom?: string;
+  /** A room on the opened floor (its plan rectangle) for the camera to close in on (the tour). */
+  focus?: Box;
+  /** The camera turns slowly round what it looks at (the tour, while it plays). */
+  drift?: boolean;
 }
 
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -91,8 +96,10 @@ function Compass() {
 }
 
 // Portrait screens (phones) start further back so the whole house fits.
-const CAMERA_START: [number, number, number] =
-  typeof window !== "undefined" && window.innerWidth < window.innerHeight ? [-30, 30, 34] : [-17, 17, 19];
+const PORTRAIT = typeof window !== "undefined" && window.innerWidth < window.innerHeight;
+const CAMERA_START: [number, number, number] = PORTRAIT ? [-30, 30, 34] : [-17, 17, 19];
+/** A room close up: from the same side as the floor views, but steeper, to see over its cut walls. */
+const ROOM_VIEW = new THREE.Vector3(-0.5, 0.95, 0.56).normalize();
 /** Dev-only: `?cam=x,y,z&look=x,y,z` in spec coordinates (x east, y away from the street, z up)
  * places the camera for screenshots of a façade or a corner. Ignored in production builds. */
 function devCamera(): { cam: [number, number, number]; look: [number, number, number] } | undefined {
@@ -130,10 +137,10 @@ function RoomLight({ intensity }: { intensity: number }) {
   return null;
 }
 
-type ContentProps = Pick<Props, "selected" | "review" | "buildKey" | "furniture" | "compass" | "onRoom" | "activeRoom">;
+type ContentProps = Pick<Props, "selected" | "review" | "buildKey" | "furniture" | "compass" | "onRoom" | "activeRoom" | "focus">;
 
 // Memoised: dragging the sun's time slider re-renders the lights, never the house.
-const HouseContent = memo(function HouseContent({ selected, review, buildKey, furniture, compass, onRoom, activeRoom }: ContentProps) {
+const HouseContent = memo(function HouseContent({ selected, review, buildKey, furniture, compass, onRoom, activeRoom, focus }: ContentProps) {
   const mats = useMemo(makeMaterials, []);
   const design = useDesign();
   const model = houseModel(design);
@@ -181,6 +188,12 @@ const HouseContent = memo(function HouseContent({ selected, review, buildKey, fu
 
   useEffect(() => {
     animate(() => isolate(handles(), selected));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
+
+  // The camera: the whole house, an opened floor, or one room of it (`focus`).
+  const focusKey = focus?.join(",") ?? "";
+  useEffect(() => {
     const dev = devCamera();
     if (controls && dev && selected === "all") {
       // spec (x, y, z) -> three (x, z, -y), shifted like the house group
@@ -191,26 +204,33 @@ const HouseContent = memo(function HouseContent({ selected, review, buildKey, fu
       controls.update();
     } else if (controls) {
       const level = [...model.levels, ...(model.roof ? [model.roof] : [])].find((l) => l.key === selected);
-      const targetY = level ? level.elev + 1 : 4;
-      // Move in closer on a single floor (an isometric-style view of its rooms); back out for the whole house.
+      // Move in closer on a single floor (an isometric-style view of its rooms), closer still on
+      // one room; back out for the whole house.
       const far = CAMERA_START;
-      const near: [number, number, number] = [far[0] * 0.72, (level ? level.elev : 0) + far[1] * 0.78, far[2] * 0.72];
-      const [x, y, z] = level ? near : far;
+      let target = new THREE.Vector3(0, level ? level.elev + 1 : 4, 0);
+      let to = level ? new THREE.Vector3(far[0] * 0.72, level.elev + far[1] * 0.78, far[2] * 0.72) : new THREE.Vector3(...far);
+      if (level && focus) {
+        const [x0, y0, x1, y1] = focus;
+        const dist = Math.min(17, Math.max(8, Math.max(x1 - x0, y1 - y0) * 1.6 + 4.5)) * (PORTRAIT ? 1.5 : 1);
+        target = new THREE.Vector3((x0 + x1) / 2 + centre[0], level.elev + 0.6, -(y0 + y1) / 2 + centre[2]); // plan -> three
+        to = target.clone().addScaledVector(ROOM_VIEW, dist);
+      }
+      const t = controls.target as unknown as THREE.Vector3;
       if (reducedMotion()) {
-        controls.target.y = targetY;
-        camera.position.set(x, y, z);
+        t.copy(target);
+        camera.position.copy(to);
         controls.update();
       } else {
         // Target and camera travel together, as one camera move.
         const { dur, ease } = MOTION.camera;
         animate(() => {
-          gsap.to(controls.target, { y: targetY, duration: dur, ease, overwrite: "auto", onUpdate: () => controls.update() });
-          gsap.to(camera.position, { x, y, z, duration: dur, ease, overwrite: "auto", onUpdate: () => controls.update() });
+          gsap.to(t, { x: target.x, y: target.y, z: target.z, duration: dur, ease, overwrite: "auto", onUpdate: () => controls.update() });
+          gsap.to(camera.position, { x: to.x, y: to.y, z: to.z, duration: dur, ease, overwrite: "auto", onUpdate: () => controls.update() });
         });
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected, controls, camera]);
+  }, [selected, focusKey, controls, camera]);
 
   return (
     <group position={centre}>
@@ -243,7 +263,7 @@ const HouseContent = memo(function HouseContent({ selected, review, buildKey, fu
   );
 });
 
-export function HouseScene({ design, selected, review, sun, compass, buildKey, furniture, onRoom, activeRoom }: Props) {
+export function HouseScene({ design, selected, review, sun, compass, buildKey, furniture, onRoom, activeRoom, focus, drift = false }: Props) {
   const [quality, setQuality] = useState<"high" | "low">("high");
   const light = sunLight(design, sun);
   return (
@@ -279,10 +299,13 @@ export function HouseScene({ design, selected, review, sun, compass, buildKey, f
       <DesignProvider design={design}>
         <HouseContent
           selected={selected} review={review} buildKey={buildKey} furniture={furniture}
-          compass={compass} onRoom={onRoom} activeRoom={activeRoom}
+          compass={compass} onRoom={onRoom} activeRoom={activeRoom} focus={focus}
         />
       </DesignProvider>
-      <OrbitControls makeDefault target={[0, 4, 0]} maxPolarAngle={Math.PI * 0.49} minDistance={6} maxDistance={70} enableDamping />
+      <OrbitControls
+        makeDefault target={[0, 4, 0]} maxPolarAngle={Math.PI * 0.49} minDistance={6} maxDistance={70} enableDamping
+        autoRotate={drift} autoRotateSpeed={-0.35}
+      />
       <EffectComposer multisampling={0}>
         {quality === "high" ? <N8AO aoRadius={1.4} intensity={2.2} distanceFalloff={1} quality="medium" /> : <></>}
         <Bloom luminanceThreshold={0.92} intensity={0.25} mipmapBlur />

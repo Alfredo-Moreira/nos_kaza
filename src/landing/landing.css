@@ -71,7 +71,8 @@ body:has(.landing) { background: var(--brand-bg); }
 /* auto-fill: a tab with a single design keeps a card's width instead of stretching it across the page */
 .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); gap: clamp(24px, 3.5vw, 40px); align-items: start; }
 .sheet { display: flex; flex-direction: column; background: var(--brand-surface); border: 2px solid var(--brand-ink); border-radius: var(--brand-radius-panel); }
-/* The whole sheet opens the design through its one button (a stretched link: one tab stop). */
+/* The whole sheet opens the design through its one button (a stretched link); the tour link
+   sits above that stretch, so it can be clicked on its own (two tab stops). */
 .sheet-full, .sheet-plans { position: relative; }
 .sheet-full .sheet-open::after, .sheet-plans .sheet-open::after { content: ""; position: absolute; inset: 0; }
 .sheet-full:hover, .sheet-plans:hover { outline: 2px solid var(--brand-ink); outline-offset: 3px; }
@@ -132,6 +133,13 @@ body:has(.landing) { background: var(--brand-bg); }
 .sheet-open small { font-weight: 400; font-size: 1rem; }
 .sheet-open:hover { background: color-mix(in srgb, var(--brand-accent) 82%, var(--brand-ink)); }
 .landing .sheet-open:focus-visible { outline-color: var(--brand-focus); }
+.sheet-action { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.sheet-tour {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; min-height: var(--brand-tap);
+  font-weight: 700; font-size: 1.125rem; color: var(--brand-ink); text-decoration: underline; text-underline-offset: 4px;
+}
+.sheet-tour::before { content: ""; border-left: 12px solid currentColor; border-block: 7px solid transparent; } /* a play mark */
+.sheet-tour:hover { text-decoration-thickness: 2px; }
 
 /* Footer */
 .landing-foot { padding-block: clamp(36px, 6vw, 64px) 36px; }

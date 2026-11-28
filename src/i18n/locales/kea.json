@@ -167,6 +167,7 @@
     "area": "{{area}} m²",
     "areaAbout": "más o menus {{area}} m²",
     "faces": "Ta da pa {{places}}.",
+    "and": "i",
     "place": {
       "garden": "jardin",
       "street": "rua",
@@ -176,6 +177,20 @@
     },
     "proposed": "Inda é un propósta: ningen inda ka kunfirma tamanhu i lugar.",
     "settled": "Tamanhu i lugar dja sta disididu."
+  },
+  "tour": {
+    "start": "Vizita",
+    "title": "Vizita guiadu",
+    "step": "{{n}} di {{total}}",
+    "back": "Pa tras",
+    "next": "Pa dianti",
+    "pause": "Pára",
+    "play": "Kontinua",
+    "again": "Kumesa di novu",
+    "end": "Kaba vizita",
+    "intro": "Un vizita pa kaza, andar pa andar i kuartu pa kuartu. E ta anda sozinhu: bu pode pára-l ki ora ki bu kre.",
+    "outroTitle": "Es é {{name}}",
+    "outro": "Skodji un andar na riba pa odja otu bes, o toka na un kuartu pa sabe más."
   },
   "rooms": {
     "storage": "Armazen",
@@ -290,6 +305,7 @@
       "unknown": "Ka ten prujétu ku nómi “{{name}}”. Li sta tudu prujétu.",
       "failed": "Ka foi pusívi karega {{name}}. Odja si internet sta ligadu i abri-l otu bes."
     },
-    "footer": "Tudu dizenhu li é fetu ku bazi na diskrison ki família skrebi di kaza; purisu el ta muda senpri ki un disison muda."
+    "footer": "Tudu dizenhu li é fetu ku bazi na diskrison ki família skrebi di kaza; purisu el ta muda senpri ki un disison muda.",
+    "takeTour": "Fazi vizita"
   }
 }

@@ -13,14 +13,19 @@ import type { SunSetting } from "../scene/HouseScene";
 import type { Design } from "../spec/design";
 import { DesignProvider } from "../spec/DesignContext";
 import { proposedItems } from "../spec/read";
+import { findEntry } from "../spec/designs";
 import { LanguageSelect } from "../ui/LanguageSelect";
 import { RoomCounts } from "./RoomCounts";
 import { RoomInfo } from "./RoomInfo";
 import { SunPanel, sunSetting } from "./SunPanel";
+import { stopFloor, tourStops } from "./tour";
+import { TourPanel } from "./TourPanel";
 
 const HouseScene = lazy(() => import("../scene/HouseScene").then((m) => ({ default: m.HouseScene })));
 
 type View = "3d" | "2d";
+
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** ?sun=3-17:30 is March at half past five (Cape Verde time); the old ?light=noon opens at
  * 12:30. Without either: this month, late afternoon. */
@@ -40,16 +45,24 @@ export function Viewer({ design }: { design: Design }) {
     return id && i18n.exists(`rooms.${id}`) ? t(`rooms.${id}`) : null;
   };
   const keys = useMemo(() => [...model.levels.map((l) => l.key), ...(model.roof ? [model.roof.key] : [])], [model]);
-  // Shareable state in the URL: ?design=design-1&floor=0&view=2d&review=1&sun=3-17:30&furniture=0&room=office
+  // Shareable state in the URL: ?design=design-1&floor=0&view=2d&review=1&sun=3-17:30&furniture=0&room=office&tour=1
   const [params] = useState(() => new URLSearchParams(window.location.search));
   const [view, setView] = useState<View>(!design.has3d || params.get("view") === "2d" ? "2d" : "3d");
   // "Whole house" is a 3D view; a 2D-only design starts on its ground (or first) floor instead.
   const chips = design.has3d ? ["all", ...keys] : keys;
-  const [selected, setSelected] = useState<string>(() => {
+  // The floor the person chose; while the guided tour runs, the tour's stop decides instead.
+  const [chosen, setChosen] = useState<string>(() => {
     const floor = params.get("floor");
     if (floor && keys.includes(floor)) return floor;
     return design.has3d ? "all" : keys.includes("0") ? "0" : keys[0] ?? "all";
   });
+  // The guided tour (3D designs): its stops come from the spec (tour.ts); ?tour=1 starts it.
+  const counts = findEntry(design.id)?.counts ?? undefined;
+  const stops = useMemo(() => (design.has3d && counts ? tourStops(design, counts.floors) : []), [design, counts]);
+  const [tour, setTour] = useState<{ index: number; playing: boolean } | null>(() =>
+    stops.length && params.get("tour") === "1" ? { index: 0, playing: true } : null);
+  const stop = tour ? stops[tour.index] : undefined;
+  const selected = stop ? stopFloor(stop) : chosen;
   const [review, setReview] = useState(params.get("review") === "1");
   const [sun, setSun] = useState(() => initialSun(params));
   const usualSun = useMemo(() => initialSun(new URLSearchParams()), []);
@@ -64,35 +77,74 @@ export function Viewer({ design }: { design: Design }) {
   const roomLevel = view === "2d" ? planKey : selected;
   const [room, setRoom] = useState<{ level: string; id: string } | null>(() => {
     const id = params.get("room");
-    return id ? { level: view === "2d" ? planKey : selected, id } : null;
+    return id && !tour ? { level: view === "2d" ? planKey : selected, id } : null;
   });
-  const roomOpen = room && room.level === roomLevel
+  const roomOpen = !tour && room && room.level === roomLevel
     && model.levels.find((l) => l.key === roomLevel)?.rooms.some((r) => r.id === room.id && pickable(r)) ? room.id : undefined;
-  const roomLevelNow = useRef(roomLevel);
-  roomLevelNow.current = roomLevel;
-  const pickRoom = useCallback((id: string) => {
-    setRoom({ level: roomLevelNow.current, id });
-    setSunOpen(false);
-  }, []);
-  const chooseFloor = (k: string) => {
-    setSelected(k);
+
+  const goTo = (index: number) => setTour((tr) => tr && { ...tr, index: Math.min(stops.length - 1, Math.max(0, index)) });
+  const setPlaying = (playing: boolean) => setTour((tr) => tr && { ...tr, playing });
+  const startTour = () => {
+    setView("3d");
     setRoom(null);
+    setSunOpen(false);
+    setTour({ index: 0, playing: true });
   };
+  /** Leaves the tour where it is: its floor becomes the chosen one. */
+  const endTour = () => {
+    setChosen(selected);
+    setTour(null);
+  };
+  // A tap on a room the tour visits jumps there (paused); any other room ends the tour and opens its card.
+  const pick = (id: string) => {
+    if (tour) {
+      const at = stops.findIndex((s) => s.kind === "room" && s.level === selected && s.room === id);
+      if (at >= 0) return setTour({ index: at, playing: false });
+      endTour();
+    }
+    setRoom({ level: roomLevel, id });
+    setSunOpen(false);
+  };
+  const pickNow = useRef(pick);
+  pickNow.current = pick;
+  const pickRoom = useCallback((id: string) => pickNow.current(id), []);
+  // A floor button during the tour jumps to that floor's first stop ("Whole house": the start).
+  const chooseFloor = (k: string) => {
+    setRoom(null);
+    const at = tour ? stops.findIndex((s) => stopFloor(s) === k) : -1;
+    if (at >= 0) return goTo(at);
+    if (tour) setTour(null);
+    setChosen(k);
+  };
+  const chooseView = (v: View) => {
+    if (v === "2d" && tour) endTour();
+    setView(v);
+  };
+  // The sun panel takes the sheet's place; the tour waits, paused, behind it.
   const toggleSun = () => {
     setSunOpen((open) => !open);
     setRoom(null);
+    if (!sunOpen) setPlaying(false);
   };
-  // Escape closes the room card and the sun panel.
-  const sheetOpen = !!roomOpen || sunOpen;
+  // Escape closes the room card and the sun panel, else ends the tour; the arrow keys step through it.
+  const sheetOpen = !!roomOpen || sunOpen || !!tour;
+  const keysNow = useRef<(e: KeyboardEvent) => void>(() => {});
+  keysNow.current = (e: KeyboardEvent) => {
+    if (e.target instanceof HTMLElement && e.target.closest("input, select, textarea")) return;
+    if (e.key === "Escape") {
+      if (roomOpen || sunOpen) {
+        setRoom(null);
+        setSunOpen(false);
+      } else if (tour) endTour();
+    } else if (tour && !sunOpen && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+      goTo(tour.index + (e.key === "ArrowRight" ? 1 : -1));
+    }
+  };
   useEffect(() => {
     if (!sheetOpen) return;
-    const close = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setRoom(null);
-      setSunOpen(false);
-    };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
+    const onKey = (e: KeyboardEvent) => keysNow.current(e);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [sheetOpen]);
 
   useEffect(() => {
@@ -103,11 +155,12 @@ export function Viewer({ design }: { design: Design }) {
     if (sun.month !== usualSun.month || sun.minutes !== usualSun.minutes) next.set("sun", `${sun.month}-${Math.floor(sun.minutes / 60)}:${String(sun.minutes % 60).padStart(2, "0")}`);
     if (!furniture) next.set("furniture", "0");
     if (roomOpen) next.set("room", roomOpen);
+    if (tour) next.set("tour", "1");
     // Only while this design is the one in the URL (not after "All designs" was pressed).
     if (new URLSearchParams(window.location.search).get("design") === design.id) {
       window.history.replaceState(null, "", `?${next.toString()}`);
     }
-  }, [design.id, design.has3d, keys, selected, view, review, sun, usualSun, furniture, roomOpen]);
+  }, [design.id, design.has3d, keys, selected, view, review, sun, usualSun, furniture, roomOpen, tour]);
 
   useEffect(() => {
     document.title = t("app.docTitle", { name });
@@ -154,14 +207,17 @@ export function Viewer({ design }: { design: Design }) {
           <div className="tools">
             {design.has3d ? (
               <div className="seg" role="group" aria-label={t("ui.views")}>
-                <button aria-pressed={view === "3d"} onClick={() => setView("3d")}>{t("ui.view3d")}</button>
-                <button aria-pressed={view === "2d"} onClick={() => setView("2d")}>{t("ui.view2d")}</button>
+                <button aria-pressed={view === "3d"} onClick={() => chooseView("3d")}>{t("ui.view3d")}</button>
+                <button aria-pressed={view === "2d"} onClick={() => chooseView("2d")}>{t("ui.view2d")}</button>
               </div>
             ) : (
               <span className="plans-only">{t("ui.plansOnly")}</span>
             )}
             {view === "3d" && (
               <>
+                {stops.length > 0 && (
+                  <button className="action" aria-pressed={!!tour} onClick={tour ? endTour : startTour}>{t("tour.start")}</button>
+                )}
                 <button className="action" aria-pressed={sunOpen} onClick={toggleSun}>{t("ui.sun")}</button>
                 <button className="action" onClick={() => setBuildKey((k) => k + 1)}>{t("ui.build")}</button>
               </>
@@ -184,7 +240,8 @@ export function Viewer({ design }: { design: Design }) {
               <Suspense fallback={<div className="loading">{t("app.loading")}</div>}>
                 <HouseScene
                   design={design} selected={selected} review={review} sun={sun} compass={sunOpen} buildKey={buildKey}
-                  furniture={furniture} onRoom={pickRoom} activeRoom={roomOpen}
+                  furniture={furniture} onRoom={pickRoom} activeRoom={stop?.kind === "room" ? stop.room : roomOpen}
+                  focus={stop?.kind === "room" ? stop.box : undefined} drift={!!tour?.playing && !sunOpen && !calm()}
                 />
                 <p className="hint">{t(selected === "all" ? "ui.hint" : "ui.hintRoom")}</p>
               </Suspense>
@@ -197,7 +254,7 @@ export function Viewer({ design }: { design: Design }) {
               <PlanView levelKey={planKey} levelName={label(planKey)} review={review} furniture={furniture} onRoom={pickRoom} activeRoom={roomOpen} />
             </div>
           )}
-          {(review || roomOpen || (view === "3d" && sunOpen)) && (
+          {(review || roomOpen || tour || (view === "3d" && sunOpen)) && (
             <div className="stage-side">
               {review && (
                 <aside className="review" aria-label={t("ui.reviewTitle")}>
@@ -222,12 +279,17 @@ export function Viewer({ design }: { design: Design }) {
                   <p className="review-note">{t("ui.indicative")}</p>
                 </aside>
               )}
-              {roomOpen && (
-                <RoomInfo design={design} levelKey={roomLevel} roomId={roomOpen} levelName={label(roomLevel)} onClose={() => setRoom(null)} />
-              )}
-              {view === "3d" && sunOpen && (
+              {/* one sheet at a time: the sun, else the tour, else a room's card */}
+              {view === "3d" && sunOpen ? (
                 <SunPanel sun={sun} onChange={setSun} northSettled={design.north.settled} onClose={() => setSunOpen(false)} />
-              )}
+              ) : tour && counts ? (
+                <TourPanel
+                  design={design} counts={counts} stops={stops} index={tour.index} playing={tour.playing} label={label}
+                  onIndex={goTo} onPlaying={setPlaying} onEnd={endTour}
+                />
+              ) : roomOpen ? (
+                <RoomInfo design={design} levelKey={roomLevel} roomId={roomOpen} levelName={label(roomLevel)} onClose={() => setRoom(null)} />
+              ) : null}
             </div>
           )}
         </main>

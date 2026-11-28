@@ -182,6 +182,14 @@ def other_rooms(ids):
     return sorted(named, key=lambda i: 0 if LIVING.search(i) else 2 if STORAGE.search(i) else 1)
 
 
+def tour_rooms(ids):
+    """The rooms the viewer's guided tour stops at on a floor: bedrooms, full bathrooms and the
+    other named rooms, but not half baths or storage. Each id once, living spaces first."""
+    keep = lambda i: BEDROOM.match(i) or BATHROOM.search(i) or (
+        not TOILET.search(i) and not UNLISTED.search(i) and not STORAGE.search(i))
+    return sorted(dict.fromkeys(i for i in ids if keep(i)), key=lambda i: not LIVING.search(i))
+
+
 def parked_cars(overview):
     """Cars the overview's `parking` block holds on the lot (a carport or garage not drawn as
     `parking_<n>` rooms), and the level key they're on: ("0", 2). `parking.level` is a floor
@@ -205,7 +213,8 @@ def parked_cars(overview):
 def room_counts(levels, overview=None):
     """Counts for the site, from room ids (see docs/designs/README.md): the whole house for
     the landing page cards, and each floor (bottom to top, keyed like the site's levels:
-    "-1", "0", "roof") for the viewer, with the floor's other rooms named.
+    "-1", "0", "roof") for the viewer, with the floor's other rooms named and the rooms its
+    guided tour stops at.
     `levels` counts the numbered floor files, not a roof (by `level: roof` or by its name in
     the overview's floors list)."""
     names = floor_names(overview)
@@ -220,7 +229,7 @@ def room_counts(levels, overview=None):
         "levels": sum(1 for level in numbered if names.get(level) != "roof"),
         **tally([i for data in levels for i in room_ids(data)], cars),
         "floors": [
-            {"level": key, **tally(ids, cars if key == car_level else 0), "other_rooms": other_rooms(ids)}
+            {"level": key, **tally(ids, cars if key == car_level else 0), "other_rooms": other_rooms(ids), "tour": tour_rooms(ids)}
             for key, ids in by_floor.items()
         ],
     }
