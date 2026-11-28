@@ -1,12 +1,12 @@
 import { AdaptiveDpr, OrbitControls, PerformanceMonitor, Sky } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
 import gsap from "gsap";
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as THREE from "three";
 import type { Group } from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { isolate, type LevelHandle, MOTION, playBuild, reducedMotion } from "../animation/buildSequence";
 import { houseModel } from "../geometry/levelModel";
 import { sunAt } from "../geometry/sun";
@@ -65,13 +65,14 @@ function sunLight(design: Design, { month, minutes }: SunSetting) {
   return {
     dir,
     position: dir.map((v) => v * 40) as [number, number, number],
-    color: mix("#ffb278", "#fff4e3", k),
-    intensity: 2.3 + 0.5 * k,
-    hemi: 0.32 + 0.23 * k,
+    // warm only near the horizon; a high sun is close to white (a warmer one turned every floor orange)
+    color: mix("#ffb278", "#fffaf4", Math.sqrt(k)),
+    intensity: 2.1 + 0.6 * k,
+    hemi: 0.14 + 0.12 * k,
     fog: mix("#f0d2bd", "#dfe6ea", k),
     turbidity: 6 - 3 * k,
     rayleigh: 2.5 - 1.7 * k,
-    env: 0.4 + 0.1 * k,
+    env: 0.75 + 0.2 * k,
   };
 }
 
@@ -115,15 +116,41 @@ function devCamera(): { cam: [number, number, number]; look: [number, number, nu
 // One stable object: a new camera prop on every render would reset the camera position.
 const CAMERA = { position: CAMERA_START, fov: 40, near: 0.1, far: 400 };
 
-/** Image-based light from three's built-in RoomEnvironment (generated locally, nothing
- * downloaded), so mirrors, steel, glass and car paint reflect a soft studio instead of black.
- * Made once; moving the sun only changes its intensity. */
-function RoomLight({ intensity }: { intensity: number }) {
+/** A sky dome for image-based light: blue overhead, a pale horizon, warm sand below. */
+function skyDome() {
+  const scene = new THREE.Scene();
+  const geometry = new THREE.SphereGeometry(10, 48, 24);
+  // a pale sky: shade inside the opened floors stays neutral, only a little cool
+  const stops: Array<[number, string]> = [[-1, "#7d705f"], [-0.12, "#c9b79b"], [0, "#efefeb"], [0.18, "#d4e0ea"], [1, "#94b4d4"]];
+  const pos = geometry.getAttribute("position");
+  const colors = new Float32Array(pos.count * 3);
+  const c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i) / 10;
+    const j = Math.max(1, stops.findIndex(([at]) => at >= y));
+    const [a, ca] = stops[j - 1], [b, cb] = stops[j];
+    c.set(ca).lerp(new THREE.Color(cb), Math.min(1, Math.max(0, (y - a) / (b - a))));
+    c.toArray(colors, i * 3);
+  }
+  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  scene.add(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+  return scene;
+}
+
+/** Image-based light from a sky dome made here (nothing downloaded): shaded walls take the
+ * sky's cool light and the sand's warm bounce, and glass, steel, mirrors and car paint
+ * reflect a sky. Made once; moving the sun only changes its intensity. */
+function SkyLight({ intensity }: { intensity: number }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   useEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const dome = skyDome();
+    const env = pmrem.fromScene(dome, 0.02).texture;
+    dome.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); }
+    });
     scene.environment = env;
     return () => {
       if (scene.environment === env) scene.environment = null;
@@ -294,7 +321,7 @@ export function HouseScene({ design, selected, review, sun, compass, buildKey, f
         shadow-camera-bottom={-18}
         shadow-camera-far={90}
       />
-      <RoomLight intensity={light.env} />
+      <SkyLight intensity={light.env} />
       {/* Re-provided inside the Canvas so the scene never depends on context bridging. */}
       <DesignProvider design={design}>
         <HouseContent
@@ -308,9 +335,11 @@ export function HouseScene({ design, selected, review, sun, compass, buildKey, f
       />
       <EffectComposer multisampling={0}>
         {quality === "high" ? <N8AO aoRadius={1.4} intensity={2.2} distanceFalloff={1} quality="medium" /> : <></>}
-        <Bloom luminanceThreshold={0.92} intensity={0.25} mipmapBlur />
+        {/* HDR: a sunlit white wall is well above 1, so only real glints (glass, chrome, lamps) bloom */}
+        <Bloom luminanceThreshold={2.4} luminanceSmoothing={0.4} intensity={0.3} mipmapBlur />
         <SMAA />
-        <ToneMapping />
+        {/* Neutral keeps the finishes' own colours (AgX greyed the render and the teak) */}
+        <ToneMapping mode={ToneMappingMode.NEUTRAL} />
       </EffectComposer>
     </Canvas>
   );

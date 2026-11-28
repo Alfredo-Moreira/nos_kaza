@@ -28,11 +28,11 @@ type View = "3d" | "2d";
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** ?sun=3-17:30 is March at half past five (Cape Verde time); the old ?light=noon opens at
- * 12:30. Without either: this month, late afternoon. */
+ * 12:30. Without either: this month at 16:30, warm light that still reaches into the rooms. */
 function initialSun(params: URLSearchParams): SunSetting {
   const m = /^(\d{1,2})-(\d{1,2}):(\d{2})$/.exec(params.get("sun") ?? "");
   const month = m && Number(m[1]) >= 1 && Number(m[1]) <= 12 ? Number(m[1]) : new Date().getMonth() + 1;
-  const minutes = m ? Number(m[2]) * 60 + Number(m[3]) : params.get("light") === "noon" ? 12 * 60 + 30 : 17 * 60 + 30;
+  const minutes = m ? Number(m[2]) * 60 + Number(m[3]) : params.get("light") === "noon" ? 12 * 60 + 30 : 16 * 60 + 30;
   return sunSetting(month, minutes);
 }
 
