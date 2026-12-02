@@ -206,7 +206,7 @@ export const woodGrainTexture = () => cached("woodGrain", () => {
     const streak = rowTone[yy] * 0.6 + rowTone[(yy + 1) % S] * 0.4;
     const ring = Math.sin((yy / S) * Math.PI * 2 * 40 + warp[i] * 3) * 0.5 + 0.5;
     const knot = fine[(y % S) * S + ((x * 3) % S)];
-    const v = 214 + streak * 16 + ring * 12 + (knot - 0.5) * 10 + (r() - 0.5) * 4;
+    const v = 204 + streak * 22 + ring * 17 + (knot - 0.5) * 14 + (r() - 0.5) * 4;
     return [v, v * 0.97, v * 0.93];
   });
   return finish("woodGrain", c);
@@ -225,24 +225,38 @@ export const fabricTexture = () => cached("fabric", () => {
   return finish("fabric", c);
 }, 0.12);
 
-/** Polished light stone / quartz worktop with faint veining. */
+/** Polished marble-look quartz (worktops, shower walls, partitions): a warm white ground, a
+ * soft cloud, and long thin grey veins that wander diagonally and fade in and out, with a faint
+ * halo, crossed by finer ones.
+ * The veins are bands of a warped sine (integer frequencies across the tile, so it repeats);
+ * the old contour-of-noise veins closed into blotchy loops and dots on large panels. */
 export const worktopTexture = () => cached("worktop", () => {
-  const S = 512;
-  const n = fbm(S, 4, 4, 71), v1 = fbm(S, 2, 5, 72), r = rng(73);
-  const { c } = paint(S, (_x, _y, i) => {
-    const vein = Math.max(0, 1 - Math.abs(v1[i] - 0.5) * 40) * 30;
-    const k = 236 + (n[i] - 0.5) * 12 - vein + (r() - 0.5) * 8;
-    return [k, k - 3, k - 8];
+  const S = 1024; // = 2 m
+  const cloud = fbm(S, 4, 4, 71), warpA = fbm(S, 2, 4, 72, 0.45), warpB = fbm(S, 4, 4, 74, 0.45), fade = fbm(S, 2, 3, 75), r = rng(73);
+  const ground = hex("#efebe4"), vein = hex("#8f8d8b"), whisper = hex("#b9b5b0");
+  const TAU = Math.PI * 2;
+  const { c } = paint(S, (x, y, i) => {
+    const u = x / S, v = y / S;
+    // one main vein system across the slab, and a finer one crossing it
+    const a = 1 - Math.abs(Math.sin(TAU * (u + 2 * v) + warpA[i] * 3.2));
+    const b = 1 - Math.abs(Math.sin(TAU * (3 * u - v) + warpB[i] * 2.6 + warpA[i] * 1.5));
+    // veins come and go along their length, as in a real slab
+    const f = fade[i], show = f < 0.3 ? 0 : f > 0.7 ? 1 : ((f - 0.3) / 0.4) ** 2 * (3 - 2 * ((f - 0.3) / 0.4));
+    const main = a ** 70 * show, halo = a ** 10 * 0.14 * show, fine = b ** 110 * (0.15 + (1 - f) * 0.5);
+    let col = mix(ground, whisper, (cloud[i] - 0.5) * 0.35 + 0.12 + halo + fine * 0.6);
+    col = mix(col, vein, main * (0.3 + warpA[i] * 0.5));
+    const k = (r() - 0.5) * 4;
+    return [col[0] + k, col[1] + k, col[2] + k];
   });
   return finish("worktop", c);
-}, 1.4);
+}, 2);
 
 /** Brushed stainless steel: fine streaks along u. */
 export const brushedTexture = () => cached("brushed", () => {
   const S = 256, r = rng(81);
-  const rows = Array.from({ length: S }, () => 200 + r() * 40);
+  const rows = Array.from({ length: S }, () => 212 + r() * 24);
   const { c } = paint(S, (_x, y) => {
-    const v = rows[y] + (r() - 0.5) * 12;
+    const v = rows[y] + (r() - 0.5) * 8;
     return [v, v, v];
   });
   return finish("brushed", c, { srgb: true });

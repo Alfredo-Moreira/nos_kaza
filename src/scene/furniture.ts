@@ -20,7 +20,7 @@ export const FINISH = {
   sage: ["fabric", "#8f9a76"], charcoal: ["fabric", "#4d4c4b"], sheet: ["fabric", "#f3f0e9"], duvet: ["fabric", "#e5dccd"],
   indigo: ["fabric", "#3f4d66"], cushionOut: ["fabric", "#ece6da"], towel: ["fabric", "#e9e3d8"],
   // wood
-  oak: ["wood", "#d3ad82"], walnut: ["wood", "#80583b"], teak: ["wood", "#a8774c"], pine: ["wood", "#dcc39c"],
+  oak: ["wood", "#ceb08c"], walnut: ["wood", "#80583b"], teak: ["wood", "#a8774c"], pine: ["wood", "#dcc39c"],
   // stone and ceramics
   worktop: ["stone", "#ffffff"], slab: ["stone", "#f4efe6"], porcelain: ["gloss", "#fbfbf9"], ceramic: ["satin", "#ebe5db"],
   potClay: ["matte", "#b5704e"], soil: ["matte", "#4a3a2c"], concrete: ["matte", "#b9b4ab"],
