@@ -10,8 +10,9 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { metreUVs } from "../boxes";
 import { FINISH, itemParts, type MatClass, type Part, type StagingItem } from "../furniture";
+import { glowsAtNight, litIndoors } from "../night";
 import { leafMaterial } from "../style";
-import { atlasCell, booksTexture, brushedTexture, fabricTexture, hobTexture, rugTexture, woodGrainTexture, worktopTexture } from "../textures";
+import { atlasCell, booksTexture, brushedTexture, fabricTexture, hobTexture, roomReflectionTexture, rugTexture, woodGrainTexture, worktopTexture } from "../textures";
 
 const ANGLE = { south: 0, north: Math.PI, east: Math.PI / 2, west: -Math.PI / 2 };
 
@@ -25,6 +26,8 @@ export function furnitureMaterials() {
     const std = (p: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ vertexColors: true, ...p });
     const leaf = leafMaterial();
     leafDepth = leaf.depth;
+    // polished things stand indoors: they reflect a bright room (textures.ts), not the sky dome's sand
+    const room = roomReflectionTexture();
     materials = {
       // cloth: a soft sheen at grazing angles, like a woven cover catching the light
       fabric: new THREE.MeshPhysicalMaterial({ vertexColors: true, map: fabricTexture(), roughness: 0.92, sheen: 0.7, sheenRoughness: 0.65, sheenColor: new THREE.Color("#fff6ea") }),
@@ -32,19 +35,22 @@ export function furnitureMaterials() {
       stone: std({ map: worktopTexture(), roughness: 0.22 }),
       matte: std({ roughness: 0.8 }),
       satin: std({ roughness: 0.38 }),
-      gloss: std({ roughness: 0.08, envMapIntensity: 1.3 }),
+      gloss: std({ roughness: 0.08, envMap: room, envMapIntensity: 1.1 }),
       metal: std({ map: brushedTexture(), roughness: 0.34, metalness: 0.55, envMapIntensity: 1.2 }),
-      chrome: std({ roughness: 0.14, metalness: 0.9, envMapIntensity: 1.6 }),
+      chrome: std({ roughness: 0.14, metalness: 0.9, envMap: room, envMapIntensity: 1.4 }),
       paint: std({ roughness: 0.22, metalness: 0.55, envMapIntensity: 1.4 }),
       glass: new THREE.MeshPhysicalMaterial({ color: "#d6e6ec", roughness: 0.04, transparent: true, opacity: 0.22, envMapIntensity: 2, depthWrite: false }),
-      // a mirror: it reflects the sky dome (HouseScene), so it reads bright and cool, never as a grey panel
-      mirror: std({ roughness: 0.03, metalness: 1, envMapIntensity: 1.5 }),
-      rug: std({ map: rugTexture(), roughness: 1 }),
+      mirror: std({ roughness: 0.03, metalness: 1, envMap: room, envMapIntensity: 1.3 }),
+      // the fringe at the rug's ends is cut out of its texture
+      rug: std({ map: rugTexture(), roughness: 1, alphaTest: 0.5 }),
       books: std({ map: booksTexture(), roughness: 0.75 }),
       hob: std({ map: hobTexture(), roughness: 0.12 }),
       leaf: leaf.material,
-      glow: std({ roughness: 0.6, emissive: new THREE.Color("#ffe6c0"), emissiveIntensity: 0.35 }),
+      // lamp shades: a soft glow by day, lit (and blooming) at night
+      glow: glowsAtNight(std({ roughness: 0.6 }), "#ffe6c0", 0.35, 3.2),
     };
+    // everything solid is lit by the room's lights after dark (night.ts); glass and leaves are not
+    for (const [cls, m] of Object.entries(materials)) if (cls !== "glass" && cls !== "leaf" && cls !== "glow") litIndoors(m);
     // glass and leaves keep their own colours (no vertex colour)
     (materials.glass as THREE.MeshPhysicalMaterial).vertexColors = false;
   }
@@ -59,11 +65,12 @@ function lathePoints(pts: Array<[number, number]>) {
   return pts.map(([r, y]) => new THREE.Vector2(Math.max(0, r), y));
 }
 
-/** A cushion: a box puffed along its thinnest side, pinched to a seam at the edges. */
+/** A cushion: a box puffed along its thinnest side, a full crown falling to a seam at the
+ * edges (a softer crown pinched the sleeping pillows into pointed boats). */
 function pillowGeometry(w: number, h: number, d: number) {
   const dims = [w, h, d];
   const thin = dims.indexOf(Math.min(w, h, d));
-  const segs = dims.map((_, i) => (i === thin ? 1 : 7)) as [number, number, number];
+  const segs = dims.map((_, i) => (i === thin ? 1 : 10)) as [number, number, number];
   const g = new THREE.BoxGeometry(w, h, d, ...segs);
   const pos = g.getAttribute("position");
   const [ua, va] = [0, 1, 2].filter((i) => i !== thin);
@@ -71,7 +78,7 @@ function pillowGeometry(w: number, h: number, d: number) {
   const set = (i: number, axis: number, v: number) => (axis === 0 ? pos.setX(i, v) : axis === 1 ? pos.setY(i, v) : pos.setZ(i, v));
   for (let i = 0; i < pos.count; i++) {
     const u = get(i, ua) / (dims[ua] / 2), v = get(i, va) / (dims[va] / 2);
-    const k = 0.22 + 0.78 * Math.sqrt(Math.max(0, (1 - u * u * 0.96) * (1 - v * v * 0.96)));
+    const k = 0.24 + 0.76 * Math.max(0, (1 - u * u * 0.97) * (1 - v * v * 0.97)) ** 0.32;
     set(i, thin, get(i, thin) * k);
     // a softer outline: corners drawn in a little
     set(i, ua, get(i, ua) * (1 - 0.07 * v * v));

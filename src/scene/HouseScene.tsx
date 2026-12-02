@@ -17,10 +17,13 @@ import { DesignProvider, useDesign } from "../spec/DesignContext";
 import { Ramp } from "./elements/Ramp";
 import { RoofKit } from "./elements/RoofKit";
 import { SlopedRoof } from "./elements/SlopedRoof";
+import { Neighbourhood } from "./elements/Neighbourhood";
 import { Site } from "./elements/Site";
 import { SiteWalls } from "./elements/SiteWalls";
 import { Level } from "./Level";
 import { RoomLabels } from "./RoomLabels";
+import { SkyLight } from "./SkyLight";
+import { setNight } from "./night";
 import { makeMaterials } from "./style";
 
 /** The sun over Praia on the 15th of `month` (1-12) at `minutes` after midnight, Cape Verde time. */
@@ -50,29 +53,49 @@ interface Props {
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const mix = (a: string, b: string, k: number) => `#${new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString()}`;
 
+/** Where the moon stands for the night light: high in the south-east (a plain, steady
+ * moonlight; its real path is not modelled). */
+const MOON = { azimuth: 140, altitude: 55 };
+const NIGHT_SKY = "#1a2233";
+
 /**
  * The light of the real sun: its direction from sun.ts, turned by the design's true north,
  * and its colour from how high it is: warm and soft near the horizon (the old "sunset"
- * look), white and strong when high (the old "noon" look).
+ * look), white and strong when high (the old "noon" look). After dusk a dim, cool moon
+ * takes over (they swap places while both are dark, so nothing jumps), the sky turns
+ * night blue and the lights come on (`dark`: 0 by day, 1 at night; night.ts).
  */
 function sunLight(design: Design, { month, minutes }: SunSetting) {
   const { azimuth, altitude } = sunAt(month, minutes);
-  const a = ((azimuth + design.north.angle) * Math.PI) / 180; // clockwise from plan north
-  const h = (Math.max(altitude, 1) * Math.PI) / 180;
+  const moonUp = altitude < -3;
+  const sky = moonUp ? MOON : { azimuth, altitude: Math.max(altitude, 1) };
+  const a = ((sky.azimuth + design.north.angle) * Math.PI) / 180; // clockwise from plan north
+  const h = (sky.altitude * Math.PI) / 180;
   // plan (east, north, up) -> three (x, y, z) = (east, up, -north)
   const dir: [number, number, number] = [Math.cos(h) * Math.sin(a), Math.sin(h), -Math.cos(h) * Math.cos(a)];
   const k = smooth(4, 35, altitude);
+  const dark = smooth(1, -7, altitude); // lights on from just before sunset to the end of dusk
+  const day = {
+    // warm only near the horizon; a high sun is close to white (a warmer one turned every floor orange)
+    color: mix("#ffb278", "#fffaf4", Math.sqrt(k)),
+    intensity: (2.1 + 0.6 * k) * smooth(-3, 1, altitude),
+    hemi: 0.14 + 0.12 * k,
+    fog: mix("#f0d2bd", "#dfe6ea", k),
+    env: 0.75 + 0.2 * k,
+  };
   return {
     dir,
     position: dir.map((v) => v * 40) as [number, number, number],
-    // warm only near the horizon; a high sun is close to white (a warmer one turned every floor orange)
-    color: mix("#ffb278", "#fffaf4", Math.sqrt(k)),
-    intensity: 2.1 + 0.6 * k,
-    hemi: 0.14 + 0.12 * k,
-    fog: mix("#f0d2bd", "#dfe6ea", k),
+    color: moonUp ? "#a9bddc" : day.color,
+    intensity: moonUp ? 0.45 * smooth(-3, -9, altitude) : day.intensity,
+    hemi: day.hemi + (0.05 - day.hemi) * dark,
+    hemiSky: mix("#ffffff", "#5d6f94", dark),
+    fog: mix(day.fog, NIGHT_SKY, dark),
     turbidity: 6 - 3 * k,
     rayleigh: 2.5 - 1.7 * k,
-    env: 0.75 + 0.2 * k,
+    env: day.env + (0.12 - day.env) * dark,
+    sky: dark < 0.6,
+    dark,
   };
 }
 
@@ -116,58 +139,13 @@ function devCamera(): { cam: [number, number, number]; look: [number, number, nu
 // One stable object: a new camera prop on every render would reset the camera position.
 const CAMERA = { position: CAMERA_START, fov: 40, near: 0.1, far: 400 };
 
-/** A sky dome for image-based light: blue overhead, a pale horizon, warm sand below. */
-function skyDome() {
-  const scene = new THREE.Scene();
-  const geometry = new THREE.SphereGeometry(10, 48, 24);
-  // a pale sky: shade inside the opened floors stays neutral, only a little cool
-  const stops: Array<[number, string]> = [[-1, "#7d705f"], [-0.12, "#c9b79b"], [0, "#efefeb"], [0.18, "#d4e0ea"], [1, "#94b4d4"]];
-  const pos = geometry.getAttribute("position");
-  const colors = new Float32Array(pos.count * 3);
-  const c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i) / 10;
-    const j = Math.max(1, stops.findIndex(([at]) => at >= y));
-    const [a, ca] = stops[j - 1], [b, cb] = stops[j];
-    c.set(ca).lerp(new THREE.Color(cb), Math.min(1, Math.max(0, (y - a) / (b - a))));
-    c.toArray(colors, i * 3);
-  }
-  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  scene.add(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
-  return scene;
-}
-
-/** Image-based light from a sky dome made here (nothing downloaded): shaded walls take the
- * sky's cool light and the sand's warm bounce, and glass, steel, mirrors and car paint
- * reflect a sky. Made once; moving the sun only changes its intensity. */
-function SkyLight({ intensity }: { intensity: number }) {
-  const gl = useThree((s) => s.gl);
-  const scene = useThree((s) => s.scene);
-  useEffect(() => {
-    const pmrem = new THREE.PMREMGenerator(gl);
-    const dome = skyDome();
-    const env = pmrem.fromScene(dome, 0.02).texture;
-    dome.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); }
-    });
-    scene.environment = env;
-    return () => {
-      if (scene.environment === env) scene.environment = null;
-      env.dispose();
-      pmrem.dispose();
-    };
-  }, [gl, scene]);
-  useEffect(() => {
-    scene.environmentIntensity = intensity;
-  }, [scene, intensity]);
-  return null;
-}
-
-type ContentProps = Pick<Props, "selected" | "review" | "buildKey" | "furniture" | "compass" | "onRoom" | "activeRoom" | "focus">;
+type ContentProps = Pick<Props, "selected" | "review" | "buildKey" | "furniture" | "compass" | "onRoom" | "activeRoom" | "focus"> & {
+  /** 0 by day, 1 at night (the street lamps and the neighbours' windows). */
+  dark: number;
+};
 
 // Memoised: dragging the sun's time slider re-renders the lights, never the house.
-const HouseContent = memo(function HouseContent({ selected, review, buildKey, furniture, compass, onRoom, activeRoom, focus }: ContentProps) {
+const HouseContent = memo(function HouseContent({ selected, review, buildKey, furniture, compass, onRoom, activeRoom, focus, dark }: ContentProps) {
   const mats = useMemo(makeMaterials, []);
   const design = useDesign();
   const model = houseModel(design);
@@ -262,6 +240,8 @@ const HouseContent = memo(function HouseContent({ selected, review, buildKey, fu
   return (
     <group position={centre}>
       <Site mats={mats} />
+      {/* the street and the neighbours only round the whole house: an opened floor is seen on its own */}
+      {selected === "all" && <Neighbourhood mats={mats} dark={dark} />}
       <SiteWalls mats={mats} review={review} />
       <Ramp mats={mats} />
       {model.levels.map((l, i) => (
@@ -290,6 +270,12 @@ const HouseContent = memo(function HouseContent({ selected, review, buildKey, fu
   );
 });
 
+/** Applies the night (night.ts) after the scene's materials exist. */
+function NightLights({ dark, opened }: { dark: number; opened: boolean }) {
+  useEffect(() => setNight(dark, opened), [dark, opened]);
+  return null;
+}
+
 export function HouseScene({ design, selected, review, sun, compass, buildKey, furniture, onRoom, activeRoom, focus, drift = false }: Props) {
   const [quality, setQuality] = useState<"high" | "low">("high");
   const light = sunLight(design, sun);
@@ -305,8 +291,9 @@ export function HouseScene({ design, selected, review, sun, compass, buildKey, f
       <AdaptiveDpr pixelated={false} />
       <color attach="background" args={[light.fog]} />
       <fog attach="fog" args={[light.fog, 60, 160]} />
-      <Sky distance={300} sunPosition={light.dir} turbidity={light.turbidity} rayleigh={light.rayleigh} />
-      <hemisphereLight args={["#ffffff", "#b9a48a", light.hemi]} />
+      {light.sky && <Sky distance={300} sunPosition={light.dir} turbidity={light.turbidity} rayleigh={light.rayleigh} />}
+      <hemisphereLight color={light.hemiSky} groundColor="#b9a48a" intensity={light.hemi} />
+      <NightLights dark={light.dark} opened={selected !== "all"} />
       <directionalLight
         position={light.position}
         color={light.color}
@@ -326,7 +313,7 @@ export function HouseScene({ design, selected, review, sun, compass, buildKey, f
       <DesignProvider design={design}>
         <HouseContent
           selected={selected} review={review} buildKey={buildKey} furniture={furniture}
-          compass={compass} onRoom={onRoom} activeRoom={activeRoom} focus={focus}
+          compass={compass} onRoom={onRoom} activeRoom={activeRoom} focus={focus} dark={light.dark}
         />
       </DesignProvider>
       <OrbitControls

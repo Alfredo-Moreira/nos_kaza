@@ -1,5 +1,6 @@
-// The sun over Praia: a month and a time of day (sunrise to sunset) that place the 3D
-// model's sun (geometry/sun.ts), with where the sun is in plain words. While true north is
+// The sun over Praia: a month and a time of day (any hour: after dark the moon is up and the
+// lights are on in the 3D model) that place the model's sun (geometry/sun.ts), with where
+// the sun is in plain words, and two shortcuts, day and night. While true north is
 // only proposed in the spec, a note says the directions may still change.
 import { useTranslation } from "react-i18next";
 import { clock, compass, daylight, sunAt } from "../geometry/sun";
@@ -18,16 +19,17 @@ interface Props {
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 const clamp = (m: number, { from, to }: { from: number; to: number }) => Math.min(to, Math.max(from, m));
 
-/** The slider's range for a month: while the sun is at least 2° up, in 10-minute steps. */
-export const sunRange = (month: number) => daylight(month, 2, 10);
+/** The slider's range: the whole day, in 10-minute steps. */
+const DAY = { from: 0, to: 24 * 60 - 10 };
+/** The shortcuts: an afternoon with light deep in the rooms (the model's usual time), and a night. */
+const DAYTIME = 16 * 60 + 30, NIGHT = 21 * 60;
 
-/** A month's own time, kept inside that month's daylight. */
-export const sunSetting = (month: number, minutes: number): SunSetting => ({ month, minutes: clamp(minutes, sunRange(month)) });
+/** A month and a time of day, kept on the clock. */
+export const sunSetting = (month: number, minutes: number): SunSetting => ({ month, minutes: clamp(minutes, DAY) });
 
 export function SunPanel({ sun, onChange, northSettled, onClose }: Props) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const range = sunRange(sun.month);
   // sunrise and sunset as calendars give them: the top of the sun's disc, with refraction
   const day = daylight(sun.month, -0.83, 1);
   const where = sunAt(sun.month, sun.minutes);
@@ -49,13 +51,19 @@ export function SunPanel({ sun, onChange, northSettled, onClose }: Props) {
         <label className="sun-time">
           <span>{t("sun.time")} <output>{time}</output></span>
           <input
-            type="range" min={range.from} max={range.to} step={10} value={sun.minutes} aria-valuetext={time}
+            type="range" min={DAY.from} max={DAY.to} step={10} value={sun.minutes} aria-valuetext={time}
             onChange={(e) => onChange({ month: sun.month, minutes: Number(e.target.value) })}
           />
         </label>
       </div>
+      <div className="seg sun-presets">
+        <button type="button" aria-pressed={sun.minutes === DAYTIME} onClick={() => onChange({ month: sun.month, minutes: DAYTIME })}>{t("sun.daytime")}</button>
+        <button type="button" aria-pressed={sun.minutes === NIGHT} onClick={() => onChange({ month: sun.month, minutes: NIGHT })}>{t("sun.night")}</button>
+      </div>
       <p className="sun-where">
-        {t("sun.where", { dir: t(`sun.dir.${compass(where.azimuth)}`), alt: formatNumber(Math.round(where.altitude), lng, 0) })}
+        {where.altitude > -0.83
+          ? t("sun.where", { dir: t(`sun.dir.${compass(where.azimuth)}`), alt: formatNumber(Math.round(where.altitude), lng, 0) })
+          : t("sun.down")}
       </p>
       <p className="sun-day">{t("sun.day", { rise: clock(day.from), set: clock(day.to) })}</p>
       {!northSettled && <p className="sun-note">{t("sun.northNote")}</p>}

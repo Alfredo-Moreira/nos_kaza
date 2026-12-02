@@ -3,7 +3,7 @@
 //   ?mode=gallery&group=living           a row of furniture types (groups below)
 //   ?mode=level&level=0&cam=x,y,z&look=x,y,z&cut=1   one floor (spec coords: x east, y north, z up)
 //   ?mode=house&cam=...&look=...          the whole house, uncut
-// Options: light=noon|sunset, ao=0, furniture=0, review=1, env=room
+// Options: light=noon|sunset, ao=0, furniture=0, review=1, env=studio|room (default: the site's sky dome)
 import { Environment, Lightformer, OrbitControls, Sky } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping } from "@react-three/postprocessing";
@@ -15,11 +15,13 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import "../i18n";
 import { CUT_HEIGHT } from "../animation/buildSequence";
 import { houseModel } from "../geometry/levelModel";
+import { metreUVs } from "../scene/boxes";
 import { buildFurniture, Furniture } from "../scene/elements/Furniture";
 import { Ramp } from "../scene/elements/Ramp";
 import { RoofKit } from "../scene/elements/RoofKit";
 import { SlopedRoof } from "../scene/elements/SlopedRoof";
 import { Site } from "../scene/elements/Site";
+import { SkyLight } from "../scene/SkyLight";
 import type { StagingItem } from "../scene/furniture";
 import { Level } from "../scene/Level";
 import { makeMaterials } from "../scene/style";
@@ -118,12 +120,12 @@ function Gallery() {
   const floor = useMemo(() => {
     const g = new THREE.BoxGeometry(x + 4, 0.1, 8);
     g.translate(x / 2, -0.05, -1.5);
-    return g;
+    return metreUVs(g);
   }, [x]);
   const wall = useMemo(() => {
     const g = new THREE.BoxGeometry(x + 4, 2.6, 0.12);
     g.translate(x / 2, 1.3, -3.2);
-    return g;
+    return metreUVs(g);
   }, [x]);
   return (
     <group>
@@ -195,13 +197,13 @@ function Lab() {
         shadow-camera-bottom={-18}
         shadow-camera-far={90}
       />
-      {q.get("env") === "room" ? <RoomEnv /> : (
+      {q.get("env") === "room" ? <RoomEnv /> : q.get("env") === "studio" ? (
         <Environment resolution={256} frames={1}>
           <Lightformer intensity={2} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[30, 30, 1]} />
           <Lightformer intensity={1.2} position={[-20, 4, 6]} rotation-y={Math.PI / 2} scale={[20, 6, 1]} color={preset.color} />
           <Lightformer intensity={0.6} position={[20, 4, -6]} rotation-y={-Math.PI / 2} scale={[20, 6, 1]} />
         </Environment>
-      )}
+      ) : <SkyLight intensity={light === "sunset" ? 0.78 : 0.95} />}
       {mode === "gallery" ? <Gallery /> : design && (
         <DesignProvider design={design}>
           <Floors

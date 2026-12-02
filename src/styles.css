@@ -237,6 +237,7 @@ button, select, input { font: inherit; color: inherit; }
 .sun-time { flex: 1; min-width: 200px; }
 .sun-time output { font: 800 var(--brand-text-base)/1 var(--brand-font-display); font-variant-numeric: tabular-nums; margin-left: 6px; }
 .sun-time input { width: 100%; min-height: var(--brand-tap); margin: 0; accent-color: var(--brand-sun); }
+.sun-presets { margin-bottom: 12px; }
 .sun-where { font-weight: 700; }
 .sun-day, .sun-note { color: var(--brand-ink-muted); }
 .sun-note { font-style: italic; }

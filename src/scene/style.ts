@@ -4,6 +4,7 @@
 // base, teak-tone composite slats, dark bronze frames, light stone-look porcelain, and
 // wood-look porcelain in the private rooms. Textures are procedural (textures.ts).
 import * as THREE from "three";
+import { glowsAtNight, litIndoors, litWalls } from "./night";
 import {
   acTexture, asphaltTexture, basaltTexture, concreteTexture, grassTexture, groundTexture, leafAtlas, membraneTexture,
   pavingTexture, plasterTexture, rampTexture, renderBumpTexture, soilTexture, solarTexture, stoneTileTexture, woodGrainTexture,
@@ -60,22 +61,23 @@ export function makeMaterials() {
   const leaf = leafMaterial();
   return {
     // a float-finished render: the sand grain catches low sun
-    render: std(palette.render, { map: plaster, bumpMap: relief, bumpScale: 0.6, roughness: 0.94 }),
+    render: litWalls(std(palette.render, { map: plaster, bumpMap: relief, bumpScale: 0.6, roughness: 0.94 })),
     interior: std(palette.interior, { map: plaster, roughness: 0.9 }),
     section: std(palette.section, { roughness: 0.9 }),
     basalt: std(palette.basalt, { map: basaltTexture(), bumpMap: basaltTexture(), bumpScale: 1.5, roughness: 0.9 }),
-    concrete: std(palette.concrete, { map: concreteTexture(), roughness: 0.9 }),
+    concrete: litWalls(std(palette.concrete, { map: concreteTexture(), roughness: 0.9 })),
     retaining: std("#c4c0b8", { map: concreteTexture(), roughness: 0.9, side: THREE.DoubleSide }),
     // porcelain with a soft sheen that takes the sky; the joints sit a hair lower
-    floor: std(palette.floor, { map: tiles, bumpMap: tiles, bumpScale: 0.35, roughness: 0.38 }),
-    woodFloor: std("#ffffff", { map: planks, bumpMap: planks, bumpScale: 0.45, roughness: 0.46 }),
+    floor: litIndoors(std(palette.floor, { map: tiles, bumpMap: tiles, bumpScale: 0.35, roughness: 0.38 })),
+    woodFloor: litIndoors(std("#ffffff", { map: planks, bumpMap: planks, bumpScale: 0.45, roughness: 0.46 })),
     teak: std(palette.teak, { roughness: 0.65, map: woodGrainTexture() }),
     bronze: std(palette.bronze, { roughness: 0.42, metalness: 0.65 }),
-    glass: new THREE.MeshPhysicalMaterial({
+    // after dark the windows glow warm, as if lit from inside
+    glass: glowsAtNight(new THREE.MeshPhysicalMaterial({
       color: palette.glass, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.3, envMapIntensity: 2.2,
       specularIntensity: 1, depthWrite: false,
-    }),
-    frosted: std("#eef2f2", { transparent: true, opacity: 0.82, roughness: 0.35 }),
+    }), "#ffc98a", 0, 1.6),
+    frosted: glowsAtNight(std("#eef2f2", { transparent: true, opacity: 0.82, roughness: 0.35 }), "#ffd8a8", 0, 0.7),
     leaf: leaf.material,
     leafDepth: leaf.depth,
     foliage: std("#3f5a2c", { roughness: 0.95 }), // the dark inside of a dense crown
@@ -96,8 +98,8 @@ export function makeMaterials() {
     ramp: std("#d8d4cc", { map: rampTexture(), roughness: 0.92 }),
     sidewalk: std(palette.sidewalk, { map: pavingTexture(), roughness: 0.9 }),
     // flush interior doors are painted the wall colour; the hardware is dark bronze
-    doorPaint: std("#f3f0ea", { roughness: 0.5 }),
-    garageFloor: std("#c9c6c0", { map: concreteTexture(), roughness: 0.45, envMapIntensity: 1.2 }),
+    doorPaint: litIndoors(std("#f3f0ea", { roughness: 0.5 })),
+    garageFloor: litIndoors(std("#c9c6c0", { map: concreteTexture(), roughness: 0.45, envMapIntensity: 1.2 })),
     review: new THREE.MeshBasicMaterial({ color: palette.review, transparent: true, opacity: 0.45, depthWrite: false }),
     picked: new THREE.MeshBasicMaterial({ color: palette.picked, transparent: true, opacity: 0.38, depthWrite: false }),
   };

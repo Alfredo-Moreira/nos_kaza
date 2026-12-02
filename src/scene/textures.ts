@@ -17,15 +17,16 @@ function rng(seed: number) {
   };
 }
 
-/** Periodic value noise (0..1) on a size×size grid, `cells` lattice cells across. */
-function valueNoise(size: number, cells: number, seed: number): Float32Array {
+/** Periodic value noise (0..1) on a size×size grid, `cells` lattice cells across and
+ * `cellsY` down (fewer cells across than down stretches it into streaks along x). */
+function valueNoise(size: number, cells: number, seed: number, cellsY = cells): Float32Array {
   const r = rng(seed);
-  const lattice = new Float32Array(cells * cells).map(() => r());
+  const lattice = new Float32Array(cells * cellsY).map(() => r());
   const out = new Float32Array(size * size);
   const s = (t: number) => t * t * (3 - 2 * t);
   for (let y = 0; y < size; y++) {
-    const fy = (y / size) * cells, y0 = Math.floor(fy), ty = s(fy - y0);
-    const ya = (y0 % cells) * cells, yb = ((y0 + 1) % cells) * cells;
+    const fy = (y / size) * cellsY, y0 = Math.floor(fy), ty = s(fy - y0);
+    const ya = (y0 % cellsY) * cells, yb = ((y0 + 1) % cellsY) * cells;
     for (let x = 0; x < size; x++) {
       const fx = (x / size) * cells, x0 = Math.floor(fx), tx = s(fx - x0);
       const xa = x0 % cells, xb = (x0 + 1) % cells;
@@ -60,11 +61,13 @@ const hex = (c: string): [number, number, number] => {
 const mix = (a: [number, number, number], b: [number, number, number], t: number): [number, number, number] =>
   [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
-function canvas(size: number, h = size) {
+/** A 2D canvas; `readBack` keeps it in memory, for textures that read their pixels back
+ * (getImageData on a GPU canvas stalls: the basalt took over half a second). */
+function canvas(size: number, h = size, readBack = false) {
   const c = document.createElement("canvas");
   c.width = size;
   c.height = h;
-  return { c, g: c.getContext("2d")! };
+  return { c, g: c.getContext("2d", { willReadFrequently: readBack })! };
 }
 
 function finish(key: string, c: HTMLCanvasElement, { srgb = true, repeat = true, aniso = 8 } = {}) {
@@ -123,7 +126,7 @@ export const renderBumpTexture = () => cached("renderBump", () => {
 /** Local basalt: an ashlar of dark, slightly vesicular stones with recessed joints. */
 export const basaltTexture = () => cached("basalt", () => {
   const S = 512, r = rng(21);
-  const { c, g } = canvas(S);
+  const { c, g } = canvas(S, S, true);
   g.fillStyle = "#1d1e20";
   g.fillRect(0, 0, S, S);
   const rows: number[] = [];
@@ -195,22 +198,30 @@ export const woodPlankTexture = () => cached("woodPlank", () => {
   return finish("woodPlank", c);
 }, 2.4);
 
-/** Neutral wood grain for furniture and composite slats (multiplied by the material colour). */
+/** Neutral flat-sawn wood for furniture and composite slats (multiplied by the material
+ * colour): growth rings that bow into stacked cathedral arches and waver along the board,
+ * each a light earlywood darkening into a narrow latewood band, over long soft tone streaks
+ * and fine pores. The grain runs along u (x). Every term has whole periods across the tile,
+ * so it repeats without seams. (The old per-pixel-row streaks read as ruled lines, like
+ * corrugated card, on large doors.) */
 export const woodGrainTexture = () => cached("woodGrain", () => {
-  const S = 512;
-  const warp = fbm(S, 3, 3, 51), fine = fbm(S, 16, 2, 52), r = rng(53);
-  // streaks run along u (x); a gentle warp keeps them from looking ruled
-  const rowTone = Array.from({ length: S }, () => r());
+  const S = 1024; // = 1.2 m
+  const warp = fbm(S, 3, 3, 51), figure = fbm(S, 2, 2, 54), r = rng(53);
+  const streaks = valueNoise(S, 2, 52, 48), pores = valueNoise(S, 24, 55, 512);
+  const RINGS = 44;
   const { c } = paint(S, (x, y, i) => {
-    const yy = (y + Math.round(warp[i] * 7) + S) % S;
-    const streak = rowTone[yy] * 0.6 + rowTone[(yy + 1) % S] * 0.4;
-    const ring = Math.sin((yy / S) * Math.PI * 2 * 40 + warp[i] * 3) * 0.5 + 0.5;
-    const knot = fine[(y % S) * S + ((x * 3) % S)];
-    const v = 204 + streak * 22 + ring * 17 + (knot - 0.5) * 14 + (r() - 0.5) * 4;
-    return [v, v * 0.97, v * 0.93];
+    const u = x / S, v = y / S;
+    // a cathedral: one peaked arch across the tile (|sin| has period 1), its peak wandering
+    const arch = 1 - Math.abs(Math.sin(Math.PI * (u + (figure[i] - 0.5) * 0.35)));
+    const p = v * RINGS + arch * 5 + (warp[i] - 0.5) * 1.6;
+    const f = p - Math.floor(p);
+    // earlywood lightest just after a ring, darkening into latewood that ends sharply
+    const late = f ** 5 * 0.85 + Math.max(0, 1 - f / 0.08) * 0.3;
+    const k = 222 - late * 22 + (streaks[i] - 0.5) * 20 + (pores[i] - 0.5) * 12 + (r() - 0.5) * 4;
+    return [k, k * 0.965, k * 0.915];
   });
   return finish("woodGrain", c);
-}, 0.9);
+}, 1.2);
 
 /** A close plain weave with slubs, for upholstery and bedding (tinted by the material colour). */
 export const fabricTexture = () => cached("fabric", () => {
@@ -251,16 +262,18 @@ export const worktopTexture = () => cached("worktop", () => {
   return finish("worktop", c);
 }, 2);
 
-/** Brushed stainless steel: fine streaks along u. */
+/** Brushed stainless steel: hairline streaks along u over a faint, long sheen. Low contrast:
+ * stronger streaks read as wood grain on a tall fridge door. */
 export const brushedTexture = () => cached("brushed", () => {
-  const S = 256, r = rng(81);
-  const rows = Array.from({ length: S }, () => 212 + r() * 24);
-  const { c } = paint(S, (_x, y) => {
-    const v = rows[y] + (r() - 0.5) * 8;
-    return [v, v, v];
+  const S = 512, r = rng(81);
+  const rows = Array.from({ length: S }, () => r());
+  const sheen = valueNoise(S, 2, 82, 24);
+  const { c } = paint(S, (_x, y, i) => {
+    const v = 220 + rows[y] * 10 + (sheen[i] - 0.5) * 6 + (r() - 0.5) * 5;
+    return [v, v, v * 1.01];
   });
   return finish("brushed", c, { srgb: true });
-}, 0.4);
+}, 0.5);
 
 /** Sealed concrete: cloudy, with small pores. */
 export const concreteTexture = () => cached("concrete", () => {
@@ -386,28 +399,46 @@ export const solarTexture = () => cached("solar", () => {
   return finish("solar", c, { repeat: false });
 });
 
-/** Woven rug: a cream field with a thin charcoal lattice and a border (tinted by the material). */
+/** A hand-knotted wool rug (tinted by the material): a shaggy cream pile under a wobbly
+ * charcoal diamond lattice that breaks up like knotted wool, and a fringe at both ends
+ * (v = 0 and 1), cut out with alpha (the rug material alpha-tests it). Mapped once over
+ * the rug. The old ruled lattice read as graph paper. */
 export const rugTexture = () => cached("rug", () => {
-  const S = 512, r = rng(171), n = valueNoise(S, 128, 172);
-  const { c, g } = paint(S, (x, y, i) => {
-    const v = 236 + (n[i] - 0.5) * 16 + (r() - 0.5) * 10 + ((x + y) % 3 === 0 ? -4 : 0);
-    return [v, v * 0.98, v * 0.94];
+  const S = 1024, FR = 30, r = rng(171);
+  const pile = valueNoise(S, 340, 172), tufts = fbm(S, 40, 2, 173), cloud = fbm(S, 4, 3, 174);
+  const { c, g } = paint(S, (_x, _y, i) => {
+    const v = 233 + (cloud[i] - 0.5) * 12 + (tufts[i] - 0.5) * 20 + (pile[i] - 0.5) * 22;
+    return [v, v * 0.975, v * 0.93];
   });
-  g.strokeStyle = "rgba(60,52,46,0.75)";
-  g.lineWidth = 3;
-  g.strokeRect(22, 22, S - 44, S - 44);
-  g.lineWidth = 1.5;
-  g.strokeRect(34, 34, S - 68, S - 68);
-  g.save();
-  g.beginPath();
-  g.rect(48, 48, S - 96, S - 96);
-  g.clip();
-  g.lineWidth = 2;
-  for (let k = -S; k < 2 * S; k += 64) {
-    g.beginPath(); g.moveTo(k, 0); g.lineTo(k + S, S); g.stroke();
-    g.beginPath(); g.moveTo(k + S, 0); g.lineTo(k, S); g.stroke();
+  // the lattice: each side of each diamond in short knotted dashes, a little off line
+  const n = 4, cw = (S - 2 * FR - 80) / n, ch = (S - 2 * FR - 80) / (n + 2), x0 = 40, y0 = FR + 40;
+  const seg = (ax: number, ay: number, bx: number, by: number) => {
+    const steps = Math.ceil(Math.hypot(bx - ax, by - ay) / 7);
+    let jx = 0, jy = 0;
+    for (let k = 0; k < steps; k++) {
+      jx = jx * 0.7 + (r() - 0.5) * 3; jy = jy * 0.7 + (r() - 0.5) * 3;
+      if (r() < 0.07) continue; // a gap where the pile covers the knot
+      const t = k / steps, x = ax + (bx - ax) * t + jx, y = ay + (by - ay) * t + jy;
+      g.fillStyle = `rgba(${48 + r() * 16},${42 + r() * 12},${38 + r() * 10},${0.62 + r() * 0.3})`;
+      g.beginPath(); g.ellipse(x, y, 4.5 + r() * 2, 3.5 + r() * 2, r() * Math.PI, 0, Math.PI * 2); g.fill();
+    }
+  };
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n + 2; j++) {
+      const cx = x0 + cw * (i + 0.5), cy = y0 + ch * (j + 0.5);
+      seg(cx, cy - ch / 2, cx + cw / 2, cy); seg(cx + cw / 2, cy, cx, cy + ch / 2);
+      seg(cx, cy + ch / 2, cx - cw / 2, cy); seg(cx - cw / 2, cy, cx, cy - ch / 2);
+    }
   }
-  g.restore();
+  // fringe: undyed threads hanging off both ends, the gaps between them transparent
+  for (const top of [true, false]) {
+    g.clearRect(0, top ? 0 : S - FR, S, FR);
+    for (let x = 3; x < S - 3; x += 7) {
+      const len = FR - r() * 8, w = 3 + r() * 1.5, y = top ? FR - len : S - FR;
+      g.fillStyle = `rgb(${226 + r() * 14},${218 + r() * 12},${200 + r() * 12})`;
+      g.fillRect(x + (r() - 0.5) * 2, y, w, len);
+    }
+  }
   return finish("rug", c, { repeat: false });
 });
 
@@ -466,6 +497,36 @@ export const acTexture = () => cached("ac", () => {
   g.fillStyle = "#c9c9c5";
   for (let y = 40; y < H - 30; y += 14) g.fillRect(372, y, 110, 6);
   return finish("ac", c, { repeat: false });
+});
+
+/** What a mirror shows: a soft, bright room as an equirectangular environment (ceiling at
+ * the top, a light wall band with a window and a door, a warm tiled floor below). Mirrors
+ * hang indoors, so reflecting the sky dome's sand (below its horizon) turned them khaki. */
+export const roomReflectionTexture = () => cached("roomReflection", () => {
+  const W = 1024, H = 512;
+  const { c, g } = canvas(W, H);
+  const v = g.createLinearGradient(0, 0, 0, H);
+  v.addColorStop(0, "#f7f5f1"); v.addColorStop(0.36, "#f1ede6"); v.addColorStop(0.4, "#e9e3da");
+  v.addColorStop(0.58, "#ebe5db"); v.addColorStop(0.6, "#e8e1d6"); v.addColorStop(1, "#dcd3c5");
+  g.fillStyle = v;
+  g.fillRect(0, 0, W, H);
+  g.filter = "blur(6px)";
+  // a window: sky over a sunlit view, in a dark bronze frame
+  for (const x of [130, 640]) {
+    g.fillStyle = "#3f3125";
+    g.fillRect(x - 6, 176, 212, 136);
+    const s = g.createLinearGradient(0, 182, 0, 306);
+    s.addColorStop(0, "#cfe1ef"); s.addColorStop(0.7, "#eef3f4"); s.addColorStop(1, "#e3dccd");
+    g.fillStyle = s;
+    g.fillRect(x, 182, 200, 124);
+  }
+  // a door and a picture on the walls between
+  g.fillStyle = "#ddd5c9"; g.fillRect(420, 190, 70, 120);
+  g.fillStyle = "#b07d52"; g.fillRect(890, 214, 60, 44);
+  g.filter = "none";
+  const t = finish("roomReflection", c, { repeat: false, aniso: 1 });
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  return t;
 });
 
 // ---------------------------------------------------------------- foliage (RGBA atlas)
@@ -564,14 +625,49 @@ export const leafAtlas = () => cached("leaves", () => {
       for (let p = 0; p < 4; p++) { g.beginPath(); g.arc(x + (r() - 0.5) * 16, y + (r() - 0.5) * 16, 7 + r() * 4, 0, Math.PI * 2); g.fill(); }
     }
   }
-  // 3: broad glossy indoor leaves (fiddle-leaf fig), radiating up from the bottom centre
+  // 3: fiddle-leaf fig leaves radiating up from the bottom centre: broad at the tip, narrow at
+  // the stalk, wavy-edged, folded a little along the midrib (one half darker), faint veins;
+  // the back leaves darker, so the cluster has depth. (Flat cut-outs with bright ribs read as paper.)
   {
     const ox = C, oy = C;
-    for (let k = 0; k < 14; k++) {
-      const a = Math.PI + (r() - 0.5) * 2.2;
-      const len = C * (0.26 + r() * 0.16), wid = len * 0.42;
-      const tone = 40 + Math.floor(r() * 30);
-      leaf(ox + C / 2 + (r() - 0.5) * 60, oy + C * 0.55 + (r() - 0.5) * 80, len, wid, a, `rgb(${tone + 6},${tone + 70},${tone + 10})`, "rgba(190,215,140,0.6)");
+    const fig = (x: number, y: number, len: number, wid: number, ang: number, tone: number) => {
+      g.save();
+      g.translate(x, y);
+      g.rotate(ang);
+      const half = (s: number) => {
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.bezierCurveTo(s * wid * 0.25, len * 0.1, s * wid * 0.55, len * 0.35, s * wid * 0.9, len * 0.66);
+        g.bezierCurveTo(s * wid * 1.08, len * 0.86, s * wid * 0.45, len * 1.02, 0, len * 0.96);
+        g.closePath();
+      };
+      const base = (k: number) => `rgb(${Math.round(tone * 0.62 * k)},${Math.round((tone + 46) * k)},${Math.round(tone * 0.42 * k)})`;
+      for (const s of [-1, 1]) {
+        half(s);
+        const grad = g.createLinearGradient(0, 0, s * wid, len * 0.3);
+        grad.addColorStop(0, base(s < 0 ? 0.78 : 1.06));
+        grad.addColorStop(1, base(s < 0 ? 0.9 : 0.94));
+        g.fillStyle = grad;
+        g.fill();
+      }
+      g.strokeStyle = "rgba(196,214,150,0.32)";
+      g.lineWidth = Math.max(1.5, wid * 0.05);
+      g.beginPath(); g.moveTo(0, -len * 0.06); g.lineTo(0, len * 0.9); g.stroke();
+      g.lineWidth = 1;
+      g.strokeStyle = "rgba(196,214,150,0.16)";
+      for (let k = 1; k <= 5; k++) {
+        const yy = len * (0.14 + k * 0.13);
+        for (const s of [-1, 1]) {
+          g.beginPath(); g.moveTo(0, yy); g.quadraticCurveTo(s * wid * 0.4, yy + len * 0.05, s * wid * 0.75, yy + len * 0.14); g.stroke();
+        }
+      }
+      g.restore();
+    };
+    const n = 15;
+    for (let k = 0; k < n; k++) {
+      const a = Math.PI + (r() - 0.5) * 2.3;
+      const len = C * (0.24 + r() * 0.16), wid = len * (0.36 + r() * 0.12);
+      fig(ox + C / 2 + (r() - 0.5) * 60, oy + C * 0.56 + (r() - 0.5) * 70, len, wid, a, 46 + (k / n) * 34 + r() * 10);
     }
   }
   const t = finish("leaves", c, { repeat: false, aniso: 4 });

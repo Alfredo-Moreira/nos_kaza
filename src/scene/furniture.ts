@@ -32,7 +32,7 @@ export const FINISH = {
   rubber: ["matte", "#1c1c1d"], leather: ["satin", "#3b2c22"], ledGreen: ["glow", "#5fdc78"], redLight: ["gloss", "#9a1c1c"],
   // metal and glass
   steel: ["metal", "#d7dadc"], darkSteel: ["metal", "#7d8186"], chrome: ["chrome", "#eef0f2"], brass: ["chrome", "#c9a56b"],
-  glass: ["glass", "#d6e6ec"], mirror: ["mirror", "#d9e2e6"], screen: ["gloss", "#0e1013"], blackGlass: ["gloss", "#16181b"],
+  glass: ["glass", "#d6e6ec"], mirror: ["mirror", "#e6edf0"], screen: ["gloss", "#0e1013"], blackGlass: ["gloss", "#16181b"],
   carGlass: ["gloss", "#1b2126"],
   // car paints
   carA: ["paint", "#8c979e"], carB: ["paint", "#c5bba9"], carC: ["paint", "#2f3439"],
@@ -102,6 +102,23 @@ function turn(parts: Part[], a: number): Part[] {
 function splitAtCut(w: number, h: number, d: number, x: number, z: number, fin: Finish, y0 = 0): Part[] {
   if (y0 + h <= CUT_HEIGHT) return [box(w, h, d, x, y0, z, fin)];
   return [box(w, CUT_HEIGHT - y0, d, x, y0, z, fin), box(w, y0 + h - CUT_HEIGHT, d, x, CUT_HEIGHT, z, fin, { high: true })];
+}
+
+/** Cloth laid across a bed: a section `t` thick that runs over the top at `top`, rounds over
+ * both edges and hangs to `bottom`, flaring a little, extruded `len` along z (centred on z). */
+function drape(W: number, top: number, bottom: number, t: number, z: number, len: number, fin: Finish): Part {
+  const a = W / 2, rc = Math.min(0.06, (top - bottom) / 2);
+  const line: Array<[number, number, number, number]> = [[-a - 0.012, bottom, -1, 0]]; // x, y, outward normal
+  for (const [cx, from] of [[-a + rc, PI], [a - rc, PI / 2]]) {
+    for (let k = 0; k <= 6; k++) {
+      const th = from - (k / 6) * (PI / 2);
+      line.push([cx + Math.cos(th) * rc, top - rc + Math.sin(th) * rc, Math.cos(th), Math.sin(th)]);
+    }
+  }
+  line.push([a + 0.012, bottom, 1, 0]);
+  const outer = line.map(([x, y, nx, ny]): [number, number] => [x + (nx * t) / 2, y + (ny * t) / 2]);
+  const inner = line.map(([x, y, nx, ny]): [number, number] => [x - (nx * t) / 2, y - (ny * t) / 2]).reverse();
+  return { shape: "extrude", size: [1, 1, 1], pos: [0, 0, z - len / 2], fin, pts: [...outer, ...inner], depth: len, r: 0.004 };
 }
 
 function legs(W: number, D: number, h: number, inset: number, t: number, fin: Finish, y = 0): Part[] {
@@ -379,20 +396,19 @@ export function modelParts(item: StagingItem, W: number, D: number, index: numbe
       // channel-tufted upholstered headboard
       const n = Math.max(3, Math.round(W / 0.3)), pw = (W + 0.04) / n;
       for (let i = 0; i < n; i++) parts.push(pillow(pw - 0.008, 0.78, 0.09, -W / 2 - 0.02 + pw * (i + 0.5), 0.38, back + 0.06, "greige"));
-      // duvet over the foot two-thirds, hanging over the sides, with a turned-down sheet
+      // duvet over the foot two-thirds, draped over the sides, with a turned-down sheet
       const dl = D * 0.64, dz = front - 0.02 - dl / 2;
-      parts.push(rbox(W + 0.03, 0.06, dl, 0, 0.535, dz, "duvet", 0.03, { seg: 2 }));
-      parts.push(rbox(0.03, 0.22, dl, -W / 2 - 0.005, 0.36, dz, "duvet", 0.012), rbox(0.03, 0.22, dl, W / 2 + 0.005, 0.36, dz, "duvet", 0.012));
+      parts.push(drape(W + 0.01, 0.57, 0.36, 0.05, dz, dl, "duvet"));
       parts.push(rbox(W + 0.03, 0.22, 0.03, 0, 0.36, front - 0.02, "duvet", 0.012));
       parts.push(rbox(W + 0.02, 0.05, 0.2, 0, 0.555, dz - dl / 2 + 0.08, "sheet", 0.025, { seg: 2 }));
       // a throw across the foot
       const accent: Finish = (["terracotta", "charcoal", "ochre", "sage"] as Finish[])[index % 4];
-      parts.push(rbox(W + 0.07, 0.025, 0.42, 0, 0.59, front - 0.32, accent, 0.012), rbox(0.015, 0.24, 0.42, -W / 2 - 0.03, 0.37, front - 0.32, accent, 0.006), rbox(0.015, 0.24, 0.42, W / 2 + 0.03, 0.37, front - 0.32, accent, 0.006));
+      parts.push(drape(W + 0.1, 0.612, 0.38, 0.02, front - 0.32, 0.42, accent));
       // sleeping pillows and cushions
       const np = W > 1.2 ? 2 : 1;
       for (let i = 0; i < np; i++) {
         const x = -W / 2 + (W / np) * (i + 0.5);
-        parts.push(pillow(W / np - 0.12, 0.2, 0.46, x, 0.53, back + 0.34, "sheet", { rot: [-0.22, 0, 0] }));
+        parts.push(pillow(W / np - 0.12, 0.17, 0.48, x, 0.54, back + 0.34, "sheet", { rot: [-0.16, 0, 0] }));
         parts.push(pillow(0.42, 0.36, 0.13, x * 0.75, 0.6, back + 0.54, i ? accent : "oatmeal", { rot: [-0.35, (i ? -1 : 1) * 0.12, 0] }));
       }
       return parts;
